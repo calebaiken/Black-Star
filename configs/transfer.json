@@ -1,0 +1,8 @@
+{
+  "models": ["small"],
+  "shape": {"width": 64, "layers": 2, "heads": 4, "context": 64},
+  "training": {"steps": 300, "batch": 16, "validate_every": 50, "lr": 0.003},
+  "methods": ["mixed", "curriculum", "replay", "adaptive", "derivation", "filtered", "combined"],
+  "size": 16,
+  "seeds": [7, 8, 9]
+}
