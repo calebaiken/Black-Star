@@ -1,0 +1,71 @@
+{
+  "by_domain": {
+    "exclude_one": {
+      "EXTRANEOUS_SOLUTION": 475,
+      "INCOMPLETE_SOLUTION": 180,
+      "VERIFIED": 475,
+      "match": 1130
+    },
+    "integer": {
+      "EXTRANEOUS_SOLUTION": 475,
+      "INCOMPLETE_SOLUTION": 204,
+      "VERIFIED": 475,
+      "match": 1154
+    },
+    "negative": {
+      "EXTRANEOUS_SOLUTION": 440,
+      "INCOMPLETE_SOLUTION": 92,
+      "VERIFIED": 440,
+      "match": 972
+    },
+    "nonnegative": {
+      "EXTRANEOUS_SOLUTION": 455,
+      "INCOMPLETE_SOLUTION": 143,
+      "VERIFIED": 455,
+      "match": 1053
+    },
+    "nonpositive": {
+      "EXTRANEOUS_SOLUTION": 455,
+      "INCOMPLETE_SOLUTION": 136,
+      "VERIFIED": 455,
+      "match": 1046
+    },
+    "nonzero": {
+      "EXTRANEOUS_SOLUTION": 475,
+      "INCOMPLETE_SOLUTION": 173,
+      "VERIFIED": 475,
+      "match": 1123
+    },
+    "positive": {
+      "EXTRANEOUS_SOLUTION": 440,
+      "INCOMPLETE_SOLUTION": 100,
+      "VERIFIED": 440,
+      "match": 980
+    }
+  },
+  "by_family": {
+    "principal_root": {
+      "EXTRANEOUS_SOLUTION": 590,
+      "INCOMPLETE_SOLUTION": 136,
+      "VERIFIED": 590,
+      "match": 1316
+    },
+    "rational": {
+      "EXTRANEOUS_SOLUTION": 2625,
+      "INCOMPLETE_SOLUTION": 892,
+      "VERIFIED": 2625,
+      "match": 6142
+    }
+  },
+  "exceptions": [],
+  "scope": "Post-study enumeration on a finite coefficient grid. No new blind split.",
+  "sha256": "b2a2c283868fc0301c6719a3b0b9b0afde7625ff6a3d25caec027d039d34b798",
+  "totals": {
+    "EXTRANEOUS_SOLUTION": 3215,
+    "INCOMPLETE_SOLUTION": 1028,
+    "VERIFIED": 3215,
+    "match": 7458
+  },
+  "version": "integer-sets-1",
+  "wall_seconds": 4.1921839500000715
+}

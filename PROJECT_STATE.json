@@ -144,7 +144,7 @@
         "valid": 744
       },
       "limitation": "New instances of known templates. No external annotation or probability calibration.",
-      "follow_up": "a4d6566, bcc4d1a and 8ec333d fixed issues found outside the challenge. The ordered original outcome hashes remained unchanged. Additional fixes aaada2d and 1c34d4f for free constants and numerical precision preserved all three sets of outcomes.",
+      "follow_up": "a4d6566, bcc4d1a and 8ec333d fixed issues found outside the challenge. The ordered original outcome hashes remained unchanged. Additional fixes aaada2d and 1c34d4f for free constants and numerical precision preserved all three sets of outcomes. The scaled residual and nontrivial operator checks in f32b523 and subsequent factored radical support also preserved frozen decisions.",
       "supplement": {
         "lock": "cc099c8",
         "first_result_commit": "5c83f25",
@@ -178,6 +178,16 @@
           "unknown_abstention": 1.0,
           "valid": 512
         }
+      },
+      "integer_oracle": {
+        "status": "post-study regression",
+        "first_commit": "bcbed7f",
+        "first_record": "results/v04/integer_sets_first.json",
+        "recheck": "results/v04/integer_sets_recheck.json",
+        "total": 7458,
+        "first_match": 7317,
+        "first_abstention": 141,
+        "after_repair_match": 7458
       }
     }
   },

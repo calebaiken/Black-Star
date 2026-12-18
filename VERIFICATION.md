@@ -284,6 +284,34 @@ combines like derivatives and requires evidence that at least one
 coefficient of a derivative is nonzero somewhere in the domain. A
 vacuous or unresolved differential operator receives no certificate.
 
+### Finite integer cross-check
+
+We conducted an [exploratory enumeration](examples/audit_integer_sets.py)
+after seeing both studies. The families are (x−a)(x−b)/(x−c)=d and
+√(mx+k)=x−b for integer coefficients from −2 to 2, a≤b and m≠0.
+We use seven integer domains including signs and exclusions. Cases
+with no admissible radicand are omitted by construction. Multiplying by
+x−c or squaring gives a monic quadratic with linear coefficient of magnitude
+at most 6 and constant of magnitude at most 8. Cauchy's root bound places
+all possible integer solutions in [−9,9]. The oracle checks each integer
+with exact arithmetic, excluding poles and requiring x−b≥0 for roots.
+
+[First run](results/v04/integer_sets_first.json) at `bcbed7f` compared
+3,215 complete lists, 3,215 with an extra entry and 1,028 with one solution
+removed. Of 7,458 trials, 7,317 matched and 141 were unsupported. No wrong
+classification occurred. All abstentions involved radicals such as √(2x),
+which the symbolic backend can rewrite as √2 times √x. Squaring the whole
+product yields candidates. We then check every candidate in the original
+unsquared relation with its domain restrictions intact.
+
+[Same-grid replay](results/v04/integer_sets_recheck.json) matched all 7,458.
+This post-repair score is regression evidence for these two families.
+It cannot estimate performance on unseen structures. Run
+`python -m examples.audit_integer_sets runs/integer-sets.json` for full
+counts by family and domain.
+
+### Replaying the original challenges
+
 The complete replay after these changes preserved all ordered outcomes
 and subgroup results on the three datasets. [CI](tests/test_challenge.py)
 also checks all 3,008 decisions or abstentions without running the profiler.

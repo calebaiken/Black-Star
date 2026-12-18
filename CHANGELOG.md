@@ -18,6 +18,8 @@
 * Scaled the residual resolution margin and added a check for a nontrivial differential
   operator after combining like derivatives. The three challenge replays retained
   their original outcomes and subgroup scores.
+* Checked 7,458 integer solution lists by finite enumeration and added support
+  for factored radicals with explicit substitution into the initial equation.
 
 # 0.3.0 · Dynamics
 
