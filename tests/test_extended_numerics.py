@@ -45,3 +45,12 @@ def test_angular_horizon_handles_wrapping_and_censoring():
     stats = horizons(err, 0.1, 0.25)
     assert stats["first_crossing"] == [0.5, None] and stats["censored"] == 1
     assert stats["capped_mean"] == 0.625
+
+
+def test_pinn_control_and_reload(tmp_path):
+    from blackstar.benchmarks_v2.pinn import control, fit
+
+    assert max(control().values()) < 1e-8
+    record = fit(tmp_path / "check", "combined", 7, iterations=2)
+    assert record["closure_calls"] == len(record["gradient_cosine_per_closure"])
+    assert set(record["evaluation"]) == {"interpolation", "extrapolation", "long"}
