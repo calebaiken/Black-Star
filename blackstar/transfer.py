@@ -5,7 +5,7 @@ from collections import defaultdict
 
 import sympy as s
 
-from .academy_v2 import record, text, x, y
+from .academy_v2 import record, x, y
 
 
 def partitions(size=16):
@@ -104,7 +104,7 @@ def partitions(size=16):
 
 
 def audit(rows):
-    from .sentinel import parse, ONE
+    from .sentinel import ONE, parse
 
     seen = defaultdict(set)
     report = {}

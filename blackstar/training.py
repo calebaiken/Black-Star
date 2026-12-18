@@ -172,7 +172,8 @@ def fit(factory, task, cfg, directory, *, resume=False, stop_at=None):
             if metrics["loss"] < log["best_loss"]:
                 log.update(best_step=step, best_loss=metrics["loss"], stale=0)
                 save(
-                    directory / "best.pt", dict(model=model.state_dict(), meta=meta, step=step)
+                    directory / "best.pt",
+                    {"model": model.state_dict(), "meta": meta, "step": step},
                 )
             else:
                 log["stale"] += 1
@@ -181,13 +182,13 @@ def fit(factory, task, cfg, directory, *, resume=False, stop_at=None):
             log.update(seconds=seconds, tokens_per_second=log["tokens"] / seconds)
             save(
                 path,
-                dict(
-                    log=log,
-                    model=model.state_dict(),
-                    optimizer=opt.state_dict(),
-                    scheduler=scheduler.state_dict(),
-                    rng=rng_state(device),
-                ),
+                {
+                    "log": log,
+                    "model": model.state_dict(),
+                    "optimizer": opt.state_dict(),
+                    "scheduler": scheduler.state_dict(),
+                    "rng": rng_state(device),
+                },
             )
             (directory / "history.json").write_text(json.dumps(log, indent=2) + "\n")
             if cfg.patience and log["stale"] >= cfg.patience:

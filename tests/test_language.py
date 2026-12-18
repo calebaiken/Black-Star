@@ -1,5 +1,6 @@
-import torch
 import pytest
+import torch
+
 from blackstar.language import METHODS, Transfer, build, predict
 from blackstar.training import Settings
 
@@ -7,12 +8,12 @@ from blackstar.training import Settings
 @pytest.mark.parametrize("method", METHODS)
 def test_supervision(method):
     cfg = Settings()
-    spec = dict(
-        model="small",
-        method=method,
-        shape=dict(width=16, heads=2, layers=1, context=64),
-        size=4,
-    )
+    spec = {
+        "model": "small",
+        "method": method,
+        "shape": {"width": 16, "heads": 2, "layers": 1, "context": 64},
+        "size": 4,
+    }
     task = Transfer(spec)
     model = build(spec)
     idx = task.sample(1, cfg, {"history": [], "exposure": {}})

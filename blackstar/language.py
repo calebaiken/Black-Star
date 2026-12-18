@@ -8,9 +8,9 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
-from .nano import T, prompt_ids, CONFIG
-from .sentinel import equivalent, ONE
-from .training import Settings, fit, fingerprint, load
+from .nano import CONFIG, T, prompt_ids
+from .sentinel import ONE, equivalent
+from .training import Settings, fingerprint, fit, load
 from .transfer import partitions
 from .transformer import TokenTransformer
 
@@ -22,7 +22,7 @@ def build(spec):
         return TokenTransformer(**CONFIG)
     if spec["model"] == "small":
         return TokenTransformer(T.vocab_size, **spec["shape"])
-    from .rotary import RotaryDecoder, PRESETS
+    from .rotary import PRESETS, RotaryDecoder
 
     return RotaryDecoder(**PRESETS[spec["model"]])
 
@@ -66,14 +66,14 @@ class Transfer:
         self.method = spec["method"]
         if self.method not in METHODS:
             raise ValueError(self.method)
-        self.metadata = dict(
-            spec=spec,
-            sha256=fingerprint(rows),
-            tokenizer=T.VERSION,
-            version=rows[0].version,
-            source=rows[0].provenance,
-            train=len(self.train),
-        )
+        self.metadata = {
+            "spec": spec,
+            "sha256": fingerprint(rows),
+            "tokenizer": T.VERSION,
+            "version": rows[0].version,
+            "source": rows[0].provenance,
+            "train": len(self.train),
+        }
         derive = self.method in ("derivation", "combined")
         self.examples = batch(self.train, derive)
         if self.method in ("filtered", "combined"):
@@ -183,7 +183,9 @@ def evaluate(path):
     )
     scores = {}
     for r, a in zip(rows, answers):
-        score = scores.setdefault(r.split, dict(count=0, exact=0, verified=0, invalid=0))
+        score = scores.setdefault(
+            r.split, {"count": 0, "exact": 0, "verified": 0, "invalid": 0}
+        )
         score["count"] += 1
         score["exact"] += int(a == r.answer)
         try:
@@ -199,16 +201,16 @@ def experiment(config, directory, resume=False):
     for model in config["models"]:
         for method in config["methods"]:
             for seed in config["seeds"]:
-                spec = dict(
-                    model=model,
-                    method=method,
-                    shape=config.get("shape", {}),
-                    size=config["size"],
-                )
+                spec = {
+                    "model": model,
+                    "method": method,
+                    "shape": config.get("shape", {}),
+                    "size": config["size"],
+                }
                 cfg = Settings(seed=seed, **config["training"])
                 out = Path(directory) / f"{model}-{method}-{seed}"
                 log = fit(
-                    lambda: build(spec),
+                    lambda spec=spec: build(spec),
                     Transfer(spec),
                     cfg,
                     out,

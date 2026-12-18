@@ -7,9 +7,9 @@ from torch.nn import functional as F
 from .tokenizer import ScientificTokenizer as T
 
 PRESETS = {
-    "nano": dict(width=144, heads=4, layers=4, context=128),
-    "genesis": dict(width=384, heads=6, layers=8, context=256),
-    "proto": dict(width=768, heads=12, layers=10, context=512),
+    "nano": {"width": 144, "heads": 4, "layers": 4, "context": 128},
+    "genesis": {"width": 384, "heads": 6, "layers": 8, "context": 256},
+    "proto": {"width": 768, "heads": 12, "layers": 10, "context": 512},
 }
 
 

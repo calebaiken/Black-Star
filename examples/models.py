@@ -7,7 +7,7 @@ import time
 import torch
 
 from blackstar import architectures as a
-from blackstar.oscillator import trajectories, energy
+from blackstar.oscillator import energy, trajectories
 
 MODELS = (
     a.FieldPINN,
@@ -105,7 +105,7 @@ def study(steps=100, seed=7):
         opt = torch.optim.Adam(model.parameters(), lr=0.005)
         start = time.perf_counter()
 
-        def score():
+        def score(model=model, test=test):
             model.eval()
             result = objective(model, test)[1].detach().sqrt().item()
             model.train()
@@ -118,15 +118,15 @@ def study(steps=100, seed=7):
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             opt.step()
-        results[cls.__name__] = dict(
-            parameters=sum(p.numel() for p in model.parameters()),
-            before_rmse=before,
-            after_rmse=score(),
-            seconds=time.perf_counter() - start,
-        )
+        results[cls.__name__] = {
+            "parameters": sum(p.numel() for p in model.parameters()),
+            "before_rmse": before,
+            "after_rmse": score(),
+            "seconds": time.perf_counter() - start,
+        }
         if cls == a.SymbolicNet:
             results[cls.__name__]["quadratic_form"] = model.coefficients().detach().tolist()
-    return dict(seed=seed, steps=steps, results=results)
+    return {"seed": seed, "steps": steps, "results": results}
 
 
 if __name__ == "__main__":

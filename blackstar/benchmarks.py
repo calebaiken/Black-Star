@@ -320,11 +320,11 @@ def benchmark(name, seed=7, steps=100):
         pred = pred.reshape_as(target[24:])
         preds[method] = torch.view_as_complex(pred.contiguous()) if truth.is_complex() else pred
         costs[method] = time.perf_counter() - start
-    report = dict(
-        seconds=costs,
-        refinement=refinement,
-        parameters=sum(p.numel() for p in model.parameters()),
-    )
+    report = {
+        "seconds": costs,
+        "refinement": refinement,
+        "parameters": sum(p.numel() for p in model.parameters()),
+    }
     for split, index in [("interpolation", slice(0, 8)), ("extrapolation", slice(8, 16))]:
         report[split] = {
             method: errors(name, y[index], truth[24:][index]) for method, y in preds.items()
@@ -347,18 +347,20 @@ def divergence(steps=1000):
             **invariants("double", z),
         )
 
-    return dict(
-        first_second_rmse=(coarse[:, :21] - fine[:, :21]).square().mean().sqrt().item(),
-        last_second_rmse=(coarse[:, -21:] - fine[:, -21:]).square().mean().sqrt().item(),
-        coarse=summary(coarse),
-        fine=summary(fine),
-    )
+    return {
+        "first_second_rmse": (coarse[:, :21] - fine[:, :21]).square().mean().sqrt().item(),
+        "last_second_rmse": (coarse[:, -21:] - fine[:, -21:]).square().mean().sqrt().item(),
+        "coarse": summary(coarse),
+        "fine": summary(fine),
+    }
 
 
 def suite(seed=7, steps=100):
-    return dict(
-        seed=seed,
-        steps=steps,
-        systems={name: benchmark(name, seed, steps) for name in CLASSICAL + FIELDS + QUANTUM},
-        double_sensitivity=divergence(),
-    )
+    return {
+        "seed": seed,
+        "steps": steps,
+        "systems": {
+            name: benchmark(name, seed, steps) for name in CLASSICAL + FIELDS + QUANTUM
+        },
+        "double_sensitivity": divergence(),
+    }

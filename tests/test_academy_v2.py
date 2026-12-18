@@ -1,8 +1,10 @@
 from dataclasses import replace
+
 import pytest
-from blackstar.academy_v2 import stream, record
-from blackstar.transfer import partitions, audit
+
+from blackstar.academy_v2 import record, stream
 from blackstar.training import fingerprint
+from blackstar.transfer import audit, partitions
 
 
 def test_catalog():
@@ -20,9 +22,20 @@ def test_frozen():
     data = partitions()
     report = audit(data)
     assert report["train"]["count"] == 80
-    assert set(report) == set(
-        "train validation magnitude degree depth structure combination family parameter syntax rename distractor".split()
-    )
+    assert set(report) == {
+        "train",
+        "validation",
+        "magnitude",
+        "degree",
+        "depth",
+        "structure",
+        "combination",
+        "family",
+        "parameter",
+        "syntax",
+        "rename",
+        "distractor",
+    }
     assert fingerprint(data) == fingerprint(partitions())
     with pytest.raises(ValueError):
         audit(data + [replace(data[0], prompt="duplicate", split="leak")])

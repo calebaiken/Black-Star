@@ -1,5 +1,6 @@
 import pytest
 import torch
+
 from blackstar.benchmarks import (
     CLASSICAL,
     FIELDS,

@@ -1,6 +1,7 @@
 import pytest
 import torch
 from torch.testing import assert_close
+
 from blackstar import architectures as a
 from examples.models import MODELS, objective, samples
 

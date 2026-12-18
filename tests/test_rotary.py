@@ -1,6 +1,7 @@
 import pytest
 import torch
-from blackstar.rotary import RotaryDecoder, PRESETS
+
+from blackstar.rotary import PRESETS, RotaryDecoder
 
 
 def test_rotary_cache_grad_and_mask():

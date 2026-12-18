@@ -9,7 +9,8 @@ from blackstar.training import Settings, fit, load
 
 
 class Regression:
-    metadata = {"dataset": "unit-test"}
+    def __init__(self):
+        self.metadata = {"dataset": "unit-test"}
 
     def sample(self, step, cfg, log):
         return torch.randn(cfg.batch, 1) * random.random()
