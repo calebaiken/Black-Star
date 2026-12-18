@@ -64,21 +64,25 @@ unverified and the answer null.
 
 ## Original files and their integrity
 
-Original fits were kept in the ignored `runs/v05/` directory. If using the
-separate study archive or two-file demo, extract it to a **fresh destination**.
-Substitute its `runs/v05` path for `runs/demo` in the inference commands,
-skipping the training command. Check archived files before use.
+Original fits were kept in the ignored `runs/v05/` directory. The demo
+and full study archives each include both seed 17 models. Choose one
+trusted archive, check its SHA-256 below and extract it into a fresh
+checkout with no existing `runs/v05/`. Skip the training command.
+The checker takes `runs/v05` as its root. The archived models sit one
+directory deeper in `runs/v05/paired`.
+
+For the demo, verify that both file hashes match before inference.
 
 ```powershell
 python -m examples.check_artifacts runs/v05 --demo
-python -m examples.check_artifacts runs/v05
+python -m blackstar request configs/hybrid_v05.json --checkpoint runs/v05/paired/D_extract-17/last.pt --arithmetic-checkpoint runs/v05/paired/nmu-17/last.pt
 ```
 
-Use only the first command for the small archive. The second reads all
-790 original checkpoints and 125 text prediction files without deserializing
-weights. It compares bytes with the committed manifests and ignores other
-files, such as training logs and the six numerical reference tensors.
-Use only trusted archives. The full archive includes the demo. Neither
+For the full archive, run `python -m examples.check_artifacts runs/v05`
+before the same inference command. It checks all 790 original checkpoints
+and 125 text prediction files without deserializing weights. It compares
+bytes with the committed manifests and ignores other files, such as
+training logs and the six numerical reference tensors. Neither
 archive is needed to run a new experiment. The original private workspace
 archives have these SHA-256 digests. Check an archive on Windows using
 `Get-FileHash -Algorithm SHA256 <file>` or on Linux using `sha256sum <file>`.

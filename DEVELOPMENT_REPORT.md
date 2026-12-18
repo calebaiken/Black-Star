@@ -138,6 +138,13 @@ I alone solved the 180 structural cases per seed. J accepted 56 direct,
 grader agreed on all 1,040. It abstained 2,380 times. J added only one
 successful trial over E. The agreement is specific to these inputs.
 
+The paired diagnostics isolate a parsing failure. F and G used the same
+arithmetic weights and solved all 180 trials on the original combinations.
+After renaming the variable, F still solved all 180 with its exact parser.
+G solved none. Reversing addition, reversing multiplication or rewriting
+the power produced the same split. Merely changing the additive constant
+also hurt F, which solved 118/180, and G, which solved 125/180.
+
 ## 8. Parsing and arithmetic ablations
 
 D recovered all four fields on 174/180 degree trials despite its failed
@@ -267,6 +274,11 @@ for each split, retained the exact original fingerprint tests, and added
 an independent redraw diagnostic. The [additional local recheck](results/v05/operator_recheck.json)
 matched 20/20 checkpoint files and 180/180 prediction hashes. A common
 cause for both historical jobs has not been established.
+
+The [push job](https://github.com/calebaiken/Black-Star/actions/runs/50381322818)
+at `60e86f6` measured 65 redrawn values differing by at most 1.11022×10⁻¹⁶.
+The [pull request job](https://github.com/calebaiken/Black-Star/actions/runs/50381329397)
+found no differences. Both verified the stored inputs exactly and passed.
 
 ## 14. Resource use
 
