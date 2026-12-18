@@ -59,3 +59,26 @@ def test_independent_synthetic_width_key():
     assert {r.n for r in rows} == {22, 23, 24}
     for r in rows[::17]:
         assert symbolic(Query(r.prompt, "real")) == r.answer
+
+
+def test_primary_denominator_and_matched_changes():
+    from blackstar.generalization.interfaces import Fields
+    from blackstar.generalization.width_eval import PRIMARY, scores, summarize
+    from blackstar.generalization.width_train import BASE
+
+    rows = probes(3, configuration())
+    success = [(Fields(r.a, r.n, r.b, r.variable), r.answer, r.answer) for r in rows]
+    failure = [(Fields(), None, None)] * len(rows)
+    good, bad = ({"groups": scores(rows, v)} for v in (success, failure))
+    table = summarize(
+        [{BASE: bad, "exchange_digits": good}, {BASE: good, "exchange_digits": good}]
+    )
+    assert table[PRIMARY]["count"] == 24
+    assert table[PRIMARY]["changes"]["exchange_digits-fixed_digits"]["parse"]["values"] == [
+        1,
+        0,
+    ]
+    assert table["all"]["rates"][BASE]["nmu"]["mean"] == 0.5
+    assert table[PRIMARY]["rates"]["exchange_digits"]["exact_arithmetic"]["mean"] == 1
+    with pytest.raises(ValueError):
+        scores(rows, success[:-1])
