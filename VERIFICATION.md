@@ -269,6 +269,21 @@ decisions reversed by float32 rounding. Exact power-of-two rescaling
 protects vector norms from overflow and underflow. The estimate describes
 a finite sample and remains a heuristic.
 
+Two further off-suite failures affected physical evidence. At tolerance
+99,999,998 a residual of 99,999,997 passed the former absolute margin,
+even though it rounds to 100,000,000 in float32. At large magnitudes,
+adding a fixed epsilon to a double can also leave the value unchanged.
+The screen now compares the signed gap with twice epsilon times the
+largest of one, the measured relative error and the conditioning estimate.
+This is a local resolution check. It cannot bound measurement errors or the
+accumulated numerical errors of an unknown upstream algorithm.
+
+The differential checker also used to accept a derivative coefficient
+such as (x+1)²−x²−2x−1 because its syntax differed from zero. It now
+combines like derivatives and requires evidence that at least one
+coefficient of a derivative is nonzero somewhere in the domain. A
+vacuous or unresolved differential operator receives no certificate.
+
 The complete replay after these changes preserved all ordered outcomes
 and subgroup results on the three datasets. [CI](tests/test_challenge.py)
 also checks all 3,008 decisions or abstentions without running the profiler.
