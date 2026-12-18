@@ -99,3 +99,44 @@ def test_optional_adaptive_reference():
         (q * math.cos(1) + v * math.sin(1), -q * math.sin(1) + v * math.cos(1)), 1
     )
     torch.testing.assert_close(observed, expected, rtol=1e-10, atol=1e-10)
+
+
+def test_full_cosine_archive_and_paired_metrics():
+    import gzip
+    import json
+    from pathlib import Path
+
+    from blackstar.guidance.analysis import paired_summary
+
+    root = Path("results/v05")
+    study = json.loads((root / "guidance.json").read_text())
+    angles = json.loads(gzip.decompress((root / "gradient_cosines.json.gz").read_bytes()))
+    assert len(angles) == 455
+    assert all(
+        len(record) == (6 if name.startswith("legacy/") else 3)
+        for name, record in angles.items()
+    )
+    assert all(
+        len(values) == 300 and all(v is None or abs(v) <= 1 for v in values)
+        for record in angles.values()
+        for values in record.values()
+    )
+    assert sum(r["historical_exact"] is True for r in study["legacy"]) == 21
+    comparison = json.loads((root / "guidance_comparisons.json").read_text())
+    assert paired_summary(study["runs"], study["config"]) == comparison["paired"]
+    assert comparison["conflict"]["first100"]["count"] == 210
+
+
+def test_guidance_checkpoint_and_controls(tmp_path):
+    from blackstar.guidance.study import configuration, fit_one, restore
+
+    plan = configuration(smoke=True)
+    cfg = plan["training"]
+    samples = training_data("harmonic", 7, cfg)
+    t, z = evaluation_starts("harmonic", 4)["interpolation"]
+    path = rollout(lambda t, z, h: classical("harmonic", "rk4", t, z, h), t, z, 0.1, 8)
+    tests = {"interpolation": (t, z, path)}
+    result = fit_one(tmp_path / "fit", "harmonic", "hamiltonian", 7, samples, tests, plan)
+    _, meta = restore(tmp_path / "fit/model.pt")
+    assert result["meta"] == meta
+    assert "learned_H_mae" in result["evaluation"]["interpolation"]["4"]

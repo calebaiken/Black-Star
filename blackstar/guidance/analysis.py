@@ -13,7 +13,8 @@ from ..generalization.manifest import file_sha
 from ..generalization.metrics import paired, stats
 from ..generalization.partition import sha
 from ..generalization.report import compact
-from .models import LOSS_METHODS, active
+from .models import LOSS_METHODS
+from .objectives import active
 from .study import configuration
 
 
