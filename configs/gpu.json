@@ -1,0 +1,7 @@
+{
+  "models": ["genesis"],
+  "training": {"device":"cuda","steps": 1200, "batch": 32, "accumulate": 4, "validate_every": 100},
+  "methods": ["mixed"],
+  "size": 64,
+  "seeds": [7, 8, 9]
+}

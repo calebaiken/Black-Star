@@ -1,0 +1,7 @@
+{
+  "models": ["baseline", "nano"],
+  "training": {"steps": 300, "batch": 16, "validate_every": 50, "lr": 0.001},
+  "methods": ["mixed"],
+  "size": 16,
+  "seeds": [7, 8, 9]
+}
