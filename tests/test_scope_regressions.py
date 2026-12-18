@@ -80,3 +80,25 @@ def test_both_sides_of_boundary_data_are_restricted():
 
     assert boundary("1", "2") == O.VERIFIED
     assert boundary("2", "2") == O.DOMAIN_VIOLATION
+
+
+def test_arbitrary_offset_must_remain_independently_variable():
+    # y(C) = -C fits the declaration and collapses the claimed family to one primitive.
+    ctx = {"symbols": {**XY, "C": "1", "z": "1"}}
+    claim = {"check": "general_integral", "reference": "x", "candidate": "x**2/2+C+y"}
+
+    def result(**dependencies):
+        return check({**claim, "context": {**ctx, "dependencies": dependencies}})
+
+    assert result().outcome == O.VERIFIED
+    assert result(y=["z"]).outcome == O.VERIFIED
+    for report in (result(y=["C"]), result(y=["z"], z=["C"]), result(C=["y"])):
+        assert report.outcome == O.ASSUMPTION_DEPENDENT
+        assert report.obligations
+    # Generality of the family and validity of a given primitive are separate claims.
+    assert (
+        check(
+            {**claim, "check": "primitive", "context": {**ctx, "dependencies": {"y": ["C"]}}}
+        ).outcome
+        == O.VERIFIED
+    )
