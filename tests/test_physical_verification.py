@@ -244,3 +244,36 @@ def test_declared_precision_applies_to_inputs_before_reductions():
     ):
         assert check({**claim, "precision": "float32"}).outcome == O.NUMERICALLY_UNRESOLVED
         assert check({**claim, "precision": "float64"}).outcome == O.VERIFIED
+
+
+def test_subnormal_resolution_and_declared_scale():
+    # The final two estimates round to the same float32 subnormal.
+    examples = [
+        {"check": "convergence", "estimates": [8e-45, 2e-45, 1e-45]},
+        {"check": "residual", "values": [1e-45], "scale": 1e-45, "tolerance": 1.1},
+        {"check": "residual", "values": [0], "scale": 1e-45},
+        {"check": "probability", "density": [1e38, 1e38], "spacing": 5e-39},
+    ]
+    for claim in examples:
+        assert check({**claim, "precision": "float32"}).outcome == O.NUMERICALLY_UNRESOLVED
+        assert check({**claim, "precision": "float64"}).outcome == O.VERIFIED
+
+
+@pytest.mark.parametrize("exponent", [-1000, 0, 1000])
+def test_empirical_orders_are_invariant_under_normal_power_of_two_scaling(exponent):
+    scale = 2.0**exponent
+    data = [[a * scale, -a * scale] for a in [1.25, 1.0625, 1.015625]]
+    claim = {"check": "convergence", "estimates": data}
+    assert check({**claim, "min_order": 2}).outcome == O.VERIFIED
+    assert check({**claim, "min_order": 3}).outcome == O.CONTRADICTED
+
+
+def test_rounded_normal_estimates_must_support_the_same_order_claim():
+    # Exact decimal increments 0.00010001 and 0.000025 pass a ratio of four.
+    # Float32 increments are 839 and 210 ulps respectively, just below that ratio.
+    claim = {"check": "convergence", "estimates": [1, 1.00010001, 1.00012501], "min_order": 2}
+    assert check(claim).outcome == O.VERIFIED
+    report = check({**claim, "precision": "float32"})
+    assert report.outcome == O.NUMERICALLY_UNRESOLVED
+    assert check({**claim, "precision": "float32", "min_order": 1.9}).outcome == O.VERIFIED
+    assert check({"check": "convergence", "estimates": [[], [], []]}).outcome == O.INCONCLUSIVE

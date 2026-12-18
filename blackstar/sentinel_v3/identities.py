@@ -260,6 +260,16 @@ def calculus(
                 c.value != x and c.value not in b.value.free_symbols,
                 "invalid integration constant",
             )
+            # Varying C must keep the integrand and all other terms fixed.
+            # A declaration such as y(C) permits y = -C, cancelling an offset.
+            if scope.context.dependencies.get(constant):
+                raise Refusal(
+                    "the integration constant has a declared dependency",
+                    O.ASSUMPTION_DEPENDENT,
+                    (f"establish that {constant} can vary freely",),
+                )
+            for item in (a, b):
+                scope.check_dependencies(item, constant)
             require(
                 not scope.unresolved(a, b)
                 and not scope.excluded

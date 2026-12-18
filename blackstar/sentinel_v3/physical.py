@@ -44,10 +44,13 @@ def samples(values):
 
 
 def representable(values, precision):
-    """Screen overflow and nonzero samples that round to zero at the claimed precision."""
+    """The relative epsilon model applies to finite normal numbers and exact zeros."""
     require(precision in ("float32", "float64"), "invalid precision")
-    rounded = values.to(dtype=getattr(torch, precision))
-    return bool(rounded.isfinite().all() and not ((rounded == 0) & (values != 0)).any())
+    limits = torch.finfo(getattr(torch, precision))
+    magnitude = values.abs()
+    return bool(
+        ((magnitude == 0) | ((magnitude >= limits.tiny) & (magnitude <= limits.max))).all()
+    )
 
 
 def residual(
@@ -62,7 +65,7 @@ def residual(
     data = samples(values)
     if not data.numel():
         return Report(O.INCONCLUSIVE, check, "empty sample")
-    if not representable(data, precision):
+    if not representable(data, precision) or not representable(samples(size), precision):
         return Report(O.NUMERICALLY_UNRESOLVED, check, "samples outside the stated precision")
     err = data.abs().max().item() / size
     eps = torch.finfo(getattr(torch, precision)).eps
@@ -185,7 +188,7 @@ def probability(density, spacing, tolerance=1e-6, precision="float64"):
         1 <= rho.ndim <= 2 and rho.numel() > 0 and dx > 0,
         "expected uniform positive grid spacing and densities",
     )
-    if not representable(rho, precision):
+    if not representable(rho, precision) or not representable(samples(dx), precision):
         return Report(O.NUMERICALLY_UNRESOLVED, "probability", "unresolved density")
     if (rho < 0).any():
         return Report(O.DOMAIN_VIOLATION, "probability", "negative probability density")
@@ -215,6 +218,28 @@ def convergence(estimates, min_order=1.0, ratio=2.0, precision="float64"):
     )
     if not representable(data, precision):
         return Report(O.NUMERICALLY_UNRESOLVED, "convergence", "unresolved estimates")
+    if not data.numel():
+        return Report(O.INCONCLUSIVE, "convergence", "empty sample")
+    result = _refinement(data, ratio, minimum, precision)
+    if precision == "float32" and result.outcome != O.NUMERICALLY_UNRESOLVED:
+        # JSON decimals arrive as doubles. A borderline claim must survive the
+        # precision the experimenter actually declared, including quantization.
+        rounded = _refinement(data.float().double(), ratio, minimum, precision)
+        if result.outcome != rounded.outcome:
+            return Report(
+                O.NUMERICALLY_UNRESOLVED,
+                "convergence",
+                "rounding the estimates to float32 changes the order decision",
+                evidence=result.evidence + rounded.evidence,
+            )
+    return result
+
+
+def _refinement(data, ratio, minimum, precision):
+    # Scale by an exact power of two before subtraction and Euclidean norms.
+    # Otherwise even normal inputs can overflow or underflow when squared.
+    _, exponent = math.frexp(data.abs().max().item())
+    data = data / math.ldexp(0.5, exponent)
     increments = data.diff(dim=0).reshape(len(data) - 1, -1).norm(dim=1)
     threshold = 8 * torch.finfo(getattr(torch, precision)).eps * data.norm().item()
     if not increments.isfinite().all() or (increments <= threshold).any():

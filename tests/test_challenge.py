@@ -37,3 +37,25 @@ def test_published_blind_seed_and_integrity():
     assert freeze(int((folder / "blind.seed").read_text())) == json.loads(
         (folder / "verification_freeze.json").read_text()
     )
+
+
+def test_replay_released_challenges_without_profiling():
+    """Keep first results frozen. Check decisions and coverage on the now-public cases."""
+    from examples.structural_claims import cases as structural
+    from examples.verify_study import verdict
+
+    root = Path("results/v04")
+    primary_seed = int((root / "blind.seed").read_text())
+    structural_seed = int((root / "structural.seed").read_text())
+    datasets = (
+        ("verification_development", cases(DEV_SEED, False)),
+        ("verification_blind", cases(primary_seed, True)),
+        ("structural_first", structural(structural_seed)),
+    )
+    for name, rows in datasets:
+        first = json.loads((root / f"{name}.json").read_text())["v3"]["overall"]
+        observed = metrics([(r, verdict(r.claim)) for r in rows])
+        assert observed["count"] == first["count"]
+        assert observed["fp"] == observed["fn"] == 0, name
+        assert observed["unknown_abstention"] == 1, name
+        assert observed["coverage"] >= first["coverage"], name
