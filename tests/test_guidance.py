@@ -140,3 +140,21 @@ def test_guidance_checkpoint_and_controls(tmp_path):
     _, meta = restore(tmp_path / "fit/model.pt")
     assert result["meta"] == meta
     assert "learned_H_mae" in result["evaluation"]["interpolation"]["4"]
+
+
+def test_amplitude_and_phase_error_are_distinct():
+    from blackstar.guidance.phase import parts, trajectory
+
+    truth = trajectory(2, 32, 50, 0.1)
+    stationary = trajectory(2, 32, 50, 0)
+    phase = parts(stationary, truth)
+    assert phase["energy_mae"] < 1e-14 and phase["radial_mse"] < 1e-28
+    assert phase["phase_mse"] == pytest.approx(phase["rmse"] ** 2) and phase["rmse"] > 1
+    for factor in (0.0, 0.5, 1.5):
+        radial = parts(truth * factor, truth)
+        assert radial["phase_mse"] < 1e-28
+        assert radial["radial_mse"] == pytest.approx(2 * (1 - factor) ** 2)
+    midpoint = trajectory(2, 32, 50, 2 * math.atan(0.05))
+    assert 0 < parts(midpoint, truth)["phase_mse"] < 1e-4
+    with pytest.raises(ValueError):
+        parts(truth[:1], truth)
