@@ -82,3 +82,35 @@ def test_primary_denominator_and_matched_changes():
     assert table[PRIMARY]["rates"]["exchange_digits"]["exact_arithmetic"]["mean"] == 1
     with pytest.raises(ValueError):
         scores(rows, success[:-1])
+
+
+def test_released_probe_integrity_and_post_hoc_overlap():
+    import json
+    from pathlib import Path
+
+    from blackstar.generalization.width_data import release
+    from blackstar.generalization.width_eval import summarize
+    from blackstar.training import fingerprint
+    from examples.audit_width import overlap
+
+    root = Path("results/v05")
+    rows = release(root / "width.seed")
+    report = json.loads((root / "width.json").read_text())
+    assert report["integrity"] == {
+        "count": len(rows),
+        "sha256": fingerprint(rows),
+        "earlier_rows": 1704,
+        "prompt_overlap": 0,
+        "canonical_derivative_overlap": 0,
+        "symbolic_agreement": 1728,
+    }
+    assert report["summaries"] == summarize(report["runs"])
+    audit = overlap(rows, report, configuration())
+    assert audit == json.loads((root / "width_overlap.json").read_text())
+    for exposure, expected in (("fixed", 3), ("exchange", 6), ("crossed", 12)):
+        entry = audit[exposure]
+        assert entry["raw_text_overlap"] == 0 and entry["masked_overlap"] == expected
+        assert entry["test_masked"] == 72
+        assert entry["familiar"]["count"] == expected * 24
+        assert entry["novel"]["count"] == (72 - expected) * 24
+        assert entry["primary_shape_seen"] == (exposure == "crossed")

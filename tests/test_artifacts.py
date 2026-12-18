@@ -9,8 +9,8 @@ from examples.check_artifacts import compare, expected_files
 def test_complete_archive_and_demo_manifests():
     root = Path("results/v05")
     manifest = list(expected_files(root))
-    assert len(manifest) == len(dict(manifest)) == 865
-    assert sum(name.endswith(".pt") for name, _ in manifest) == 740
+    assert len(manifest) == len(dict(manifest)) == 915
+    assert sum(name.endswith(".pt") for name, _ in manifest) == 790
     assert all(len(bytes.fromhex(digest)) == 32 for _, digest in manifest)
     demo = dict(expected_files(root, demo=True))
     assert set(demo) == {"paired/D_extract-17/last.pt", "paired/nmu-17/last.pt"}

@@ -29,6 +29,12 @@ def expected_files(records, demo=False):
         for method, run in group.items():
             yield from pair("followup", f"{method}-{seed}", run)
 
+    for seed, group in read("width_training")["training"].items():
+        for method, run in group.items():
+            # fixed_digits reuses the original bidirectional_varied fit in followup.
+            if method != "fixed_digits":
+                yield from pair("width", f"{method}-{seed}", run)
+
     mechanics = read("guidance")
     for system, group in mechanics["runs"].items():
         for name, row in group.items():

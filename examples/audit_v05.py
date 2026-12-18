@@ -89,8 +89,32 @@ def compare(original, repeat):
     }
 
 
-def audit(replica, published=Path("results/v05")):
+def additional_readers(lock):
+    # The five fixed controls are copied from the published follow-up. Keep them
+    # out of the file totals. They are checked in the follow-up record itself.
+    return {
+        "config_sha256": lock["config_sha256"],
+        "training": {
+            seed: {k: v for k, v in group.items() if k != "fixed_digits"}
+            for seed, group in lock["training"].items()
+        },
+    }
+
+
+def audit(replica, published=Path("results/v05"), *, complete=False):
     results = {name: compare(read(published, name), read(replica, name)) for name in RECORDS}
+    if complete:
+        for name in ("partitions", "phase", "width", "width_overlap"):
+            results[name] = compare(read(published, name), read(replica, name))
+        original, new = (read(root, "width_training") for root in (published, replica))
+        if any(
+            group["fixed_digits"] != new["training"][seed]["fixed_digits"]
+            for seed, group in original["training"].items()
+        ):
+            raise ValueError("frozen control in width comparison has changed")
+        results["width_training"] = compare(
+            additional_readers(original), additional_readers(new)
+        )
     totals = {}
     for key in ("model_weights", "checkpoint_files", "prediction_hashes"):
         totals[key] = dict(sum((Counter(r[key]) for r in results.values()), Counter()))
@@ -108,11 +132,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("records", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--complete", action="store_true", help="include all supplementary records")
     args = p.parse_args()
-    result = audit(args.records)
+    result = audit(args.records, complete=args.complete)
     write(args.output, result)
     print(json.dumps(result["totals"], indent=2))
     for name, item in result["records"].items():
         print(name, item["equal"])
-    if result["matched"] != len(RECORDS):
+    if result["matched"] != len(result["records"]):
         raise SystemExit("at least one scientific record differs")
