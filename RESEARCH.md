@@ -1,3 +1,18 @@
+# Black Star 0.4.0 · Verification
+
+The [Dynamics audit](AUDIT_V03.md) found agreement across all five historical
+manifests on the recorded runtime. Only the mechanical reference check used an
+independently implemented numerical path. The learning results remain small
+controlled studies.
+
+[SENTINEL v3](VERIFICATION.md) made decisions on 1,464 of 1,488 labeled
+held-out claims without a wrong decision in that sample. It abstained on the
+remaining 24 labeled cases and all 48 ungradable controls. Coverage is specific
+to the public template families. Post-study regressions identified additional
+issues in guards, substitution, root comparison and boundary handling. These
+results support scoped verification of structured claims. They give no
+evidence that a neural model learned the checked operations.
+
 # Black Star 0.3.0 · Dynamics development report
 
 **Finding.** On fresh monomial targets, the rotary Nano memorized the entire

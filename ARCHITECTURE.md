@@ -129,3 +129,19 @@ included. LOGOS handlers are registered only when the caller supplies a local
 checkpoint. NEXUS does not start a network service or automatically route to learned
 experts. JSON transport uses dataclass dictionaries. Handlers validate supported
 operations, with no full external schema validator yet.
+
+## 0.4 · Verification
+
+[LocalProvider](blackstar/provider.py) adds explicit [NEXUS v2 schemas](blackstar/schemas.py)
+and per-response provenance alongside the historical registry above. Capabilities
+report the method category and local availability. A registered neural decoder
+is accompanied by a fingerprint of the actual artifact. Only the trusted caller
+can choose the checkpoint path.
+
+[SENTINEL v3](blackstar/sentinel_v3) maps allowlisted AST nodes to values,
+dimensions and guards. Guards remain visible even when the symbolic value
+simplifies. Identity checks, solution-set comparisons, physical balances and
+differential checks produce typed evidence. A derivation retains each checked
+step and propagates open obligations. The default NEXUS worker exchanges JSON
+over pipes. Its limits, supported transformations, numerical semantics and
+evidence are detailed in [VERIFICATION.md](VERIFICATION.md).

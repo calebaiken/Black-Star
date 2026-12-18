@@ -1,3 +1,6 @@
+For the **0.4 Verification** challenge see the [frozen protocol](VERIFICATION_PROTOCOL.md),
+[results](VERIFICATION.md) and [Dynamics recheck](AUDIT_V03.md).
+
 For the **0.3 Dynamics** experiments see [RESEARCH.md](RESEARCH.md) and [BENCHMARKS.md](BENCHMARKS.md). All 0.2 measurements below are preserved.
 
 # Black Star 0.2 pilot record

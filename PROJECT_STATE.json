@@ -1,8 +1,8 @@
 {
-  "version": "0.3.0",
-  "name": "Dynamics",
+  "version": "0.4.0",
+  "name": "Verification",
   "repository": "https://github.com/calebaiken/Black-Star",
-  "base_commit": "284f5089b67b3741f5b8eb344ac179598555c14d",
+  "base_commit": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
   "completed_milestones": {
     "A": "Resumable optimizer loop, CLI and CPU restart test",
     "B": "39 verified generator families and corrupt candidates",
@@ -12,37 +12,165 @@
     "F": "Bounded SI, polynomial, domain and sampled residual checks",
     "G": "21 oscillator fits with diagnostic gradient comparisons",
     "H": "Rotary Nano training, causal cache and larger preset forward checks",
-    "I": "Local NEXUS v1 dispatch and dataclasses"
+    "I": "Local NEXUS v1 dispatch and dataclasses",
+    "J": "SENTINEL v3 checked derivations, domain obligations and physical evidence",
+    "K": "Frozen paired adversarial verification challenge",
+    "L": "NEXUS v2 typed local requests with method and checkpoint provenance"
   },
   "active_research_questions": [
     "Can a model learn a multiplicative interaction from unstructured tokens?",
     "Does replay still mitigate forgetting with matched supervision tokens?",
     "Which physical constraints improve extrapolation under a change of initial conditions?"
   ],
-  "runtime": {"python": "3.12.14", "torch": "2.16.0+cpu", "sympy": "1.14.0", "device": "cpu", "experiment_threads": 1},
+  "runtime": {
+    "python": "3.12.14",
+    "torch": "2.16.0+cpu",
+    "sympy": "1.14.0",
+    "device": "cpu",
+    "experiment_threads": 1,
+    "numpy": "2.5.5",
+    "scipy": "1.17.0",
+    "jsonschema": "4.26.0"
+  },
   "models": {
-    "small": {"parameters": 122240, "config": "configs/transfer.json", "status": "trained"},
-    "baseline": {"parameters": 1049472, "config": "configs/nano.json", "status": "trained"},
-    "nano": {"parameters": 1038674, "config": "configs/nano.json", "extra_config": "configs/auxiliary.json", "status": "trained"},
-    "genesis": {"parameters": 14274434, "config": "configs/gpu.json", "status": "CPU forward only"},
-    "proto": {"parameters": 71019266, "preset": "blackstar.rotary.PRESETS.proto", "status": "CPU forward only"}
+    "small": {
+      "parameters": 122240,
+      "config": "configs/transfer.json",
+      "status": "trained"
+    },
+    "baseline": {
+      "parameters": 1049472,
+      "config": "configs/nano.json",
+      "status": "trained"
+    },
+    "nano": {
+      "parameters": 1038674,
+      "config": "configs/nano.json",
+      "extra_config": "configs/auxiliary.json",
+      "status": "trained"
+    },
+    "genesis": {
+      "parameters": 14274434,
+      "config": "configs/gpu.json",
+      "status": "CPU forward only"
+    },
+    "proto": {
+      "parameters": 71019266,
+      "preset": "blackstar.rotary.PRESETS.proto",
+      "status": "CPU forward only"
+    }
   },
-  "dataset": {"version": "academy-2.0", "controlled_split": "results/partitions.json", "tokenizer": "science-bytes-1"},
+  "dataset": {
+    "version": "academy-2.0",
+    "controlled_split": "results/partitions.json",
+    "tokenizer": "science-bytes-1"
+  },
   "experiments": {
-    "transfer-300": {"runs": 30, "seeds": [7,8,9], "manifest": "results/transfer.json", "finding": "No neural condition solved unseen powers"},
-    "physical-models-100": {"runs": 12, "seeds": [7], "record": "results/models.json"},
-    "physics-100": {"systems": 15, "seeds": [7], "record": "results/physics.json", "status": "repeated CPU measurements agree excluding timings"},
-    "constraints-300": {"runs": 21, "seeds": [7,8,9], "record": "results/constraints.json", "finding": "No lower mean extrapolation RMSE than data alone"}
+    "transfer-300": {
+      "runs": 30,
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "manifest": "results/transfer.json",
+      "finding": "No neural condition solved unseen powers"
+    },
+    "physical-models-100": {
+      "runs": 12,
+      "seeds": [
+        7
+      ],
+      "record": "results/models.json"
+    },
+    "physics-100": {
+      "systems": 15,
+      "seeds": [
+        7
+      ],
+      "record": "results/physics.json",
+      "status": "repeated CPU measurements agree excluding timings"
+    },
+    "constraints-300": {
+      "runs": 21,
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "record": "results/constraints.json",
+      "finding": "No lower mean extrapolation RMSE than data alone"
+    },
+    "dynamics-recheck": {
+      "record": "results/v04/audit_v03.json",
+      "matched_manifests": 5,
+      "reloaded_checkpoints": 60,
+      "independent_ode_references": 7
+    },
+    "verification": {
+      "protocol": "VERIFICATION_PROTOCOL.md",
+      "freeze": "results/v04/verification_freeze.json",
+      "lock": "5569028",
+      "first_result_commit": "dbc5fd0",
+      "development": "results/v04/verification_development.json",
+      "held_out": "results/v04/verification_blind.json",
+      "first_v3": {
+        "abstention": 0.046875,
+        "correct_acceptance": 1.0,
+        "correct_rejection": 0.967741935483871,
+        "count": 1536,
+        "coverage": 0.9838709677419355,
+        "false_acceptance": 0.0,
+        "false_rejection": 0.0,
+        "fn": 0,
+        "fp": 0,
+        "invalid": 744,
+        "outcomes": {
+          "ASSUMPTION_DEPENDENT": 24,
+          "CONTRADICTED": 504,
+          "DIMENSIONALLY_INCONSISTENT": 24,
+          "DOMAIN_VIOLATION": 24,
+          "EXTRANEOUS_SOLUTION": 72,
+          "INCOMPLETE_SOLUTION": 96,
+          "NUMERICALLY_UNRESOLVED": 24,
+          "UNSUPPORTED": 24,
+          "VERIFIED": 744
+        },
+        "selective_accuracy": 1.0,
+        "tn": 720,
+        "tp": 744,
+        "unknown": 48,
+        "unknown_abstention": 1.0,
+        "valid": 744
+      },
+      "limitation": "New instances of known templates. No external annotation or probability calibration.",
+      "follow_up": "a4d6566 added exploratory regressions. The held-out outcome hashes were unchanged."
+    }
   },
-  "interfaces": {"provider": "nexus-1", "report": "sentinel-2", "external_integration": false},
+  "interfaces": {
+    "provider": "nexus-2",
+    "report": "sentinel-3",
+    "external_integration": false,
+    "legacy": [
+      "nexus-1",
+      "sentinel-2"
+    ],
+    "contracts": "blackstar/schemas.py"
+  },
   "known_limitations": [
     "Small public holdouts and low seed counts",
     "Controlled transfer training uses only the derivative subset",
     "Single-seed physics pilots and limited solution families",
     "SENTINEL covers a bounded algebraic grammar",
-    "No hardware validation on CUDA, MPS or Windows"
+    "No hardware validation on CUDA, MPS or Windows",
+    "Public challenge templates and limited symbolic, unit, numerical and branch rules"
   ],
-  "next_priorities": ["Blinded feature-learning comparison", "Token-matched curricula", "Independent solver and operator sweeps", "Stepwise verification"],
+  "next_priorities": [
+    "Blinded feature-learning comparison",
+    "Token-matched curricula",
+    "Independent solver and operator sweeps",
+    "Independent derivation authors and new held-out structures"
+  ],
   "reproduction": "RESEARCH.md",
   "roadmap": "ROADMAP.md"
 }

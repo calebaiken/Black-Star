@@ -1,3 +1,16 @@
+# 0.4.0 · Verification
+
+* Rechecked the five Dynamics studies and compared seven trajectory families
+  with separately implemented adaptive references. Preserved historical records.
+* Added SENTINEL v3 with bounded typed expressions, guarded derivations, complete
+  solution sets, explicit incomplete and conditional outcomes, physical balances,
+  differential checks and resource-limited local dispatch.
+* Published a [paired challenge](VERIFICATION.md), score breakdowns, hashes,
+  first held-out results and follow-up regressions.
+* Added NEXUS v2 schemas, capability discovery, provenance and checkpoint
+  metadata. Legacy dispatch, presets, tokenizer and training formats remain.
+* Extended CPU CI with challenge integrity, an isolated CLI check and wheel build.
+
 # 0.3.0 · Dynamics
 
 The v0.2 implementation and its five measurement records remain available.
