@@ -257,3 +257,30 @@ No increase in expression budgets or tuning followed this measurement.
 `python -m examples.structural_claims results/v04/structural.seed`
 recomputes the commitment. To replay the scored requests use
 `python -m examples.score_structural results/v04/structural.seed runs/structural-check.json`.
+
+## Verifying a trained transfer prediction
+
+The [local example](configs/hybrid_v05.json) uses the paired `D_extract`
+and `nmu` checkpoints from the [demo](REPRODUCIBILITY.md). Paths belong
+to the trusted caller. The capability `verified_derivative` is available
+only with both compatible files. Method, seed, tokenizer, development
+fingerprint and training configuration must agree.
+
+```powershell
+python -m blackstar request configs/hybrid_v05.json --checkpoint runs/demo/D_extract-17/last.pt --arithmetic-checkpoint runs/demo/nmu-17/last.pt
+```
+
+For `diff 54*x**13+3` the original direct answer `326*x**2` failed the
+derivative check. The learned readout plus arithmetic gave `702*x**12`
+and passed. If both fail, the provider tries exact arithmetic on the
+predicted fields. It returns null if no candidate passes. The response
+retains each attempted candidate, the independent source check, both
+checkpoint fingerprints and the accepted route. A missing prediction
+has no report. No reference answer is requested or used.
+
+The [experiment](GENERALIZATION.md) uses the same decision order on
+generated data, with in-process checks. The local interface isolates
+verification by default. Direct `predict` still returns unchecked text.
+Transfer `evaluate` scores the decoder only on the public training and
+validation sets. The separate locked [study](TRANSFER_PROTOCOL.md) scores
+the hybrid, including its abstentions, on the held-out inputs.
