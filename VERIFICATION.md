@@ -210,3 +210,50 @@ Capabilities distinguish mechanism, availability and research status.
 `nexus-1` and `sentinel-2` are retained for historical studies. No Polyloquy
 code, deployment, external measurements or remote research repositories are
 required.
+
+## Follow-up beyond the original templates
+
+A separate review after the first release of labels exposed errors the
+original challenge could not measure. For example, the verifier called y
+an even function of x despite an explicit dependency y(x). It rejected a
+valid simultaneous swap under x ≠ y. On x > 0 it called −1 a sufficient
+solution of the identity x=x. It also evaluated only one side of a boundary
+condition at the boundary, and a fixed additive tolerance allowed constant
+refinement differences to pass a tiny positive order threshold.
+
+[New scope regressions](tests/test_scope_regressions.py) and
+[precision tests](tests/test_physical_verification.py) cover these failures.
+Changes `bcc4d1a` and `8ec333d` track dependencies, evaluate exclusions
+and boundary values simultaneously, and screen precision before accepting
+evidence. Both the development and blind outcome hashes, subgroup scores and
+error lists stayed identical on the original challenge.
+
+We then locked a [supplemental challenge](VERIFICATION_PROTOCOL.md) with
+the revised verifier at `cc099c8` and kept its [first results](results/v04/structural_first.json)
+at `5c83f25`. It uses independent forward differences to recover factored
+polynomials, integer enumeration, complex shifts, multi-step operations and
+physical controls. No full request matches either old split. These groups
+were written with knowledge of earlier failures. Only the random instances
+were hidden. This is an internal stress test.
+
+| First supplemental run | Result |
+| --- | ---: |
+| Accepted valid / rejected invalid | 445/512 and 445/512 |
+| False acceptance / false rejection | 0/512 and 0/512 |
+| Labeled coverage | 890/1,024 (86.91%) |
+| Correct among decisions | 890/890 |
+| All abstentions | 198/1,088 (18.20%) |
+| Abstentions on ungraded claims | 64/64 |
+| Wall / CPU seconds | 9.676 / 9.675 |
+| Peak traced Python bytes | 8,516,807 |
+
+Of the 134 abstentions on labeled items, 64 involved nonlinear
+reparameterizations of an integration constant, 32 involved a sign error
+in parameterized motion equations and 32 required proving that a squared
+exclusion removed a simple pole. Six interval integrals had answer literals
+above the configured bound. Unsupported reasoning remains an abstention.
+No increase in expression budgets or tuning followed this measurement.
+
+`python -m examples.structural_claims results/v04/structural.seed`
+recomputes the commitment. To replay the scored requests use
+`python -m examples.score_structural results/v04/structural.seed runs/structural-check.json`.

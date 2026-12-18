@@ -10,6 +10,8 @@
 * Added NEXUS v2 schemas, capability discovery, provenance and checkpoint
   metadata. Legacy dispatch, presets, tokenizer and training formats remain.
 * Extended CPU CI with challenge integrity, an isolated CLI check and wheel build.
+* Corrected simultaneous exclusions, dependency and boundary checks, and
+  low-order convergence screening. Added a 1,088-case structural stress test.
 
 # 0.3.0 · Dynamics
 
