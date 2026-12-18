@@ -1,0 +1,58 @@
+{
+  "signs": {
+    "max_rss_kib": 321096,
+    "user_seconds": 32.066398,
+    "system_seconds": 0.8672679999999999,
+    "wall_seconds": 33.658895172000484
+  },
+  "readers-a": {
+    "max_rss_kib": 330484,
+    "user_seconds": 34.58421,
+    "system_seconds": 0.96919,
+    "wall_seconds": 36.28913947199999
+  },
+  "readers-b": {
+    "max_rss_kib": 330412,
+    "user_seconds": 35.162671,
+    "system_seconds": 1.267223,
+    "wall_seconds": 37.04184898299991
+  },
+  "readers-c": {
+    "max_rss_kib": 330632,
+    "user_seconds": 18.095785,
+    "system_seconds": 1.075877,
+    "wall_seconds": 19.80630109899994
+  },
+  "pinn": {
+    "max_rss_kib": 321376,
+    "user_seconds": 9.406628,
+    "system_seconds": 0.782192,
+    "wall_seconds": 10.171026549999624
+  },
+  "probes": {
+    "max_rss_kib": 293204,
+    "user_seconds": 7.433202,
+    "system_seconds": 0.7245539999999999,
+    "wall_seconds": 8.139033798000128
+  },
+  "assignments": {
+    "readers-a": [
+      17,
+      18
+    ],
+    "readers-b": [
+      19,
+      20
+    ],
+    "readers-c": [
+      21
+    ],
+    "signs": "three training variants, all seeds",
+    "pinn": "three oscillator losses, all seeds",
+    "probes": "all follow-up scores"
+  },
+  "checkpoint_bytes": {
+    "followup": 20622843,
+    "pinn": 181395
+  }
+}
