@@ -47,3 +47,19 @@ def test_operator_gradients_and_restore(method, tmp_path):
         assert all(p.grad is not None and p.grad.isfinite().all() for p in model.parameters())
     with pytest.raises(ValueError):
         FieldStep(method)(torch.rand(4, 9), torch.rand(4, 1))
+
+
+def test_calibration_uses_function_maxima_and_independent_quantile():
+    from blackstar.benchmarks_v2.calibration import band_statistics, calibrate, evaluate
+
+    pred = torch.tensor([[[1.0, 0.0], [2.0, 1.0]], [[1.0, 2.0], [3.0, 1.0]]])
+    target = torch.tensor([[0.0, 1.0], [2.0, 2.0]])
+    scores, _, _ = band_statistics(pred, target, 0.1)
+    torch.testing.assert_close(scores, torch.tensor([10.0, 10.0]))
+    result = calibrate(torch.arange(127, dtype=torch.double), 0.9)
+    assert result == {"rank": 116, "count": 127, "multiplier": 115.0}
+    assert evaluate(pred, target, result, 0.1)["coverage"] == 1.0
+    with pytest.raises(ValueError):
+        calibrate(scores, 0.99)
+    pred[0, 0, 0] = float("nan")
+    assert evaluate(pred, target, result, 0.1)["status"] == "nonfinite"
