@@ -238,6 +238,62 @@ offset to the reordered view. Joint combines new order and u.
 
 Varying training formats improved specific orders and often hurt the
 canonical syntax. All four readers failed when both numbers had the same
-width in the reordered view. Future tests should independently vary widths,
-syntax and sign, compare sparse optimization with exact linear identification,
-and evaluate on new expression families under a new commitment.
+width in the reordered view. This motivated a new experiment separating
+width from digit identity.
+
+## Can the tagger learn the operand roles when widths change?
+
+After the preceding four readers failed on equal-width operands, we
+[registered a new test](WIDTH_PROTOCOL.md) at `33e1f6d`. We paired the
+original varied bidirectional reader with five additional conditions,
+holding initialization, updates, total role labels and syntax exposure
+fixed within seed. [The lock](results/v05/width_training.json) at `16d928e`
+preceded release of the [key](results/v05/width.seed) and
+[first scores](results/v05/width.json) at `ebb20e5`.
+
+The primary endpoint was recovery of all four fields on `diff b+a*x**n`
+with two digits in both a and b, n from 22 to 24. Each seed saw the same
+24 prompts. In seed order, counts using the original digits were
+
+* **Fixed** (train on widths 2 and 1 in that order) — 0, 0, 0, 0, 0.
+* **Exchange** (also train on widths 1 and 2) — 0, 12, 0, 0, 3.
+  The paired change was +12.50 ± 21.65 points.
+* **Crossed** (also train on widths 1 and 1, 2 and 2) — 24, 24, 24, 24, 24.
+  The paired change from Exchange was +87.50 ± 21.65 points.
+
+When digits were replaced by a single token for role prediction, only
+Crossed got any of these parses right. It succeeded on all 120 trials.
+For both Crossed readers, exact arithmetic succeeded on all 120 trials.
+**Only seed 20** of the frozen NMU/NAU module returned correct derivatives
+on these inputs, 24/120 in total.
+
+Across all 1,728 prompts, the following are mean percentages over five
+seeds. The four individual fields are coefficient a, exponent n, offset b
+and variable v. Exact and NMU are equivalent final derivatives from the
+predicted fields with supplied and learned arithmetic, respectively.
+A wrong constant can still lead to a correct derivative.
+
+| Training | a | n | b | v | All four ± SD | Exact | NMU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fixed | 7.65 | 10.87 | 15.69 | 50.64 | 2.75 ± 0.99 | 2.75 | 1.75 |
+| Exchange | 18.55 | 15.56 | 18.40 | 49.33 | 5.79 ± 1.10 | 5.84 | 3.18 |
+| Crossed | 28.02 | 26.53 | 31.17 | 54.79 | 13.68 ± 3.18 | 13.85 | 6.10 |
+| Fixed, masked | 21.54 | 27.48 | 27.79 | 66.94 | 10.05 ± 3.64 | 10.09 | 5.54 |
+| Exchange, masked | 30.09 | 40.36 | 27.89 | 55.00 | 12.18 ± 1.26 | 12.21 | 6.54 |
+| Crossed, masked | 46.60 | 58.25 | 44.50 | 62.50 | 25.56 ± 10.56 | 25.87 | 11.04 |
+
+An [additional overlap audit](results/v05/width_overlap.json) explains
+why the primary result needs caution. **All 24 primary prompts become
+one input** when digit identities are hidden. This input appeared in
+Crossed training. No raw prompt repeated. On the 12 familiar patterns
+(288 prompts), Crossed parsed 56.18% with digits and 100% with masking.
+On 60 unseen patterns (1,440 prompts) this fell to 5.18 ± 4.02% and
+10.67 ± 12.67%, respectively. Repeated prompts in a masked cell have
+the same predicted tags. Raw and masked models have different inputs.
+
+The masked Crossed reader scored 42.22% on x and 8.89% on unseen z.
+All six readers failed on two three-digit operands. When both order
+changes were combined only masked Exchange had any successes (0.09%).
+Exchange and Crossed matched digit counts by role but differed in prompt
+length distribution and diversity. The result supports learning specific
+templates. It leaves robust parsing on unfamiliar syntax unresolved.

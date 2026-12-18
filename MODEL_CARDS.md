@@ -63,6 +63,15 @@ target expressions. Choice of attention mask and training syntax matters.
 All four readers failed the equal-width reordering probe. Neither promising
 degree results nor exact multiplication establishes general symbolic skill.
 
+The [width study](WIDTH_PROTOCOL.md) reuses the varied bidirectional
+reader and trains 25 more readers with the same parameter counts, paired
+initial weights and training budgets. Three operand distributions cross
+with two input encodings. The masked encoders replace digits with zero
+before tagging. Their readout still copies the original characters.
+They receive the positions and widths of digit strings. Exact arithmetic
+or the frozen NMU/NAU acts on the tagged fields. [The results](GENERALIZATION.md)
+show a large gap between familiar and novel patterns.
+
 ## Physical prediction
 
 The [mechanical comparison](DYNAMICS_GUIDANCE.md) uses seeds 7–11,

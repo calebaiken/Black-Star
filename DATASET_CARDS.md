@@ -91,6 +91,26 @@ after an oracle check and before scoring. Keep the [original](results/v05/follow
 and [corrected](results/v05/followup_corrected.json) fingerprints together.
 These probes diagnose failures observed in the primary study.
 
+### Operand width
+
+A separate [width intervention](WIDTH_PROTOCOL.md) uses a [released key](results/v05/width.seed)
+and [frozen data hash](results/v05/width_freeze.json). Each of 24 draws
+at degrees 22–24 has 72 views (3 coefficient widths × 3 constant widths ×
+4 expression orders × 2 variables). There are 1,728 unique prompts,
+144 printed answers and 72 distinct derivatives after renaming. All
+agree with symbolic differentiation. None repeats a prompt or canonical
+derivative from the 1,704 previous rows, including diagnostic views.
+
+Replacing all digit identities by zero leaves just 72 input patterns.
+The [post-study audit](results/v05/width_overlap.json) compares all 11,664
+training presentations per condition with the probes. Fixed, Exchange and
+Crossed had 2,916, 5,832 and 11,133 distinct raw training prompts, and
+18, 36 and 72 patterns respectively. No raw text crossed the split.
+Three, six and twelve test patterns occurred in the respective training
+streams. The primary endpoint was a familiar pattern in Crossed.
+Counts of views, functions, inputs seen by a masked reader and independent
+training seeds answer different questions.
+
 ## Mechanical states and fields
 
 * [Guidance](GUIDANCE_PROTOCOL.md) uses six systems, five seeds, 32 transitions

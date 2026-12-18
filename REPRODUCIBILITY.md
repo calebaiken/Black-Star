@@ -74,7 +74,7 @@ python -m examples.check_artifacts runs/v05
 ```
 
 Use only the first command for the small archive. The second reads all
-740 original checkpoints and 125 text prediction files without deserializing
+790 original checkpoints and 125 text prediction files without deserializing
 weights. It compares bytes with the committed manifests and ignores other
 files, such as training logs and the six numerical reference tensors.
 Use only trusted archives. The full archive includes the demo. Neither
@@ -84,6 +84,7 @@ archive is needed to run a new experiment.
 | --- | ---: | --- |
 | `paired/<method>-<seed>/{last,best}.pt` | 180 | [Transfer](results/v05/training.json) |
 | `followup/<method>-<seed>/{last,best}.pt` | 70 | [Sensitivity](results/v05/followup.json) |
+| `width/<method>-<seed>/{last,best}.pt` | 50 | [Operand widths](results/v05/width_training.json) |
 | `guidance/<system>/<method>-<seed>/model.pt` | 420 | [Mechanical study](results/v05/guidance.json) |
 | `legacy/<method>-<seed>/model.pt` | 35 | [Historical settings](results/v05/guidance.json) |
 | `operator/<system>/<method>-<seed>/model.pt` | 20 | [Periodic fields](results/v05/operators.json) |
@@ -137,6 +138,18 @@ order for full evaluation is development, released test, paired views.
 The probe analysis checks the original NMU weight hashes by design. Keep
 failed comparisons and investigate version or platform differences.
 
+### Operand width
+
+Run after the previous two studies. The five fixed raw readers reuse
+earlier weights. The other 25 fits produce 50 new files.
+
+```powershell
+python -m blackstar.generalization.width_train runs/repeat/width
+python -m blackstar.generalization.width_train runs/repeat/width --lock runs/repeat/records/width_training.json
+python -m blackstar.generalization.width_eval runs/repeat/paired runs/repeat/followup runs/repeat/width runs/repeat/records/width_training.json results/v05/width.seed runs/repeat/records/width.json
+python -m examples.audit_width runs/repeat/records/width_overlap.json --records runs/repeat/records
+```
+
 ## Mechanical, field and pilot studies
 
 The following commands use the records directory created above. For a
@@ -163,25 +176,28 @@ retain full diagnostic precision.
 ## Agreement and differences
 
 ```powershell
-python -m examples.audit_v05 runs/repeat/records runs/repeat/audit.json
+python -m examples.audit_v05 runs/repeat/records runs/repeat/audit.json --complete
 python -c "from pathlib import Path; assert Path('runs/repeat/records/phase.json').read_bytes() == Path('results/v05/phase.json').read_bytes()"
 ```
 
-[Same-code rerun](results/v05/repeat_audit.json) in fresh directories
-retrained all **615** fits. All 11 compared scientific records agreed after
-removing elapsed-time fields and comparing file hashes separately. The
-additional [phase file](results/v05/repeat_costs.json) agreed byte for byte.
-All 740 weight hashes and 305 prediction hashes matched. Of the latter, 125
-cover JSONL files and 180 cover field prediction tensors. 615 of 740
-checkpoint file hashes matched. All 125 differences were resumable files.
-[90 primary](results/v05/transfer_restarts.json) and
-[35 follow-up](results/v05/followup_restarts.json) restart states agreed
-after excluding elapsed seconds and throughput. These checks require
-both sets of checkpoints.
+The [complete repeat](results/v05/complete_audit.json) retrained all
+**640** fits in fresh directories. The [initial 615](results/v05/repeat_audit.json)
+and the [25 new readers](results/v05/width_repeat.json) are also recorded
+separately. All 16 compared records agreed after separating elapsed-time
+fields and checkpoint file hashes. All 790 weight hashes and all 335
+prediction hashes matched (125 JSONL files, 180 field prediction tensors
+and 30 reader prediction sets). Of 790 checkpoint file hashes, 640
+matched exactly. All differences were in resumable checkpoints.
+[90 primary](results/v05/transfer_restarts.json),
+[35 follow-up](results/v05/followup_restarts.json) and
+[25 width](results/v05/width_restarts.json) restart states agreed after
+excluding elapsed seconds and throughput. These checks require both sets
+of checkpoints.
 
 ```powershell
 python -m examples.check_restarts runs/v05/paired runs/repeat/paired runs/repeat/paired-restarts.json
 python -m examples.check_restarts runs/v05/followup runs/repeat/followup runs/repeat/followup-restarts.json
+python -m examples.check_restarts runs/v05/width runs/repeat/width runs/repeat/width-restarts.json
 ```
 
 [Re-evaluating all locked weights](results/v05/scope_check.json) after the
@@ -199,7 +215,7 @@ seconds estimate sequential execution on this machine. The largest measured
 process used 452,844 KiB (442 MiB). Allow extra memory for the operating
 system, package installation and isolated worker processes. Ordinary CPU
 workflows fit comfortably inside the 8 GB target when run one at a time.
-The original weights occupy 474,354,293 bytes including optimizer state.
+The original weights occupy 497,864,494 bytes including optimizer state.
 Predictions occupy another 20,378,422 bytes. Allow about 1 GiB per complete
 study including traces, plus the Python environment. These are Linux
 measurements. Windows execution and timing were not tested.
@@ -213,8 +229,11 @@ measurements. Windows execution and timing were not tested.
 | [Follow-up and PINN](results/v05/supplement_costs.json) | 142.4 | 145.1 |
 | [Pilots](results/v05/pilot_costs.json) | 3.2 | 3.2 |
 | [Original phase diagnostic](results/v05/repeat_costs.json) | 6.4 | 6.4 |
-| First profiled runs | 2,640.4 | 2,652.2 |
+| [Width study](results/v05/width_repeat.json) | 131.3 | 134.4 |
+| First profiled runs | 2,771.7 | 2,786.6 |
 | [Fresh repeat including phase](results/v05/repeat_costs.json) | 2,545.4 | 2,584.9 |
+| [Fresh width repeat](results/v05/width_repeat.json) | 123.4 | 134.6 |
+| Full repeat | 2,668.8 | 2,719.4 |
 
 These totals exclude development runs, installation, separate aggregation,
 the historical audit, CI and later regression checks. Large Genesis and
