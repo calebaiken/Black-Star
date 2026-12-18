@@ -11,7 +11,7 @@ import torch
 from ..nano import T
 from ..training import Settings, fingerprint, fit, load
 from .arithmetic import METHODS, NumericStudy, arithmetic
-from .dataset import VERSION
+from .dataset import VERSION, development
 from .decoder import DecoderStudy, decoder
 from .partition import public_rows, sha
 from .schedule import NANO, SMALL
@@ -53,7 +53,8 @@ def restore(path):
     if (
         task["version"] != VERSION
         or task["tokenizer"] != T.VERSION
-        or task["sha256"] != fingerprint(public_rows())
+        or task["seed"] != meta["settings"]["seed"]
+        or task["sha256"] != fingerprint(development())
     ):
         raise ValueError("incompatible partition, schema or tokenizer")
     model = build(task).to(dtype=getattr(torch, meta["settings"]["precision"]))

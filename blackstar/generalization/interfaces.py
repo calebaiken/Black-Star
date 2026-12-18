@@ -145,20 +145,22 @@ def symbolic(query):
     return "+".join(emit(c, n, name) for n, c in terms(diff, x)).replace("+-", "-")
 
 
+def derivative_claim(query, candidate):
+    name, ctx = context(query)
+    return {
+        "check": "derivative",
+        "reference": query.source,
+        "candidate": candidate,
+        "context": asdict(ctx),
+        "variable": name,
+    }
+
+
 @lru_cache(maxsize=32768)
 def verdict(query, candidate):
     if candidate is None:
         return "NO_OUTPUT"
-    name, ctx = context(query)
-    return check(
-        {
-            "check": "derivative",
-            "reference": query.source,
-            "candidate": candidate,
-            "context": asdict(ctx),
-            "variable": name,
-        }
-    ).outcome.value
+    return check(derivative_claim(query, candidate)).outcome.value
 
 
 def hybrid(query, candidates):
