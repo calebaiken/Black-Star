@@ -28,3 +28,12 @@ def test_unknowns_and_conditional_answers():
     assert m["coverage"] == 0.75 and m["selective_accuracy"] == 1 / 3
     assert m["false_acceptance"] == 0.5 and m["false_rejection"] == 0.5
     assert m["abstention"] == 0.4 and m["unknown_abstention"] == 1
+
+
+def test_published_blind_seed_and_integrity():
+    from examples.adversaries import freeze
+
+    folder = Path("results/v04")
+    assert freeze(int((folder / "blind.seed").read_text())) == json.loads(
+        (folder / "verification_freeze.json").read_text()
+    )
