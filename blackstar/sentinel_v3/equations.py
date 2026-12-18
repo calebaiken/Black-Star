@@ -97,10 +97,14 @@ def solve(scope, sides, variable):
     )
     special = False
     for a, b in (sides, sides[::-1]):
-        if a.value.func == sp.Abs or (a.value.is_Pow and a.value.exp == sp.Rational(1, 2)):
+        # Canonicalization may pull out a scalar, e.g. sqrt(2*x) becomes
+        # sqrt(2)*sqrt(x). Square the whole side to generate candidates only.
+        if any(
+            f.func == sp.Abs or (f.is_Pow and f.exp == sp.S.Half)
+            for f in sp.Mul.make_args(a.value)
+        ):
             require(scope.real, "complex root branches need a separate proof")
-            expr = a.value.args[0] ** 2 if a.value.func == sp.Abs else a.value.base
-            poly = numerator(expr - b.value**2)
+            poly = numerator(a.value**2 - b.value**2)
             special = True
             break
     else:

@@ -53,8 +53,11 @@ def test_replay_released_challenges_without_profiling():
         ("structural_first", structural(structural_seed)),
     )
     for name, rows in datasets:
-        first = json.loads((root / f"{name}.json").read_text())["v3"]["overall"]
-        observed = metrics([(r, verdict(r.claim)) for r in rows])
+        record = json.loads((root / f"{name}.json").read_text())["v3"]
+        first = record["overall"]
+        responses = [(r, verdict(r.claim)) for r in rows]
+        assert digest([v for _, v in responses]) == record["outcome_sha256"], name
+        observed = metrics(responses)
         assert observed["count"] == first["count"]
         assert observed["fp"] == observed["fn"] == 0, name
         assert observed["unknown_abstention"] == 1, name
