@@ -1,3 +1,25 @@
+# 0.5.0 · Mathematical Transfer
+
+* Froze disjoint problem sets and model hashes before scoring the 19-group
+  [transfer study](GENERALIZATION.md). Added supervised span extraction,
+  MLP, NALU and NMU/NAU arithmetic, symbolic and explicit-product controls,
+  independent answer grading and a verified hybrid that can abstain.
+* Measured eleven paired Small conditions including equal-token controls,
+  forgetting, sample efficiency and verifier filtering. Added separate
+  sign, syntax and width studies. Preserved the original and corrected
+  follow-up label commitments.
+* Trained six-system [dynamics comparisons](DYNAMICS_GUIDANCE.md), including
+  known-force controls, gradient weighting and structured integration.
+  Recorded all 300 updates of 455 fits and decomposed harmonic state error.
+* Checked numerical references, quantum observables, chaotic horizons,
+  field prediction under shift and synthetic detector and orbit pilots.
+  Added [benchmark measurements](BENCHMARKS.md) with five-seed neural results.
+* Extended local NEXUS to identify both trained checkpoints, rejected
+  candidates and accepted routes. Preserved earlier CLI and checkpoint paths.
+* Added artifact checking and [reproduction commands](REPRODUCIBILITY.md).
+  Repeated 640 fits in fresh directories. Trained weights and raw logs remain
+  outside Git.
+
 # 0.4.0 · Verification
 
 * Rechecked the five Dynamics studies and compared seven trajectory families

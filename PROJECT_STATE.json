@@ -1,6 +1,6 @@
 {
-  "version": "0.4.0",
-  "name": "Verification",
+  "version": "0.5.0",
+  "name": "Mathematical Transfer",
   "repository": "https://github.com/calebaiken/Black-Star",
   "base_commit": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
   "completed_milestones": {
@@ -15,12 +15,19 @@
     "I": "Local NEXUS v1 dispatch and dataclasses",
     "J": "SENTINEL v3 checked derivations, domain obligations and physical evidence",
     "K": "Frozen paired adversarial verification challenge",
-    "L": "NEXUS v2 typed local requests with method and checkpoint provenance"
+    "L": "NEXUS v2 typed local requests with method and checkpoint provenance",
+    "M": "Registered derivative and curriculum comparisons with five paired seeds and separate answer grading",
+    "N": "Learned extraction and arithmetic ablations, width and syntax follow-ups, local verified inference",
+    "O": "Paired mechanical guidance and structural models, full gradient histories and phase diagnostic",
+    "P": "Independent numerical refinements, five-seed operators, calibration and PINNs",
+    "Q": "Bound Schwarzschild and synthetic gated decay and detector pilots",
+    "R": "Fresh same-runtime rerun of all 640 neural fits with weight, prediction and restart checks"
   },
   "active_research_questions": [
-    "Can a model learn a multiplicative interaction from unstructured tokens?",
-    "Does replay still mitigate forgetting with matched supervision tokens?",
-    "Which physical constraints improve extrapolation under a change of initial conditions?"
+    "Can operand extraction generalize when all anonymized input patterns and expression families are new?",
+    "Can a learned decrement avoid nuisance terms across seeds, signs and magnitudes?",
+    "Do phase-aware objectives improve long-horizon extrapolation for new systems at matched compute?",
+    "Which verification failures persist on independently authored claims and what coverage is safe under shift?"
   ],
   "runtime": {
     "python": "3.12.14",
@@ -58,12 +65,86 @@
       "parameters": 71019266,
       "preset": "blackstar.rotary.PRESETS.proto",
       "status": "CPU forward only"
-    }
+    },
+    "D_extract": {
+      "parameters": 1039399,
+      "status": "trained and evaluated",
+      "config": "configs/generalization.json"
+    },
+    "mlp": {
+      "parameters": 1282,
+      "status": "trained and evaluated",
+      "config": "configs/generalization.json"
+    },
+    "nalu": {
+      "parameters": 24,
+      "status": "trained and evaluated",
+      "config": "configs/generalization.json"
+    },
+    "nmu": {
+      "parameters": 8,
+      "status": "trained and evaluated",
+      "config": "configs/generalization.json"
+    },
+    "role_reader": {
+      "parameters": 53621,
+      "status": "trained and evaluated",
+      "config": "configs/operand_width.json"
+    },
+    "other_cards": "MODEL_CARDS.md"
   },
   "dataset": {
     "version": "academy-2.0",
     "controlled_split": "results/partitions.json",
-    "tokenizer": "science-bytes-1"
+    "tokenizer": "science-bytes-1",
+    "transfer": {
+      "version": "power-transfer-1",
+      "train": 324,
+      "validation": 36,
+      "test": 684,
+      "test_groups": 19,
+      "paired_views_excluded": 180,
+      "distinct_primary": {
+        "canonical_input": 1044,
+        "canonical_structure": 8,
+        "canonical_target": 1044,
+        "coefficient": 160,
+        "commutative_input": 1044,
+        "degree": 22,
+        "derivation": 6,
+        "domain": 3,
+        "family": 6,
+        "offset": 30,
+        "pair": 864,
+        "parameters": 864,
+        "target": 1044,
+        "template": 14,
+        "text": 1044,
+        "tree": 13
+      },
+      "test_overlap_with_train": {
+        "canonical_input": 0,
+        "canonical_structure": 1,
+        "canonical_target": 0,
+        "coefficient": 64,
+        "commutative_input": 0,
+        "degree": 9,
+        "derivation": 1,
+        "domain": 1,
+        "family": 1,
+        "offset": 9,
+        "pair": 0,
+        "parameters": 0,
+        "target": 0,
+        "template": 1,
+        "text": 0,
+        "tree": 1
+      },
+      "freeze": "results/v05/partition_freeze.json",
+      "inventory": "results/v05/partitions.json",
+      "final_key": "results/v05/final.seed",
+      "protocol_commit": "699065d"
+    }
   },
   "experiments": {
     "transfer-300": {
@@ -189,6 +270,148 @@
         "first_abstention": 141,
         "after_repair_match": 7458
       }
+    },
+    "power-transfer-1": {
+      "protocol": "TRANSFER_PROTOCOL.md",
+      "config": "configs/generalization.json",
+      "seeds": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "fits": 90,
+      "evaluation_lock": "b215fc3",
+      "training_lock": "71629ef",
+      "first_scores": "f37be65",
+      "manifest": "results/v05/training.json",
+      "scores": "results/v05/scores.json",
+      "comparisons": "results/v05/comparisons.json",
+      "degree_trials_per_method": 180,
+      "all_fields_correct_D": 174,
+      "correct_on_degrees_12_to_15": {
+        "A_baseline": 0,
+        "B_rotary": 0,
+        "C_scalar": 0,
+        "D_extract": 0,
+        "E_exact_arithmetic": 174,
+        "F_mlp": 10,
+        "F_nalu": 0,
+        "F_nmu": 172,
+        "G_mlp": 10,
+        "G_nalu": 0,
+        "G_nmu": 166,
+        "H_product": 180,
+        "I_symbolic": 180,
+        "J_hybrid": 174,
+        "adaptive": 0,
+        "answer_mask": 0,
+        "derivation": 0,
+        "derivation_matched": 0,
+        "filtered": 0,
+        "intermediate": 0,
+        "intermediate_matched": 0,
+        "mixed": 0,
+        "noisy": 0,
+        "progressive": 0,
+        "replay": 0
+      },
+      "test_trials_per_method": 3420,
+      "correct_on_test": {
+        "A_baseline": 24,
+        "B_rotary": 43,
+        "C_scalar": 28,
+        "D_extract": 56,
+        "E_exact_arithmetic": 1039,
+        "F_mlp": 405,
+        "F_nalu": 26,
+        "F_nmu": 1765,
+        "G_mlp": 168,
+        "G_nalu": 13,
+        "G_nmu": 822,
+        "H_product": 2520,
+        "I_symbolic": 3420,
+        "J_hybrid": 1040,
+        "adaptive": 29,
+        "answer_mask": 19,
+        "derivation": 60,
+        "derivation_matched": 32,
+        "filtered": 17,
+        "intermediate": 48,
+        "intermediate_matched": 23,
+        "mixed": 29,
+        "noisy": 11,
+        "progressive": 11,
+        "replay": 24
+      },
+      "hybrid_abstentions": 2380,
+      "hybrid_accepted_mismatches": 0,
+      "limitation": "Same 684 test prompts for all five seeds. Exact operations and symbolic controls are identified separately."
+    },
+    "sensitivity": {
+      "protocol": "FOLLOWUP_PROTOCOL.md",
+      "config": "configs/transfer_followup.json",
+      "fits": 35,
+      "base_problems": 48,
+      "views": 480,
+      "freeze": "results/v05/followup_freeze.json",
+      "label_correction": "results/v05/followup_corrected.json",
+      "record": "results/v05/followup.json",
+      "finding": "All four exploratory readers failed the equal-width reordered probe. Four of five original NAUs were sensitive to nuisance inputs."
+    },
+    "operand-width-1": {
+      "protocol": "WIDTH_PROTOCOL.md",
+      "config": "configs/operand_width.json",
+      "fits": 25,
+      "reused_controls": 5,
+      "primary": "x/reorder/22",
+      "prompts": 1728,
+      "distinct_canonical_targets": 72,
+      "freeze": "results/v05/width_freeze.json",
+      "lock_commit": "16d928e",
+      "manifest": "results/v05/width_training.json",
+      "record": "results/v05/width.json",
+      "overlap": "results/v05/width_overlap.json",
+      "finding": "Crossed training solved a familiar primary pattern. Joint recovery on unfamiliar masked patterns averaged 10.67 percent."
+    },
+    "mechanical-guidance": {
+      "protocol": "GUIDANCE_PROTOCOL.md",
+      "config": "configs/guidance.json",
+      "seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "systems": 6,
+      "methods": 14,
+      "fits": 420,
+      "legacy_fits": 35,
+      "updates": 300,
+      "record": "results/v05/guidance.json",
+      "paired": "results/v05/guidance_comparisons.json",
+      "cosines": "results/v05/gradient_cosines.json.gz",
+      "phase": "results/v05/phase.json",
+      "finding": "Angular errors dominated harmonic extrapolation at amplitude 1.25. Energy balance helped larger gravitational orbits. Early conflict underperformed a constant sign predictor on held systems."
+    },
+    "reference-and-field-validation": {
+      "protocol": "VALIDATION_PROTOCOL.md",
+      "config": "configs/validation.json",
+      "operator_fits": 20,
+      "pinn_fits": 15,
+      "reference": "results/v05/numerical.json",
+      "functions": "results/v05/operator_freeze.json",
+      "operators": "results/v05/operators.json",
+      "pinn": "results/v05/pinn.json",
+      "finding": "One-step Fourier whole-field coverage at resolution 64 fell from 61/64 on heat and 59/64 on Burgers to zero on new frequencies."
+    },
+    "pilot-controls": {
+      "protocol": "PILOT_PROTOCOL.md",
+      "config": "configs/pilots.json",
+      "record": "results/v05/pilots.json",
+      "scope": "12 bound Schwarzschild orbits and synthetic gated timing and pulse data only."
     }
   },
   "interfaces": {
@@ -199,22 +422,92 @@
       "nexus-1",
       "sentinel-2"
     ],
-    "contracts": "blackstar/schemas.py"
+    "contracts": "blackstar/schemas.py",
+    "verified_derivative": "configs/hybrid_v05.json",
+    "routes": [
+      "D",
+      "G_nmu",
+      "E",
+      "abstain"
+    ],
+    "example_pair": [
+      "runs/v05/paired/D_extract-17/last.pt",
+      "runs/v05/paired/nmu-17/last.pt"
+    ]
   },
   "known_limitations": [
     "Small public holdouts and low seed counts",
     "Controlled transfer training uses only the derivative subset",
-    "Single-seed physics pilots and limited solution families",
+    "Historical physical fits used one seed. The extensions use controlled synthetic tasks and limited solution families.",
     "SENTINEL covers a bounded algebraic grammar",
     "No hardware validation on CUDA, MPS or Windows",
-    "Public challenge templates and limited symbolic, unit, numerical and branch rules"
+    "Public challenge templates and limited symbolic, unit, numerical and branch rules",
+    "Released tests are public regression data. Transfer evaluation covers one derivative curriculum.",
+    "The 640 repeat fits share code and hardware with the original experiments.",
+    "Neural arithmetic has prescribed output roles. Syntax patterns, parameter and operator reuse constrain transfer claims.",
+    "Clean calibration can fail after noise and frequency shifts. No experimental validation on real instruments."
   ],
   "next_priorities": [
-    "Blinded feature-learning comparison",
-    "Token-matched curricula",
-    "Independent solver and operator sweeps",
-    "Independent derivation authors and new held-out structures"
+    "Hold out all anonymized forms and new expression trees",
+    "Independent external derivation and corruption sets",
+    "Matched phase-aware dynamics and new held systems",
+    "Test uncertainty bands across prespecified shifts"
   ],
-  "reproduction": "RESEARCH.md",
-  "roadmap": "ROADMAP.md"
+  "reproduction": "REPRODUCIBILITY.md",
+  "roadmap": "ROADMAP.md",
+  "branches": {
+    "main_at_audit": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+    "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+    "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
+    "development": "v0.5-mathematical-transfer",
+    "review_base": "v0.4-verification",
+    "integration": "Development branches submitted for review. No release tag or deployment.",
+    "pull_requests": {
+      "verification": "https://github.com/calebaiken/Black-Star/pull/1",
+      "mathematical_transfer": "https://github.com/calebaiken/Black-Star/pull/2"
+    }
+  },
+  "repeat_audit": {
+    "record": "results/v05/complete_audit.json",
+    "neural_fits": 640,
+    "matched_records": 16,
+    "checkpoint_files": {
+      "identical": 640,
+      "total": 790
+    },
+    "model_weights": {
+      "identical": 790,
+      "total": 790
+    },
+    "prediction_hashes": {
+      "identical": 335,
+      "total": 335
+    },
+    "restart_states_excluding_timing": 150,
+    "checkpoints_in_git": false,
+    "root": "runs/v05/",
+    "paths_and_commands": "REPRODUCIBILITY.md",
+    "check": "python -m examples.check_artifacts runs/v05",
+    "archives": {
+      "Black-Star-hybrid-demo.zip": {
+        "bytes": 11610330,
+        "sha256": "ab264cb9cee5e77dfeac4efddc55772279a3a3f5e67a8a4bc354a3f01f9e74fd"
+      },
+      "Black-Star-Mathematical-Transfer.zip": {
+        "bytes": 473398653,
+        "sha256": "180a3892b3564dd4929609dfb4414d9dfa07088daafd4b6ec5e377f1b68c03c6"
+      }
+    }
+  },
+  "documentation": [
+    "DEVELOPMENT_REPORT.md",
+    "AUDIT_V03.md",
+    "VERIFICATION.md",
+    "GENERALIZATION.md",
+    "DYNAMICS_GUIDANCE.md",
+    "BENCHMARKS.md",
+    "MODEL_CARDS.md",
+    "DATASET_CARDS.md",
+    "REFERENCES.md"
+  ]
 }

@@ -29,8 +29,8 @@ python -m pytest -q
 On Linux use `source .venv/bin/activate` for activation. These dependency
 versions describe the measured environment, a narrower set than the
 supported library range. The optional `research` dependencies add adaptive
-solvers, quadrature and statistical tools. [CPU CI](.github/workflows/ci.yml)
-also builds a wheel and reloads a short fit. The study scripts use relative
+solvers, quadrature and statistical tools. [CPU CI](.github/workflows/cpu.yml)
+also installs a wheel outside the checkout and reloads a short fit. The study scripts use relative
 paths and should run from the checkout even when the library is installed.
 
 ## Small checks and local inference
@@ -78,7 +78,15 @@ Use only the first command for the small archive. The second reads all
 weights. It compares bytes with the committed manifests and ignores other
 files, such as training logs and the six numerical reference tensors.
 Use only trusted archives. The full archive includes the demo. Neither
-archive is needed to run a new experiment.
+archive is needed to run a new experiment. The original private workspace
+archives have these SHA-256 digests. Check an archive on Windows using
+`Get-FileHash -Algorithm SHA256 <file>` or on Linux using `sha256sum <file>`.
+A new local training run produces different timing metadata.
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Black-Star-hybrid-demo.zip | 11,610,330 | `ab264cb9cee5e77dfeac4efddc55772279a3a3f5e67a8a4bc354a3f01f9e74fd` |
+| Black-Star-Mathematical-Transfer.zip | 473,398,653 | `180a3892b3564dd4929609dfb4414d9dfa07088daafd4b6ec5e377f1b68c03c6` |
 
 | Path under runs/v05 | Files | Record |
 | --- | ---: | --- |
@@ -106,6 +114,7 @@ python -m examples.verify_study --output runs/repeat-dev.json
 python -m examples.verify_study --split blind --seed-file results/v04/blind.seed --output runs/repeat-held.json
 python -m examples.structural_claims results/v04/structural.seed
 python -m examples.score_structural results/v04/structural.seed runs/repeat-structural.json
+python -m examples.audit_integer_sets runs/integer-sets.json
 ```
 
 Compare ordered verdict hashes, decision counts and subgroup results with

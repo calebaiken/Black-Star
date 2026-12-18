@@ -1,3 +1,64 @@
+# Black Star 0.5.0 · Mathematical Transfer
+
+## Can the models carry a mathematical operation to unfamiliar inputs?
+
+**Some supervised components can. Direct answer generation failed this
+test.** On 36 problems at degrees 12–15, all fifteen direct
+decoding conditions got zero correct over five training seeds each.
+The modular pipeline combined a learned tagger and supervised arithmetic
+with supplied copying and rendering. It solved 166/180 trials. The same
+pipeline scored only 24.04% across all 684 problems averaged over seeds.
+Only the external symbolic solver solved any of the five new expression
+families. [Results and ablations](GENERALIZATION.md)
+
+Three observations narrow down the failure.
+
+* **Arithmetic.** All five learned multiplicative units recovered the
+  product on the original domain. Four additive units exploited correlations
+  with coefficient and offset instead of recovering a stable decrement.
+  Least squares on the same operands recovered the linear decrement.
+* **Parsing.** Training on equal-width numbers fixed a specific reordered
+  template. After replacing digits by a common token, the reader got all
+  familiar patterns right and averaged 10.67% on unfamiliar patterns. A
+  correct derivative can conceal a wrong constant.
+* **Supervision.** Replay reduced easy-example forgetting compared with a
+  strict progression. Full derivation supervision raised test equivalence
+  by 0.91 percentage points over random mixed training. Equalizing the
+  total supervised tokens reduced the change to 0.09 ± 0.42 points.
+
+[SENTINEL](VERIFICATION.md) checked candidates without test labels. The
+hybrid covered 30.41% of the 3,420 test trials. The independent rational
+answer grader agreed on all returned answers. Only one more answer passed
+than with exact arithmetic on predicted fields alone. Five seeds measure
+training variability on these fixed problems. They cannot establish broad
+mathematical reasoning, general proof search or calibrated confidence.
+
+## Does physical structure predict extrapolation?
+
+[Six-system comparisons](DYNAMICS_GUIDANCE.md) show why energy accuracy
+and trajectory accuracy can diverge. At harmonic amplitude 1.25, angular
+error accounted for about 99.4% of data-only state MSE. The energy penalty
+reduced the radial contribution and increased the angular contribution.
+On larger Newtonian orbits the same penalty reduced mean RMSE by 0.03662
+and helped all five seeds. Early gradient conflict was weaker than a
+constant rule at predicting the direction of the change on held-out systems.
+
+Restricted Lagrangian and symplectic models used additional structural
+knowledge. They improved all six mean primary errors, but their advantage
+reversed at harmonic amplitude 2. Known-equation RK4 was substantially
+more accurate. [Operator comparisons](BENCHMARKS.md) also reveal a
+distribution limit. A 90% simultaneous band on a Fourier ensemble covered
+61/64 clean heat functions at one step and 0/64 on new modes. Coverage for
+Burgers fell from 59/64 to 0/64. Accuracy and uncertainty require separate
+stress tests.
+
+These are controlled CPU studies. [Repetition](REPRODUCIBILITY.md) recovered
+all measured model weights and prediction hashes on the same runtime.
+The adaptive solvers, spectral refinements, analytic controls and integer
+oracles provide separate checks of specific equations and test labels.
+External replication of the learned effects remains open.
+[Future investigations](ROADMAP.md) should use fresh problems and systems.
+
 # Black Star 0.4.0 · Verification
 
 The [Dynamics audit](AUDIT_V03.md) found agreement across all five historical
@@ -272,7 +333,7 @@ gradients and optimizer moments alone, plus activations and runtime. Allow
 about 660 MiB for three pairs of uncompressed last/best checkpoints. Hardware
 performance is unmeasured. No paid infrastructure is required for the CPU study.
 
-## Open work
+## Open work at the end of 0.3
 
 The command-line training study focuses on derivatives. The full 39-family
 catalog has no joint transfer result. No preference optimization, reinforcement
