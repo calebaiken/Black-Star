@@ -30,12 +30,14 @@ def evaluate(model, truth):
     }
 
 
-def run(steps=400, seed=7, output=None):
+def run(steps=400, seed=7, output=None, ablate=False):
     if steps < 1:
         raise ValueError("steps must be positive")
     torch.manual_seed(seed)
     base = StateTransformer(**CONFIG)
     models = {"baseline": base, "guided": copy.deepcopy(base)}
+    if ablate:
+        models.update(midpoint=copy.deepcopy(base), energy=copy.deepcopy(base))
     optimizers = {
         name: torch.optim.AdamW(m.parameters(), lr=0.002) for name, m in models.items()
     }
@@ -50,8 +52,9 @@ def run(steps=400, seed=7, output=None):
             optimizer.zero_grad(set_to_none=True)
             prediction = model(inputs)
             loss = F.mse_loss(prediction, targets)
-            if name == "guided":
+            if name in ("guided", "midpoint"):
                 loss = loss + midpoint_residual(inputs, prediction, DT).square().mean()
+            if name in ("guided", "energy"):
                 loss = loss + 0.1 * F.mse_loss(energy(prediction), energy(inputs))
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
@@ -81,5 +84,6 @@ if __name__ == "__main__":
     parser.add_argument("--steps", type=int, default=400)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--ablate", action="store_true")
     torch.set_num_threads(1)
     print(json.dumps(run(**vars(parser.parse_args())), indent=2))

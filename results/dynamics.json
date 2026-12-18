@@ -1,0 +1,41 @@
+{
+  "torch": "2.16.0+cpu",
+  "seed": 7,
+  "steps": 500,
+  "harmonic": {
+    "linear_fit": {
+      "rmse": 1.4237113846748702e-14,
+      "relative_energy_mae": 2.9259472449083557e-14
+    },
+    "euler": {
+      "rmse": 0.19476052121783624,
+      "relative_energy_mae": 0.4052601377724204
+    },
+    "rk4": {
+      "rmse": 2.875384766418438e-06,
+      "relative_energy_mae": 4.50824521411688e-07
+    },
+    "neural_ode": {
+      "rmse": 0.17341989276651962,
+      "relative_energy_mae": 0.031265197573363566
+    }
+  },
+  "duffing": {
+    "linear_fit": {
+      "rmse": 0.9572232919468784,
+      "relative_energy_mae": 0.1924819900635165
+    },
+    "euler": {
+      "rmse": 3.920636441825258,
+      "relative_energy_mae": 10.600403399086117
+    },
+    "rk4": {
+      "rmse": 0.00011942031977475483,
+      "relative_energy_mae": 1.904869869097614e-05
+    },
+    "neural_ode": {
+      "rmse": 0.9078101739677634,
+      "relative_energy_mae": 0.08487800675616194
+    }
+  }
+}

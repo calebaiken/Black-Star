@@ -1,8 +1,25 @@
 # Black Star
 
-Physics-guided learning experiments for a future Polyloquy scientific agent.
-This first release tests the model components on CPU. The language decoder starts
-with random weights. There is no chat model, agent router or Polyloquy connection yet.
+Black Star is a PyTorch research project for a future Polyloquy scientific agent.
+**Version 0.2** trains a small mathematics decoder from random initialization,
+checks candidate equations and benchmarks learned dynamics against classical controls.
+It has no chat interface or live Polyloquy connection.
+
+[Architecture](ARCHITECTURE.md) · [Measured results](EXPERIMENTS.md) · [Roadmap](ROADMAP.md)
+
+## Try Black Star Nano
+
+After installing the package below, train the staged curriculum and try a derivative.
+
+```powershell
+python -m examples.nano --schedule curriculum --output runs/curriculum
+python -m examples.ask runs/curriculum/nano.pt "diff 3*x**4+5" --reference "12*x**3"
+```
+
+With the separate checkpoint archive, extract the included runs folder into the
+repository root and skip training. The staged pilot got 208 of 225 held-out
+questions right in familiar formats and 10 of 243 in unfamiliar formats.
+Use it for experiments with short prompts. Verify its answers independently.
 
 ## Run locally
 
@@ -20,12 +37,12 @@ python -m examples.compare --steps 400 --seed 7 --output runs/seed7
 ```
 
 On Linux, replace the activation line with `source .venv/bin/activate`.
-Both examples use one CPU thread and generate their own data. Use
+The two oscillator examples use one CPU thread and generate their own data. Use
 `--steps 5` for a quick pipeline check. The comparison writes model weights,
 configuration and metrics to the selected directory. Reusing a directory
 overwrites its outputs. TensorFlow is unnecessary for these experiments.
 
-## Model components
+## Original model components
 
 | Component | What it computes | Scope |
 | --- | --- | --- |
@@ -78,8 +95,8 @@ with seeds 7 through 11, 400 updates each, Python 3.12 and PyTorch 2.16.0+cpu.
 The guided model had lower out-of-range RMSE for four of five seeds. The
 spread is large, and both objectives encode nearly the same transition for
 this linear system. One amplitude shift cannot establish a general benefit.
-The next comparison should include a linear map baseline, separate the two
-penalties, and test a nonlinear oscillator.
+[Follow-up experiments](EXPERIMENTS.md) add a linear control, separate the two
+penalties and test a nonlinear oscillator.
 
 To repeat all five runs in PowerShell:
 

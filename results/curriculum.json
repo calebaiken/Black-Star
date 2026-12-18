@@ -1,0 +1,158 @@
+{
+  "config": {
+    "vocab": 290,
+    "width": 144,
+    "heads": 4,
+    "layers": 4,
+    "context": 48
+  },
+  "seed": 7,
+  "steps": 1200,
+  "schedule": "curriculum",
+  "tokenizer": "science-bytes-1",
+  "train_count": 1335,
+  "parameters": 1049472,
+  "torch": "2.16.0+cpu",
+  "history": [
+    {
+      "step": 1,
+      "batch_loss": 5.791258335113525
+    },
+    {
+      "step": 100,
+      "batch_loss": 0.5225239992141724
+    },
+    {
+      "step": 200,
+      "batch_loss": 0.30790388584136963
+    },
+    {
+      "step": 300,
+      "batch_loss": 0.603992223739624
+    },
+    {
+      "step": 400,
+      "batch_loss": 0.5098406076431274
+    },
+    {
+      "step": 500,
+      "batch_loss": 1.4565757513046265
+    },
+    {
+      "step": 600,
+      "batch_loss": 0.5368914604187012
+    },
+    {
+      "step": 700,
+      "batch_loss": 0.33149322867393494
+    },
+    {
+      "step": 800,
+      "batch_loss": 0.21568384766578674
+    },
+    {
+      "step": 900,
+      "batch_loss": 0.18977071344852448
+    },
+    {
+      "step": 1000,
+      "batch_loss": 0.10252652317285538
+    },
+    {
+      "step": 1100,
+      "batch_loss": 0.04250068962574005
+    },
+    {
+      "step": 1200,
+      "batch_loss": 0.024118416011333466
+    }
+  ],
+  "train": {
+    "add": {
+      "total": 180,
+      "exact": 178,
+      "verified": 178,
+      "undecodable": 0,
+      "unsupported": 0,
+      "mismatch": 2
+    },
+    "linear": {
+      "total": 770,
+      "exact": 742,
+      "verified": 742,
+      "undecodable": 0,
+      "unsupported": 0,
+      "mismatch": 28
+    },
+    "power": {
+      "total": 385,
+      "exact": 385,
+      "verified": 385,
+      "undecodable": 0,
+      "unsupported": 0,
+      "mismatch": 0
+    }
+  },
+  "test": {
+    "add": {
+      "total": 30,
+      "exact": 18,
+      "verified": 18,
+      "undecodable": 0,
+      "unsupported": 0,
+      "mismatch": 12
+    },
+    "linear": {
+      "total": 130,
+      "exact": 125,
+      "verified": 125,
+      "undecodable": 0,
+      "unsupported": 0,
+      "mismatch": 5
+    },
+    "power": {
+      "total": 65,
+      "exact": 65,
+      "verified": 65,
+      "undecodable": 0,
+      "unsupported": 0,
+      "mismatch": 0
+    }
+  },
+  "challenge": {
+    "multiply": {
+      "total": 81,
+      "exact": 3,
+      "verified": 3,
+      "undecodable": 0,
+      "unsupported": 12,
+      "mismatch": 66
+    },
+    "reversed": {
+      "total": 81,
+      "exact": 7,
+      "verified": 7,
+      "undecodable": 0,
+      "unsupported": 8,
+      "mismatch": 66
+    },
+    "quadratic": {
+      "total": 81,
+      "exact": 0,
+      "verified": 0,
+      "undecodable": 1,
+      "unsupported": 71,
+      "mismatch": 9
+    }
+  },
+  "extrapolation": {
+    "power": {
+      "total": 180,
+      "exact": 0,
+      "verified": 0,
+      "undecodable": 0,
+      "unsupported": 0,
+      "mismatch": 180
+    }
+  }
+}

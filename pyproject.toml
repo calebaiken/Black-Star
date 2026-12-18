@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "blackstar-physics"
-version = "0.1.0"
+version = "0.2.0"
 description = "Small, testable PyTorch models for physics-guided learning"
 requires-python = ">=3.10"
-dependencies = ["torch>=2.2"]
+dependencies = ["torch>=2.2", "sympy>=1.12"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.8"]

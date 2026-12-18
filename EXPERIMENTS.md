@@ -1,0 +1,84 @@
+# Black Star 0.2 pilot record
+
+All new runs use seed 7 on CPU, Python 3.12 and PyTorch 2.16.0+cpu.
+The counts below describe one initialization per training schedule.
+
+## Does progressive practice help Nano?
+
+Both runs use 1,049,472 parameters, four blocks, four heads, width 144, context 48,
+AdamW, batch size 32, 1,200 updates and cosine learning-rate decay from 0.001 to 0.0001.
+Mixed practice samples uniformly from all 1,335 training rows. Staged practice samples
+addition for 240 steps, adds linear equations for 240, then includes derivatives for 720.
+The total number of examples drawn matches. The frequency of each task differs.
+
+| Greedy exact answers | Mixed | Staged |
+| --- | ---: | ---: |
+| Training prompts | 1,243 / 1,335 | 1,305 / 1,335 |
+| Unseen addition pairs | 6 / 30 | 18 / 30 |
+| Unseen linear equation coefficient pairs | 115 / 130 | 125 / 130 |
+| Derivatives with familiar powers | 65 / 65 | 65 / 65 |
+| **All held-out prompts in familiar formats** | **186 / 225** | **208 / 225** |
+| Multiplication | 6 / 81 | 3 / 81 |
+| Reversed equations without an offset | 2 / 81 | 7 / 81 |
+| Derivatives with an extra linear term | 0 / 81 | 0 / 81 |
+| **All three unfamiliar formats** | **8 / 243** | **10 / 243** |
+| Additional check with unseen powers | 0 / 180 | 0 / 180 |
+
+The deterministic holdout uses (3a + b) mod 7 = 0. Addition uses ordered operands
+a ≤ b to prevent reversed duplicates. Linear equations hold out the entire (a,b)
+pair in ax+b=c. For derivatives of axⁿ+b, changing b alone preserves the answer.
+The model could reuse a mapping from (a,n) to its answer for all 65 familiar-power
+cases. After seeing the scores, we evaluated the frozen checkpoints on n=7 and 8
+instead of the training range 2–6. Both missed every case. The 180 prompts have
+only 18 distinct derivative targets. This is evidence of a transfer problem,
+not evidence that either model learned a general differentiation algorithm.
+
+[Mixed scores](results/nano.json) and [staged scores](results/curriculum.json)
+include sampled batch losses and verifier outcomes. Exact match is a separate flag.
+Verified, mismatch, unsupported and undecodable sum to the total. Unsupported
+answers count as failures even when the grammar cannot assess them.
+
+## How strong are classical controls?
+
+[The dynamics benchmark](examples/dynamics.py) uses q′ = p, p′ = −q − βq³,
+with β = 0 for harmonic and β = 1 for hardening Duffing dynamics. Energy is
+(q² + p²)/2 + βq⁴/4. The reference is an exact rotation for the linear case
+and eight RK4 substeps per output step for Duffing. Doubling the Duffing substeps to 16 changed every recorded reference state coordinate by less than 1e−6.
+
+A least-squares linear map and a neural ODE learn one-step transitions from
+1,024 states in [−1,1]². The neural ODE gets 500 Adam updates on batches of 64.
+Euler and classical RK4 receive the true vector field. Rollouts start from 32
+equally spaced displacements from 1.1 through 1.5 at rest. Each has 64 steps of 0.1.
+The metric is RMSE over both state coordinates, steps and starting states.
+
+| System | Fitted linear | Euler | RK4 | Neural ODE |
+| --- | ---: | ---: | ---: | ---: |
+| Harmonic | 1.42e−14 | 0.1948 | 2.88e−6 | 0.1734 |
+| Duffing | 0.9572 | 3.9206 | 1.19e−4 | 0.9078 |
+
+The linear control recovers the harmonic rotation to floating-point precision.
+The neural ODE has substantial nonlinear rollout error despite beating the fitted
+linear model on this Duffing run. Solver and data-driven methods have different
+information budgets. [Raw metrics](results/dynamics.json) include energy error.
+
+## Which oscillator penalty helped?
+
+The [seed-7 ablation](results/ablation.json) extends the original transformer experiment.
+At amplitude 1.25, RMSE was 0.0566 for data alone, 0.0554 with the midpoint penalty,
+0.0532 with the energy penalty and 0.0611 with both. This single seed does not
+establish a ranking. The original five-seed comparison and the new neural ODE
+benchmark use different sampling schemes and initial conditions.
+
+## Reproduce from the repository root
+
+```powershell
+python -m examples.nano --schedule mixed --output runs/nano
+python -m examples.nano --schedule curriculum --output runs/curriculum
+python -m examples.ask runs/curriculum/nano.pt "diff 3*x**4+5" --reference "12*x**3"
+python -m examples.dynamics --output runs/dynamics.json
+python -m examples.compare --ablate --output runs/ablation
+```
+
+The reference in the inference command is supplied only to the verifier. Both
+Nano runs save inference weights and metrics. Use separate output folders to
+avoid overwriting experiments. Checkpoint loading uses CPU and weights-only mode.
