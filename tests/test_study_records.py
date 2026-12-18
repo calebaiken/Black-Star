@@ -104,3 +104,16 @@ def test_pilot_coverage_and_refinements():
         scores = pilot["waveform"][view]
         assert scores["flags"] / cfg["waveform"]["test"] == scores["flag_rate"]
         assert scores["max_template_error"] < 1e-12
+
+
+def test_replication_keeps_scientific_times_and_weight_checksums():
+    from examples.audit_v05 import compare
+
+    a = [{"seconds": 1, "time": 3, "weights_sha256": "a", "file_sha256": "b"}]
+    b = [{**a[0], "seconds": 2, "file_sha256": "different"}]
+    report = compare(a, b)
+    assert report["equal"]
+    assert report["checkpoint_files"] == {"total": 1, "identical": 0}
+    assert report["model_weights"] == {"total": 1, "identical": 1}
+    for key in ("weights_sha256", "time", "first_second_angle_rms"):
+        assert not compare(a, [{**b[0], key: 5}])["equal"]
