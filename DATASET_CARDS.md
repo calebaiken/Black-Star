@@ -1,0 +1,119 @@
+# Data, independence and permitted conclusions
+
+All newly generated examples are synthetic. Source code plus settings, seeds
+and ordered fingerprints define the data. No private or experimental detector
+recordings, human labels, external training corpora or Polyloquy inputs enter
+these studies. Released seeds allow reruns. Further comparisons on them are
+exploratory. Use a new commitment before tuning future systems.
+
+## Adversarial claims
+
+| Version and split | Correct | Corrupted | Unknown | Parameters |
+| --- | ---: | ---: | ---: | --- |
+| scientific-claims-1 development | 186 | 186 | 12 | [6 groups](results/v04/verification_freeze.json) |
+| scientific-claims-1 first holdout | 744 | 744 | 48 | [24 groups](results/v04/blind.seed) |
+| structural-claims-1 follow-up | 512 | 512 | 64 | [32 groups](results/v04/structural_freeze.json) |
+
+The first [generator](examples/adversaries.py) pairs good claims with
+counterexamples or single corruptions. Development and first holdout share
+templates. The [second generator](examples/structural_claims.py) uses more
+complex operations and an integer finite-difference oracle for polynomials.
+It was designed after seeing the first scores. No duplicate request crosses
+these splits. Each parameter group induces correlations. Known truth follows
+from the construction and assumptions. Unknown controls test abstention.
+The [policy](VERIFICATION_PROTOCOL.md) scores them separately. Blinding
+withheld instances from optimization, with no external test custodian or
+independent human review. See [failure cases](VERIFICATION.md).
+
+## Power-transfer-1
+
+Each [record](blackstar/generalization/dataset.py) contains a derivative
+prompt, answer, variable, domain, canonical function and derivative, family,
+difficulty, split, and monomial labels when defined. The inference boundary
+takes only prompt and domain. [Ordered fingerprints](results/v05/partition_freeze.json)
+use development seed 51037 and a separately committed [final key](results/v05/final.seed).
+See the [study design](TRANSFER_PROTOCOL.md) and [leakage inventory](results/v05/partitions.json).
+
+| Split | Rows | Distinct inputs | Distinct targets | Input trees | Expanded structures | Templates | Derivation structures | Families |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Train | 324 | 324 | 324 | 1 | 1 | 1 | 1 | 1 |
+| Validation | 36 | 36 | 36 | 1 | 1 | 1 | 1 | 1 |
+| Test | 684 | 684 | 684 | 13 | 8 | 14 | 6 | 6 |
+| All primary | 1,044 | 1,044 | 1,044 | 13 | 8 | 14 | 6 | 6 |
+
+An input tree removes numeric values and variable names. Templates retain
+the variable. Canonical structures expand algebraically first. A derivation
+structure records a prescribed operation sequence and, for larger expressions,
+input and output trees. This is a structural proxy. It does not count the
+ways a mathematician could derive an answer.
+
+**Zero repeats** across primary rows for exact prompts, flattened and
+commutatively sorted inputs, expanded inputs, printed answers and expanded
+answers. Canonicalization uses exact finite rational powers in the stated
+domain, normalizing variable names. Each of the 864 monomials has a different
+coefficient–degree pair. Test and training share 64 coefficients, 9 degrees,
+9 offsets, one abstract input tree, one expanded structure, one template,
+one derivation structure and the monomial family. The other five families
+occur only in the test. No primary prompt, printed answer or canonical
+derivative overlaps the 170 Dynamics examples. These statements cover the
+specified grammar. Compare the [78 repeated historical answers](AUDIT_V03.md).
+
+Training uses `a*x**n+b`, integer a from 26–89, n in {2,3,4,5,7,8,9,10,11},
+b from 1–9. Each degree has 36 training and 4 validation pairs. The 19 test
+groups have **36 instances each**. Ranges below are candidate pools.
+
+| Groups | Shift from training |
+| --- | --- |
+| combination | Familiar values in withheld pairs |
+| variable, constant | y instead of x, or b from 31–60 |
+| reorder, commute, rewrite | Offset first, power first, or factored power xⁿ⁻¹·x |
+| coefficient, magnitude | 90–99 or 401–800 |
+| degree, gap | 12–15 or the interior gap at 6 |
+| negative_coefficient, rational_coefficient | −89 to −26 or half-integers 26.5–89.5 |
+| negative_power, fractional_power | −5 to −2 on nonzero reals, or 3/2, 5/2, 7/2, 9/2 on positive reals |
+| polynomial, product | a x⁵ + c x² + b or (a x²+c)(x³+d)+b |
+| composition, nested, tree | a(x²+c)³+b, a((x+c)²+d)²+b, or a x³(x+c)²+b |
+
+Other examples use real variables. The integer c and d are in 1–6. Negative
+and fractional exponents use explicit parentheses. A separate **180 views**
+apply five changes to the same 36 combination rows. They share 36 canonical
+targets and 36 canonical inputs with primary rows and have 72 distinct
+printed answers. They are excluded from primary scores. Five training seeds
+repeat the same problems. The independent unit for training variability
+is a seed. Treating the 3,420 trials as iid overstates the sample size.
+
+### Follow-up probes
+
+The [sensitivity study](FOLLOWUP_PROTOCOL.md) uses 48 new base pairs at
+degrees 16–21, 10 paired views, 480 prompts and 144 distinct printed labels.
+It uses probe seed 58321. A variable substitution changed 48 answer symbols
+after an oracle check and before scoring. Keep the [original](results/v05/followup_freeze.json)
+and [corrected](results/v05/followup_corrected.json) fingerprints together.
+These probes diagnose failures observed in the primary study.
+
+## Mechanical states and fields
+
+* [Guidance](GUIDANCE_PROTOCOL.md) uses six systems, five seeds, 32 transitions
+  per update and 300 updates per fit. Training starts are paired within a
+  system and seed. Evaluation uses 32 phases in each condition, including
+  higher energies or larger orbits. Check [start and reference hashes](results/v05/guidance.json).
+  Time samples on a rollout are dependent. Separate RK4 training labels
+  and adaptive validation share the same governing assumptions.
+* [Periodic functions](blackstar/benchmarks_v2/functions.py) use **639 distinct**
+  random coefficient tensors from seeds 57011–57014. The split sizes are
+  384 training, 64 validation, 127 clean calibration, 64 clean test. The
+  [commitment](results/v05/operator_freeze.json) hashes coefficients, diffusivity
+  and modes. Training draws RMS .16–.36, modes 1–4, diffusivity .12, .18
+  or .24. The test views shift diffusivity to .15 or .36, modes to 5–8,
+  or add independent Gaussian noise of SD .02 to the inputs. Views retain
+  the clean test coefficients. The noisy view deliberately has the same
+  latent fingerprint. [Sampled inputs](results/v05/operators.json) have
+  separate hashes at 32, 64 and 128. Heat and Burgers share initial draws.
+* [Reference and quantum grids](VALIDATION_PROTOCOL.md) are deterministic
+  analytic or converged numerical controls. Independent variable samples
+  along a single solution curve do not represent independent functions.
+* [Synthetic pilots](PILOT_PROTOCOL.md) use 12 bound Schwarzschild orbits,
+  256 independent lifetime fits (seed 63107), and 399 clean calibration
+  traces plus 512 paired tests per waveform condition (seed 63108). Assumptions,
+  physical units and [noise settings](configs/pilots.json) are fixed. No
+  claim about an operating detector or a measured lifetime is implied.

@@ -85,3 +85,180 @@ DOP853 with two tolerance pairs. [SENTINEL v3](VERIFICATION.md) adds explicit
 applicability, signed exchanges, sampled balance and refinement reports. Its
 [paired challenges](results/v04/verification_blind.json) are tests of the
 checker. They do not score predictive dynamics.
+
+## Extended evidence
+
+The [protocol](VALIDATION_PROTOCOL.md), [settings](configs/validation.json)
+and [reproduction commands](REPRODUCIBILITY.md) cover additional tests.
+[Dynamics guidance](DYNAMICS_GUIDANCE.md) reports 455 learned mechanical fits,
+adaptive reference checks and the separation of phase from amplitude error.
+All results below are synthetic. They use the dimensionless units above
+except for the detector simulations.
+
+### Grid and time convergence
+
+For the four real fields and four quantum cases, take a=.35,.75,1.25 at t=.4.
+[Raw errors](results/v05/numerical.json) start at 16 intervals. Compare the
+closed forms above with centered differences and periodic Fourier propagation.
+Viscous Burgers uses two-thirds truncation and RK4 for the spectral comparison.
+Order is log₂(error at 64 / error at 128). We leave order undefined near
+roundoff. These low-mode fields favor Fourier methods.
+
+| Field | Finite difference RMSE at 128 | Order | Spectral RMSE at 128 |
+| --- | ---: | ---: | ---: |
+| Burgers | 2.257e−6 | 1.990 | 5.19e−14 |
+| Heat | 3.295e−5 | 2.000 | 1.08e−16 |
+| Heat 2D | 3.124e−5 | 2.000 | 8.07e−17 |
+| Wave | 9.571e−6 | 2.000 | 2.13e−16 |
+
+The coarse Burgers spectral result at 16 points (2.34e−4) actually had higher
+error than finite differences (1.19e−4). At 128, changing the time step
+alone changed the solution by 4.87e−14 RMS. A single grid can reverse the
+ranking.
+
+For quantum problems the new state error retains the complex phase. Fidelity
+is the squared overlap divided by the product of the two norms squared.
+Mass error is the absolute deviation of integrated |ψ|² from one.
+Compare the normalized spectral Hamiltonian expectation with analytic
+energy. For the PDE use the RMS of iψₜ−Hψ with snapshots at t±1e−5.
+The box uses an odd extension and separate endpoint checks. The diagnostic
+shares a spatial operator with the Fourier solver. Analytic solutions and
+finite differences provide separate checks. Values below use 256 intervals.
+
+| Case and propagation | State RMSE | Mass error | 1 − fidelity | Energy MAE | PDE RMS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary, differences | 4.01e−6 | 1.48e−16 | ≈0 | 1.11e−16 | 1.00e−5 |
+| Stationary, Fourier | 1.58e−16 | 4.07e−16 | ≈0 | 1.48e−16 | 2.20e−11 |
+| Box, differences | 1.36e−5 | 1.04e−15 | 2.67e−10 | 2.59e−16 | 3.42e−5 |
+| Box, Fourier | 2.32e−16 | 1.85e−16 | ≈0 | 3.70e−17 | 4.44e−11 |
+| Oscillator, differences | 1.11e−4 | 3.70e−17 | 2.08e−7 | 4.42e−7 | 2.87e−4 |
+| Oscillator, split Fourier | 2.62e−8 | 6.62e−14 | 1.24e−14 | 2.34e−14 | 1.95e−7 |
+| Packet, differences | 2.44e−4 | 1.85e−15 | 9.43e−7 | 7.46e−15 | 6.09e−4 |
+| Packet, Fourier | 7.42e−17 | 2.22e−16 | ≈0 | 7.40e−17 | 4.10e−11 |
+
+Here ≈0 means within floating-point roundoff. The stationary difference
+solution has unit fidelity and a measurable phase and residual error.
+Keeping the oscillator grid at 128 and increasing symmetric splitting from
+8 to 128 time steps reduced state RMSE from 2.686e−5 to 1.049e−7,
+consistent with second order. This refinement leaves spatial truncation
+and finite-domain assumptions in place.
+
+### Predictability and late statistics
+
+For 16 high-energy double pendula, the first sampled time at which the RMS
+of the two wrapped angular errors exceeded .1 rad was measured every .05
+through t=50. Relative to DOP853 at relative tolerance 5e−14, tightening
+from 1e−12 changed the first-second angular RMS by 3.16e−13 and the
+last-second RMS by .0207. One of these reference pairs crossed the
+threshold, at 48.7. Late reference trajectories have limited precision.
+
+| Perturbation or solver | Mean first crossing capped at 50 | Censored / 16 | Mean absolute first speed | Mean cos(q) |
+| --- | ---: | ---: | ---: | ---: |
+| DOP853 reference | — | — | 1.037 | .206 |
+| First angle +1e−7 rad | 31.72 | 0 | .980 | .215 |
+| RK4, one step per sample | 22.00 | 0 | 1.004 | .227 |
+| RK4, two steps | 29.14 | 0 | .968 | .241 |
+| RK4, four steps | 37.68 | 0 | 1.031 | .210 |
+| RK4, eight steps | 43.41 | 3 | 1.032 | .201 |
+
+The last two columns average within t=25–50 and then over starts. Each
+perturbed case crossed between 25.5 and 39. A capped mean is a lower
+bound on the uncensored sample mean. These samples cannot identify a
+Lyapunov exponent or establish convergence of long-time statistics.
+
+### Learning a field evolution map
+
+[Twenty fits](results/v05/operators.json) predict one step Δt=.1. Each
+method uses five seeds, the same 384 functions and 800 minibatch updates.
+The [function splits](DATASET_CARDS.md) isolate calibration from fitting.
+Each shifted view reuses the same 64 latent draws. Values below give
+individual-model RMSE averaged over seeds, with sample SD for step 1,
+on 64 grid points. Coverage counts whole functions lying inside the
+ensemble's calibrated 90% simultaneous band at step 1. Step 16 is a free
+rollout to t=1.6. The record includes step 4, paired differences, mass
+error, relative L² error and interval widths.
+
+| System | View | FNO step 1 | Covered | FNO step 16 | DeepONet step 1 | Covered | DeepONet step 16 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| burgers | test | 0.0030 ± 0.0003 | 59/64 | 0.0208 | 0.0361 ± 0.0168 | 60/64 | 0.1362 |
+| burgers | new_modes | 0.1438 ± 0.0069 | 0/64 | 0.0062 | 0.1541 ± 0.0021 | 33/64 | 0.1358 |
+| burgers | interior_parameter | 0.0027 ± 0.0003 | 59/64 | 0.0235 | 0.0349 ± 0.0176 | 60/64 | 0.1350 |
+| burgers | exterior_parameter | 0.0104 ± 0.0028 | 45/64 | 0.0275 | 0.0367 ± 0.0061 | 48/64 | 0.1326 |
+| burgers | noisy | 0.0074 ± 0.0001 | 1/64 | 0.0215 | 0.0379 ± 0.0163 | 56/64 | 0.1371 |
+| heat | test | 0.0029 ± 0.0004 | 61/64 | 0.0205 | 0.0334 ± 0.0183 | 60/64 | 0.1329 |
+| heat | new_modes | 0.1431 ± 0.0038 | 0/64 | 0.0061 | 0.1549 ± 0.0021 | 25/64 | 0.1351 |
+| heat | interior_parameter | 0.0027 ± 0.0004 | 59/64 | 0.0232 | 0.0319 ± 0.0192 | 62/64 | 0.1313 |
+| heat | exterior_parameter | 0.0100 ± 0.0027 | 40/64 | 0.0268 | 0.0365 ± 0.0067 | 49/64 | 0.1375 |
+| heat | noisy | 0.0073 ± 0.0001 | 0/64 | 0.0212 | 0.0354 ± 0.0177 | 58/64 | 0.1338 |
+
+For the clean initial functions, increasing grid size 32 → 64 → 128
+barely changed either learned model's one-step error. Finite differences
+improved from .00149 to .0000944 for heat and from .00276 to .000178 for
+Burgers. Spectral Burgers errors were 3.79e−4, 3.36e−7 and 9.48e−11.
+The direct heat spectral result agreed to roundoff. Doubling the
+Cole–Hopf reference grid from 256 to 512 changed any checked value by
+at most 2.78e−15.
+
+On modes 5–8, copying the input at step 1 (.1374 for heat, .1382 for
+Burgers) beat both neural methods. Small late absolute errors for FNO on
+these modes reflect rapid physical decay. The absolute errors alone give
+little evidence of recovering the initial high-frequency dynamics.
+
+Calibration uses rank 116 of 127 clean maximum standardized residuals for
+each grid, horizon and method. Using multiplier 1.645 covered 27 clean
+heat and 23 clean Burgers functions for FNO at step 1. Calibration raised
+this to 61 and 59 with mean widths .0137 and .0150 respectively.
+DeepONet's widths were .359 and .397. Both the noise and frequency tests
+show why a clean calibration set gives no distribution-free protection on
+shifted inputs. The simultaneous claim applies over space at one horizon.
+
+### A physics-informed trajectory fit
+
+A [five-seed comparison](results/v05/pinn.json) uses x=1+t²N(t), 64
+points on [0,π] and the same initialization within each seed. Use data
+MSE, equation residual MSE, or their sum. The L-BFGS limit of 300 iterations
+allowed different numbers of objective evaluations. Closure calls ranged
+from 39–78 for data, 126–376 for residual and 98–375 for both. The table
+shows position RMSE at disjoint evaluation midpoints, mean ± seed SD.
+
+| Objective | [0,π] | [π,2π] | [2π,4π] |
+| --- | ---: | ---: | ---: |
+| Data | .000196 ± .000137 | 1.291 ± .169 | 21.48 ± 2.51 |
+| Residual | .0000332 ± .0000257 | .575 ± .105 | 10.57 ± 2.57 |
+| Both | .0000128 ± .0000049 | .486 ± .120 | 7.81 ± 4.20 |
+
+All three fit the training interval well. Even the best mean long-window
+error exceeded the unit amplitude. A classical RK4 integration receiving
+the true law at h=π/512 stayed below 8.1e−11 throughout these windows.
+These continuous-time fits differ from the learned step maps.
+
+### Relativistic and detector pilots
+
+The [pilot protocol](PILOT_PROTOCOL.md) and [record](results/v05/pilots.json)
+include the assumptions, all 12 orbit comparisons and all 256 synthetic
+decay fits. No detector data were acquired.
+
+* **Schwarzschild.** For r=p/(1+e cos χ), integrate u″+u=1/L²+3u² for
+  u=1/r versus azimuth with L²=p²/(p−3−e²). Check the invariant
+  E²=(1−2u)(1+L²u²)+L²(u′)² against ((p−2)²−4e²)/(p(p−3−e²)).
+  Independent quadrature integrates √(p/(p−6−2e cos χ))−1 over one
+  radial cycle. Maximum advance errors were 1.69e−7, 3.14e−10 and
+  1.35e−13 rad at relative tolerances 1e−7, 1e−10 and 1e−13. At e=.6,
+  p=8 the excess angle is 7.35582 rad versus the weak-field 6π/p=2.35619.
+  At p=10,000 the values are .00188582 and .00188496. The approximation
+  fails near the separatrix.
+* **Decay timing.** Use an illustrative lifetime of 2.2 μs and a .2–8.2 μs
+  acceptance gate. With 2,048 accepted events per replicate, the binned
+  likelihood including 8% known accidentals gave bias +.00054 μs and
+  RMSE .06865 μs. Ignoring the background gave .28230 μs RMSE, and the
+  raw bin-center mean .14995 μs. Integrated bin probabilities agreed within
+  4.0e−17. The nominal 95% profile intervals covered 243/256 replicates
+  (Monte Carlo SE 1.37 percentage points) with mean width .278 μs.
+* **Scintillator and PMT.** Fit a pulse with rise and decay scales 2 and
+  12 ns, charge 4–12 pC and independent .08 pC readout noise per bin.
+  Timing and charge RMSE were .088 ns and .348 pC on grid, .611 ns
+  and .352 pC off grid, .944 ns and 1.094 pC with a second pulse at
+  +14 ns and 60% charge. A calibrated residual test flagged 5, 40 and
+  509 of 512 respectively. Even a single displaced pulse can trigger
+  this test. It detects poor fit to the template without identifying
+  the physical cause.
