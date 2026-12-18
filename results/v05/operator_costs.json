@@ -1,0 +1,27 @@
+{
+  "operator-heat": {
+    "max_rss_kib": 325880,
+    "user_seconds": 30.3866,
+    "system_seconds": 0.533879,
+    "wall_seconds": 30.9094745110001
+  },
+  "operator-burgers": {
+    "max_rss_kib": 343520,
+    "user_seconds": 30.91171,
+    "system_seconds": 0.859552,
+    "wall_seconds": 31.79103038600033
+  },
+  "operator-eval": {
+    "max_rss_kib": 292404,
+    "user_seconds": 12.585372,
+    "system_seconds": 1.296845,
+    "wall_seconds": 13.901263204000315
+  },
+  "numerical": {
+    "max_rss_kib": 318420,
+    "user_seconds": 37.763835,
+    "system_seconds": 0.811475,
+    "wall_seconds": 38.56667148600036
+  },
+  "checkpoint_bytes": 1430840
+}
