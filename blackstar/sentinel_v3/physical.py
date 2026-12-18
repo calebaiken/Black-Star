@@ -1,0 +1,355 @@
+"""Physical laws are conditional. Numerical evidence is limited to supplied samples."""
+
+import math
+from dataclasses import replace
+
+import sympy as sp
+import torch
+
+from .grammar import Term, combine, same_units
+from .identities import allowed, compare
+from .types import Evidence, Refusal, Report, require
+from .types import Outcome as O
+
+
+def number(value):
+    require(type(value) in (int, float) and math.isfinite(value), "finite real number required")
+    return float(value)
+
+
+def samples(values):
+    """Bound the sample count before materialization. Real arrays with rank ≤ 3."""
+    if isinstance(values, torch.Tensor):
+        require(
+            values.numel() <= 65536
+            and values.ndim <= 3
+            and not values.is_complex()
+            and values.dtype != torch.bool,
+            "unsupported tensor",
+        )
+        return values.detach().to("cpu", dtype=torch.float64)
+    budget = 65536
+
+    def visit(items, level):
+        nonlocal budget
+        budget -= 1
+        require(budget >= 0, "sample limit exceeded")
+        if isinstance(items, (tuple, list)):
+            require(level < 3 and len(items) <= budget, "invalid sample shape")
+            return [visit(i, level + 1) for i in items]
+        require(type(items) in (int, float), "non-numeric observation")
+        return float(items)
+
+    return torch.tensor(visit(values, 0), dtype=torch.float64)
+
+
+def residual(
+    values, tolerance=1e-6, scale=1.0, precision="float64", check="residual", conditioning=1.0
+):
+    tol = number(tolerance)
+    size = number(scale)
+    require(
+        tol >= 0 and size > 0 and precision in ("float32", "float64"),
+        "invalid tolerance, scale or precision",
+    )
+    data = samples(values)
+    if not data.numel():
+        return Report(O.INCONCLUSIVE, check, "empty sample")
+    err = data.abs().max().item() / size
+    eps = torch.finfo(getattr(torch, precision)).eps
+    margin = eps * max(1.0, conditioning)
+    if not math.isfinite(err + margin):
+        return Report(O.NUMERICALLY_UNRESOLVED, check, "nonfinite samples or normalization")
+    if err > tol + margin:
+        outcome = O.CONTRADICTED
+    elif err + margin <= tol:
+        outcome = O.VERIFIED
+    else:
+        outcome = O.NUMERICALLY_UNRESOLVED
+    evidence = Evidence(
+        "sampled maximum",
+        "dimensionless error and resolution screen",
+        {"error": err, "tolerance": tol, "resolution": margin, "sample_count": data.numel()},
+    )
+    return Report(
+        outcome, check, "sampled residual only", "sampled", evidence=(evidence,), error=err
+    )
+
+
+# Conditions for inferring a conserved quantity with zero net exchange.
+CLOSED = {
+    "energy": {"isolated", "conservative"},
+    "momentum": {"isolated", "zero_external_force"},
+    "angular_momentum": {"isolated", "central", "zero_external_torque"},
+}
+OPEN = {
+    "energy": {"damped", "driven", "damped_driven"},
+    "momentum": {"external_force"},
+    "angular_momentum": {"external_torque"},
+}
+
+
+def balance(
+    law,
+    values,
+    environment=None,
+    exchanges=None,
+    tolerance=1e-6,
+    scale=1.0,
+    precision="float64",
+):
+    require(law in CLOSED, "unknown balance")
+    data = samples(values)
+    require(
+        data.ndim in (1, 2) and data.size(0) >= 2 and data.numel() > 0,
+        "expected [time] or [time,component]",
+    )
+    if law == "energy":
+        require(data.ndim == 1, "total energy is scalar at each time")
+    assumptions = (f"{law}: {environment}",)
+    if environment not in CLOSED[law] | OPEN[law]:
+        return Report(
+            O.ASSUMPTION_DEPENDENT,
+            "balance",
+            "applicability has not been established",
+            obligations=("declare the physical environment and net exchanges",),
+        )
+    if environment in OPEN[law] and exchanges is None:
+        return Report(
+            O.CONTRADICTED,
+            "balance",
+            "unconditional conservation does not follow in this environment",
+            evidence=(Evidence("applicability", "exchange term required"),),
+            assumptions=assumptions,
+            obligations=("supply work, impulse or angular impulse per interval",),
+        )
+    delta = data.diff(dim=0)
+    supplied = torch.zeros_like(delta) if exchanges is None else samples(exchanges)
+    require(delta.shape == supplied.shape, "one signed exchange per interval and component")
+    if (environment in CLOSED[law] and supplied.ne(0).any()) or (
+        environment == "damped" and supplied.gt(0).any()
+    ):
+        return Report(
+            O.CONTRADICTED,
+            "balance",
+            "exchange inconsistent with system assumptions",
+            assumptions=assumptions,
+        )
+    mismatch = delta - supplied
+    # Check local balance and accumulated drift to catch a small systematic bias.
+    checks = torch.stack((mismatch, mismatch.cumsum(0)))
+    conditioning = (2 * data.abs().max().item() + supplied.abs().sum().item()) / number(scale)
+    result = residual(checks, tolerance, scale, precision, "balance", conditioning)
+    return replace(
+        result, assumptions=assumptions, detail=f"{law} increments and cumulative balance"
+    )
+
+
+def particle_invariants(positions, velocities, masses, potential):
+    """[time,particle,3] inertial Cartesian samples. Potential is total per time."""
+    q, v, m, u = map(samples, (positions, velocities, masses, potential))
+    require(
+        q.shape == v.shape
+        and q.ndim == 3
+        and q.shape[2] == 3
+        and m.shape == (q.shape[1],)
+        and (m > 0).all()
+        and u.shape == (q.shape[0],),
+        "expected matching Cartesian data, positive masses and per-time potential",
+    )
+    p = v * m[:, None]
+    return {
+        "energy": 0.5 * (v * p).sum((1, 2)) + u,
+        "momentum": p.sum(1),
+        "angular_momentum": torch.linalg.cross(q, p, dim=-1).sum(1),
+    }
+
+
+def probability(density, spacing, tolerance=1e-6, precision="float64"):
+    rho = samples(density)
+    dx = number(spacing)
+    require(
+        1 <= rho.ndim <= 2 and rho.numel() > 0 and dx > 0,
+        "expected uniform positive grid spacing and densities",
+    )
+    if not rho.isfinite().all():
+        return Report(O.NUMERICALLY_UNRESOLVED, "probability", "nonfinite density")
+    if (rho < 0).any():
+        return Report(O.DOMAIN_VIOLATION, "probability", "negative probability density")
+    mass = rho.sum(-1) * dx
+    result = residual(
+        mass - 1,
+        tolerance,
+        precision=precision,
+        check="probability",
+        conditioning=mass.abs().max().item(),
+    )
+    return replace(result, detail="rectangular quadrature of nonnegative density")
+
+
+def convergence(estimates, min_order=1.0, ratio=2.0, precision="float64"):
+    """Successive resolutions, aligned samples, constant refinement factor."""
+    data = samples(estimates)
+    ratio = number(ratio)
+    minimum = number(min_order)
+    require(
+        data.ndim
+        and 3 <= len(data) <= 16
+        and ratio > 1
+        and minimum > 0
+        and precision in ("float32", "float64"),
+        "invalid resolution study",
+    )
+    increments = data.diff(dim=0).reshape(len(data) - 1, -1).norm(dim=1)
+    threshold = 8 * torch.finfo(getattr(torch, precision)).eps * data.norm().item()
+    if not increments.isfinite().all() or (increments <= threshold).any():
+        return Report(
+            O.NUMERICALLY_UNRESOLVED, "convergence", "differences below resolution or nonfinite"
+        )
+    orders = -increments.log().diff() / math.log(ratio)
+    observed = orders.min().item()
+    evidence = Evidence(
+        "refinement",
+        "minimum observed order",
+        {"minimum": minimum, "observed": observed, "ratio": ratio},
+    )
+    return Report(
+        O.VERIFIED if observed >= minimum - 1e-12 else O.CONTRADICTED,
+        "convergence",
+        "empirical order on aligned samples",
+        "sampled",
+        evidence=(evidence,),
+    )
+
+
+def symmetry(scope, candidate, variable="x", parity="even"):
+    require(parity in ("even", "odd"), "unsupported parity")
+    x = scope.variable(variable)
+    if not allowed(scope, x.value, -x.value) or scope.excluded:
+        raise Refusal("domain not established reflection invariant", O.ASSUMPTION_DEPENDENT)
+    f = scope.parse(candidate)
+    reflected = scope.parse(candidate, {variable: replace(x, value=-x.value)})
+    if parity == "odd":
+        f = replace(f, value=-f.value)
+    return compare(scope, reflected, f, "symmetry", parity)
+
+
+def ode(scope, candidate, coefficients, forcing, variable="x", conditions=()):
+    """Linear ODE coefficients listed from order zero through order four."""
+    require(
+        isinstance(coefficients, (list, tuple)) and 2 <= len(coefficients) <= 5,
+        "expected two to five coefficients",
+    )
+    terms = [{"axes": [variable] * i, "coefficient": a} for i, a in enumerate(coefficients)]
+    require(
+        isinstance(conditions, (list, tuple)) and len(conditions) <= 12,
+        "invalid ODE conditions",
+    )
+    converted = []
+    for bc in conditions:
+        require(
+            isinstance(bc, dict)
+            and set(bc) == {"kind", "order", "at", "value"}
+            and type(bc["order"]) is int
+            and 0 <= bc["order"] < len(coefficients),
+            "invalid condition order",
+        )
+        converted.append(
+            {
+                "axes": [variable] * bc["order"],
+                "at": {variable: bc["at"]},
+                "value": bc["value"],
+                "kind": bc["kind"],
+            }
+        )
+    return differential(scope, candidate, terms, forcing, converted, "ode")
+
+
+def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
+    """Sum coefficient * partial derivatives. Coefficients may depend on coordinates."""
+    f = scope.parse(candidate)
+    require(
+        scope.real and not f.value.has(sp.Abs, sp.Piecewise), "requires smooth real trial field"
+    )
+    require(
+        isinstance(terms, (tuple, list)) and 1 <= len(terms) <= 12,
+        "bounded differential operator required",
+    )
+    require(
+        isinstance(conditions, (list, tuple)) and len(conditions) <= 12,
+        "invalid boundary conditions",
+    )
+
+    def derivative(axes):
+        require(
+            isinstance(axes, (tuple, list)) and len(axes) <= 4, "at most fourth derivatives"
+        )
+        field = f
+        for name in axes:
+            x = scope.variable(name)
+            require(not x.value.is_integer, "continuous variable required")
+            scope.independent(field.value, name)
+            field = replace(
+                field,
+                value=sp.diff(field.value, x.value),
+                dimension=field.dimension / x.dimension,
+            )
+            require(sp.count_ops(field.value) <= 192, "derivative too complex")
+        return field
+
+    total = Term(sp.Integer(0))
+    nontrivial = False
+    for entry in terms:
+        require(
+            isinstance(entry, dict) and set(entry) == {"axes", "coefficient"},
+            "invalid differential term",
+        )
+        coefficient = scope.parse(entry["coefficient"])
+        if coefficient.value == 0 and not coefficient.guards:
+            continue
+        item = derivative(entry["axes"])
+        nontrivial |= bool(entry["axes"])
+        total = combine(total, combine(coefficient, item, "*"), "+")
+    require(nontrivial, "nonzero derivative term required")
+    reports = [compare(scope, total, scope.parse(forcing), "equation")]
+    for condition in conditions:
+        require(
+            isinstance(condition, dict)
+            and set(condition) == {"axes", "at", "value", "kind"}
+            and condition["kind"] in ("initial", "boundary"),
+            "invalid boundary condition fields",
+        )
+        field = derivative(condition["axes"])
+        require(
+            isinstance(condition["at"], dict) and 1 <= len(condition["at"]) <= 4,
+            "point or boundary required",
+        )
+        for name, text in condition["at"].items():
+            x = scope.variable(name)
+            point = scope.parse(text)
+            same_units(point, x)
+            require(
+                not point.guards and not point.value.free_symbols, "fixed coordinate required"
+            )
+            if not allowed(scope, x.value, point.value):
+                raise Refusal("condition outside declared domain", O.DOMAIN_VIOLATION)
+            field = replace(field, value=field.value.subs(x.value, point.value))
+        reports.append(
+            compare(scope, field, scope.parse(condition["value"]), condition["kind"])
+        )
+    status = O.VERIFIED
+    if any(r.outcome == O.CONTRADICTED for r in reports):
+        status = O.CONTRADICTED
+    elif any(r.outcome != O.VERIFIED for r in reports):
+        status = (
+            O.PARTIALLY_VERIFIED
+            if any(r.outcome == O.VERIFIED for r in reports)
+            else O.INCONCLUSIVE
+        )
+    return Report(
+        status,
+        kind,
+        "differential residual and supplied conditions only",
+        evidence=tuple(Evidence(r.check, r.outcome.value + " " + r.detail) for r in reports),
+        obligations=tuple(o for r in reports for o in r.obligations),
+    )

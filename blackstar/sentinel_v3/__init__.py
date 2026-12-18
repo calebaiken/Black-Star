@@ -3,6 +3,7 @@
 from dataclasses import asdict, replace
 
 from ..sentinel import DimensionError
+from . import physical
 from .equations import solution_set
 from .grammar import Scope
 from .identities import calculus, compare
@@ -61,6 +62,20 @@ def _dispatch(scope, kind, args):
         return conversion(**args)
     if kind == "natural":
         return natural(**args)
+    if kind == "ode":
+        return physical.ode(scope, **args)
+    if kind == "pde":
+        return physical.differential(scope, **args)
+    if kind == "symmetry":
+        return physical.symmetry(scope, **args)
+    numerical = {
+        "balance": physical.balance,
+        "residual": physical.residual,
+        "convergence": physical.convergence,
+        "probability": physical.probability,
+    }
+    if kind in numerical:
+        return numerical[kind](**args)
     raise Refusal("unknown check")
 
 

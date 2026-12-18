@@ -119,6 +119,37 @@ def branch_truth(diff, scope):
     return False if False in tests else True if tests and all(tests) else None
 
 
+def counterexample(diff, scope, guards):
+    """Substitution is used only to refute, with exact small integer/algebraic witnesses."""
+    symbols = sorted(
+        diff.free_symbols | {s for g in guards for s in g.value.free_symbols}, key=str
+    )
+    if not 1 <= len(symbols) <= 4 or scope.context.dependencies:
+        return None
+    # Probe coordinate axes, then a few joint points. Trig tests use exact special angles.
+    points = [(sp.Integer(n),) * len(symbols) for n in (0, 1, -1, 2, -2)]
+    for i in range(len(symbols)):
+        for v in (sp.Integer(1), sp.Integer(-1), sp.pi / 2):
+            points.append(tuple(v if j == i else sp.Integer(0) for j in range(len(symbols))))
+    for point in points:
+        values = dict(zip(symbols, point))
+        if not all(allowed(scope, x, v) for x, v in values.items()):
+            continue
+        if any(
+            g.value.xreplace(values).is_zero is not False
+            if g.kind == "nonzero"
+            else getattr(g.value.xreplace(values), "is_" + g.kind) is not True
+            for g in guards
+        ):
+            continue
+        if any(e.xreplace(values).is_zero is not False for e in scope.excluded):
+            continue
+        witness = diff.xreplace(values)
+        if witness.is_algebraic and witness.is_zero is False and witness.is_finite:
+            return Evidence("exact counterexample", f"at {values}, difference = {witness}")
+    return None
+
+
 def compare(scope, left, right, check="identity", relation="equality"):
     same_units(left, right)
     guards = scope.unresolved(left, right)
@@ -152,6 +183,16 @@ def compare(scope, left, right, check="identity", relation="equality"):
             relation,
             (Evidence(proof, "zero difference"),),
         )
+    if status is None or guards:
+        witness = counterexample(diff, scope, guards)
+        if witness is not None:
+            return Report(
+                O.CONTRADICTED,
+                check,
+                "counterexample in declared domain",
+                "unequal",
+                (witness,),
+            )
     if status is False and not scope.context.dependencies and not guards:
         return Report(
             O.CONTRADICTED,
@@ -197,7 +238,9 @@ def calculus(
                 "invalid integration constant",
             )
             require(
-                not scope.unresolved(a, b) and not scope.excluded and not x.is_nonzero,
+                not scope.unresolved(a, b)
+                and not scope.excluded
+                and (not x.is_nonzero or x.is_positive or x.is_negative),
                 "general integrals require a connected interval",
             )
             require(
@@ -241,7 +284,7 @@ def calculus(
         )
         same_units(var, low)
         same_units(var, high)
-        poly = sp.Poly(numerator(b.value) if b.value.is_zero else b.value, x)
+        poly = sp.Poly(b.value, x)
         value = sum(
             c * (high.value ** (n + 1) - low.value ** (n + 1)) / (n + 1)
             for (n,), c in poly.terms()
