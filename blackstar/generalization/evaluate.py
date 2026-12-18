@@ -46,7 +46,8 @@ def score(directory, output, rows, seed, plan, lock):
         start = time.perf_counter()
         record = summarize(rows, predictions)
         record["grading_seconds"] = time.perf_counter() - start
-        with (output / f"{name}.jsonl").open("x") as f:
+        # File hashes must not depend on the host's default text line endings.
+        with (output / f"{name}.jsonl").open("x", encoding="utf-8", newline="\n") as f:
             for pred in predictions:
                 f.write(json.dumps(asdict(pred), default=str, allow_nan=False) + "\n")
         from .manifest import file_sha

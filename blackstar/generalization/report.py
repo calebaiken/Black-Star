@@ -133,7 +133,7 @@ def aggregate(runs, lock):
 
 
 def compact(path, data):
-    with path.open("x", encoding="utf-8") as f:
+    with path.open("x", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, sort_keys=True, allow_nan=False, separators=(",", ":"))
         f.write("\n")
 

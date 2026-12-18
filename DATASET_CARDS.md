@@ -85,7 +85,7 @@ is a seed. Treating the 3,420 trials as iid overstates the sample size.
 ### Follow-up probes
 
 The [sensitivity study](FOLLOWUP_PROTOCOL.md) uses 48 new base pairs at
-degrees 16–21, 10 paired views, 480 prompts and 144 distinct printed labels.
+degrees 16–21, 10 paired views, 480 prompts, 192 printed labels and 144 canonical derivatives.
 It uses probe seed 58321. A variable substitution changed 48 answer symbols
 after an oracle check and before scoring. Keep the [original](results/v05/followup_freeze.json)
 and [corrected](results/v05/followup_corrected.json) fingerprints together.

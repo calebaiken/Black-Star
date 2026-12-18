@@ -19,6 +19,9 @@ def test_intervention_key_and_disjoint_families():
     from blackstar.training import fingerprint
 
     rows = probes(configuration())
+    assert len({r.prompt for r in rows}) == 480
+    assert len({r.answer for r in rows}) == 192
+    assert len({r.derivative for r in rows}) == 144
     assert all(16 <= int(r.degree) <= 21 for r in rows)
     assert all(symbolic(Query(r.prompt, r.domain)) == r.answer for r in rows)
     original = [
