@@ -165,6 +165,8 @@ def fit(factory, task, cfg, directory, *, resume=False, stop_at=None):
         )
         rate = opt.param_groups[0]["lr"]
         opt.step()
+        if hasattr(task, "after_update"):
+            task.after_update(model)
         scheduler.step()
         log["step"] = step
         entry = {"step": step, "gradient": norm.item(), "lr": rate, "train_loss": mean}
