@@ -1,9 +1,31 @@
 # Black Star
 
 Black Star is a PyTorch research project for a future Polyloquy scientific agent.
-**Version 0.2** trains a small mathematics decoder from random initialization,
-checks candidate equations and benchmarks learned dynamics against classical controls.
-It has no chat interface or live Polyloquy connection.
+**Version 0.3.0 · Dynamics** trains small scientific models from scratch and compares
+them with symbolic and numerical controls. It runs locally without Polyloquy or a GPU.
+
+The [development report](RESEARCH.md) covers the new experiments, including the
+failure of both Nano models to transfer to unseen powers. See also the
+[architecture notes](ARCHITECTURE.md), [physics protocols](BENCHMARKS.md),
+[development state](PROJECT_STATE.json) and [references](REFERENCES.md).
+
+## Start with a CPU check
+
+Install from the repository root using **Run locally** below. These commands work in
+PowerShell and Bash with the virtual environment active.
+
+```powershell
+python -m blackstar train configs/quick.json runs/quick
+python -m blackstar inspect runs/quick/small-mixed-7/last.pt
+python -m blackstar evaluate runs/quick/small-mixed-7/last.pt
+python -m blackstar request configs/verify.json
+python -m blackstar benchmark damped --steps 20
+```
+
+The 12-step run is for pipeline testing. It can produce undecodable answers.
+Use a fresh folder, or append `--resume` with the same configuration and runtime.
+Use `python -m blackstar --help` for all commands. The example below retains the
+v0.2 data and training procedure. Its checkpoint format belongs to `examples.ask`.
 
 [Architecture](ARCHITECTURE.md) · [Measured results](EXPERIMENTS.md) · [Roadmap](ROADMAP.md)
 
@@ -30,7 +52,7 @@ an isolated environment and install the CPU build.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -e ".[dev]"
+python -m pip install numpy -e ".[dev]"
 python -m pytest -q
 python -m examples.pinn
 python -m examples.compare --steps 400 --seed 7 --output runs/seed7

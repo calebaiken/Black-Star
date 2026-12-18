@@ -10,16 +10,26 @@ Scientific tokens, typed SI quantities, Academy generators, deterministic verifi
 two from-scratch Nano pilot runs, four additional neural architectures, oscillator loss
 ablation and Duffing controls. See the [pilot record](EXPERIMENTS.md).
 
+## 0.3 · Dynamics (experimental release)
+
+Resumable training, Academy v2 generators, frozen transfer partitions, paired
+curricula and rotary decoder studies, physical architectures, fifteen benchmarks,
+loss ablations, domain-aware reports and local NEXUS requests are implemented.
+See [the evidence and scope](RESEARCH.md) and [machine-readable state](PROJECT_STATE.json).
+
 ## Next experiments
 
-| Stage | Proposed work | Evidence to collect |
-| --- | --- | --- |
-| 0.3 Dynamics | Damping, pendulum, periodic heat and wave equations | Resolution studies, solver error, data and runtime budgets |
-| 0.4 Verification | Unit conversions, assumption tracking and adversarial candidate sets | False acceptance, false rejection and abstention by error type |
-| 0.5 Mathematical learning | Broader powers and terms, new frozen test families, multiple paired seeds | Compare curricula with matched per-family exposures and withheld structures |
-| 0.6 Integration research | Latent world model, state-space baseline, cross-attention and routing | Compare with independent specialists at matched cost |
-| 0.7 Polyloquy | Versioned local provider with structured requests and verification records | Contract tests, resource use and safe failure behavior |
-| 0.8–1.0 Scientific evaluation | Experimental data, literature provenance and research tasks | Independent benchmarks, calibration and documented limitations |
-
-The current challenge sets are public to development. Reserve fresh test families before
-tuning on the observed failures. Keep language and field models independently runnable.
+1. **0.4 Verification.** Test domain sensitivity and calibrated abstention on hidden
+   adversaries. Extend bounded identities to piecewise functions. Verify each
+   derivation step and unit conversion with independent oracles.
+2. **0.5 Transfer.** Freeze new families and larger magnitude ranges. Compare
+   learned coefficient extraction and products against explicit features. Use a
+   token-matched replay control, more paired seeds and blinded final evaluation.
+3. **0.6 Dynamics.** Add adaptive integration, spectral reference solvers,
+   parameter and resolution sweeps, calibrated posterior predictions and longer
+   chaotic ensembles. Compare learned field operators on unseen initial functions.
+4. **0.7 Integration.** Validate typed request payloads and checkpoint manifests
+   across versions. Benchmark specialist routing against fixed dispatch before
+   considering an independently authorized Polyloquy connection.
+5. **0.8–1.0 Evaluation.** Add experimental measurements, traceable scientific
+   sources and independent replication.

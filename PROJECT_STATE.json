@@ -1,0 +1,48 @@
+{
+  "version": "0.3.0",
+  "name": "Dynamics",
+  "repository": "https://github.com/calebaiken/Black-Star",
+  "base_commit": "284f5089b67b3741f5b8eb344ac179598555c14d",
+  "completed_milestones": {
+    "A": "Resumable optimizer loop, CLI and CPU restart test",
+    "B": "39 verified generator families and corrupt candidates",
+    "C": "Frozen monomial study with three paired seeds and 10 evaluation splits",
+    "D": "12 physical models with short fits and numerical tests",
+    "E": "15 dimensionless benchmark cases with references and controls",
+    "F": "Bounded SI, polynomial, domain and sampled residual checks",
+    "G": "21 oscillator fits with diagnostic gradient comparisons",
+    "H": "Rotary Nano training, causal cache and larger preset forward checks",
+    "I": "Local NEXUS v1 dispatch and dataclasses"
+  },
+  "active_research_questions": [
+    "Can a model learn a multiplicative interaction from unstructured tokens?",
+    "Does replay still mitigate forgetting with matched supervision tokens?",
+    "Which physical constraints improve extrapolation under a change of initial conditions?"
+  ],
+  "runtime": {"python": "3.12.14", "torch": "2.16.0+cpu", "sympy": "1.14.0", "device": "cpu", "experiment_threads": 1},
+  "models": {
+    "small": {"parameters": 122240, "config": "configs/transfer.json", "status": "trained"},
+    "baseline": {"parameters": 1049472, "config": "configs/nano.json", "status": "trained"},
+    "nano": {"parameters": 1038674, "config": "configs/nano.json", "extra_config": "configs/auxiliary.json", "status": "trained"},
+    "genesis": {"parameters": 14274434, "config": "configs/gpu.json", "status": "CPU forward only"},
+    "proto": {"parameters": 71019266, "preset": "blackstar.rotary.PRESETS.proto", "status": "CPU forward only"}
+  },
+  "dataset": {"version": "academy-2.0", "controlled_split": "results/partitions.json", "tokenizer": "science-bytes-1"},
+  "experiments": {
+    "transfer-300": {"runs": 30, "seeds": [7,8,9], "manifest": "results/transfer.json", "finding": "No neural condition solved unseen powers"},
+    "physical-models-100": {"runs": 12, "seeds": [7], "record": "results/models.json"},
+    "physics-100": {"systems": 15, "seeds": [7], "record": "results/physics.json", "status": "repeated CPU measurements agree excluding timings"},
+    "constraints-300": {"runs": 21, "seeds": [7,8,9], "record": "results/constraints.json", "finding": "No lower mean extrapolation RMSE than data alone"}
+  },
+  "interfaces": {"provider": "nexus-1", "report": "sentinel-2", "external_integration": false},
+  "known_limitations": [
+    "Small public holdouts and low seed counts",
+    "Controlled transfer training uses only the derivative subset",
+    "Single-seed physics pilots and limited solution families",
+    "SENTINEL covers a bounded algebraic grammar",
+    "No hardware validation on CUDA, MPS or Windows"
+  ],
+  "next_priorities": ["Blinded feature-learning comparison", "Token-matched curricula", "Independent solver and operator sweeps", "Stepwise verification"],
+  "reproduction": "RESEARCH.md",
+  "roadmap": "ROADMAP.md"
+}

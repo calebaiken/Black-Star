@@ -1,3 +1,5 @@
+For the **0.3 Dynamics** experiments see [RESEARCH.md](RESEARCH.md) and [BENCHMARKS.md](BENCHMARKS.md). All 0.2 measurements below are preserved.
+
 # Black Star 0.2 pilot record
 
 All new runs use seed 7 on CPU, Python 3.12 and PyTorch 2.16.0+cpu.

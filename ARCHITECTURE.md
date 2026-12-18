@@ -62,3 +62,70 @@ These are scientific responsibilities. Several share a model or a deterministic 
 | EMPIRICA | Conditional Gaussian regression | Calibration on measurements |
 | SENTINEL | Polynomial equivalence, dimensions and oscillator diagnostics | Assumption tracking and independent numerical checks |
 | NEXUS | No learned router yet | Shared representations and a future Polyloquy adapter |
+
+## Dynamics additions in 0.3
+
+All v0.2 interfaces above remain available. Black Star uses shared PyTorch modules.
+[Training](blackstar/training.py) takes a fresh model factory, settings and a task
+providing metadata, sampling, loss and validation. The factory runs after seeding.
+A checkpoint records the Python and PyTorch random states, active accelerator state,
+model, optimizer, schedule, validation history and dataset fingerprint. Best weights
+are selected by validation loss. The last checkpoint is resumable. Only trusted
+local checkpoint paths should be used, even with weights-only loading.
+
+LOGOS uses [a rotary decoder](blackstar/rotary.py). For each pair of query/key
+channels j, rotate by position times 10000^(-2j/head_width). A pre-normalized
+residual block applies causal attention and a second residual with
+W₃(SiLU(W₁h) ⊙ W₂h). RMSNorm uses ε=10⁻⁶. Tied embedding weights map final states
+to logits. Cache prefill is causal, followed by single-token queries attending to
+all stored keys and the current token. Input [B,T] gives [B,T,290] and optional
+[B,T,2] linear outputs. The auxiliary run supervises only the separator position
+using the coefficient and degree of the target monomial divided by 100 and 5.
+The input vocabulary and byte fallback are unchanged. AXIOM uses explicit
+polynomial trees for the [structured control](blackstar/structure.py).
+
+### Model cards for physical components
+
+[Source](blackstar/architectures.py) and [training examples](examples/models.py).
+B denotes batch, T time, N nodes or collocation points. Widths, channels and
+latent sizes are constructor arguments. The table gives default parameter counts.
+Numbers in the final column are held-out RMSEs from one CPU initialization
+before and after 100 updates. Compare only within a row. All objectives use
+mean squared error unless otherwise stated.
+
+| Component | Mapping, assumptions and objective | Parameters | Before → after |
+| --- | --- | ---: | ---: |
+| NOMOS FieldPINN | [N,d]→[N,k] smooth independent fields. Autodiff callback computes PDE residuals. Here f″+f, f(0)−1 and f′(0) penalized, compared with cos(t). No sample coupling. | 673 | .873 → .00201 |
+| EMPIRICA StateVAE | [B,2]→mean and log variance→[B,2]. Gaussian reparameterization, reconstruction + .001 KL to unit normal. Evaluate posterior mean reconstruction. | 742 | .526 → .108 |
+| COSMOS LatentFlow | [B,2]→four latent coordinates→[B,9,2]. Shared RK4 vector field, decoded initial state and eight successors. Latent coordinates need not be physical. | 1194 | .624 → .0503 |
+| EMPIRICA BayesianLinear | [B,T,2]→[B,T,2]. Factorized normal affine weights and bias, shared sample per batch, +.0001 KL to unit Gaussian. Mean prediction only, no calibration claim. | 12 | .523 → .299 |
+| NOETHER MessageGraph | [B,N,2] with [B,N,N] adjacency→[B,N,2]. Sum Aᵢⱼφ(xᵢ,xⱼ), then node MLP. Complete unit spring graph, target Σⱼ(xⱼ−xᵢ). Permutation equivariant, no enforced rotation symmetry. | 1234 | .288 → .0166 |
+| NOMOS Fourier2D | [B,H,W,C]→same. GELU of pointwise plus inverse FFT of modewise channel maps. Real even kernels limit phase shifts. Learn sin(x)cos(y) amplitudes on a 12² periodic grid at heat time .1. | 2217 | .351 → .0116 |
+| COSMOS StableSequence | [B,T,2]→same. Zero state, h′=αh+(1−α)Wu, α=sigmoid(−r), affine readout. Teacher-forced prediction, bounded diagonal memory. | 98 | .557 → .111 |
+| NEXUS Mixture | [B,T,2]→same. Dense softmax combination of three MLPs for state transitions. No sparse routing or diversity guarantee. | 663 | .574 → .0317 |
+| NEXUS Fusion | [B,Q,1] queries and [B,2,2] tagged coordinate readings→[B,Q,2]. Cross-attention and residual, forecast at Q=1 fixed time .1. No missing-sensor trial. | 1202 | .748 → .00476 |
+| AXIOM SymbolicNet | [B,2]→[B,1]. Linear terms plus three products of affine forms. Fit energy with .0001 L1 on the extracted homogeneous quadratic matrix. Restricted to degree ≤2. | 24 | .681 → .0497 |
+| ORACLE GuidedDecoder | [B,T,2]→successor and [B,T,1] energy. Causal state increments with auxiliary energy MSE. No exact energy guarantee. | 3859 | .584 → .00706 |
+| NOETHER SymplecticStep | [B,T,2d]→same. Two half potential kicks around a unit-mass drift. Canonical order (all q, all p). Time reversible for fixed steps. Physical energy may drift. | 320 | .0400 → .000982 |
+
+The common source is the unit oscillator with step .1, 64 random training starts
+(amplitudes [.2,1.2), phases [0,2π)) and 32 deterministic test starts
+(amplitudes .3–1.1 and phases jπ/16). Each row uses seed 7, full-batch Adam
+at .005 and gradient clipping at 1. The graph uses the first four states as synthetic
+positions. The field examples use initial q as time or mode amplitude. Training
+and test points share the same functional forms. One-step models see true input
+states. Their errors say little about long-horizon stability. The fitted quadratic
+matrix has diagonal entries .413 and .379 for q and p versus the exact .5, .5.
+The nonzero cross term and offset illustrate incomplete identification.
+
+### Local integration
+
+[Registry](blackstar/nexus.py) dispatches versioned problems to explicit handlers.
+Requests carry operation, inputs and version. Results carry the subsystem and payload.
+Dataclasses cover assumptions, expressions, measurements, physical quantities, states,
+simulations, predictions and uncertainty. SENTINEL reports have their own version.
+COSMOS returns deterministic dimensionless reference trajectories with initial state
+included. LOGOS handlers are registered only when the caller supplies a local
+checkpoint. NEXUS does not start a network service or automatically route to learned
+experts. JSON transport uses dataclass dictionaries. Handlers validate supported
+operations, with no full external schema validator yet.

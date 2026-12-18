@@ -1,0 +1,22 @@
+# 0.3.0 · Dynamics
+
+The v0.2 implementation and its five measurement records remain available.
+See [RESEARCH.md](RESEARCH.md) for results and limitations.
+
+| Implementation commit | Scope |
+| --- | --- |
+| ba73769 | Resumable training and validation |
+| 13788c3 | Academy v2 and frozen partitions |
+| 78638c8 | Seven training conditions |
+| 2164333 | Rotary decoder and presets |
+| 63fe0bc | Twelve physical models, tests and fits |
+| 57ab1e6 | Fifteen solver and regression comparisons |
+| 99f130c | Domain-aware verification and numerical diagnostics |
+| d5e18da | Constraint gradient and weighting experiments |
+| 71bd559 | Expanded decoding budget, structured and auxiliary controls |
+| 3c868f6 | CLI and NEXUS local API |
+| c6390a6 | Version, configuration and validation |
+| 3796edb | CPU workflow |
+
+New checkpoint formats are separate from v0.2. Use the original commands with
+original weights. The scientific tokenizer is unchanged.
