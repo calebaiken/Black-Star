@@ -1,0 +1,103 @@
+{
+  "development_seed": 51037,
+  "generator": "power-transfer-1",
+  "seed_sha256": "7bc59a8f33e51d2e34122157c34376ed59ca05ecb2578bd17b847a6affe1ee43",
+  "splits": {
+    "coefficient": {
+      "count": 36,
+      "sha256": "b880cb64785fc232b56da110dcc4613bfecd1e4fcd5441133ed361283ddf1e1d"
+    },
+    "combination": {
+      "count": 36,
+      "sha256": "4dfffe2245208f6280ada2c3ea543cf76136608fd3825df8a717fe15a48d2c7d"
+    },
+    "commute": {
+      "count": 36,
+      "sha256": "1ae4bb9ef6ad238b7d42a6f59848aedd019c43469fb2f8e58f285172d070fcf4"
+    },
+    "composition": {
+      "count": 36,
+      "sha256": "affe79e74497b0556357466bdd798b2155bd9578195f2adde1eddb288ceebe88"
+    },
+    "constant": {
+      "count": 36,
+      "sha256": "b7f3ed395887a87a602ef7b28d915524ebf936d99a53cadea569a4ba87803825"
+    },
+    "degree": {
+      "count": 36,
+      "sha256": "d1251059a0b52db8985e7fa00ae2d3d29960744f89eb0e6b36cf251d2d2cd293"
+    },
+    "development": {
+      "count": 360,
+      "sha256": "0a7cc92f60bcf26a21724bd95fb1f7942d1ddd3b0e65555207a25607a1fcc1e8"
+    },
+    "final": {
+      "count": 684,
+      "sha256": "c8204635f0e6d27f58c76467874041858f1e00352f674c0aab77d9d4151c833e"
+    },
+    "fractional_power": {
+      "count": 36,
+      "sha256": "b0eb7aa601f2a378ecad5de241cf4cae0ad71b068ea9244de552e5a5def7314f"
+    },
+    "gap": {
+      "count": 36,
+      "sha256": "5673b3befca401d6653c7a07a8070fce930c02d97a5a7b34320da04360cf3e62"
+    },
+    "magnitude": {
+      "count": 36,
+      "sha256": "a1731208d7b8f5b50e218ecf7d098f0638913df500695ca62af6c78254dde39d"
+    },
+    "negative_coefficient": {
+      "count": 36,
+      "sha256": "c9dbb37f74ed28e221a8d965f4f0cb3fef10ac21526088e0fff5a0d13916d40b"
+    },
+    "negative_power": {
+      "count": 36,
+      "sha256": "d357aa5c24cabd82c406900d581ff9d0ef9e62cd6808f30150b6bad8b690ec83"
+    },
+    "nested": {
+      "count": 36,
+      "sha256": "b0238502f674c9fb75e23e436b25ef321a226a576c2832aab93bc1669b9f77be"
+    },
+    "paired_views": {
+      "count": 180,
+      "sha256": "a67f2d6a74ae94a9bec76a7f3d920eb8e1c5acfb73c1b32ff8f49e6dd226b02a"
+    },
+    "polynomial": {
+      "count": 36,
+      "sha256": "ff962a655e1050a5e787296f8c9414d25223cf83ccf14cedf98c44bf40b83517"
+    },
+    "product": {
+      "count": 36,
+      "sha256": "e24d89a7d350fd0595bc29e47efa047124acb409c2bc1cc3ef4ee434469afb7a"
+    },
+    "rational_coefficient": {
+      "count": 36,
+      "sha256": "4dc86c3e9b3f95660913a2facc927d7cbc0fe825369887d170144a74ce1e363c"
+    },
+    "reorder": {
+      "count": 36,
+      "sha256": "7364094ac86d48cbeca2c0c8528fc5852abd87346a9fc6db8246728838990017"
+    },
+    "rewrite": {
+      "count": 36,
+      "sha256": "7d4477990e2641741d5f6d420a71cea6faa686a7825d1d3f8721429fa5d1b87a"
+    },
+    "train": {
+      "count": 324,
+      "sha256": "8937e8a6beeed8401840b10425edd167bb946fc904db04645d457ee5877e128a"
+    },
+    "tree": {
+      "count": 36,
+      "sha256": "37580aa583e3204b8c99b378ed36be71ac59bbc3dbdab389a26499aec971483a"
+    },
+    "validation": {
+      "count": 36,
+      "sha256": "2eb69c719a5dd3d688d7fa30454ec88c207f6e18f0f7f3d527b4f77e23d7c91e"
+    },
+    "variable": {
+      "count": 36,
+      "sha256": "7d9791936094d13d35cabe9e4b7cc2c2aaa72bdab6cecfcc2587e4452729114b"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": "transfer-budget-1",
+  "dataset": "power-transfer-1",
+  "seeds": [17,18,19,20,21],
+  "nano": ["A_baseline","B_rotary","C_scalar","D_extract"],
+  "small": ["mixed","progressive","replay","adaptive","derivation","intermediate","filtered","noisy","derivation_matched","intermediate_matched","answer_mask"],
+  "small_shape": {"width":64,"layers":2,"heads":4,"context":64},
+  "decoder": {"steps":648,"batch":18,"validate_every":54,"lr":0.0015,"clip":1.0,"schedule":"cosine"},
+  "small_lr": 0.003,
+  "arithmetic": ["mlp","nalu","nmu"],
+  "numeric": {"steps":2160,"batch":54,"validate_every":180,"lr":0.01,"clip":1.0,"schedule":"cosine","precision":"float64"}
+}
