@@ -1,0 +1,95 @@
+{
+  "seed": 7,
+  "steps": 100,
+  "results": {
+    "FieldPINN": {
+      "parameters": 673,
+      "before_rmse": 0.8728917837142944,
+      "after_rmse": 0.0020118458196520805,
+      "seconds": 0.15983358500000122
+    },
+    "StateVAE": {
+      "parameters": 742,
+      "before_rmse": 0.5262992978096008,
+      "after_rmse": 0.10792915523052216,
+      "seconds": 0.1045859120000614
+    },
+    "LatentFlow": {
+      "parameters": 1194,
+      "before_rmse": 0.6235954165458679,
+      "after_rmse": 0.05028335005044937,
+      "seconds": 0.49525183000002926
+    },
+    "BayesianLinear": {
+      "parameters": 12,
+      "before_rmse": 0.5228643417358398,
+      "after_rmse": 0.29905813932418823,
+      "seconds": 0.054362266999987696
+    },
+    "MessageGraph": {
+      "parameters": 1234,
+      "before_rmse": 0.2878914177417755,
+      "after_rmse": 0.016568684950470924,
+      "seconds": 0.1329705970000532
+    },
+    "Fourier2D": {
+      "parameters": 2217,
+      "before_rmse": 0.3509320914745331,
+      "after_rmse": 0.011572855524718761,
+      "seconds": 0.7258231569999225
+    },
+    "StableSequence": {
+      "parameters": 98,
+      "before_rmse": 0.5573888421058655,
+      "after_rmse": 0.11124216020107269,
+      "seconds": 0.10307296600001337
+    },
+    "Mixture": {
+      "parameters": 663,
+      "before_rmse": 0.5741872191429138,
+      "after_rmse": 0.031719569116830826,
+      "seconds": 0.16066346100001283
+    },
+    "Fusion": {
+      "parameters": 1202,
+      "before_rmse": 0.7476268410682678,
+      "after_rmse": 0.0047612665221095085,
+      "seconds": 0.13888456200004384
+    },
+    "SymbolicNet": {
+      "parameters": 24,
+      "before_rmse": 0.6810545921325684,
+      "after_rmse": 0.04973550885915756,
+      "seconds": 0.07809676099998342,
+      "quadratic_form": [
+        [
+          0.41347652673721313,
+          -0.02728606015443802,
+          0.013015642762184143
+        ],
+        [
+          -0.02728606015443802,
+          0.37851205468177795,
+          -0.012861009687185287
+        ],
+        [
+          0.013015642762184143,
+          -0.012861009687185287,
+          0.07254394888877869
+        ]
+      ]
+    },
+    "GuidedDecoder": {
+      "parameters": 3859,
+      "before_rmse": 0.584437906742096,
+      "after_rmse": 0.0070620933547616005,
+      "seconds": 0.23507899000003363
+    },
+    "SymplecticStep": {
+      "parameters": 320,
+      "before_rmse": 0.03996694087982178,
+      "after_rmse": 0.000982222962193191,
+      "seconds": 0.14949988399996528
+    }
+  }
+}
