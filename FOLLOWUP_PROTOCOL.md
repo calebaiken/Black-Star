@@ -31,3 +31,13 @@ Use all five original seeds. Report favorable and unfavorable results.
   coefficients and constants, signed coefficients, four-digit magnitudes
   and four-digit offsets. Evaluate each transformation separately. The
   models are designed for a single variable and one nonconstant term.
+
+## Correction before scoring
+
+An oracle check before evaluating the follow-up fits caught 48 inconsistent
+labels in the variable-only probes. The prompt renamed x to u, while the
+inherited generator had printed y in the answer. The [original hash](results/v05/followup_freeze.json)
+remains available. The [corrected hash](results/v05/followup_corrected.json)
+changes only those answer symbols. A regression reconstructs the original
+hash from the corrected records and checks all 480 derivatives independently.
+Inputs, training, hyperparameters and the primary study are unchanged.

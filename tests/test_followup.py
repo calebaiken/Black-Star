@@ -12,7 +12,20 @@ from blackstar.training import Settings
 
 def test_intervention_key_and_disjoint_families():
     assert json.loads(FREEZE.read_text()) == freeze()
-    assert all(16 <= int(r.degree) <= 21 for r in probes(configuration()))
+    from dataclasses import replace
+
+    from blackstar.generalization.interfaces import Query, symbolic
+    from blackstar.generalization.probes import ORIGINAL
+    from blackstar.training import fingerprint
+
+    rows = probes(configuration())
+    assert all(16 <= int(r.degree) <= 21 for r in rows)
+    assert all(symbolic(Query(r.prompt, r.domain)) == r.answer for r in rows)
+    original = [
+        replace(r, answer=r.answer.replace("u", "y")) if r.split == "variable" else r
+        for r in rows
+    ]
+    assert fingerprint(original) == json.loads(ORIGINAL.read_text())["sha256"]
 
 
 def test_token_views_and_causal_mask():

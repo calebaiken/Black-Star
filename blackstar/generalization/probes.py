@@ -2,6 +2,7 @@
 
 import json
 import random
+from dataclasses import replace
 from pathlib import Path
 
 from ..training import fingerprint
@@ -9,7 +10,8 @@ from .dataset import monomial
 from .partition import sha
 
 PLAN = Path("configs/transfer_followup.json")
-FREEZE = Path("results/v05/followup_freeze.json")
+ORIGINAL = Path("results/v05/followup_freeze.json")
+FREEZE = Path("results/v05/followup_corrected.json")
 
 
 def configuration():
@@ -36,8 +38,6 @@ def probes(plan):
                 ("magnitude", larger, b, "x", 0),
                 ("large_offset", a, larger, "x", 0),
             ):
-                from dataclasses import replace
-
                 base = monomial(split, coefficient, n, offset)
                 term = f"{coefficient}*{var}**{n}" if order < 2 else f"{var}**{n}*{coefficient}"
                 text = f"{offset}+{term}" if order % 2 else f"{term}+{offset}"
@@ -46,7 +46,7 @@ def probes(plan):
                         base,
                         variable=var,
                         prompt="diff " + text,
-                        answer=base.answer.replace("x", var),
+                        answer=base.answer.replace(base.variable, var),
                     )
                 )
     return result
