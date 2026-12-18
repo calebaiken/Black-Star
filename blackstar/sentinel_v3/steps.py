@@ -31,16 +31,17 @@ def apply(scope, term, operation, operand):
     )
 
 
-def substitutions(scope, items):
+def substitutions(scope, items, term):
     require(isinstance(items, dict) and 0 < len(items) <= 8, "substitution map required")
-    result = {}
-    for key, text in items.items():
+    result = {key: scope.parse(text) for key, text in items.items()}
+    replacements = {scope.variable(key).value: t.value for key, t in result.items()}
+    for key, value in result.items():
         original = scope.variable(key)
-        value = scope.parse(text)
         same_units(original, value)
-        if not allowed(scope, original.value, value.value):
+        if original.value != value.value:
+            scope.check_dependencies(term, key)
+        if not allowed(scope, original.value, value.value, replacements):
             raise Refusal("substitution violates the original assumptions", O.DOMAIN_VIOLATION)
-        result[key] = value
     return result
 
 
@@ -162,6 +163,9 @@ def step_report(scope, step):
         "expected expression strings and short justification",
     )
     op = step.transformation
+    require(
+        step.claim in ("equivalent", "implies", "implied_by"), "unknown implication direction"
+    )
     if "=" in step.previous.replace("<=", "").replace(">=", ""):
         return check_equation(scope, step)
     require(step.claim == "equivalent", "directional claims require equations")
@@ -180,7 +184,7 @@ def step_report(scope, step):
             )
         return result
     if op == "substitute":
-        term = scope.parse(step.previous, substitutions(scope, step.substitutions))
+        term = scope.parse(step.previous, substitutions(scope, step.substitutions, term))
     else:
         term = apply(scope, term, op, scope.parse(step.operand))
     return compare(scope, term, target, "step", "result_of_operation")

@@ -198,4 +198,9 @@ def solution_set(scope, reference, solutions, variable="x"):
                 raise Refusal("cannot distinguish submitted and expected roots", O.INCONCLUSIVE)
         else:
             values.add(root.value)
+    if expected.complement:
+        # A complement is relative to the declared domain. A submitted point
+        # can be outside that domain even when there are no additional poles.
+        outside = {v for v in values if not allowed(scope, var.value, v)}
+        expected = Roots(expected.points | outside, True)
     return compare_sets(expected, Roots(frozenset(values)), check="solution_set")

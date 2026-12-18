@@ -228,6 +228,7 @@ def symmetry(scope, candidate, variable="x", parity="even"):
     if not allowed(scope, x.value, -x.value) or scope.excluded:
         raise Refusal("domain not established reflection invariant", O.ASSUMPTION_DEPENDENT)
     f = scope.parse(candidate)
+    scope.check_dependencies(f, variable)
     reflected = scope.parse(candidate, {variable: replace(x, value=-x.value)})
     if parity == "odd":
         f = replace(f, value=-f.value)
@@ -265,6 +266,13 @@ def ode(scope, candidate, coefficients, forcing, variable="x", conditions=()):
     return differential(scope, candidate, terms, forcing, converted, "ode")
 
 
+def restrict(scope, term, points):
+    for x in points:
+        scope.check_dependencies(term, x.name)
+    remaining = tuple(r for g in term.guards for r in guard(g.value.xreplace(points), g.kind))
+    return replace(term, value=term.value.xreplace(points), guards=remaining)
+
+
 def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
     """Sum coefficient * partial derivatives. Coefficients may depend on coordinates."""
     f = scope.parse(candidate)
@@ -288,7 +296,7 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
         for name in axes:
             x = scope.variable(name)
             require(not x.value.is_integer, "continuous variable required")
-            scope.independent(field.value, name)
+            scope.check_dependencies(field, name)
             smooth_region(scope, field)
             field = replace(
                 field,
@@ -331,6 +339,7 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
             isinstance(condition["at"], dict) and 1 <= len(condition["at"]) <= 4,
             "point or boundary required",
         )
+        points = {}
         for name, text in condition["at"].items():
             x = scope.variable(name)
             point = scope.parse(text)
@@ -338,18 +347,18 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
             require(
                 not point.guards and not point.value.free_symbols, "fixed coordinate required"
             )
-            if not allowed(scope, x.value, point.value):
-                raise Refusal("condition outside declared domain", O.DOMAIN_VIOLATION)
-            remaining = tuple(
-                r
-                for g in field.guards
-                for r in guard(g.value.subs(x.value, point.value), g.kind)
-            )
-            field = replace(
-                field, value=field.value.subs(x.value, point.value), guards=remaining
-            )
+            points[x.value] = point.value
+        if any(not allowed(scope, x, value, points) for x, value in points.items()):
+            raise Refusal("condition outside declared domain", O.DOMAIN_VIOLATION)
+
+        expected = scope.parse(condition["value"])
         reports.append(
-            compare(scope, field, scope.parse(condition["value"]), condition["kind"])
+            compare(
+                scope,
+                restrict(scope, field, points),
+                restrict(scope, expected, points),
+                condition["kind"],
+            )
         )
     status = O.VERIFIED
     if any(r.outcome == O.CONTRADICTED for r in reports):
