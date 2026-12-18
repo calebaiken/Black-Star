@@ -75,10 +75,18 @@ class Reader(nn.Module):
 def tagged(row, view):
     if row.split != "train" or not 0 <= view < 9:
         raise ValueError("training views only")
+    ids, target = tagged_operands(row.coefficient, row.degree, row.offset, view)
+    if len(ids) != len(prompt_ids(row.prompt)):
+        raise ValueError("view length changed")
+    return ids, target
+
+
+def tagged_operands(a, n, b, view):
+    """Construct a labeled prompt without computing or receiving a derivative."""
     v = ("x", "t", "y")[view // 3]
-    coeff = [(A, row.coefficient)]
-    power = [(VARIABLE, v), (OTHER, "**"), (N, row.degree)]
-    offset = [(B, row.offset)]
+    coeff = [(A, a)]
+    power = [(VARIABLE, v), (OTHER, "**"), (N, n)]
+    offset = [(B, b)]
     term = power + [(OTHER, "*")] + coeff if view % 3 == 2 else coeff + [(OTHER, "*")] + power
     parts = offset + [(OTHER, "+")] + term if view % 3 == 1 else term + [(OTHER, "+")] + offset
     text = "diff " + "".join(s for _, s in parts)
@@ -88,8 +96,8 @@ def tagged(row, view):
         + [role for role, s in parts for _ in T.encode(s)]
         + [OTHER]
     )
-    if len(ids) != len(target) or len(ids) != len(prompt_ids(row.prompt)):
-        raise ValueError("view length changed")
+    if len(ids) != len(target):
+        raise ValueError("unaligned role labels")
     return torch.tensor(ids), torch.tensor(target)
 
 
@@ -189,6 +197,10 @@ def train_one(directory, method, seed, plan):
 
     cfg = Settings(seed=seed, **budget)
     path = directory / f"{method}-{seed}"
+    return fit_and_reload(factory, task, cfg, path, restore)
+
+
+def fit_and_reload(factory, task, cfg, path, loader):
     log = fit(factory, task, cfg, path)
     if (
         set(log["exposure"].values()) != {cfg.steps * cfg.batch // 324}
@@ -198,7 +210,7 @@ def train_one(directory, method, seed, plan):
     assets = {}
     for label, step in (("last", log["step"]), ("best", log["best_step"])):
         file = path / (label + ".pt")
-        model, record = restore(file)
+        model, record = loader(file)
         with torch.no_grad():
             if (
                 record["step"] != step
