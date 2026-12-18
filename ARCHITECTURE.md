@@ -1,5 +1,7 @@
 # Black Star architecture
 
+For the current inference and physical validation paths, see [Mathematical Transfer](#mathematical-transfer) and the [model cards](MODEL_CARDS.md).
+
 Version 0.2 has two executable paths. The mathematics path learns short answers.
 The dynamics path predicts continuous states. Their losses are independent.
 
@@ -145,3 +147,63 @@ differential checks produce typed evidence. A derivation retains each checked
 step and propagates open obligations. The default NEXUS worker exchanges JSON
 over pipes. Its limits, supported transformations, numerical semantics and
 evidence are detailed in [VERIFICATION.md](VERIFICATION.md).
+
+## Mathematical Transfer
+
+[Model cards](MODEL_CARDS.md) cover parameter counts, explicitly supplied
+operations and measured limits. The sections above describe earlier versions.
+The current execution paths are as follows.
+
+### Derivative prediction and checking
+
+1. [Exact generation](blackstar/generalization/dataset.py) uses sparse rational
+   exponent-to-coefficient maps. [Split commitments](blackstar/generalization/partition.py)
+   operate on ordered serialized rows. Only the development rows enter fitting.
+   Inputs to the inference module are immutable `Query(prompt, domain)` objects.
+2. [Decoder training](blackstar/generalization/decoder.py) maps token IDs [B,T]
+   to answer logits [B,T,290]. C predicts two scaled numbers at SEP. D classifies
+   prompt tokens with [B,T,5] logits. Token roles identify coefficient, power,
+   constant, variable and other. Fixed readout copies the predicted spans.
+   Missing or malformed spans yield missing fields. The learned reader has no
+   symbolic fallback. The study keeps scored traces after the answer delimiter.
+3. [Modular inference](blackstar/generalization/inference.py) passes [B,4]
+   operands to a float64 [arithmetic network](blackstar/generalization/arithmetic.py).
+   Outputs [B,2] provide product and decremented exponent. The renderer supplies
+   syntax. Controls separately replace parsing, arithmetic or the entire solver.
+   Learned modules are independently supervised. The experiment evaluates
+   their composition without end-to-end fine-tuning.
+4. [SENTINEL](blackstar/sentinel_v3) can verify a candidate directly from
+   the input. The hybrid tries D, learned arithmetic and supplied arithmetic
+   on D's fields in that order. It stops at a verified candidate. In
+   [NEXUS](blackstar/provider.py) the caller chooses trusted local checkpoints
+   and the verifier runs in an isolated process by default. Both model
+   artifacts are identified. A null text with an abstention is a valid response.
+5. [Independent grading](blackstar/generalization/grading.py) reads only the
+   bounded answer grammar using exact rational operations. It cannot solve
+   the original differentiation problem. [Evaluation](blackstar/generalization/evaluate.py)
+   stores raw predictions and reports unsupported responses, candidate verification
+   and agreement with the target separately. See [partitions](DATASET_CARDS.md).
+
+### Dynamics and uncertainty
+
+The [mechanical study](blackstar/guidance) separates training transitions,
+loss weights, [model structure](blackstar/guidance/models.py) and
+[reference calculations](blackstar/guidance/reference.py). State [B,2d] uses
+q followed by v. Clock [B,1] advances at each rollout step. Known external
+terms and kinematic constraints enter specific model paths. The objective
+records gradient cosines before projection. Held-system analysis fits a
+single conflict coefficient using only the other systems. A separate
+phase diagnostic reuses frozen weights without updating them.
+
+[Field learning](blackstar/benchmarks_v2/operator.py) maps [B,N] samples and
+[B,1] diffusivity to [B,N] next-step values. The evaluator computes trajectories
+at several resolutions. [Calibration](blackstar/benchmarks_v2/calibration.py)
+reduces [seeds,B,N] to one nonconformity score per function. A separate
+calibration split fixes the interval multiplier. The same multiplier applies
+to paired shifts, where the exchangeability guarantee no longer follows.
+
+[Other numerical studies](blackstar/benchmarks_v2) stand alone. Classical
+adaptive trajectories, finite differences, spectral propagation and synthetic
+measurement fits never call a decoder. A verified differential residual,
+a learned trajectory and a reference trajectory are different evidence types.
+See [benchmarks](BENCHMARKS.md) and [gradient analysis](DYNAMICS_GUIDANCE.md).

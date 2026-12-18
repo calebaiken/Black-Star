@@ -34,3 +34,43 @@ performance of Black Star.
   and [python-jsonschema validation](https://python-jsonschema.readthedocs.io/en/stable/validate/).
 - BIPM, [SI Brochure](https://www.bipm.org/en/publications/si-brochure),
   base units and exact defining constants.
+
+## Mathematical Transfer and follow-up methods
+
+* Trask, Hill, Reed, Rae, Dyer and Blunsom (2018),
+  [Neural Arithmetic Logic Units](https://arxiv.org/abs/1808.00508).
+  Compare the [author-linked PyTorch implementation](https://github.com/iamtrask/NALU-pytorch/blob/92b0f2e9c3fc968be61db8d596d1d8f80095f32d/models/nalu.py).
+  Our NALU uses a shared accumulator and the log of absolute magnitudes.
+* Madsen and Johansen (ICLR 2020),
+  [Neural Arithmetic Units](https://arxiv.org/abs/2001.05016).
+  The authors' [paper source](https://github.com/AndreasMadsen/stable-nalu/blob/b3296ace137ffa4854edeef3759f1578b7650210/paper/sections/methods.tex)
+  gives the gated NALU equations, the additive and multiplicative units,
+  parameter constraints and sparsity penalty. The fixed output roles,
+  target scaling and study-specific schedule are Black Star choices.
+* Cranmer et al. (2020),
+  [Lagrangian Neural Networks](https://arxiv.org/abs/2003.04630).
+  See the authors' [equations and examples](https://github.com/MilesCranmer/lagrangian_nns)
+  and the companion [Hamiltonian implementation](https://github.com/greydanus/hamiltonian-nn).
+  Here the mechanical Lagrangian has a restricted kinetic term. This is
+  a narrower model than an arbitrary differentiable Lagrangian.
+* Yu et al. (2020), [Gradient Surgery for Multi-Task Learning](https://arxiv.org/abs/2001.06782).
+  The [original projection](https://github.com/tianheyu927/PCGrad/tree/c5fbd7c856526373828074f06875230f7f3ee79e)
+  motivated a one-sided adaptation that preserves the data gradient.
+* Lu, Jin, Pang, Zhang and Karniadakis (2021),
+  [Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators](https://doi.org/10.1038/s42256-021-00302-5).
+  See the [authors' study](https://github.com/lululxvi/deeponet).
+* Lei, G'Sell, Rinaldo, Tibshirani and Wasserman (2018),
+  [Distribution-Free Predictive Inference for Regression](https://www.stat.cmu.edu/~ryantibs/papers/conformal.pdf)
+  and [authors' reproducibility materials](https://github.com/ryantibs/conformal/tree/master/lei2018).
+  For the finite-sample rank convention see Angelopoulos and Bates,
+  [A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification](https://arxiv.org/abs/2107.07511).
+  The maximum standardized residual across a field is the choice here.
+* SciPy documentation for [adaptive quadrature](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html),
+  [bounded scalar minimization](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize_scalar.html)
+  and [bracketed roots](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html).
+  The [pilot protocol](PILOT_PROTOCOL.md) fixes the synthetic detector settings.
+  The [derivations and limits](BENCHMARKS.md) give the independent checks.
+
+The arithmetic study used the published methods source and author code.
+The arXiv PDF host was unavailable in the study environment. Article links
+identify the works. The study did not rerun the authors' original experiments.

@@ -21,5 +21,8 @@ Use strict tensor shape checks, independent reference or refinement tests, and
 adversarial examples. Never execute generated expressions. Version any changes
 to public data, token IDs or inference contracts.
 
-Local CPU CI equivalents use Python 3.12, NumPy, PyTorch 2.16.0+cpu, SymPy
-1.14.0, pytest 9.2.0 and Ruff 0.17.8. No external credentials are required.
+Install the dev and research extras for the full suite. See
+[CPU reproduction](REPRODUCIBILITY.md) for the measured versions, integrity
+checks and small mechanical and field runs. No external credentials are
+required. CPU CI exercises all three public verification splits. Large
+training sweeps are separate from CI.
