@@ -162,6 +162,8 @@ def paired(values, controls):
 
 
 def rate(counts, metric):
+    if metric.startswith("rounded_") and not counts.get("raw"):
+        return None
     denominator = "n"
     if metric in {
         "product",

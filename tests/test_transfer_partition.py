@@ -47,3 +47,20 @@ def test_polynomial_and_syntax_audit():
     assert tree_key("3*x+1") != tree_key("x*3+1")
     assert render(product({1: 1, 0: 1}, {1: 1, 0: -1})) == "1*x**2-1"
     assert render({Fraction(-1, 2): Fraction(1, 3)}) == "1/3*x**(-1/2)"
+
+
+def test_released_holdout_and_result_integrity():
+    import json
+    from pathlib import Path
+
+    from blackstar.generalization.partition import release
+    from blackstar.generalization.report import aggregate
+    from blackstar.training import fingerprint
+
+    root = Path("results/v05")
+    test = release(root / "final.seed")
+    rows = public_rows() + test + paired_views(test)
+    scores = json.loads((root / "scores.json").read_text())
+    assert {r["dataset_sha256"] for r in scores} == {fingerprint(rows)}
+    lock = json.loads((root / "training.json").read_text())
+    assert aggregate(scores, lock) == json.loads((root / "comparisons.json").read_text())

@@ -101,3 +101,11 @@ def test_trace_terminators_and_consistency():
     assert trace_metrics(row, "derivation", "3*2=6;2-1=1")["trace_complete"] == 1
     wrong = trace_metrics(row, "derivation", "4*2=8;2-1=1")
     assert wrong["trace_consistent"] and not wrong["trace_operands"]
+
+
+def test_absent_head_is_unmeasured_and_does_not_erase_failed_parses():
+    from blackstar.generalization.metrics import rate
+
+    counts = {"n": 4, "monomials": 4}
+    assert rate(counts, "rounded_product") is None
+    assert rate(counts | {"raw": 1, "rounded_product": 1}, "rounded_product") == 0.25
