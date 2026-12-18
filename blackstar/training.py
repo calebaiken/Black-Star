@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import os
 import platform
 import random
@@ -33,6 +34,8 @@ class Settings:
             )
             <= 0
             or self.patience < 0
+            or not math.isfinite(self.lr)
+            or not math.isfinite(self.clip)
         ):
             raise ValueError("invalid training budget")
         if self.schedule not in ("constant", "cosine") or self.precision not in (
@@ -51,6 +54,8 @@ def initialize(cfg):
     name = next(k for k, v in devices.items() if v) if cfg.device == "auto" else cfg.device
     if not devices.get(name) or (name == "mps" and cfg.precision == "float64"):
         raise ValueError(f"unavailable device/precision: {name}/{cfg.precision}")
+    if name == "cuda":
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     random.seed(cfg.seed)
     torch.manual_seed(cfg.seed)
     torch.use_deterministic_algorithms(True)
@@ -168,6 +173,8 @@ def fit(factory, task, cfg, directory, *, resume=False, stop_at=None):
         if check:
             with torch.no_grad():
                 metrics = task.validate(model.eval())
+            if not math.isfinite(metrics["loss"]):
+                raise FloatingPointError("nonfinite validation loss")
             entry["validation"] = metrics
             if metrics["loss"] < log["best_loss"]:
                 log.update(best_step=step, best_loss=metrics["loss"], stale=0)

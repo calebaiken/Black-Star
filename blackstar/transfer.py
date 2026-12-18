@@ -33,7 +33,7 @@ def partitions(size=16):
         )
         rows.append(
             record(
-                "power" if split != "family" else "integral",
+                "power",
                 prompt,
                 op,
                 ans,

@@ -132,9 +132,9 @@ def stream(size=8):
             (
                 "rearrange",
                 f"solve F={a}*m for m",
-                s.Symbol("F") - a * x,
+                s.Symbol("F") - a * s.Symbol("m"),
                 s.Symbol("F") / a,
-                s.solve(s.Symbol("F") - a * x, x)[0],
+                s.solve(s.Symbol("F") - a * s.Symbol("m"), s.Symbol("m"))[0],
             ),
         ]:
             yield record(

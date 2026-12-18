@@ -1,0 +1,10 @@
+{
+  "version": "nexus-1",
+  "operation": "verify",
+  "inputs": {
+    "candidate": "12*x**3",
+    "reference": "3*x**4+5",
+    "operation": "derivative",
+    "symbols": {"x": [0,0,0,0,0,0,0]}
+  }
+}

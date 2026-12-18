@@ -150,6 +150,7 @@ class Transfer:
 @torch.no_grad()
 def predict(model, prompts, limit=25, derive=False):
     """Batch equal-length prefixes. Never condition on target or its length."""
+    context = len(model.angles) if hasattr(model, "angles") else len(model.decoder.position)
     groups = defaultdict(list)
     for i, prompt in enumerate(prompts):
         groups[len(prompt_ids(prompt))].append(i)
@@ -161,7 +162,9 @@ def predict(model, prompts, limit=25, derive=False):
         stop = T.encode("|")[0] if derive else T.EOS
         done = torch.zeros(len(indices), dtype=torch.bool, device=ids.device)
         cache = None
-        for _ in range(limit):
+        if length > context:
+            raise ValueError("prompt exceeds model context")
+        for _ in range(min(limit, context - length + 1)):
             if hasattr(model, "decode"):
                 logits, cache = model.decode(ids if cache is None else ids[:, -1:], cache)
             else:

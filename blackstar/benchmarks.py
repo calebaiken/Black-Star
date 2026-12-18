@@ -200,6 +200,10 @@ def finite_difference(name, a, n=64, t=0.4):
     """Independent spatial discretization with RK4 time stepping."""
     x, h = grid(name, n)
     y = solution(name, a, n, 0.0)
+    if t == 0:
+        return y
+    if t < 0:
+        raise ValueError("expected nonnegative time")
     count = math.ceil(t / (0.2 * h * h))
     dt = t / count
     v = (
