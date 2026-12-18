@@ -1,0 +1,11 @@
+{
+  "study": "sensitivity-1",
+  "seeds": [17,18,19,20,21],
+  "parser": {"width":48,"heads":4,"layers":2,"context":32},
+  "training": {"steps":648,"batch":18,"validate_every":54,"lr":0.002,"clip":1.0,"schedule":"cosine"},
+  "arithmetic": ["signed_coefficient","signed_constant","both_signed"],
+  "readers": ["causal","bidirectional","causal_varied","bidirectional_varied"],
+  "probe_seed": 58321,
+  "degrees": [16,17,18,19,20,21],
+  "per_degree": 8
+}
