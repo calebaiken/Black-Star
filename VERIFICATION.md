@@ -252,7 +252,26 @@ reparameterizations of an integration constant, 32 involved a sign error
 in parameterized motion equations and 32 required proving that a squared
 exclusion removed a simple pole. Six interval integrals had answer literals
 above the configured bound. Unsupported reasoning remains an abstention.
-No increase in expression budgets or tuning followed this measurement.
+The expression budgets are unchanged.
+
+**Further checks after both evaluations.** In `aaada2d` we corrected
+a failure of generality. For example, x²/2+C+y differentiates to x for
+fixed C and y, but y(C)=−C would collapse the family to just one
+primitive. With an undeclared functional form for y(C), SENTINEL now
+requests evidence that C can vary independently. It still recognizes
+the particular primitive.
+
+In `1c34d4f` we corrected a resolution failure. At declared float32
+precision, [8e−45, 2e−45, 1e−45] has two equal rounded samples. A
+computation on the incoming doubles alone previously reported convergence.
+The checker now abstains on subnormal samples, unresolved scales and
+decisions reversed by float32 rounding. Exact power-of-two rescaling
+protects vector norms from overflow and underflow. The estimate describes
+a finite sample and remains a heuristic.
+
+The complete replay after these changes preserved all ordered outcomes
+and subgroup results on the three datasets. [CI](tests/test_challenge.py)
+also checks all 3,008 decisions or abstentions without running the profiler.
 
 `python -m examples.structural_claims results/v04/structural.seed`
 recomputes the commitment. To replay the scored requests use

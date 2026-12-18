@@ -144,7 +144,7 @@
         "valid": 744
       },
       "limitation": "New instances of known templates. No external annotation or probability calibration.",
-      "follow_up": "a4d6566, bcc4d1a and 8ec333d fixed issues found outside the challenge. The ordered original outcome hashes remained unchanged.",
+      "follow_up": "a4d6566, bcc4d1a and 8ec333d fixed issues found outside the challenge. The ordered original outcome hashes remained unchanged. Additional fixes aaada2d and 1c34d4f for free constants and numerical precision preserved all three sets of outcomes.",
       "supplement": {
         "lock": "cc099c8",
         "first_result_commit": "5c83f25",

@@ -12,6 +12,9 @@
 * Extended CPU CI with challenge integrity, an isolated CLI check and wheel build.
 * Corrected simultaneous exclusions, dependency and boundary checks, and
   low-order convergence screening. Added a 1,088-case structural stress test.
+* Guarded integration constants against implicit dependencies and improved
+  convergence screening for subnormal, borderline and rescaled inputs.
+  Added all three frozen verification splits to the CPU regression suite.
 
 # 0.3.0 · Dynamics
 
