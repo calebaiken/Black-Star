@@ -1,0 +1,9 @@
+{
+  "canonical_targets": 72,
+  "config_sha256": "f0769ec4aa636d372431313835181c91b0a5279b8b7ab02a0086dd3ac8e13553",
+  "printed_targets": 144,
+  "rows": 1728,
+  "seed_sha256": "45f8d451c1c892f2a6d4a22c37d558d414144932131a755291a89b979cecf9b9",
+  "sha256": "758b227dbaf6e07066fefa0f669ec03ded056ef506e35684d9c0c6f25e6e4f47",
+  "version": "operand-width-1"
+}
