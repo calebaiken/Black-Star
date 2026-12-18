@@ -64,7 +64,15 @@ class Transfer:
             i: [j for j, r in enumerate(valid) if r.difficulty == i] for i in (1, 2, 3)
         }
         self.method = spec["method"]
-        if self.method not in METHODS:
+        if self.method == "auxiliary":
+            if spec["model"] != "nano":
+                raise ValueError("auxiliary study requires rotary nano")
+            from .structure import coefficients
+
+            self.targets = torch.tensor(
+                [coefficients(r.answer) for r in self.train]
+            ) / torch.tensor([100.0, 5.0])
+        elif self.method not in METHODS:
             raise ValueError(self.method)
         self.metadata = {
             "spec": spec,
@@ -116,7 +124,17 @@ class Transfer:
 
     def loss(self, model, indices):
         pair = tuple(v[indices] for v in self.examples)
-        return losses(model, pair).mean(), int((pair[1] != -100).sum())
+        tokens = int((pair[1] != -100).sum())
+        if self.method == "auxiliary":
+            device = next(model.parameters()).device
+            x, y = (v.to(device) for v in pair)
+            logits, aux = model(x, auxiliary=True)
+            aux = aux[x == T.SEP]
+            ce = F.cross_entropy(logits.transpose(1, 2), y, reduction="none")
+            return (ce.sum(1) / (y != -100).sum(1)).mean() + F.mse_loss(
+                aux, self.targets[indices].to(aux)
+            ), tokens
+        return losses(model, pair).mean(), tokens
 
     def validate(self, model):
         loss = losses(model, self.valid)
@@ -130,7 +148,7 @@ class Transfer:
 
 
 @torch.no_grad()
-def predict(model, prompts, limit=20, derive=False):
+def predict(model, prompts, limit=25, derive=False):
     """Batch equal-length prefixes. Never condition on target or its length."""
     groups = defaultdict(list)
     for i, prompt in enumerate(prompts):
