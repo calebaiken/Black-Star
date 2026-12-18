@@ -190,3 +190,57 @@ def test_pole_in_condition_and_trivial_operator():
         ).outcome
         == O.UNSUPPORTED
     )
+
+
+def test_numerical_evidence_requires_resolution():
+    assert (
+        check({"check": "convergence", "estimates": [0, 1, 2], "min_order": 1e-16}).outcome
+        != O.VERIFIED
+    )
+    assert (
+        check(
+            {"check": "convergence", "estimates": [1.25, 1.0625, 1.015625], "min_order": 2}
+        ).outcome
+        == O.VERIFIED
+    )
+    assert (
+        check(
+            {
+                "check": "balance",
+                "law": "energy",
+                "environment": "isolated",
+                "values": [1, 1],
+                "exchanges": [float("nan")],
+            }
+        ).outcome
+        == O.NUMERICALLY_UNRESOLVED
+    )
+    assert (
+        check(
+            {
+                "check": "residual",
+                "precision": "float32",
+                "values": [1e40],
+                "scale": 1e40,
+                "tolerance": 2,
+            }
+        ).outcome
+        == O.NUMERICALLY_UNRESOLVED
+    )
+
+
+def test_declared_precision_applies_to_inputs_before_reductions():
+    for claim in (
+        {"check": "residual", "values": [1e-55]},
+        {"check": "probability", "density": [1e40], "spacing": 1e-40},
+        {
+            "check": "balance",
+            "law": "momentum",
+            "environment": "isolated",
+            "values": [1e40, 1e40],
+            "scale": 1e40,
+        },
+        {"check": "convergence", "estimates": [1e42, 1e41, 1e40]},
+    ):
+        assert check({**claim, "precision": "float32"}).outcome == O.NUMERICALLY_UNRESOLVED
+        assert check({**claim, "precision": "float64"}).outcome == O.VERIFIED

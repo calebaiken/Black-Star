@@ -34,3 +34,27 @@ a SHA-256 commitment to the locally generated 128-bit seed. Tune on the developm
 split only. Commit the verifier and scoring code before reading blind instances or
 running the final evaluation. Publish the blind seed with the results. If a defect is
 found after unblinding, retain the run and distinguish subsequent exploratory reruns.
+
+## Supplemental structural challenge
+
+After the first held-out study and new regressions through `8ec333d`, fix
+the verifier, [generator](examples/structural_claims.py),
+[commitment](results/v04/structural_freeze.json) and [scorer](examples/score_structural.py)
+before scoring a new key. This is a second, post-study measurement with
+no further model fitting. The generator was written with knowledge of the
+earlier outcomes. The key hides instances only. Test exact request overlap
+with both previous splits and use the same scoring and resource policy.
+
+Use 32 parameter groups of 16 valid/corrupted pairs and two unknowns.
+Generate higher-degree polynomials in factored form and reconstruct their
+integer coefficients by exact Newton forward differences. Derive the
+answer and signed interval integral from the recovered coefficients.
+For roots use direct integer enumeration with a known bound or complex
+conjugation. Include a real integration constant reparameterized by an
+odd or even power, equivalent pole restrictions, shifted branches,
+three-step derivations, simultaneous substitutions, a parameterized motion
+law, damped and advected fields, metric prefixes, angular impulse, batched
+densities and vector refinement. Unknowns lack dependency or precision
+information. Include deliberately unsupported targets in the denominators.
+Record the first ordered verdict hash, subgroup scores and all errors
+before any follow-up. Never treat this mix as an iid population estimate.

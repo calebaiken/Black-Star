@@ -271,6 +271,12 @@ class Scope:
                 )
             todo.extend(deps.get(var, ()))
 
+    def check_dependencies(self, term, variable):
+        """Track implicit functions in retained guards as well as simplified values."""
+        self.independent(term.value, variable)
+        for g in term.guards:
+            self.independent(g.value, variable)
+
     def unresolved(self, *terms):
         remaining = []
         for g in dict.fromkeys(g for t in terms for g in t.guards):

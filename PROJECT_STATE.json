@@ -144,7 +144,41 @@
         "valid": 744
       },
       "limitation": "New instances of known templates. No external annotation or probability calibration.",
-      "follow_up": "a4d6566 added exploratory regressions. The held-out outcome hashes were unchanged."
+      "follow_up": "a4d6566, bcc4d1a and 8ec333d fixed issues found outside the challenge. The ordered original outcome hashes remained unchanged.",
+      "supplement": {
+        "lock": "cc099c8",
+        "first_result_commit": "5c83f25",
+        "record": "results/v04/structural_first.json",
+        "commitment": "results/v04/structural_freeze.json",
+        "first_v3": {
+          "abstention": 0.18198529411764705,
+          "correct_acceptance": 0.869140625,
+          "correct_rejection": 0.869140625,
+          "count": 1088,
+          "coverage": 0.869140625,
+          "false_acceptance": 0.0,
+          "false_rejection": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "invalid": 512,
+          "outcomes": {
+            "ASSUMPTION_DEPENDENT": 64,
+            "CONTRADICTED": 349,
+            "DOMAIN_VIOLATION": 32,
+            "EXTRANEOUS_SOLUTION": 32,
+            "INCOMPLETE_SOLUTION": 32,
+            "NUMERICALLY_UNRESOLVED": 32,
+            "UNSUPPORTED": 102,
+            "VERIFIED": 445
+          },
+          "selective_accuracy": 1.0,
+          "tn": 445,
+          "tp": 445,
+          "unknown": 64,
+          "unknown_abstention": 1.0,
+          "valid": 512
+        }
+      }
     }
   },
   "interfaces": {

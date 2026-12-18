@@ -56,7 +56,7 @@ def polynomial_truth(value):
     return None
 
 
-def allowed(scope, var, point):
+def allowed(scope, var, point, replacements=None):
     props = ("integer", "real", "positive", "negative", "nonnegative", "nonpositive")
     for p in props:
         if getattr(var, "is_" + p) is True:
@@ -73,8 +73,13 @@ def allowed(scope, var, point):
             return False
     for expr in scope.excluded:
         if expr.has(var):
-            test = expr.subs(var, point)
-            require(test.is_zero is not None, "parameter-dependent exclusion")
+            test = expr.xreplace(replacements or {var: point})
+            if any(test in (other, -other) for other in scope.excluded):
+                continue
+            if test.is_zero is None:
+                raise Refusal(
+                    "parameter-dependent exclusion", O.ASSUMPTION_DEPENDENT, (f"{test} != 0",)
+                )
             if test.is_zero:
                 return False
     return True
@@ -240,7 +245,7 @@ def calculus(
     x = var.value
     require(not x.is_integer, "continuous calculus requires a continuous variable")
     for item in (a, b):
-        scope.independent(item.value, variable)
+        scope.check_dependencies(item, variable)
         require(
             not item.value.has(sp.Piecewise, sp.Abs),
             "nonsmooth calculus requires a separate boundary check",

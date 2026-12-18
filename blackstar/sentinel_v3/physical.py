@@ -43,6 +43,13 @@ def samples(values):
     return torch.tensor(visit(values, 0), dtype=torch.float64)
 
 
+def representable(values, precision):
+    """Screen overflow and nonzero samples that round to zero at the claimed precision."""
+    require(precision in ("float32", "float64"), "invalid precision")
+    rounded = values.to(dtype=getattr(torch, precision))
+    return bool(rounded.isfinite().all() and not ((rounded == 0) & (values != 0)).any())
+
+
 def residual(
     values, tolerance=1e-6, scale=1.0, precision="float64", check="residual", conditioning=1.0
 ):
@@ -55,6 +62,8 @@ def residual(
     data = samples(values)
     if not data.numel():
         return Report(O.INCONCLUSIVE, check, "empty sample")
+    if not representable(data, precision):
+        return Report(O.NUMERICALLY_UNRESOLVED, check, "samples outside the stated precision")
     err = data.abs().max().item() / size
     eps = torch.finfo(getattr(torch, precision)).eps
     margin = eps * max(1.0, conditioning)
@@ -126,6 +135,8 @@ def balance(
     delta = data.diff(dim=0)
     supplied = torch.zeros_like(delta) if exchanges is None else samples(exchanges)
     require(delta.shape == supplied.shape, "one signed exchange per interval and component")
+    if not representable(data, precision) or not representable(supplied, precision):
+        return Report(O.NUMERICALLY_UNRESOLVED, "balance", "unresolved states or exchanges")
     if (environment in CLOSED[law] and supplied.ne(0).any()) or (
         environment == "damped" and supplied.gt(0).any()
     ):
@@ -138,7 +149,9 @@ def balance(
     mismatch = delta - supplied
     # Check local balance and accumulated drift to catch a small systematic bias.
     checks = torch.stack((mismatch, mismatch.cumsum(0)))
-    conditioning = (2 * data.abs().max().item() + supplied.abs().sum().item()) / number(scale)
+    size = number(scale)
+    require(size > 0, "positive balance scale required")
+    conditioning = (2 * data.abs().max().item() + supplied.abs().sum().item()) / size
     result = residual(checks, tolerance, scale, precision, "balance", conditioning)
     return replace(
         result, assumptions=assumptions, detail=f"{law} increments and cumulative balance"
@@ -172,8 +185,8 @@ def probability(density, spacing, tolerance=1e-6, precision="float64"):
         1 <= rho.ndim <= 2 and rho.numel() > 0 and dx > 0,
         "expected uniform positive grid spacing and densities",
     )
-    if not rho.isfinite().all():
-        return Report(O.NUMERICALLY_UNRESOLVED, "probability", "nonfinite density")
+    if not representable(rho, precision):
+        return Report(O.NUMERICALLY_UNRESOLVED, "probability", "unresolved density")
     if (rho < 0).any():
         return Report(O.DOMAIN_VIOLATION, "probability", "negative probability density")
     mass = rho.sum(-1) * dx
@@ -200,21 +213,37 @@ def convergence(estimates, min_order=1.0, ratio=2.0, precision="float64"):
         and precision in ("float32", "float64"),
         "invalid resolution study",
     )
+    if not representable(data, precision):
+        return Report(O.NUMERICALLY_UNRESOLVED, "convergence", "unresolved estimates")
     increments = data.diff(dim=0).reshape(len(data) - 1, -1).norm(dim=1)
     threshold = 8 * torch.finfo(getattr(torch, precision)).eps * data.norm().item()
     if not increments.isfinite().all() or (increments <= threshold).any():
         return Report(
             O.NUMERICALLY_UNRESOLVED, "convergence", "differences below resolution or nonfinite"
         )
-    orders = -increments.log().diff() / math.log(ratio)
+    # Subtracting logs loses relative precision for nearly equal increments.
+    ratios = increments[:-1] / increments[1:]
+    if not ratios.isfinite().all() or (ratios <= 0).any():
+        return Report(O.NUMERICALLY_UNRESOLVED, "convergence", "unresolved refinement ratio")
+    orders = ratios.log() / math.log(ratio)
     observed = orders.min().item()
+    # A fixed additive tolerance can certify order zero against a small
+    # positive requirement. Only allow a few relative float64 rounding units.
+    ok = observed >= minimum or math.isclose(
+        observed, minimum, rel_tol=8 * torch.finfo(torch.float64).eps
+    )
+    if (
+        minimum <= 8 * torch.finfo(getattr(torch, precision)).eps
+        and (increments.diff().abs() <= threshold).any()
+    ):
+        return Report(O.NUMERICALLY_UNRESOLVED, "convergence", "order below resolution")
     evidence = Evidence(
         "refinement",
         "minimum observed order",
         {"minimum": minimum, "observed": observed, "ratio": ratio},
     )
     return Report(
-        O.VERIFIED if observed >= minimum - 1e-12 else O.CONTRADICTED,
+        O.VERIFIED if ok else O.CONTRADICTED,
         "convergence",
         "empirical order on aligned samples",
         "sampled",
@@ -228,6 +257,7 @@ def symmetry(scope, candidate, variable="x", parity="even"):
     if not allowed(scope, x.value, -x.value) or scope.excluded:
         raise Refusal("domain not established reflection invariant", O.ASSUMPTION_DEPENDENT)
     f = scope.parse(candidate)
+    scope.check_dependencies(f, variable)
     reflected = scope.parse(candidate, {variable: replace(x, value=-x.value)})
     if parity == "odd":
         f = replace(f, value=-f.value)
@@ -265,6 +295,13 @@ def ode(scope, candidate, coefficients, forcing, variable="x", conditions=()):
     return differential(scope, candidate, terms, forcing, converted, "ode")
 
 
+def restrict(scope, term, points):
+    for x in points:
+        scope.check_dependencies(term, x.name)
+    remaining = tuple(r for g in term.guards for r in guard(g.value.xreplace(points), g.kind))
+    return replace(term, value=term.value.xreplace(points), guards=remaining)
+
+
 def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
     """Sum coefficient * partial derivatives. Coefficients may depend on coordinates."""
     f = scope.parse(candidate)
@@ -288,7 +325,7 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
         for name in axes:
             x = scope.variable(name)
             require(not x.value.is_integer, "continuous variable required")
-            scope.independent(field.value, name)
+            scope.check_dependencies(field, name)
             smooth_region(scope, field)
             field = replace(
                 field,
@@ -331,6 +368,7 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
             isinstance(condition["at"], dict) and 1 <= len(condition["at"]) <= 4,
             "point or boundary required",
         )
+        points = {}
         for name, text in condition["at"].items():
             x = scope.variable(name)
             point = scope.parse(text)
@@ -338,18 +376,18 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
             require(
                 not point.guards and not point.value.free_symbols, "fixed coordinate required"
             )
-            if not allowed(scope, x.value, point.value):
-                raise Refusal("condition outside declared domain", O.DOMAIN_VIOLATION)
-            remaining = tuple(
-                r
-                for g in field.guards
-                for r in guard(g.value.subs(x.value, point.value), g.kind)
-            )
-            field = replace(
-                field, value=field.value.subs(x.value, point.value), guards=remaining
-            )
+            points[x.value] = point.value
+        if any(not allowed(scope, x, value, points) for x, value in points.items()):
+            raise Refusal("condition outside declared domain", O.DOMAIN_VIOLATION)
+
+        expected = scope.parse(condition["value"])
         reports.append(
-            compare(scope, field, scope.parse(condition["value"]), condition["kind"])
+            compare(
+                scope,
+                restrict(scope, field, points),
+                restrict(scope, expected, points),
+                condition["kind"],
+            )
         )
     status = O.VERIFIED
     if any(r.outcome == O.CONTRADICTED for r in reports):
