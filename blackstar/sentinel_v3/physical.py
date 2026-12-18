@@ -7,7 +7,7 @@ import sympy as sp
 import torch
 
 from .grammar import Term, combine, same_units
-from .identities import allowed, compare
+from .identities import allowed, compare, smooth_region
 from .types import Evidence, Refusal, Report, require
 from .types import Outcome as O
 
@@ -289,6 +289,7 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
             x = scope.variable(name)
             require(not x.value.is_integer, "continuous variable required")
             scope.independent(field.value, name)
+            smooth_region(scope, field)
             field = replace(
                 field,
                 value=sp.diff(field.value, x.value),

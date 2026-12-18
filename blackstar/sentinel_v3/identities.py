@@ -209,6 +209,23 @@ def compare(scope, left, right, check="identity", relation="equality"):
     )
 
 
+def smooth_region(scope, term):
+    radicals = [v for v in term.value.atoms(sp.Pow) if not v.exp.is_Integer]
+    if not scope.real and (radicals or term.value.has(sp.log)):
+        raise Refusal(
+            "complex branches require an explicit analytic region",
+            O.ASSUMPTION_DEPENDENT,
+            ("specify a region avoiding the cut",),
+        )
+    for item in radicals:
+        if item.base.is_positive is not True:
+            raise Refusal(
+                "root differentiability at the boundary is unproved",
+                O.ASSUMPTION_DEPENDENT,
+                (f"{item.base} > 0",),
+            )
+
+
 def calculus(
     scope, check, candidate, reference, variable="x", constant="C", bounds=None, at=None
 ):
@@ -217,18 +234,14 @@ def calculus(
     var = scope.variable(variable)
     x = var.value
     require(not x.is_integer, "continuous calculus requires a continuous variable")
-    known = scope.independent
     for item in (a, b):
-        known(item.value, variable)
+        scope.independent(item.value, variable)
         require(
             not item.value.has(sp.Piecewise, sp.Abs),
             "nonsmooth calculus requires a separate boundary check",
         )
     if check == "derivative":
-        require(
-            scope.real or not b.value.has(sp.log, sp.sqrt),
-            "complex branches require an explicit analytic region",
-        )
+        smooth_region(scope, b)
         b = replace(b, value=sp.diff(b.value, x), dimension=b.dimension / var.dimension)
     elif check in ("primitive", "general_integral"):
         if check == "general_integral":
@@ -267,11 +280,16 @@ def calculus(
                 coefficient.is_Rational and coefficient != 0,
                 "constant must span all additive offsets",
             )
+        smooth_region(scope, a)
         a = replace(a, value=sp.diff(a.value, x), dimension=a.dimension / var.dimension)
     elif check == "definite_integral":
         require(isinstance(bounds, (list, tuple)) and len(bounds) == 2, "two bounds required")
         require(
-            not b.guards and not scope.excluded and b.value.is_polynomial(x),
+            x not in a.value.free_symbols
+            and not x.is_nonzero
+            and not b.guards
+            and not scope.excluded
+            and b.value.is_polynomial(x),
             "definite integral requires a polynomial on the interval",
         )
         low, high = (scope.parse(v) for v in bounds)
@@ -294,7 +312,8 @@ def calculus(
         point = scope.parse(at)
         same_units(point, var)
         require(
-            point.value.is_Rational
+            x not in a.value.free_symbols
+            and point.value.is_Rational
             and not point.guards
             and not (x.is_nonnegative or x.is_nonpositive),
             "need an interior rational point",

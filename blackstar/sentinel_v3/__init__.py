@@ -65,6 +65,7 @@ def _dispatch(scope, kind, args):
     if kind == "ode":
         return physical.ode(scope, **args)
     if kind == "pde":
+        require("kind" not in args, "reserved field")
         return physical.differential(scope, **args)
     if kind == "symmetry":
         return physical.symmetry(scope, **args)
@@ -75,6 +76,7 @@ def _dispatch(scope, kind, args):
         "probability": physical.probability,
     }
     if kind in numerical:
+        require("conditioning" not in args, "reserved field")
         return numerical[kind](**args)
     raise Refusal("unknown check")
 

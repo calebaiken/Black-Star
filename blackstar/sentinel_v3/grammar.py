@@ -237,7 +237,7 @@ class Scope:
                 not term.guards and term.value.is_polynomial(*term.value.free_symbols),
                 "nonzero assumptions require polynomials",
             )
-            if term.value.is_zero is True:
+            if term.value.is_zero is True or sp.expand(term.value) == 0:
                 raise Refusal("impossible nonzero assumption", Outcome.DOMAIN_VIOLATION)
             self.excluded.append(term.value)
 

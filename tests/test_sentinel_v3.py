@@ -169,3 +169,56 @@ def test_stepwise_audit_records_bad_middle_and_disconnect():
 )
 def test_restricted_grammar(source):
     assert verify(source, "1").outcome == O.UNSUPPORTED
+
+
+def test_unproven_complex_branch_and_assumptions():
+    assert (
+        verify(
+            "x**(-1/2)/2", "sqrt(x)", Context(domain="complex", nonzero=("x",)), "derivative"
+        ).outcome
+        == O.ASSUMPTION_DEPENDENT
+    )
+    assert (
+        verify("x**(-1/2)/2", "sqrt(x)", Context(positive=("x",)), "derivative").outcome
+        == O.VERIFIED
+    )
+    assert (
+        verify("0", "0", Context(nonzero=("(x+1)**2-x*x-2*x-1",))).outcome == O.DOMAIN_VIOLATION
+    )
+    assert (
+        check({"check": "residual", "values": [1], "conditioning": -1}).outcome == O.UNSUPPORTED
+    )
+
+
+def test_worker_guards():
+    from blackstar.sentinel_v3.isolation import isolated
+
+    request = {"check": "identity", "candidate": "x", "reference": "x"}
+    assert isolated(request, timeout=30)["outcome"] == "VERIFIED"
+    assert isolated(request, timeout=0.001)["outcome"] == "INCONCLUSIVE"
+    assert isolated(request | {"candidate": "x" * 70000})["outcome"] == "INCONCLUSIVE"
+
+
+def test_root_sets_against_integer_enumeration():
+    # All generated roots lie inside the enumerated interval. No symbolic oracle here.
+    for a in range(-4, 5):
+        for b in range(-3, 4):
+            constant = a * b
+            linear = -a - b
+            true = {str(i) for i in range(-8, 9) if i * i + linear * i + constant == 0}
+            base = {"check": "solution_set", "reference": f"x**2+({linear})*x+({constant})=0"}
+            assert check(base | {"solutions": sorted(true)}).outcome == O.VERIFIED
+            assert (
+                check(base | {"solutions": [*sorted(true), "17"]}).outcome
+                == O.EXTRANEOUS_SOLUTION
+            )
+
+
+def test_nonzero_polynomial_cannot_be_evaded_by_sampling_roots():
+    assert verify("(x+2)*(x+1)*x*(x-1)*(x-2)", "0").outcome == O.CONTRADICTED
+
+
+def test_unsupported_is_not_a_failed_proof():
+    assert verify("Gamma(x+1)", "x*Gamma(x)").outcome == O.UNSUPPORTED
+    assert verify("exp(x)", "sin(x)**2+cos(x)**2").outcome != O.VERIFIED
+    assert verify("sin(x)**2+cos(x)**2", "1").outcome == O.VERIFIED
