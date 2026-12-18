@@ -1,0 +1,89 @@
+{
+  "sha256": "d579961e97acae067dcf1e4630575375a773c43410b293d4a85ba88032691f6a",
+  "splits": {
+    "train": {
+      "count": 80,
+      "prompts": 80,
+      "prompt_overlap": 0,
+      "targets": 80,
+      "target_overlap": 0
+    },
+    "validation": {
+      "count": 10,
+      "prompts": 10,
+      "prompt_overlap": 0,
+      "targets": 10,
+      "target_overlap": 0
+    },
+    "parameter": {
+      "count": 10,
+      "prompts": 10,
+      "prompt_overlap": 0,
+      "targets": 10,
+      "target_overlap": 0
+    },
+    "syntax": {
+      "count": 10,
+      "prompts": 10,
+      "prompt_overlap": 0,
+      "targets": 10,
+      "target_overlap": 0
+    },
+    "rename": {
+      "count": 10,
+      "prompts": 10,
+      "prompt_overlap": 0,
+      "targets": 10,
+      "target_overlap": 0
+    },
+    "distractor": {
+      "count": 5,
+      "prompts": 5,
+      "prompt_overlap": 0,
+      "targets": 5,
+      "target_overlap": 0
+    },
+    "magnitude": {
+      "count": 10,
+      "prompts": 10,
+      "prompt_overlap": 0,
+      "targets": 10,
+      "target_overlap": 0
+    },
+    "degree": {
+      "count": 15,
+      "prompts": 15,
+      "prompt_overlap": 0,
+      "targets": 15,
+      "target_overlap": 0
+    },
+    "depth": {
+      "count": 5,
+      "prompts": 5,
+      "prompt_overlap": 0,
+      "targets": 5,
+      "target_overlap": 0
+    },
+    "structure": {
+      "count": 5,
+      "prompts": 5,
+      "prompt_overlap": 0,
+      "targets": 5,
+      "target_overlap": 0
+    },
+    "combination": {
+      "count": 5,
+      "prompts": 5,
+      "prompt_overlap": 0,
+      "targets": 5,
+      "target_overlap": 0
+    },
+    "family": {
+      "count": 5,
+      "prompts": 5,
+      "prompt_overlap": 0,
+      "targets": 5,
+      "target_overlap": 0
+    }
+  }
+}
