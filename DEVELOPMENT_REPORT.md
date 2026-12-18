@@ -242,13 +242,14 @@ does not identify conflict as a cause.
 The Verification branch passed 211 local tests and
 [push](https://github.com/calebaiken/Black-Star/actions/runs/50378154059)
 and [pull request](https://github.com/calebaiken/Black-Star/actions/runs/50378162373)
-checks. The combined branch passed 313 local tests, including transfer,
-physics, dataset integrity and project-state checks. Local repetitions
-with alternate CPU dispatch settings and six Python hash seeds passed. See [current pull request checks](https://github.com/calebaiken/Black-Star/pull/2/checks).
+checks. The combined branch passed 315 local tests, including transfer,
+physics, dataset integrity and project-state checks. The preceding 313-test
+suite also passed with three CPU dispatch settings and six Python hash
+seeds. See [current pull request checks](https://github.com/calebaiken/Black-Star/pull/2/checks).
 The [CPU workflow](.github/workflows/cpu.yml) installs the editable package,
-checks dependencies, lint and formatting, runs pytest, reports failed test names, reloads a short
-fit, calls an isolated verifier and tests the wheel outside the checkout. Full fitting sweeps
-run separately. An installed 0.5.0 wheel was also tested from outside
+checks dependencies, lint and formatting, runs pytest, reports failed
+test names, reloads a short fit, calls an isolated verifier and tests the
+wheel outside the checkout. Full fitting sweeps run separately. An installed 0.5.0 wheel was also tested from outside
 the checkout with both NEXUS versions, a restart, a benchmark and hybrid
 inference from the extracted archive.
 
@@ -258,6 +259,14 @@ passed. Access to that run’s detailed log was denied. Its specific test
 and cause remain unknown. The subsequent workflow adds failure annotations
 and a separate wheel installation check. No test was disabled or
 tolerance relaxed.
+
+A [later failure](https://github.com/calebaiken/Black-Star/actions/runs/50380225738)
+on one runner identified a mismatch in the operator split commitment.
+In `70baa96` we preserved the original numeric inputs and noise separately
+for each split, retained the exact original fingerprint tests, and added
+an independent redraw diagnostic. The [additional local recheck](results/v05/operator_recheck.json)
+matched 20/20 checkpoint files and 180/180 prediction hashes. A common
+cause for both historical jobs has not been established.
 
 ## 14. Resource use
 
@@ -309,7 +318,7 @@ were used for the arithmetic architecture review.
 | Review or record | Git reference |
 | --- | --- |
 | [Verification #1](https://github.com/calebaiken/Black-Star/pull/1) into main | `a13f5966ed7528e06e2ae5a2569c9753bb89f576` |
-| [Mathematical Transfer #2](https://github.com/calebaiken/Black-Star/pull/2) into Verification | `11d56ae` integrates both sets of code. The pull request lists subsequent report and state commits. |
+| [Mathematical Transfer #2](https://github.com/calebaiken/Black-Star/pull/2) into Verification | `11d56ae` integrates Verification. `8c102c3` records the study and `70baa96` preserves the exact periodic inputs. |
 | Baseline audit, primary freeze, scorer, first results | `983bc45`, `cceb668`, `5569028`, `dbc5fd0` |
 | Structural lock, first scores, integer enumeration | `cc099c8`, `5c83f25`, `bcbed7f` |
 | Transfer design, evaluation, checkpoint lock and first scores | `699065d`, `b215fc3`, `71629ef`, `f37be65` |

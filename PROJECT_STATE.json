@@ -405,7 +405,10 @@
       "functions": "results/v05/operator_freeze.json",
       "operators": "results/v05/operators.json",
       "pinn": "results/v05/pinn.json",
-      "finding": "One-step Fourier whole-field coverage at resolution 64 fell from 61/64 on heat and 59/64 on Burgers to zero on new frequencies."
+      "finding": "One-step Fourier whole-field coverage at resolution 64 fell from 61/64 on heat and 59/64 on Burgers to zero on new frequencies.",
+      "frozen_inputs": "results/v05/operator_inputs/",
+      "additional_repeat": "results/v05/operator_recheck.json",
+      "input_audit": "python -m examples.audit_operator_inputs"
     },
     "pilot-controls": {
       "protocol": "PILOT_PROTOCOL.md",

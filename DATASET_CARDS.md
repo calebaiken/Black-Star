@@ -129,6 +129,11 @@ training seeds answer different questions.
   the clean test coefficients. The noisy view deliberately has the same
   latent fingerprint. [Sampled inputs](results/v05/operators.json) have
   separate hashes at 32, 64 and 128. Heat and Burgers share initial draws.
+  [Archived binary64 inputs](results/v05/operator_inputs) reproduce the
+  original function hashes. Each base split has its own file containing
+  coefficients, diffusivity and modes. Three separate files supply unit
+  Gaussian noise at the test resolutions. No target field is stored.
+  See the [post-study rerun](results/v05/operator_recheck.json).
 * [Reference and quantum grids](VALIDATION_PROTOCOL.md) are deterministic
   analytic or converged numerical controls. Independent variable samples
   along a single solution curve do not represent independent functions.

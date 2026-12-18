@@ -14,6 +14,8 @@
 * Checked numerical references, quantum observables, chaotic horizons,
   field prediction under shift and synthetic detector and orbit pilots.
   Added [benchmark measurements](BENCHMARKS.md) with five-seed neural results.
+* Preserved the registered periodic functions and evaluation noise as
+  separate, hash-checked inputs. Refit all 20 operators after the change.
 * Extended local NEXUS to identify both trained checkpoints, rejected
   candidates and accepted routes. Preserved earlier CLI and checkpoint paths.
 * Added artifact checking and [reproduction commands](REPRODUCIBILITY.md).

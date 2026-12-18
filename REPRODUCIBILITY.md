@@ -30,8 +30,9 @@ On Linux use `source .venv/bin/activate` for activation. These dependency
 versions describe the measured environment, a narrower set than the
 supported library range. The optional `research` dependencies add adaptive
 solvers, quadrature and statistical tools. [CPU CI](.github/workflows/cpu.yml)
-also installs a wheel outside the checkout and reloads a short fit. The study scripts use relative
-paths and should run from the checkout even when the library is installed.
+also installs a wheel outside the checkout and reloads a short fit. The
+study scripts use relative paths and should run from the checkout even
+when the library is installed.
 
 ## Small checks and local inference
 
@@ -171,11 +172,23 @@ python -m blackstar.guidance.legacy runs/repeat/legacy
 python -m blackstar.guidance.analysis runs/repeat/guidance runs/repeat/legacy runs/repeat/records
 python -m blackstar.guidance.phase runs/repeat/guidance runs/repeat/records/phase.json
 python -m blackstar.benchmarks_v2.numerical runs/repeat/records/numerical.json
+python -m examples.audit_operator_inputs --output runs/repeat/records/local_draws.json
 python -m blackstar.benchmarks_v2.operator runs/repeat/operator
 python -m blackstar.benchmarks_v2.calibration runs/repeat/operator runs/repeat/records/operators.json
 python -m blackstar.benchmarks_v2.pinn runs/repeat/pinn runs/repeat/records/pinn.json
 python -m blackstar.benchmarks_v2.pilots runs/repeat/records/pilots.json
 ```
+
+The operator study reads [lossless decimal encodings](results/v05/operator_inputs)
+of the original double-precision functions and unit Gaussian noise.
+The training path reads only the train and validation files. Fresh generated
+values may differ between CPUs. The audit reports differences against local
+redraws, while the exact original fingerprint checks remain mandatory.
+Custom seeds and reduced smoke runs still draw new inputs. Derived fields,
+training results and FFT values can still depend on the platform. An
+[additional fit of all 20 operators](results/v05/operator_recheck.json)
+matched every original checkpoint and all 180 prediction fingerprints on
+the study machine. This extra check is outside the main timing totals.
 
 The phase diagnostic requires the published harmonic weight hashes.
 Archive the raw traces alongside [all-step cosines](results/v05/gradient_cosines.json.gz).
