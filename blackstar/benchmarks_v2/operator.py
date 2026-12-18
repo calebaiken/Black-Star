@@ -15,7 +15,7 @@ from ..generalization.partition import sha, write
 from ..generalization.train import digest_weights
 from ..operators import FourierOperator1d
 from ..training import load, save
-from .functions import data, draw
+from .functions import data, function_split
 from .numerical import CONFIG
 
 VERSION = "periodic-evolution-1"
@@ -69,8 +69,8 @@ def fit(path, cfg, system, method, seed):
     # Neither calibration nor evaluation is generated while fitting.
     tables = {}
     fingerprints = {}
-    for i, split in enumerate(("train", "validation")):
-        rows = draw(cfg[split], cfg["data_seed"] + i)
+    for split in ("train", "validation"):
+        rows = function_split(cfg, split)
         x, nu, y, fingerprints[split] = data(cfg, system, split, rows, cfg["train_grid"])
         tables[split] = (x.float(), nu.float(), y[1].float())
     x, nu, y = tables["train"]

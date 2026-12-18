@@ -1,0 +1,97 @@
+{
+  "condition": "Additional same-environment repeat using losslessly serialized original function inputs and noise, with seeds fixed. First results preserved. Timings excluded from comparison.",
+  "original": "results/v05/operators.json",
+  "freeze": "results/v05/operator_freeze.json",
+  "new_fit_comparison": {
+    "original_sha256": "b94740e908640c2014f9dd97d72d80cc15b8a5c41c71640007130407a8c7353b",
+    "repeat_sha256": "b94740e908640c2014f9dd97d72d80cc15b8a5c41c71640007130407a8c7353b",
+    "equal": true,
+    "checkpoint_files": {
+      "total": 20,
+      "identical": 20
+    },
+    "model_weights": {
+      "total": 20,
+      "identical": 20
+    },
+    "prediction_hashes": {
+      "total": 180,
+      "identical": 180
+    }
+  },
+  "local_redraw": {
+    "cpu": "AVX512",
+    "inputs": {
+      "calibration": {
+        "changed": 0,
+        "generated_sha256": "6084d1c1068d8fa74b881602afe2264b06f1cc3a930bbb0d41583aacd8709199",
+        "identical": true,
+        "max_absolute_change": 0.0,
+        "original_sha256": "6084d1c1068d8fa74b881602afe2264b06f1cc3a930bbb0d41583aacd8709199"
+      },
+      "noise_128": {
+        "changed": 0,
+        "generated_sha256": "e008e355d992afe9ef76a0c160ce54c234446aab273bf66d6ec145632b98bb8e",
+        "identical": true,
+        "max_absolute_change": 0.0,
+        "original_sha256": "e008e355d992afe9ef76a0c160ce54c234446aab273bf66d6ec145632b98bb8e"
+      },
+      "noise_32": {
+        "changed": 0,
+        "generated_sha256": "36567df9d55e1653c4297533e7d85ab2bfa567f7ed9032216e846874ccb20dcb",
+        "identical": true,
+        "max_absolute_change": 0.0,
+        "original_sha256": "36567df9d55e1653c4297533e7d85ab2bfa567f7ed9032216e846874ccb20dcb"
+      },
+      "noise_64": {
+        "changed": 0,
+        "generated_sha256": "6a72917b10d571edd8b40b8de2f04077178df077dd78995a0b63f4bba7299aeb",
+        "identical": true,
+        "max_absolute_change": 0.0,
+        "original_sha256": "6a72917b10d571edd8b40b8de2f04077178df077dd78995a0b63f4bba7299aeb"
+      },
+      "test": {
+        "changed": 0,
+        "generated_sha256": "df7f8de580a3ae8b6e2fbffed6867709d172227c19250d9dd495051fdb5df04e",
+        "identical": true,
+        "max_absolute_change": 0.0,
+        "original_sha256": "df7f8de580a3ae8b6e2fbffed6867709d172227c19250d9dd495051fdb5df04e"
+      },
+      "train": {
+        "changed": 0,
+        "generated_sha256": "56ea4d839d24747c9a9f0906b43a195626a4c7075ec9c04d5b90404a0d300ad6",
+        "identical": true,
+        "max_absolute_change": 0.0,
+        "original_sha256": "56ea4d839d24747c9a9f0906b43a195626a4c7075ec9c04d5b90404a0d300ad6"
+      },
+      "validation": {
+        "changed": 0,
+        "generated_sha256": "ee1ccc68c0e51589bcead1d31a20a86dc8fcb5ec4f32ca48a9ef7e8ad15770fb",
+        "identical": true,
+        "max_absolute_change": 0.0,
+        "original_sha256": "ee1ccc68c0e51589bcead1d31a20a86dc8fcb5ec4f32ca48a9ef7e8ad15770fb"
+      }
+    },
+    "torch": "2.16.0+cpu"
+  },
+  "profiles": {
+    "heat": {
+      "max_rss_kib": 325600,
+      "user_seconds": 28.927012,
+      "system_seconds": 0.724588,
+      "wall_seconds": 29.646127085001353
+    },
+    "burgers": {
+      "max_rss_kib": 343252,
+      "user_seconds": 28.475005,
+      "system_seconds": 1.003215,
+      "wall_seconds": 29.478565561999858
+    },
+    "eval": {
+      "max_rss_kib": 291464,
+      "user_seconds": 12.028552,
+      "system_seconds": 1.121581,
+      "wall_seconds": 13.160483652000039
+    }
+  }
+}

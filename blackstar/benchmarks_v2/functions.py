@@ -1,12 +1,17 @@
 """Random periodic initial functions. Inputs and exact/reference trajectories are separate."""
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 import torch
 
 from ..guidance.reference import tensor_hash
 from .spectral import wavenumbers
 
+INPUTS = Path("results/v05/operator_inputs")
+COMMITMENT = Path("results/v05/operator_freeze.json")
+BASE_SPLITS = ("train", "validation", "calibration", "test")
 VIEWS = ("test", "interior_parameter", "exterior_parameter", "new_modes", "noisy")
 
 
@@ -32,11 +37,51 @@ def draw(count, seed):
     return Functions(c, nu, torch.arange(1, 5, dtype=torch.double))
 
 
+def registered(cfg):
+    """Only the original draw design uses the archived binary64 values."""
+    return cfg["data_seed"] == 57011 and tuple(cfg[s] for s in BASE_SPLITS) == (
+        384,
+        64,
+        127,
+        64,
+    )
+
+
+def function_split(cfg, split):
+    """Load only the requested inputs. Never read targets or held-out rows during fitting."""
+    index = BASE_SPLITS.index(split)
+    if not registered(cfg):
+        return draw(cfg[split], cfg["data_seed"] + index)
+    # Seeding a floating-point normal draw does not specify portable bit patterns.
+    # Round-tripping its original inputs preserves the pre-training commitment.
+    stored = json.loads((INPUTS / f"{split}.json").read_text(encoding="utf-8"))
+    data = Functions(
+        *(
+            torch.tensor(stored[k], dtype=torch.double)
+            for k in ("coefficients", "diffusivity", "modes")
+        )
+    )
+    original = json.loads(COMMITMENT.read_text(encoding="utf-8"))["functions"][split]
+    if data.fingerprint() != original:
+        raise ValueError(f"changed frozen function inputs for {split}")
+    return data
+
+
+def noise_draw(cfg, count, n):
+    """Independent unit Gaussian perturbations, applied only in the noisy view."""
+    if registered(cfg) and count == cfg["test"] and n in (32, 64, 128):
+        stored = json.loads((INPUTS / f"noise_{n}.json").read_text(encoding="utf-8"))
+        digests = json.loads((INPUTS / "noise_hashes.json").read_text(encoding="utf-8"))
+        value = torch.tensor(stored, dtype=torch.double)
+        if value.shape != (count, n) or tensor_hash(value) != digests[str(n)]:
+            raise ValueError(f"changed frozen evaluation noise at resolution {n}")
+        return value
+    generator = torch.Generator().manual_seed(cfg["data_seed"] + n)
+    return torch.randn((count, n), dtype=torch.double, generator=generator)
+
+
 def partitions(cfg):
-    rows = {
-        s: draw(cfg[s], cfg["data_seed"] + i)
-        for i, s in enumerate(("train", "validation", "calibration", "test"))
-    }
+    rows = {s: function_split(cfg, s) for s in BASE_SPLITS}
     # Check uniqueness of the shared underlying coefficient vectors before constructing paired views.
     c = torch.cat([r.coefficients for r in rows.values()]).flatten(1)
     if len(c.unique(dim=0)) != len(c):
@@ -90,8 +135,7 @@ def reference(system, functions, n, time, resolution=512):
 def data(cfg, system, split, functions, n):
     x = sample(functions, n)
     if split == "noisy":
-        generator = torch.Generator().manual_seed(cfg["data_seed"] + n)
-        x = x + cfg["noise_sd"] * torch.randn(x.shape, dtype=x.dtype, generator=generator)
+        x = x + cfg["noise_sd"] * noise_draw(cfg, len(x), n)
     horizons = [1] if split in ("train", "validation") else cfg["horizons"]
     y = {}
     changes = {}

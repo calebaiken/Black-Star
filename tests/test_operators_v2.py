@@ -63,3 +63,59 @@ def test_calibration_uses_function_maxima_and_independent_quantile():
         calibrate(scores, 0.99)
     pred[0, 0, 0] = float("nan")
     assert evaluate(pred, target, result, 0.1)["status"] == "nonfinite"
+
+
+def test_registered_study_uses_original_inputs_when_random_draws_differ(monkeypatch):
+    from blackstar.benchmarks_v2 import functions
+    from examples import audit_operator_inputs as audit
+
+    original = audit.draw
+
+    def changed(count, seed):
+        f = original(count, seed)
+        f.coefficients[0, 0, 0] += 1e-9
+        return f
+
+    monkeypatch.setattr(audit, "draw", changed)
+    monkeypatch.setattr(functions, "draw", changed)
+    # The frozen input verification still succeeds and explicitly reports drift.
+    comparison = audit.audit()
+    for split in functions.BASE_SPLITS:
+        item = comparison["inputs"][split]
+        assert item["changed"] >= 1 and not item["identical"]
+        assert item["max_absolute_change"] >= 0.9e-9
+
+
+def test_corrupt_inputs_rejected_and_training_reads_no_held_out_files(tmp_path, monkeypatch):
+    import json
+
+    from blackstar.benchmarks_v2 import functions
+
+    cfg = configuration()
+    # Only the fitting file exists in this copy.
+    source = functions.INPUTS / "train.json"
+    stored = json.loads(source.read_text())
+    (tmp_path / source.name).write_text(json.dumps(stored))
+    (tmp_path / "noise_hashes.json").write_bytes(
+        (functions.INPUTS / "noise_hashes.json").read_bytes()
+    )
+    monkeypatch.setattr(functions, "INPUTS", tmp_path)
+    assert functions.function_split(cfg, "train").coefficients.shape == (384, 2, 4)
+    stored["coefficients"][0][0][0] += 1e-14
+    (tmp_path / source.name).write_text(json.dumps(stored))
+    with pytest.raises(ValueError, match="changed frozen"):
+        functions.function_split(cfg, "train")
+    (tmp_path / "noise_32.json").write_text(
+        json.dumps([[0.0] * 32 for _ in range(cfg["test"])])
+    )
+    with pytest.raises(ValueError, match="changed frozen"):
+        functions.noise_draw(cfg, cfg["test"], 32)
+    with pytest.raises(ValueError):
+        functions.function_split(cfg, "../arbitrary")
+    # A different seed or smoke layout still uses the seeded generator.
+    other = cfg | {"data_seed": 1729}
+    assert (
+        functions.function_split(other, "train").fingerprint()
+        == draw(other["train"], 1729).fingerprint()
+    )
+    assert functions.noise_draw(other, 3, 32).shape == (3, 32)
