@@ -222,3 +222,30 @@ def test_unsupported_is_not_a_failed_proof():
     assert verify("Gamma(x+1)", "x*Gamma(x)").outcome == O.UNSUPPORTED
     assert verify("exp(x)", "sin(x)**2+cos(x)**2").outcome != O.VERIFIED
     assert verify("sin(x)**2+cos(x)**2", "1").outcome == O.VERIFIED
+
+
+def test_intermediate_domain_is_independent_of_simplified_endpoints():
+    step = Step("x=x", "1=1", "divide", operand="x")
+    result = verify_step(step)
+    assert result.outcome == O.PARTIALLY_VERIFIED and result.missing == ("0",)
+    assert verify_step(step, Context(nonzero=("x",))).outcome == O.VERIFIED
+    assert verify_step(Step("x=1", "2*x=2", "factor")).outcome == O.CONTRADICTED
+    assert verify_step(Step("x**2-1=0", "(x+1)*(x-1)=0", "factor")).outcome == O.VERIFIED
+    assert verify_step(Step("x**2-1=0", "x**2-1=0", "factor")).outcome == O.PARTIALLY_VERIFIED
+
+
+def test_symbolic_restriction_and_syntactically_distinct_root():
+    step = Step("x", "y", "substitute", substitutions={"x": "y"})
+    xy = {"x": "1", "y": "1"}
+    assert verify_step(step, Context(xy, nonzero=("x",))).outcome == O.ASSUMPTION_DEPENDENT
+    assert verify_step(step, Context(xy, nonzero=("x", "y"))).outcome == O.VERIFIED
+    assert (
+        check(
+            {
+                "check": "solution_set",
+                "reference": "x=1",
+                "solutions": ["cos(pi/7)**2+sin(pi/7)**2"],
+            }
+        ).outcome
+        == O.VERIFIED
+    )

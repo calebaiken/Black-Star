@@ -64,8 +64,13 @@ def allowed(scope, var, point):
             require(status is not None, "cannot classify root in domain")
             if not status:
                 return False
-    if var.is_zero is False and point.is_zero is True:
-        return False
+    if var.is_zero is False:
+        if point.is_zero is None:
+            raise Refusal(
+                "nonzero restriction unproved", O.ASSUMPTION_DEPENDENT, (f"{point} != 0",)
+            )
+        if point.is_zero:
+            return False
     for expr in scope.excluded:
         if expr.has(var):
             test = expr.subs(var, point)

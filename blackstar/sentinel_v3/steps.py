@@ -44,10 +44,28 @@ def substitutions(scope, items):
     return result
 
 
+def requested_form(operation, text):
+    if operation not in ("factor", "expand"):
+        return True
+    root = tree(text)
+    if operation == "factor":
+        return isinstance(root, ast.BinOp) and isinstance(root.op, (ast.Mult, ast.Pow))
+    return not any(
+        isinstance(n, ast.BinOp)
+        and isinstance(n.op, (ast.Mult, ast.Pow))
+        and any(
+            isinstance(v, ast.BinOp) and isinstance(v.op, (ast.Add, ast.Sub))
+            for v in (n.left, n.right)
+        )
+        for n in ast.walk(root)
+    )
+
+
 def check_equation(scope, step):
     before = equation(step.previous, scope)
     after = equation(step.result, scope)
     op = step.transformation
+    transformed = None
     if op in (*ARITHMETIC, "power", "root"):
         operand = scope.parse(step.operand)
         transformed = tuple(apply(scope, t, op, operand) for t in before)
@@ -68,6 +86,18 @@ def check_equation(scope, step):
             )
     elif op not in IDENTITY:
         raise Refusal("unsupported equation transformation")
+    elif op != "rearrange":
+        # Factoring, expanding and simplifying are identities on each side.
+        for old, new in zip(before, after):
+            result = compare(scope, old, new, "step")
+            if result.outcome != O.VERIFIED:
+                return result
+        if not requested_form(op, step.result.split("=")[0]):
+            return replace(
+                result,
+                outcome=O.PARTIALLY_VERIFIED,
+                obligations=("show the requested form on the left",),
+            )
     try:
         original = solve(scope, before, step.variable)
         submitted = solve(scope, after, step.variable)
@@ -102,7 +132,25 @@ def check_equation(scope, step):
             evidence=(Evidence("linear coefficients", f"{factor} and {scale}"),),
             obligations=tuple(dict.fromkeys(guards)),
         )
-    return compare_sets(original, submitted, step.claim)
+    comparison = compare_sets(original, submitted, step.claim)
+    if (
+        comparison.outcome == O.VERIFIED
+        and transformed is not None
+        and scope.unresolved(*transformed)
+    ):
+        # A simplified final equation can silently reintroduce points where the
+        # stated operation never existed. The intermediate line must be valid too.
+        intermediate = solve(scope, transformed, step.variable)
+        lost = original.minus(intermediate)
+        if lost:
+            return replace(
+                comparison,
+                outcome=O.PARTIALLY_VERIFIED,
+                detail="the intermediate operation excludes original solutions",
+                missing=lost.describe(),
+                obligations=(*comparison.obligations, "check excluded points separately"),
+            )
+    return comparison
 
 
 def step_report(scope, step):
@@ -124,24 +172,12 @@ def step_report(scope, step):
     target = scope.parse(step.result)
     if op in IDENTITY:
         result = compare(scope, term, target, "step")
-        if result.outcome == O.VERIFIED:
-            root = tree(step.result)
-            factored = isinstance(root, ast.BinOp) and isinstance(root.op, (ast.Mult, ast.Pow))
-            expanded = not any(
-                isinstance(n, ast.BinOp)
-                and isinstance(n.op, (ast.Mult, ast.Pow))
-                and any(
-                    isinstance(v, ast.BinOp) and isinstance(v.op, (ast.Add, ast.Sub))
-                    for v in (n.left, n.right)
-                )
-                for n in ast.walk(root)
+        if result.outcome == O.VERIFIED and not requested_form(op, step.result):
+            return replace(
+                result,
+                outcome=O.PARTIALLY_VERIFIED,
+                obligations=("show the requested form",),
             )
-            if op == "factor" and not factored or op == "expand" and not expanded:
-                return replace(
-                    result,
-                    outcome=O.PARTIALLY_VERIFIED,
-                    obligations=("show the requested form",),
-                )
         return result
     if op == "substitute":
         term = scope.parse(step.previous, substitutions(scope, step.substitutions))

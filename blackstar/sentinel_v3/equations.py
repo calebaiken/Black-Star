@@ -187,6 +187,15 @@ def solution_set(scope, reference, solutions, variable="x"):
         root = scope.parse(text)
         require(not root.value.free_symbols and not root.guards, "constant solutions required")
         same_units(var, root)
-        # A root outside the domain is an extra solution, not silently filtered.
-        values.add(root.value)
+        # A root outside the domain is extra. Never infer mathematical inequality
+        # merely because two representations have different expression trees.
+        for other in sorted(expected.points, key=str):
+            match = polynomial_truth(root.value - other)
+            if match is True:
+                values.add(other)
+                break
+            if match is None:
+                raise Refusal("cannot distinguish submitted and expected roots", O.INCONCLUSIVE)
+        else:
+            values.add(root.value)
     return compare_sets(expected, Roots(frozenset(values)), check="solution_set")

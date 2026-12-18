@@ -165,3 +165,28 @@ def test_parity_and_resolution():
         == O.CONTRADICTED
     )
     assert check({"check": "residual", "values": []}).outcome == O.INCONCLUSIVE
+
+
+def test_pole_in_condition_and_trivial_operator():
+    claim = {
+        "check": "ode",
+        "coefficients": ["0", "1"],
+        "candidate": "x*x/x",
+        "forcing": "1",
+        "conditions": [{"at": "0", "kind": "initial", "order": 0, "value": "0"}],
+    }
+    assert check(claim).outcome == O.DOMAIN_VIOLATION
+    assert (
+        check(
+            {
+                "check": "pde",
+                "candidate": "x**2",
+                "terms": [
+                    {"axes": ["x"], "coefficient": "1"},
+                    {"axes": ["x"], "coefficient": "-1"},
+                ],
+                "forcing": "0",
+            }
+        ).outcome
+        == O.UNSUPPORTED
+    )

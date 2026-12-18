@@ -6,7 +6,7 @@ from dataclasses import replace
 import sympy as sp
 import torch
 
-from .grammar import Term, combine, same_units
+from .grammar import Term, combine, guard, same_units
 from .identities import allowed, compare, smooth_region
 from .types import Evidence, Refusal, Report, require
 from .types import Outcome as O
@@ -299,7 +299,7 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
         return field
 
     total = Term(sp.Integer(0))
-    nontrivial = False
+    operator = {}
     for entry in terms:
         require(
             isinstance(entry, dict) and set(entry) == {"axes", "coefficient"},
@@ -308,10 +308,16 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
         coefficient = scope.parse(entry["coefficient"])
         if coefficient.value == 0 and not coefficient.guards:
             continue
-        item = derivative(entry["axes"])
-        nontrivial |= bool(entry["axes"])
-        total = combine(total, combine(coefficient, item, "*"), "+")
-    require(nontrivial, "nonzero derivative term required")
+        axes = entry["axes"]
+        require(isinstance(axes, (list, tuple)) and len(axes) <= 4, "invalid derivative axes")
+        key = tuple(sorted(axes))
+        operator[key] = combine(operator.get(key, Term(sp.Integer(0))), coefficient, "+")
+    for axes, coefficient in operator.items():
+        total = combine(total, combine(coefficient, derivative(axes), "*"), "+")
+    require(
+        any(axes and c.value != 0 for axes, c in operator.items()),
+        "nonzero derivative term required",
+    )
     reports = [compare(scope, total, scope.parse(forcing), "equation")]
     for condition in conditions:
         require(
@@ -334,7 +340,14 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
             )
             if not allowed(scope, x.value, point.value):
                 raise Refusal("condition outside declared domain", O.DOMAIN_VIOLATION)
-            field = replace(field, value=field.value.subs(x.value, point.value))
+            remaining = tuple(
+                r
+                for g in field.guards
+                for r in guard(g.value.subs(x.value, point.value), g.kind)
+            )
+            field = replace(
+                field, value=field.value.subs(x.value, point.value), guards=remaining
+            )
         reports.append(
             compare(scope, field, scope.parse(condition["value"]), condition["kind"])
         )
