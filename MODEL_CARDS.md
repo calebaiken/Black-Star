@@ -1,0 +1,109 @@
+# Models, supplied operations and restrictions
+
+These research models operate on [synthetic inputs](DATASET_CARDS.md).
+No model is a general mathematics tutor, a calibrated arbiter of truth
+or a validated experimental instrument. The [local provider](VERIFICATION.md)
+exposes a subset of trained text models. Every other experiment runs
+from its study module. [Reproduction instructions](REPRODUCIBILITY.md)
+identify the artifacts. The [earlier architecture cards](ARCHITECTURE.md)
+retain measurements for Dynamics.
+
+## From a prompt to a derivative
+
+All primary neural fits use seeds 17–21 and the **last** checkpoint.
+A–D and Small use 648 AdamW updates, batch 18. The arithmetic
+modules receive 2,160 updates, batch 54, with scaled scalar targets.
+All fit from scratch. The training set has 324 single-variable monomials.
+See [training metadata](results/v05/training.json) and [paired results](GENERALIZATION.md).
+
+| Method | Parameters | Learned by supervision | Supplied at inference |
+| --- | ---: | --- | --- |
+| A, original Nano | 1,049,472 | Answer tokens | Causal architecture, tokenizer, context 48 |
+| B, rotary Nano | 1,038,674 | Answer tokens | Causal rotary blocks, context 128 |
+| C, rotary scalar | 1,038,674 | Answer plus scaled product and decrement at separator | Same decoder, auxiliary outputs measured separately |
+| D, rotary extraction | 1,039,399 | Answer plus five-way source roles | Fixed copying and validation of tagged spans for the modular routes |
+| Small, eleven conditions | 122,240 each | Tokens under different schedules, masks, trace or label conditions | Causal architecture, context 64 |
+| E | Reuses D | Fields | Multiplication, decrement, rational arithmetic and rendering |
+| F | See arithmetic table | Numeric outputs | Exact parser including symbolic expansion, integer decoding and formatting |
+| G | D plus arithmetic module | Fields and numeric outputs, trained separately | Span copying, integer decoding and formatting |
+| H | 5×2 fitted coefficients | Linear map | Exact parser, product input and rational reconstruction |
+| I | None | None | SymPy differentiation and exact expansion |
+| J | D plus 8 | Reuses D and G | Fixed selection, E fallback and independent source verification |
+
+B has an unused scalar head. C supervises the same head with scales 1,000
+and 12. D adds a 145×5 affine readout including bias. A has a shorter
+context and different blocks. The study matches updates and exposures
+without claiming that architecture, auxiliary labels and cost are identical.
+Trace tokens follow the answer terminator. Causal attention prevents future
+tokens conditioning earlier logits. Decoding uses no ground-truth suffix.
+
+The arithmetic module receives [a,n,b,1] and predicts two scalars. The
+training loss averages squared errors scaled by 1,000 and 12. F and G round
+to integers before reconstruction. Report raw scalar errors separately
+because rounding hides small deviations and prevents many rational outputs.
+
+| Module | Parameters | Operation supplied by architecture | Limitation |
+| --- | ---: | --- | --- |
+| MLP | 1,282 | Two width-32 SiLU hidden layers and fixed scales | Smooth interpolation need not extrapolate |
+| NALU | 24 | Gated sum and log-space product with shared accumulator weights | Absolute values lose sign in the product path |
+| NMU and NAU | 8 | One multiplicative output and one additive output | Operand choice and decrement coefficients must still be learned |
+
+The NMU computes ∏ᵢ(1+wᵢ(xᵢ−1)) with w in [0,1]. The NAU computes x·v
+with v in [−1,1]. Clipping and a ramped sparsity penalty encourage discrete
+weights. The operations assigned to the two outputs and the constant input
+are strong priors. **No learned-only route takes the product or decrement
+as an input.** H includes the product by design. I calls an external solver.
+J only returns a candidate accepted by SENTINEL, and can abstain. Its
+observed 30.41% coverage is specific to the frozen problem mixture.
+
+The [exploratory study](FOLLOWUP_PROTOCOL.md) also fits four token readers
+(53,621 parameters each, width 48, two layers, four heads, context 32)
+and three further NMU/NAU conditions. Readers learn source roles without
+target expressions. Choice of attention mask and training syntax matters.
+All four readers failed the equal-width reordering probe. Neither promising
+degree results nor exact multiplication establishes general symbolic skill.
+
+## Physical prediction
+
+The [mechanical comparison](DYNAMICS_GUIDANCE.md) uses seeds 7–11,
+300 updates and step size .1. States use [batch, 2d], positions followed by
+velocities. The first eight objectives use a single residual architecture.
+Reported counts are per model, varying by state size and drive.
+
+| Model | Parameters | Explicit knowledge or constraint |
+| --- | ---: | --- |
+| Residual, parity, neural ODE | 722–820 | One-step residual, inversion averaging where applied, or RK4 integration of a learned vector field |
+| Learned force | 673 | Kinematics, odd or central force structure |
+| Hamiltonian | 697–745 | Canonical flow of a learned scalar |
+| Mechanical Lagrangian | 674–699 | Constant diagonal positive mass and learned potential |
+| Learned symplectic step | 672–696 | Separable kick–drift–kick construction |
+| Oscillator PINN | 1,153 | Exact initial data, optional residual, float64 L-BFGS |
+
+Mechanical structured paths receive the specified external term when
+applicable. Damping breaks ordinary symplecticity. Check the true physical
+balance and phase independently of the learned invariant. Better mean
+errors at the selected scale did not persist at every larger amplitude.
+The PINN is a separate trajectory fit to one initial condition, without
+operator or initial-state generalization.
+
+### Field operators
+
+[Periodic one-step fits](BENCHMARKS.md) use 800 Adam updates in batches of 32,
+five seeds per equation and 64 spatial samples for training. FNO has
+16,241 trainable tensor entries, width 16, 10 modes, three layers and
+diffusivity as a second channel. DeepONet has 16,929 parameters, width 64
+and rank 48, with 32 fixed sensors plus diffusivity on the branch and
+periodic sine/cosine coordinates on the trunk. FNO receives more spatial
+samples on finer grids. The models have different inductive biases.
+Neither preserves mass or stability by construction. The reported split
+conformal intervals describe ensembles on exchangeable functions. Coverage
+fell to zero in both FNO held-frequency one-step tests at grid size 64.
+
+### Other components
+
+Genesis (14,274,434) and Proto (71,019,266) remain untrained, forward-tested
+presets. No weights ship in the Python wheel. The numerical, relativistic,
+decay and waveform controls are classical calculations. The capability
+registry labels deterministic, numerical, trained, untrained and experimental
+paths separately. There is no public service, learned routing or live
+Polyloquy connection.
