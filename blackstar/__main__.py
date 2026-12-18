@@ -1,0 +1,74 @@
+"""Local Black Star experimentation CLI."""
+
+import argparse
+import json
+from dataclasses import asdict
+from pathlib import Path
+
+import torch
+
+from .academy_v2 import stream
+from .benchmarks import CLASSICAL, FIELDS, QUANTUM, benchmark, suite
+from .language import experiment
+from .nexus import Problem, registry
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="python -m blackstar")
+    parser.add_argument("--threads", default=1, type=int)
+    cmds = parser.add_subparsers(dest="command", required=True)
+    train = cmds.add_parser("train")
+    train.add_argument("config", type=Path)
+    train.add_argument("directory", type=Path)
+    train.add_argument("--resume", action="store_true")
+    for name in ("evaluate", "inspect", "predict"):
+        cmd = cmds.add_parser(name)
+        cmd.add_argument("checkpoint", type=Path)
+        if name == "predict":
+            cmd.add_argument("prompt")
+    bench = cmds.add_parser("benchmark")
+    bench.add_argument("system", choices=(*CLASSICAL, *FIELDS, *QUANTUM, "all"))
+    bench.add_argument("--steps", default=100, type=int)
+    bench.add_argument("--seed", default=7, type=int)
+    bench.add_argument("--output", type=Path)
+    data = cmds.add_parser("dataset")
+    data.add_argument("--size", default=8, type=int)
+    req = cmds.add_parser("request")
+    req.add_argument("file", type=Path)
+    req.add_argument("--checkpoint", type=Path)
+    args = parser.parse_args()
+    torch.set_num_threads(args.threads)
+    if args.command == "train":
+        experiment(json.loads(args.config.read_text()), args.directory, args.resume)
+        return
+    if args.command == "dataset":
+        for row in stream(args.size):
+            print(json.dumps(asdict(row)))
+        return
+    if args.command == "benchmark":
+        if args.steps < 1:
+            parser.error("positive training steps required")
+        result = (
+            suite(args.seed, args.steps)
+            if args.system == "all"
+            else benchmark(args.system, args.seed, args.steps)
+        )
+        if args.output:
+            args.output.parent.mkdir(exist_ok=True, parents=True)
+            with args.output.open("x") as f:
+                json.dump(result, f, indent=2, allow_nan=False)
+            return
+    else:
+        api = registry(args.checkpoint)
+        if args.command == "request":
+            problem = Problem(**json.loads(args.file.read_text()))
+        else:
+            problem = Problem(
+                args.command, {"prompt": args.prompt} if args.command == "predict" else {}
+            )
+        result = asdict(api.request(problem))
+    print(json.dumps(result, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
