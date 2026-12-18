@@ -69,12 +69,15 @@ def residual(
         return Report(O.NUMERICALLY_UNRESOLVED, check, "samples outside the stated precision")
     err = data.abs().max().item() / size
     eps = torch.finfo(getattr(torch, precision)).eps
-    margin = eps * max(1.0, conditioning)
-    if not math.isfinite(err + margin):
+    # Normalization can round both input and scale. At large ratios an
+    # absolute epsilon even disappears from err + epsilon in double precision.
+    margin = 2 * eps * max(1.0, conditioning, err)
+    if not (math.isfinite(err) and math.isfinite(margin)):
         return Report(O.NUMERICALLY_UNRESOLVED, check, "nonfinite samples or normalization")
-    if err > tol + margin:
+    gap = tol - err
+    if gap < -margin:
         outcome = O.CONTRADICTED
-    elif err + margin <= tol:
+    elif gap > margin:
         outcome = O.VERIFIED
     else:
         outcome = O.NUMERICALLY_UNRESOLVED
@@ -377,8 +380,14 @@ def differential(scope, candidate, terms, forcing, conditions=(), kind="pde"):
     for axes, coefficient in operator.items():
         total = combine(total, combine(coefficient, derivative(axes), "*"), "+")
     require(
-        any(axes and c.value != 0 for axes, c in operator.items()),
-        "nonzero derivative term required",
+        # A coefficient can vanish identically only after expanding it or
+        # combining equivalent mixed partials. Require evidence for at least
+        # one nontrivial differential term, even for a zero trial field.
+        any(
+            axes and compare(scope, c, Term(sp.Integer(0))).outcome == O.CONTRADICTED
+            for axes, c in operator.items()
+        ),
+        "a provably nontrivial derivative term is required",
     )
     reports = [compare(scope, total, scope.parse(forcing), "equation")]
     for condition in conditions:

@@ -277,3 +277,53 @@ def test_rounded_normal_estimates_must_support_the_same_order_claim():
     assert report.outcome == O.NUMERICALLY_UNRESOLVED
     assert check({**claim, "precision": "float32", "min_order": 1.9}).outcome == O.VERIFIED
     assert check({"check": "convergence", "estimates": [[], [], []]}).outcome == O.INCONCLUSIVE
+
+
+@pytest.mark.parametrize("value,threshold", [(99999997, 99999998), (100000003, 100000002)])
+def test_single_precision_rounding_can_reverse_residual_decisions(value, threshold):
+    # The float32 spacing is 8 at these magnitudes.
+    assert (float(torch.tensor(value, dtype=torch.float32)) < threshold) != (value < threshold)
+    for scale in (1, 0.5, 4):
+        claim = {
+            "check": "residual",
+            "values": [value * scale],
+            "tolerance": threshold,
+            "scale": scale,
+        }
+        assert check(claim).outcome == (O.VERIFIED if value < threshold else O.CONTRADICTED)
+        assert check({**claim, "precision": "float32"}).outcome == O.NUMERICALLY_UNRESOLVED
+
+
+@pytest.mark.parametrize("size", [1e-5, 2, 1e8, 1e150])
+def test_resolution_margin_survives_large_normalized_residuals(size):
+    claim = {"check": "residual", "values": [size], "tolerance": size}
+    assert check(claim).outcome == O.NUMERICALLY_UNRESOLVED
+    assert check({**claim, "tolerance": 2 * size}).outcome == O.VERIFIED
+    assert check({**claim, "tolerance": size / 2}).outcome == O.CONTRADICTED
+
+
+def test_vacuous_operator_hidden_in_a_coefficient_or_combined_partial_derivatives():
+    terms = ["(x+1)**2-x**2-2*x-1", "sin(x)**2+cos(x)**2-1"]
+    for term in terms:
+        claim = {
+            "check": "ode",
+            "candidate": "2*x+3",
+            "forcing": "0",
+            "coefficients": ["0", term],
+        }
+        assert check(claim).outcome == O.UNSUPPORTED
+    claim = {
+        "check": "pde",
+        "context": {"symbols": {"x": "1", "y": "1"}},
+        "candidate": "x*y",
+        "terms": [
+            {"coefficient": "(x+1)**2", "axes": ["x", "y"]},
+            {"coefficient": "-x**2-2*x-1", "axes": ["y", "x"]},
+        ],
+        "forcing": "0",
+    }
+    assert check(claim).outcome == O.UNSUPPORTED
+    for coeff in ("x", "sin(x)", "1"):
+        # A legitimate variable coefficient may vanish at isolated points.
+        terms = [{"coefficient": coeff, "axes": ["x", "y"]}]
+        assert check({**claim, "terms": terms, "forcing": coeff}).outcome == O.VERIFIED

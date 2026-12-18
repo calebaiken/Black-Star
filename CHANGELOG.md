@@ -15,6 +15,9 @@
 * Guarded integration constants against implicit dependencies and improved
   convergence screening for subnormal, borderline and rescaled inputs.
   Added all three frozen verification splits to the CPU regression suite.
+* Scaled the residual resolution margin and added a check for a nontrivial differential
+  operator after combining like derivatives. The three challenge replays retained
+  their original outcomes and subgroup scores.
 
 # 0.3.0 · Dynamics
 
