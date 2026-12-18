@@ -74,3 +74,17 @@ negative fractions over active auxiliary terms. Describe associations pooled,
 within systems and under leave-one-system-out prediction against a constant
 baseline. Report sample counts. Repeated seeds, shared training sets,
 collinear objectives and method effects preclude a causal interpretation.
+
+## Exploratory diagnostic after the first primary scores
+
+The harmonic balance penalty reduced mean energy error slightly while the
+mean trajectory error increased. Test whether phase errors account for this
+observation, without changing weights or primary scores. Reuse the frozen
+70 harmonic models. Roll out at initial radii .25, .5, .75, 1, 1.25, 1.5
+and 2, at 32 uniformly spaced phases, with the original step and horizons.
+Compare with the analytic, unit-frequency solution. Decompose state MSE
+into radial and angular terms with a nonnegative identity, check their
+sum against direct state error and report paired differences against
+data-only fits. Include the exact rotation, the midpoint rotation of
+angle 2 atan(h/2) and a stationary state as mechanical controls. All three
+preserve energy. Only the first has the correct finite-time phase.
