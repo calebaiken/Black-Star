@@ -8,7 +8,7 @@
 From the checkout, run `python -S -m examples.review_academy_followup`.
 The [lightweight review](../../examples/review_academy_followup.py) uses
 the standard library. Pass `--external PATH` for a recount of the original
-prediction files. [Installation-free steps](../../ACADEMY_FOLLOWUP_REPRODUCTION.md#verify-with-python-alone)
+prediction files. [Python-only steps](../../ACADEMY_FOLLOWUP_REPRODUCTION.md#verify-with-python-alone)
 include the archive hash.
 
 ## Read the tables first
@@ -143,9 +143,23 @@ sum of their absolute values and t the target, it compares
 `(D − 2|S − Dt|)(2²⁴ − 7)` with `±14H` using integers. A value above
 the upper threshold certifies a hit. A value below the lower threshold
 certifies a miss. Otherwise the bound is inconclusive, including ties.
-The review compares every 80-input cell to its recorded counts.
+The review compares every 80-input cell to its recorded counts. Replacing
+t by the integer nearest S/D then checks whether the rounded value itself
+is determined. A wrong answer may be too far from t to be correct while
+its enclosure still spans two wrong integers.
 
 ## Exploratory checks after both panels
+
+[The arithmetic audit](arithmetic_audit.json) records both bounds and
+matched changes in the rounded decrement when varying a or b at fixed n.
+[The calculation](../../examples/audit_academy_arithmetic.py) uses the
+stored binary coefficients and integer arithmetic. `coefficient` adds
+1,800 to a. `swap` replaces 3 with the degree-specific alternative digit
+in the protocol. `wide` replaces 3 with 314. `changed` includes `lost`,
+`gained` and `different_wrong`. The last category compares two distinct
+incorrect integers. `exact_shifts` are the shifts in the unrounded
+function before floating-point evaluation. The degree entry concerns
+the change in residual, so the actual target increment is subtracted.
 
 [The order audit](order_audit.json) reconstructs the index permutations
 using the [standard library](../../examples/audit_academy_order.py).

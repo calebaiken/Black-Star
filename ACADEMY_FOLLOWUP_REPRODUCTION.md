@@ -61,6 +61,25 @@ The expected effects in percentage points are −6.02, +100.00, +6.67
 on A and −7.60, +100.00, +6.67 on B. They compare strict against
 shuffled, digits against varied and crossed against original. The
 arithmetic bounds resolve 23,109 correct and 20,091 incorrect decisions.
+The exploratory check of the irrelevant coefficient finds 5,117 changed
+exponents for the original arithmetic units and 4,339 for the crossed
+units, each out of 10,800 pairs. To regenerate the three secondary
+audits as JSON in a new directory, use the following optional commands.
+
+```powershell
+New-Item -ItemType Directory -Path runs/secondary-review
+py -3.12 -S -m examples.audit_academy_order runs/secondary-review/order_audit.json
+if ($LASTEXITCODE -ne 0) { throw "Order audit failed" }
+py -3.12 -S -m examples.audit_academy_arithmetic runs/secondary-review/arithmetic_audit.json
+if ($LASTEXITCODE -ne 0) { throw "Arithmetic audit failed" }
+py -3.12 -S -m examples.audit_academy_patterns ../review-external runs/secondary-review/pattern_audit.json
+if ($LASTEXITCODE -ne 0) { throw "Layout audit failed" }
+foreach ($name in "order_audit.json","arithmetic_audit.json","pattern_audit.json") {
+    if ((Get-FileHash "runs/secondary-review/$name").Hash -ne (Get-FileHash "results/academy_ii_followup/$name").Hash) {
+        throw "Review output differs in $name"
+    }
+}
+```
 
 ## Install and check the compact evidence
 

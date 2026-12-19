@@ -5,8 +5,9 @@
 
 **Strict ordering still hurt transfer at a constant learning rate.**
 On the Small decoder the deficit against shuffling was 6.02 percentage
-points in A and 7.60 in B. No direct decoder solved a new scalar-shift
-or factorial derivative question on either panel.
+points in A and 7.60 in B. None of the 180 direct decoder fits earned
+a verified answer on the shifted sums and equations or the derivative
+grid with larger coefficients on either panel.
 
 **The reader often copied the wrong digits.** Hiding digit identity
 raised all-field accuracy from 0% to 100% on the central comparison.
@@ -57,7 +58,7 @@ This was procedural blinding without an independent human custodian.
 | --- | ---: | ---: | ---: | --- |
 | Parameter combinations | 167 | 167 | 56 | 46 additions and 96 equations with familiar scalar answers, 25 derivatives with fresh targets |
 | Scalar shift | 64 | 64 | 32 | New sums and roots, with a simultaneous change in magnitude |
-| Factorial derivatives | 6,912 | 288 | 288 | 24 representations of each derivative, including order, name and offset changes |
+| Derivative grid | 6,912 | 288 | 288 | 24 representations of each derivative, including order, name and offset changes |
 
 Each panel contains 7,143 prompts and 519 mathematical groups. There
 were no repeated groups or derivative targets across A and B, and no
@@ -428,6 +429,32 @@ then failed every central case. The crossed version still failed all
 to the primitive training data, achieved 100% rounded accuracy with
 true operands on both panels.
 
+### Does the failure depend on the number of digits?
+
+The same 16 suffixes occur at both coefficient widths in each panel.
+Holding the canonical x syntax and b = 3 fixed gives these counts out
+of **240** per row per panel. Each entry is A / B across the five seeds.
+The two reader columns count complete extraction. The next two columns
+count correct decrements with the true inputs. The final column requires
+a correct derivative after combining the Digits reader and crossed units.
+
+| Digits in a | Degrees | Canonical reader | Digits reader | Original | Crossed | Digits + crossed |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 4–6 | 222 / 213 | 240 / 240 | 240 / 240 | 240 / 240 | 240 / 240 |
+| 3 | 7–9 | 0 / 2 | 240 / 240 | 160 / 160 | 176 / 176 | 176 / 176 |
+| 3 | 10–12 | 0 / 0 | 0 / 0 | 96 / 96 | 96 / 96 | 0 / 0 |
+| 4 | 4–6 | 23 / 88 | 0 / 0 | 112 / 112 | 144 / 144 | 0 / 0 |
+| 4 | 7–9 | 0 / 0 | 0 / 0 | 193 / 192 | 192 / 192 | 0 / 0 |
+| 4 | 10–12 | 0 / 0 | 0 / 0 | 192 / 192 | 128 / 127 | 0 / 0 |
+
+At three digits, moving from degrees 4–6 to 7–9 left masked extraction
+perfect. Every resulting failure came from the decrement. Moving to
+two-digit powers broke extraction even when the decrement would have
+worked. The original arithmetic unit got more answers right on the
+larger coefficients at degrees 10–12. This reversal is possible because
+errors in different weight terms can compensate. The input changes
+link width with magnitude and degree with novelty.
+
 ### Exhaustive arithmetic check
 
 For each of the ten learned systems, a second check enumerated the
@@ -442,6 +469,35 @@ rounding agreed on every integer in this domain.
 
 ### Exploratory checks after both scores
 
+**Did irrelevant inputs change the predicted exponent?** An
+[integer calculation](results/academy_ii_followup/arithmetic_audit.json)
+checked the distance to the boundary of the nearest integer, including
+incorrect integers. The enclosure stayed inside one rounding interval
+in all 43,200 cases. This stronger check supports comparing rounded
+values even when both are wrong.
+
+In the same finite domain, increase a by 1,800 at fixed n and b, or
+change b at fixed a and n. The decrement should stay constant in either
+case. The table counts pairs across five fits per condition. A gain
+moves from wrong to right and a loss moves from right to wrong.
+
+| Change | Unit | Pairs | Integer changed | Gained | Lost | Changed between wrong values |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| a + 1,800 | Original | 10,800 | 5,117 | 1,899 | 1,511 | 1,707 |
+| a + 1,800 | Crossed | 10,800 | 4,339 | 1,602 | 2,577 | 160 |
+| b from 3 to a digit in 4–9 | Original | 7,200 | 146 | 136 | 10 | 0 |
+| b from 3 to a digit in 4–9 | Crossed | 7,200 | 9 | 9 | 0 | 0 |
+| b from 3 to 314 | Original | 7,200 | 6,960 | 0 | 4,721 | 2,239 |
+| b from 3 to 314 | Crossed | 7,200 | 3,505 | 323 | 2,142 | 1,040 |
+
+These changes shift the fitted decrement by exactly `1800*w_a` or
+`(b_new−3)*w_b` before forward roundoff. The first shift ranged from
++0.158 to +1.048 for original fits and from +0.126 to +0.875 for
+crossed fits. Changing only a altered 47.38% and 40.18% of the rounded
+exponents, respectively. A higher accuracy at a larger coefficient
+can therefore coexist with substantial dependence on that coefficient.
+
+**Did deleting a term repair the learned function?**
 Setting the learned term for a or b to zero tests dependence on variables
 that a correct decrement ignores. The table counts rounded hits using
 exact binary parameter values for the full support above. Each row has
@@ -540,7 +596,8 @@ summary files. Repeating the same code tests reproducibility on this runtime.
 were specified during training, before panel access. The term deletions,
 concentration of derivative hits, integer witnesses, analysis of last
 practice times, recount by unique layout and copied-input precision
-trace followed both sets of scores.
+trace followed both sets of scores. The full-support pairs
+and nearest-integer certificates were also added after scoring.
 Keys and raw logs belong in the external archive. Future tuning needs
 new holdouts.
 

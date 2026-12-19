@@ -681,7 +681,8 @@
         "results/academy_ii_followup/sensitivity.json",
         "results/academy_ii_followup/precision_trace.json",
         "results/academy_ii_followup/pattern_audit.json",
-        "results/academy_ii_followup/order_audit.json"
+        "results/academy_ii_followup/order_audit.json",
+        "results/academy_ii_followup/arithmetic_audit.json"
       ],
       "unseen_digit_patterns_by_prompt_and_fit": {
         "A": {
@@ -765,7 +766,8 @@
     "pull_requests": {
       "verification": "https://github.com/calebaiken/Black-Star/pull/1",
       "mathematical_transfer": "https://github.com/calebaiken/Black-Star/pull/2",
-      "academy_ii": "https://github.com/calebaiken/Black-Star/pull/3"
+      "academy_ii": "https://github.com/calebaiken/Black-Star/pull/3",
+      "academy_ii_followup": "https://github.com/calebaiken/Black-Star/pull/4"
     },
     "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
     "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7"
