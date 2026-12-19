@@ -111,11 +111,11 @@ external archive and Git records.
 $repeat = Join-Path $repo "runs\followup-regraded"
 New-Item -ItemType Directory -Path $repeat
 Copy-Item -LiteralPath "$records\training_audit.json","$records\training.json.gz" -Destination $repeat
-Invoke-BlackStarStudyPython -m "$mod.score" $repeat $external A "$external\logs-A" "$repeat\A"
-Invoke-BlackStarStudyPython -m "$mod.score" $repeat $external B "$external\logs-B" "$repeat\B" --first "$repeat\A"
-Invoke-BlackStarStudyPython -m "$mod.evidence" --records $repeat --export "$repeat\tables"
-Invoke-BlackStarStudyPython -m "$mod.diagnostics" $repeat $external "$repeat\diagnostics.json.gz"
-Invoke-BlackStarStudyPython -m "$mod.sensitivity" $external "$repeat\sensitivity.json" --records $repeat --trace "$repeat\precision_trace.json"
+Invoke-BlackStarStudyPython -m "$mod.score" $repeat $external A "$external/logs-A" "$repeat/A"
+Invoke-BlackStarStudyPython -m "$mod.score" $repeat $external B "$external/logs-B" "$repeat/B" --first "$repeat/A"
+Invoke-BlackStarStudyPython -m "$mod.evidence" --records $repeat --export "$repeat/tables"
+Invoke-BlackStarStudyPython -m "$mod.diagnostics" $repeat $external "$repeat/diagnostics.json.gz"
+Invoke-BlackStarStudyPython -m "$mod.sensitivity" $external "$repeat/sensitivity.json" --records $repeat --trace "$repeat/precision_trace.json"
 foreach ($panel in "A","B") {
     $first = Get-Content -Raw "$records\$panel\summary.json" | ConvertFrom-Json
     $again = Get-Content -Raw "$repeat\$panel\summary.json" | ConvertFrom-Json
@@ -134,11 +134,11 @@ and restores both checkpoint types. Review `peak_process_bytes` and
 ```powershell
 $run = Join-Path $repo "runs\followup-new"
 Invoke-BlackStarStudyPython -m pytest -q tests/test_academy_followup_data.py
-Invoke-BlackStarStudyPython -m "$mod.design" "$run\design"
-Invoke-BlackStarStudyPython -m "$mod.train" "$run\smoke" --method small_shuffle_flat --seed 7 --smoke
+Invoke-BlackStarStudyPython -m "$mod.design" "$run/design"
+Invoke-BlackStarStudyPython -m "$mod.train" "$run/smoke" --method small_shuffle_flat --seed 7 --smoke
 Get-Content "$run\smoke\fit.json"
-Invoke-BlackStarStudyPython -m "$mod.train" "$run\study" --sweep
-Invoke-BlackStarStudyPython -m "$mod.lock" "$run\study" "$run\locked"
+Invoke-BlackStarStudyPython -m "$mod.train" "$run/study" --sweep
+Invoke-BlackStarStudyPython -m "$mod.lock" "$run/study" "$run/locked"
 ```
 
 Every fit runs sequentially in a fresh process. To continue an interrupted
@@ -158,7 +158,7 @@ New-Item -ItemType Directory -Path $fresh
 Push-Location $fresh
 try {
     foreach ($panel in "A","B") {
-        Invoke-BlackStarStudyPython -I "$repo\examples\academy_followup_holdouts.py" $panel $panel --key-file "$external\$panel\panel.seed"
+        Invoke-BlackStarStudyPython -I "$repo/examples/academy_followup_holdouts.py" $panel $panel --key-file "$external/$panel/panel.seed"
     }
 } finally {
     Pop-Location
@@ -174,12 +174,12 @@ regrade commands, or use the new sweep below.
 ```powershell
 $study = Join-Path $run "study"
 $locked = Join-Path $run "locked"
-Invoke-BlackStarStudyPython -m "$mod.inference" $study $locked $fresh A "$fresh\logs-A"
-Invoke-BlackStarStudyPython -m "$mod.score" $locked $fresh A "$fresh\logs-A" "$locked\A"
-Invoke-BlackStarStudyPython -m "$mod.inference" $study $locked $fresh B "$fresh\logs-B" --first "$locked\A"
-Invoke-BlackStarStudyPython -m "$mod.score" $locked $fresh B "$fresh\logs-B" "$locked\B" --first "$locked\A"
-Invoke-BlackStarStudyPython -m "$mod.diagnostics" $locked $fresh "$locked\diagnostics.json.gz"
-Invoke-BlackStarStudyPython -m "$mod.evidence" --records $locked --export "$locked\tables"
+Invoke-BlackStarStudyPython -m "$mod.inference" $study $locked $fresh A "$fresh/logs-A"
+Invoke-BlackStarStudyPython -m "$mod.score" $locked $fresh A "$fresh/logs-A" "$locked/A"
+Invoke-BlackStarStudyPython -m "$mod.inference" $study $locked $fresh B "$fresh/logs-B" --first "$locked/A"
+Invoke-BlackStarStudyPython -m "$mod.score" $locked $fresh B "$fresh/logs-B" "$locked/B" --first "$locked/A"
+Invoke-BlackStarStudyPython -m "$mod.diagnostics" $locked $fresh "$locked/diagnostics.json.gz"
+Invoke-BlackStarStudyPython -m "$mod.evidence" --records $locked --export "$locked/tables"
 ```
 
 To repeat only inference and scoring on the original models, use the
@@ -192,10 +192,10 @@ $verify = Join-Path $repo "runs\followup-prediction-check"
 $original = (Resolve-Path runs/followup-original/study).Path
 New-Item -ItemType Directory -Path $verify
 Copy-Item -LiteralPath "$records\training_audit.json","$records\training.json.gz" -Destination $verify
-Invoke-BlackStarStudyPython -m "$mod.inference" $original $verify $fresh A "$fresh\verify-A"
-Invoke-BlackStarStudyPython -m "$mod.score" $verify $fresh A "$fresh\verify-A" "$verify\A"
-Invoke-BlackStarStudyPython -m "$mod.inference" $original $verify $fresh B "$fresh\verify-B" --first "$verify\A"
-Invoke-BlackStarStudyPython -m "$mod.score" $verify $fresh B "$fresh\verify-B" "$verify\B" --first "$verify\A"
+Invoke-BlackStarStudyPython -m "$mod.inference" $original $verify $fresh A "$fresh/verify-A"
+Invoke-BlackStarStudyPython -m "$mod.score" $verify $fresh A "$fresh/verify-A" "$verify/A"
+Invoke-BlackStarStudyPython -m "$mod.inference" $original $verify $fresh B "$fresh/verify-B" --first "$verify/A"
+Invoke-BlackStarStudyPython -m "$mod.score" $verify $fresh B "$fresh/verify-B" "$verify/B" --first "$verify/A"
 Invoke-BlackStarStudyPython -m "$mod.repeat" $verify runs/followup-reanalyzed.json --compare-logs
 ```
 
