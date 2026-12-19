@@ -1,0 +1,146 @@
+{
+  "batch": 16,
+  "config": {
+    "context": 64,
+    "heads": 4,
+    "layers": 2,
+    "vocab": 290,
+    "width": 64
+  },
+  "dataset_hash": "bdc6dae806c62411589028518d1ab5c3eb0aa87dced1756ef72ee11c6934a26d",
+  "elapsed_seconds_including_import": 2.8564984169997842,
+  "mixed": {
+    "counts": {
+      "add/test": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 6,
+        "total": 36,
+        "unsupported": 36
+      },
+      "add/validation": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 6,
+        "total": 39,
+        "unsupported": 39
+      },
+      "linear/test": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 3,
+        "total": 270,
+        "unsupported": 270
+      },
+      "linear/validation": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 1,
+        "total": 90,
+        "unsupported": 90
+      },
+      "power/degree": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 75,
+        "total": 75,
+        "unsupported": 75
+      },
+      "power/test": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 19,
+        "total": 38,
+        "unsupported": 38
+      },
+      "power/validation": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 19,
+        "total": 38,
+        "unsupported": 38
+      }
+    },
+    "file_sha256": "f54d211d203860bb8d51c0f6a37a93994bda649bf7670998899519574e9c571a",
+    "history": [
+      {
+        "loss": 5.52510929107666,
+        "step": 3
+      }
+    ],
+    "reloaded_parameters": 122240,
+    "supervised_tokens": 205,
+    "training_seconds": 0.02758201599954191
+  },
+  "peak_rss_kib_before_reload": 331028,
+  "prototype_only": true,
+  "seed": 7,
+  "source_zip_sha256": "42d61f218fc8fe913ef01e1e0fa1634c9fc86c4b0588e5d9e4877298d019cd2d",
+  "split_seed": 23018,
+  "staged": {
+    "counts": {
+      "add/test": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 6,
+        "total": 36,
+        "unsupported": 36
+      },
+      "add/validation": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 6,
+        "total": 39,
+        "unsupported": 39
+      },
+      "linear/test": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 3,
+        "total": 270,
+        "unsupported": 270
+      },
+      "linear/validation": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 1,
+        "total": 90,
+        "unsupported": 90
+      },
+      "power/degree": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 75,
+        "total": 75,
+        "unsupported": 75
+      },
+      "power/test": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 19,
+        "total": 38,
+        "unsupported": 38
+      },
+      "power/validation": {
+        "all_variants_verified": 0,
+        "exact": 0,
+        "groups": 19,
+        "total": 38,
+        "unsupported": 38
+      }
+    },
+    "file_sha256": "95ca1d8628fbc9a574b6dbd57cd089d9691ae0a29b77e4a451558e6dc3cd2ce5",
+    "history": [
+      {
+        "loss": 5.52510929107666,
+        "step": 3
+      }
+    ],
+    "reloaded_parameters": 122240,
+    "supervised_tokens": 205,
+    "training_seconds": 0.047139563000200724
+  },
+  "steps": 3,
+  "test_count": 4,
+  "torch": "2.16.0+cpu"
+}

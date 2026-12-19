@@ -1,0 +1,410 @@
+{
+  "by_split": {
+    "composition": "296cf5c99cd53e71968dc07c8278bb9916e8ba1adf74a7d0d66eb64055df2067",
+    "degree": "aeb7f07c6ffa0e17b878e9c102242982a47f98b7842716ba0d0705578e00400e",
+    "expanded": "b69a82964653c6b371e774d7f745b8310ef6d31be3fb76e7788cd50300641399",
+    "family": "260a3a018b5bce828400e8019a35f6105bbd5ef2d6303ef88dd8fe57316f5464",
+    "magnitude": "0478460069f9ccc31f5355554b134082147b9ba7b95a053510654ea7df8a6c8c",
+    "offset": "72e1d60a7a7bca366adcb433d9a18b3da510ea2c9bcb1498fdf28b70432796e7",
+    "parameter": "725fe52a889418590697455d96b523e86a8f979766715a6881f4834d83012f87",
+    "rename": "694c8d2ff878deb07425bcb1a73f9bad16e8f06b2d1a3b314078e24ba248a933",
+    "syntax": "5435f46f8b69b2530c646a6a951565408ae834f0c00ccd95974412a3dabf3edd",
+    "target": "7dea5c1af7d49520155890b42b8cc9c80d3a4b20c3cf2ff065028e1a1a47a6ec",
+    "train": "edc7bcdb0ee0ede0114749827846436a736f4c5f402b0c608c35cba0cfb512d6",
+    "validation": "3632de4c6da62244878333f00710d6e6dc1a1bb55811302e27caa8db36dd6d00"
+  },
+  "capacity": {
+    "limit": 24,
+    "max_answer_with_eos": 13,
+    "max_prefix": 23
+  },
+  "development_sha256": "bce4bb07fe171bb8ffa41b01155ab2bb592a29116a5d62c8dfe3b454b8769e51",
+  "generator": "academy-ii-1",
+  "primary": {
+    "canonical_targets": 460,
+    "clusters": 488,
+    "groups": 1020,
+    "printed_targets": 460,
+    "prompts": 1140,
+    "prompts_with_seen_target": 704,
+    "targets_seen_in_training": 120
+  },
+  "public_holdout": {
+    "canonical_targets": 360,
+    "clusters": 364,
+    "groups": 536,
+    "printed_targets": 360,
+    "prompts": 576,
+    "prompts_with_seen_target": 160,
+    "targets_seen_in_training": 40
+  },
+  "sha256": "763a96b87c3a5a0656d2fb74ca634ece9a33e83946ee09a445553a45546c99bc",
+  "splits": {
+    "composition": {
+      "canonical_targets": 32,
+      "clusters": 32,
+      "families": {
+        "composition": {
+          "canonical_targets": 32,
+          "clusters": 32,
+          "groups": 32,
+          "printed_targets": 32,
+          "prompts": 32,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 32,
+      "printed_targets": 32,
+      "prompts": 32,
+      "prompts_with_seen_target": 0,
+      "targets_seen_in_training": 0
+    },
+    "degree": {
+      "canonical_targets": 36,
+      "clusters": 36,
+      "families": {
+        "power": {
+          "canonical_targets": 36,
+          "clusters": 36,
+          "groups": 36,
+          "printed_targets": 36,
+          "prompts": 36,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 36,
+      "printed_targets": 36,
+      "prompts": 36,
+      "prompts_with_seen_target": 0,
+      "targets_seen_in_training": 0
+    },
+    "expanded": {
+      "canonical_targets": 40,
+      "clusters": 40,
+      "families": {
+        "power": {
+          "canonical_targets": 40,
+          "clusters": 40,
+          "groups": 40,
+          "printed_targets": 40,
+          "prompts": 40,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 40,
+      "printed_targets": 40,
+      "prompts": 40,
+      "prompts_with_seen_target": 0,
+      "targets_seen_in_training": 0
+    },
+    "family": {
+      "canonical_targets": 64,
+      "clusters": 64,
+      "families": {
+        "integral": {
+          "canonical_targets": 32,
+          "clusters": 32,
+          "groups": 32,
+          "printed_targets": 32,
+          "prompts": 32,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        },
+        "multiply": {
+          "canonical_targets": 32,
+          "clusters": 32,
+          "groups": 32,
+          "printed_targets": 32,
+          "prompts": 32,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 64,
+      "printed_targets": 64,
+      "prompts": 64,
+      "prompts_with_seen_target": 0,
+      "targets_seen_in_training": 0
+    },
+    "magnitude": {
+      "canonical_targets": 94,
+      "clusters": 94,
+      "families": {
+        "add": {
+          "canonical_targets": 32,
+          "clusters": 32,
+          "groups": 32,
+          "printed_targets": 32,
+          "prompts": 32,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        },
+        "linear": {
+          "canonical_targets": 32,
+          "clusters": 32,
+          "groups": 32,
+          "printed_targets": 32,
+          "prompts": 32,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        },
+        "power": {
+          "canonical_targets": 30,
+          "clusters": 30,
+          "groups": 30,
+          "printed_targets": 30,
+          "prompts": 30,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 94,
+      "printed_targets": 94,
+      "prompts": 94,
+      "prompts_with_seen_target": 0,
+      "targets_seen_in_training": 0
+    },
+    "offset": {
+      "canonical_targets": 40,
+      "clusters": 40,
+      "families": {
+        "power": {
+          "canonical_targets": 40,
+          "clusters": 40,
+          "groups": 40,
+          "printed_targets": 40,
+          "prompts": 40,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 40,
+      "printed_targets": 40,
+      "prompts": 40,
+      "prompts_with_seen_target": 0,
+      "targets_seen_in_training": 0
+    },
+    "parameter": {
+      "canonical_targets": 80,
+      "clusters": 84,
+      "families": {
+        "add": {
+          "canonical_targets": 32,
+          "clusters": 32,
+          "groups": 64,
+          "printed_targets": 32,
+          "prompts": 64,
+          "prompts_with_seen_target": 64,
+          "targets_seen_in_training": 32
+        },
+        "linear": {
+          "canonical_targets": 8,
+          "clusters": 12,
+          "groups": 96,
+          "printed_targets": 8,
+          "prompts": 96,
+          "prompts_with_seen_target": 96,
+          "targets_seen_in_training": 8
+        },
+        "power": {
+          "canonical_targets": 40,
+          "clusters": 40,
+          "groups": 40,
+          "printed_targets": 40,
+          "prompts": 40,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 200,
+      "printed_targets": 80,
+      "prompts": 200,
+      "prompts_with_seen_target": 160,
+      "targets_seen_in_training": 40
+    },
+    "rename": {
+      "canonical_targets": 48,
+      "clusters": 52,
+      "families": {
+        "linear": {
+          "canonical_targets": 8,
+          "clusters": 12,
+          "groups": 96,
+          "printed_targets": 8,
+          "prompts": 96,
+          "prompts_with_seen_target": 96,
+          "targets_seen_in_training": 8
+        },
+        "power": {
+          "canonical_targets": 40,
+          "clusters": 40,
+          "groups": 40,
+          "printed_targets": 40,
+          "prompts": 40,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 136,
+      "printed_targets": 48,
+      "prompts": 136,
+      "prompts_with_seen_target": 96,
+      "targets_seen_in_training": 8
+    },
+    "syntax": {
+      "canonical_targets": 80,
+      "clusters": 84,
+      "families": {
+        "add": {
+          "canonical_targets": 32,
+          "clusters": 32,
+          "groups": 64,
+          "printed_targets": 32,
+          "prompts": 64,
+          "prompts_with_seen_target": 64,
+          "targets_seen_in_training": 32
+        },
+        "linear": {
+          "canonical_targets": 8,
+          "clusters": 12,
+          "groups": 96,
+          "printed_targets": 8,
+          "prompts": 96,
+          "prompts_with_seen_target": 96,
+          "targets_seen_in_training": 8
+        },
+        "power": {
+          "canonical_targets": 40,
+          "clusters": 40,
+          "groups": 40,
+          "printed_targets": 40,
+          "prompts": 40,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 200,
+      "printed_targets": 80,
+      "prompts": 200,
+      "prompts_with_seen_target": 160,
+      "targets_seen_in_training": 40
+    },
+    "target": {
+      "canonical_targets": 54,
+      "clusters": 54,
+      "families": {
+        "add": {
+          "canonical_targets": 7,
+          "clusters": 7,
+          "groups": 35,
+          "printed_targets": 7,
+          "prompts": 35,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        },
+        "linear": {
+          "canonical_targets": 7,
+          "clusters": 7,
+          "groups": 35,
+          "printed_targets": 7,
+          "prompts": 35,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        },
+        "power": {
+          "canonical_targets": 40,
+          "clusters": 40,
+          "groups": 40,
+          "printed_targets": 40,
+          "prompts": 80,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 110,
+      "printed_targets": 54,
+      "prompts": 150,
+      "prompts_with_seen_target": 0,
+      "targets_seen_in_training": 0
+    },
+    "train": {
+      "canonical_targets": 120,
+      "clusters": 132,
+      "families": {
+        "add": {
+          "canonical_targets": 32,
+          "clusters": 32,
+          "groups": 160,
+          "printed_targets": 32,
+          "prompts": 160,
+          "prompts_with_seen_target": 160,
+          "targets_seen_in_training": 32
+        },
+        "linear": {
+          "canonical_targets": 8,
+          "clusters": 20,
+          "groups": 160,
+          "printed_targets": 8,
+          "prompts": 160,
+          "prompts_with_seen_target": 160,
+          "targets_seen_in_training": 8
+        },
+        "power": {
+          "canonical_targets": 80,
+          "clusters": 80,
+          "groups": 80,
+          "printed_targets": 80,
+          "prompts": 160,
+          "prompts_with_seen_target": 160,
+          "targets_seen_in_training": 80
+        }
+      },
+      "groups": 400,
+      "printed_targets": 120,
+      "prompts": 480,
+      "prompts_with_seen_target": 480,
+      "targets_seen_in_training": 120
+    },
+    "validation": {
+      "canonical_targets": 60,
+      "clusters": 56,
+      "families": {
+        "add": {
+          "canonical_targets": 32,
+          "clusters": 32,
+          "groups": 32,
+          "printed_targets": 32,
+          "prompts": 32,
+          "prompts_with_seen_target": 32,
+          "targets_seen_in_training": 32
+        },
+        "linear": {
+          "canonical_targets": 8,
+          "clusters": 4,
+          "groups": 32,
+          "printed_targets": 8,
+          "prompts": 32,
+          "prompts_with_seen_target": 32,
+          "targets_seen_in_training": 8
+        },
+        "power": {
+          "canonical_targets": 20,
+          "clusters": 20,
+          "groups": 20,
+          "printed_targets": 20,
+          "prompts": 20,
+          "prompts_with_seen_target": 0,
+          "targets_seen_in_training": 0
+        }
+      },
+      "groups": 84,
+      "printed_targets": 60,
+      "prompts": 84,
+      "prompts_with_seen_target": 64,
+      "targets_seen_in_training": 40
+    }
+  }
+}
