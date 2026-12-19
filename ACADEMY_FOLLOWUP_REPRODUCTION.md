@@ -76,10 +76,18 @@ is needed for the recount, regrading and exploratory checks. The external
 archive includes the previously held-out questions, labels and keys.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 ..\Academy-II-followup-runs.zip, ..\Academy-II-followup-external.zip
-Expand-Archive -LiteralPath ..\Academy-II-followup-runs.zip -DestinationPath .\runs\followup-original
+$weightsZip = "..\Academy-II-followup-runs.zip"
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath $weightsZip).Hash -ne "8c82cd409d4d8b5d6a11069605753994eeffb12a181a2ac5ab9c94e4ffa3cd9d") {
+    throw "Checkpoint archive checksum mismatch"
+}
+Expand-Archive -LiteralPath $weightsZip -DestinationPath .\runs\followup-original
 Invoke-BlackStarStudyPython -m examples.check_academy_followup runs/followup-original
-Expand-Archive -LiteralPath ..\Academy-II-followup-external.zip -DestinationPath ..\followup-external
+
+$externalZip = "..\Academy-II-followup-external.zip"
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath $externalZip).Hash -ne "92f181b62aae53ba7f6a33acddc359a540e965bc73c7036c126f13416e74630a") {
+    throw "External archive checksum mismatch"
+}
+Expand-Archive -LiteralPath $externalZip -DestinationPath ..\followup-external
 $external = (Resolve-Path ..\followup-external).Path
 Invoke-BlackStarStudyPython -m examples.check_academy_followup $external --external
 Invoke-BlackStarStudyPython -m examples.audit_academy_followup $external
