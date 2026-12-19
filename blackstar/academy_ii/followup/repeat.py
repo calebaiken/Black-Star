@@ -1,4 +1,4 @@
-"""Repeat the preregistered seed-11 block in a fresh folder from clean sources."""
+"""Repeat the seed-11 block, compare inference, or audit an entire fresh sweep."""
 
 import argparse
 from pathlib import Path
@@ -8,6 +8,7 @@ import torch
 from ...generalization.partition import sha, write
 from ..config import read
 from ..data import development
+from ..report import unpack
 from ..reproduce import _compare
 from ..sweep import run_grid
 from .design import ROOT, grid, settings
@@ -62,15 +63,44 @@ def repeat(directory, output, records=ROOT, resume=False):
     return result
 
 
-def compare_predictions(directory, output, records=ROOT):
-    """Compare a fresh inference and score run on the same locked study."""
+def diagnostic_content(directory, audit, panels):
+    """Exclude the reference to the training lock only after checking its provenance."""
+    diagnostic = unpack(directory / "diagnostics.json.gz")
+    if diagnostic.pop("study_sha256") != sha(audit) or any(
+        diagnostic["panels"][k]["scores_sha256"] != summary["scores_sha256"]
+        for k, (summary, _) in panels.items()
+    ):
+        raise ValueError("diagnostics refer to another study or panel")
+    return sha(diagnostic)
+
+
+def compare_predictions(directory, output, records=ROOT, *, refit=False):
+    """Compare fresh measurements from the original weights or a distinct training lock."""
+    if output.exists():
+        raise FileExistsError(output)
     if records.resolve() == directory.resolve():
         raise ValueError("use a separate measurement directory")
-    audit, _, original = inspect(records)
-    replay_audit, _, replay = inspect(directory)
-    if audit != replay_audit:
+    audit, original_fits, original = inspect(records)
+    replay_audit, new_fits, replay = inspect(directory)
+    if not refit and audit != replay_audit:
         raise ValueError("different fitted models")
     result = {"study_sha256": sha(audit), "panels": {}}
+    if refit:
+        if audit["fits_sha256"] == replay_audit["fits_sha256"]:
+            raise ValueError("same fit records, use --compare-logs for restored weights")
+        first_diagnostics = diagnostic_content(records, audit, original)
+        new_diagnostics = diagnostic_content(directory, replay_audit, replay)
+        result.update(
+            replay_study_sha256=sha(replay_audit),
+            sweep=replay_audit["sweep"],
+            updates=replay_audit["actual_updates"],
+            training_seconds=replay_audit["training_seconds"],
+            peak_process_bytes=replay_audit["peak_process_bytes"],
+            comparison=compare(original_fits, new_fits),
+            same_linear_control=audit["linear_control"] == replay_audit["linear_control"],
+            same_diagnostics=first_diagnostics == new_diagnostics,
+            diagnostics_content_sha256=new_diagnostics,
+        )
     for panel, (first, _) in original.items():
         second, _ = replay[panel]
         result["panels"][panel] = {
@@ -102,9 +132,14 @@ if __name__ == "__main__":
     p.add_argument("--records", type=Path, default=ROOT)
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--resume", action="store_true")
-    mode.add_argument("--compare-logs", action="store_true")
+    mode.add_argument("--compare-logs", action="store_true", help="same training lock")
+    mode.add_argument("--compare-sweep", action="store_true", help="complete refit and scoring")
     args = p.parse_args()
-    if args.compare_logs:
-        print(compare_predictions(args.directory, args.output, args.records))
+    if args.compare_logs or args.compare_sweep:
+        print(
+            compare_predictions(
+                args.directory, args.output, args.records, refit=args.compare_sweep
+            )
+        )
     else:
         print(repeat(args.directory, args.output, args.records, args.resume))
