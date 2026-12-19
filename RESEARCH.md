@@ -13,6 +13,14 @@ and none 50 updates later. The [timing audit](results/academy_ii_followup/order_
 is exploratory. A matched final practice block could test the role of
 recency more directly.
 
+An exploratory [answer reassignment](results/academy_ii_followup/answer_audit.csv)
+kept each fit's output frequencies and broke the association between
+answers and prompts within each task family. Shuffled Small scored
+6.02% and 7.60% on the two parameter samples at the matched constant
+rate. The expected scores after reassignment were 5.32% and 5.18%.
+Strict Small rarely produced an answer belonging to the right family.
+An advantage on these familiar targets is weak evidence of transfer.
+
 The varied reader assigned every central exponent digit to the coefficient.
 Digit masking repaired this particular layout. On sequences absent from
 the masked training support, all-field accuracy stayed below 1.4% in

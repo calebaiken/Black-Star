@@ -22,6 +22,14 @@ from .check_academy_followup import files
 from .check_artifacts import compare
 
 ROOT = Path("results/academy_ii_followup")
+DECODERS = {
+    f"{arch}_{order}_{rate}"
+    for arch, order, rate in product(
+        ("small", "nano", "rotary"),
+        ("shuffle", "strict", "replay", "reverse"),
+        ("flat", "start", "cosine"),
+    )
+}
 COLUMNS = ("panel", "fit", "split", "family", "n", "eligible", "exact", "matching_pairs")
 SUPPORT = {
     ("parameter", "add"): (46, 23),
@@ -107,15 +115,7 @@ def audit(root, records=ROOT):
     checked = compare(root, files(records, private=True))
     if checked["errors"]:
         raise ValueError("external bytes changed")
-    fits = {
-        f"{arch}_{order}_{rate}-{seed}"
-        for arch, order, rate, seed in product(
-            ("small", "nano", "rotary"),
-            ("shuffle", "strict", "replay", "reverse"),
-            ("flat", "start", "cosine"),
-            range(7, 12),
-        )
-    }
+    fits = {f"{method}-{seed}" for method in DECODERS for seed in range(7, 12)}
     rows = []
     for panel in "AB":
         strata = references(root / panel / "panel.jsonl")

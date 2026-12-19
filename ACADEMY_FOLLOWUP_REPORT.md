@@ -596,6 +596,14 @@ matched every paired primary difference using literal decoder answers,
 independent field extraction from the central prompts and integer
 division for nearest-even rounding. It cannot validate algebraic variants.
 
+An [integer replay of the group analysis](examples/check_academy_intervals.py)
+reconstructed the resampling groups from question text and used the
+registered NumPy random stream. It counted hits in a common denominator
+and interpolated sorted ranks directly. All five seed values, means,
+sample SDs and interval endpoints agreed within 10⁻¹² for all 92
+estimates and 138 contrasts across the two panels. This checks the
+calculation conditional on the same draws and fits.
+
 The [seed-11 repeat](results/academy_ii_followup/repeat.json) ran all
 42 fits again in 554.5 seconds from a clean export of `15cacbc`. All
 initializations, histories, exposures, rates and best and last model

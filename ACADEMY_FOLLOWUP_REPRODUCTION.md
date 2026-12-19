@@ -152,12 +152,19 @@ Expand-Archive -LiteralPath $externalZip -DestinationPath ..\followup-external
 $external = (Resolve-Path ..\followup-external).Path
 Invoke-BlackStarStudyPython -m examples.check_academy_followup $external --external
 Invoke-BlackStarStudyPython -S -m examples.review_academy_followup --external $external
+Invoke-BlackStarStudyPython -m examples.check_academy_intervals $external
 ```
 
 The byte checks cover 420 checkpoints and 434 key, question and
 prediction files. The standard-library recount independently identifies
 the central inputs, compares copied fields and uses integer long division
 for ties-to-even rounding. It also recounts literal decoder answers.
+The [interval check](examples/check_academy_intervals.py) requires NumPy.
+It reconstructs the cluster multiplicities from the original prompts
+using the registered random stream. It checks 230 estimates and
+contrasts, including the order-by-rate and offset interactions, by
+counting in integers and interpolating sorted ranks. This comparison
+applies to the original panels where every direct success was literal.
 The scoring commands also check metadata. Loading a model requires
 a trusted local file. For example, inspect the original
 fixed-budget Small model after completing the runs check.
