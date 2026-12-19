@@ -73,10 +73,15 @@ Invoke-BlackStarStudyPython -m examples.check_academy_followup runs/followup-ori
 Expand-Archive -LiteralPath ..\Academy-II-followup-external.zip -DestinationPath ..\followup-external
 $external = (Resolve-Path ..\followup-external).Path
 Invoke-BlackStarStudyPython -m examples.check_academy_followup $external --external
+Invoke-BlackStarStudyPython -m examples.audit_academy_followup $external
 ```
 
 The byte checks cover 420 checkpoints and 434 key, question and
-prediction files. The scoring commands also check metadata. Loading a
+prediction files. The standard-library recount independently identifies
+the central inputs, compares copied fields and uses integer long division
+for ties-to-even rounding. It also recounts literal decoder answers.
+The preregistered order metric accepts rationally equivalent expressions.
+The scoring commands also check metadata. Loading a
 model requires a trusted local file. For example, inspect the original
 fixed-budget Small model after completing the runs check.
 
@@ -88,7 +93,9 @@ Invoke-BlackStarStudyPython -c "from blackstar.academy_ii.followup.train import 
 
 The numerical units are reconstructed from eight parameters apiece in
 the lock. The saved direct responses, copied fields, original token roles
-and raw numeric outputs are checked and scored. This path needs only the
+and raw numeric outputs are checked and scored. A difference in the
+numerical forward pass halts regrading. Use the standard-library recount
+to check the archived decisions on hardware with different kernels. This path needs only the
 external archive and Git records.
 
 ```powershell

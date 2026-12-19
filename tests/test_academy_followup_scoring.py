@@ -20,6 +20,8 @@ from blackstar.generalization.arithmetic import ArithmeticUnits
 from blackstar.generalization.interfaces import Fields
 from blackstar.generalization.manifest import file_sha
 from examples.academy_followup_holdouts import create
+from examples.audit_academy_followup import nearest_even, recount
+from examples.audit_academy_followup import reference as recount_inputs
 
 
 def synthetic_logs(cases, cfg, folder: Path):
@@ -123,3 +125,12 @@ def test_rehearsal_on_synthetic_key_with_known_contrasts(tmp_path):
     d = overlap["digits"]["strata"]
     assert d["central_base"]["unique_inputs"] == 1 and d["central_base"]["seen"]["n"] == 48
     assert d["all"]["new"]["counts"]["7"]["exact_tags"] == 6912 - 384
+
+    params, central = recount_inputs(root / "panel.jsonl")
+    raw = recount(params, central, tmp_path, 7, scores)
+    assert raw["paired_differences"] == {"order": 1.0, "extraction": 1.0, "arithmetic": 1.0}
+
+
+def test_independent_nearest_even():
+    inputs = [-3.5, -2.5, -1.5, -0.5, 0, 0.5, 1.5, 2.5, 2.500000000000001]
+    assert [nearest_even(x) for x in inputs] == [-4, -2, -2, 0, 0, 0, 2, 2, 3]
