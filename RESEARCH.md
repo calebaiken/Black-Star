@@ -1,5 +1,27 @@
 # Black Star 0.5.0 · Mathematical Transfer
 
+## Do the order and arithmetic effects survive tighter controls?
+
+The [Academy II follow-up](ACADEMY_FOLLOWUP_REPORT.md) used five
+paired seeds, two fresh external samples and the same 480 training
+examples. At 0.0005515 the strict Small decoder lost all correct
+validation answers on addition and equations by step 300. Replay
+retained more of these skills. Interest in task order now turns to
+how recently each family was practiced.
+
+The varied reader assigned every central exponent digit to the coefficient.
+Digit masking repaired this particular layout. On sequences absent from
+the masked training support, all-field accuracy stayed below 1.4% in
+each panel. New tests should exclude familiar patterns after masking.
+
+With true operands, rounding recovered many biased decrements. Exact
+evaluation of the learned coefficients gave the same integer decisions
+as FP32. Counterbalancing an irrelevant input helped the largest offset
+test, but one seed accounted for the entire improvement at offset 3.
+The linear control solved all tested decrements after rounding. The
+experiment supplied the derivative route and independent arithmetic
+labels, leaving selection of the rule open.
+
 ## What changes when task exposure is held fixed?
 
 [Academy II](ACADEMY_II_REPORT.md) compares four permutations of identical

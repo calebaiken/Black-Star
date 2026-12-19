@@ -16,9 +16,11 @@ A repeat should never write to `results/`.
 | Repeat all 210 fits and score them | The checkout and two released keys in the external ZIP |
 | Run on genuinely new samples | The checkout, two new externally generated commitments and a new protocol |
 
-The experiments used one CPU thread on Linux x86-64. Windows speeds and
-peak memory are unmeasured. Use a short checkout path on Windows. Keep the
-external archive in a sibling directory outside **every** Git checkout.
+The experiments used one CPU thread on Linux x86-64. The command checks
+used PowerShell 7.4.19 on Linux with an existing Python 3.12 environment.
+Windows setup, speed and peak memory are unmeasured. Use a short checkout
+path on Windows. Keep the external archive in a sibling directory outside
+**every** Git checkout.
 The released samples are regression cases for anyone who has seen them.
 The Python package includes the study modules. The config, frozen banks,
 commands in `examples/` and evidence require the checkout.
@@ -91,12 +93,20 @@ Expand-Archive -LiteralPath $externalZip -DestinationPath ..\followup-external
 $external = (Resolve-Path ..\followup-external).Path
 Invoke-BlackStarStudyPython -m examples.check_academy_followup $external --external
 Invoke-BlackStarStudyPython -m examples.audit_academy_followup $external
+New-Item -ItemType Directory -Path runs/patterns
+Invoke-BlackStarStudyPython -S -m examples.audit_academy_patterns $external runs/patterns/counts.json
+if ((Get-FileHash runs/patterns/counts.json).Hash -ne (Get-FileHash "$records/pattern_audit.json").Hash) {
+    throw "Different pattern recount"
+}
 ```
 
 The byte checks cover 420 checkpoints and 434 key, question and
 prediction files. The standard-library recount independently identifies
 the central inputs, compares copied fields and uses integer long division
 for ties-to-even rounding. It also recounts literal decoder answers.
+The pattern audit checks the copied values and repeats the masked
+analysis with one observation per layout and fit. Both recounts can
+run with Python 3.12 and no site packages.
 The preregistered order metric accepts rationally equivalent expressions.
 The scoring commands also check metadata. Loading a
 model requires a trusted local file. For example, inspect the original
@@ -174,10 +184,9 @@ try {
 ```
 
 Predict and score A before accessing B. The B commands require preserved
-A results from the same model lock. Reuse the original fits by setting
-`$study` to `runs/followup-original/study` and `$locked` to the fresh
-regrade directory containing copied training files **before** the
-regrade commands, or use the new sweep below.
+A results from the same model lock. This block assumes the new sweep
+has finished. To skip training and reuse the archived models, go directly
+to [the prediction check](#check-predictions-from-the-original-weights).
 
 ```powershell
 $study = Join-Path $run "study"
@@ -189,6 +198,8 @@ Invoke-BlackStarStudyPython -m "$mod.score" $locked $fresh B "$fresh/logs-B" "$l
 Invoke-BlackStarStudyPython -m "$mod.diagnostics" $locked $fresh "$locked/diagnostics.json.gz"
 Invoke-BlackStarStudyPython -m "$mod.evidence" --records $locked --export "$locked/tables"
 ```
+
+## Check predictions from the original weights
 
 To repeat only inference and scoring on the original models, use the
 redrawn question directory above and two new output folders. Preserve
@@ -207,6 +218,8 @@ Invoke-BlackStarStudyPython -m "$mod.score" $verify $fresh B "$fresh/verify-B" "
 Invoke-BlackStarStudyPython -m "$mod.repeat" $verify runs/followup-reanalyzed.json --compare-logs
 ```
 
+## Repeat one complete seed
+
 Run the following separate 42-fit repeat from a clean source export.
 This checks seed 11 across every architecture, order, rate, reader and
 unit. The report compares tensor values, numerical histories and file
@@ -216,6 +229,24 @@ Identical tensors can yield different restart-file digests.
 ```powershell
 Invoke-BlackStarStudyPython -m "$mod.repeat" runs/followup-seed11 runs/followup-seed11-comparison.json
 ```
+
+With both the original runs archive and the 42-fit repeat, compare the
+restart states. The extra directory copies one restart per seed-11
+cell. The comparator checks all fields except the two timing measurements
+`seconds` and `tokens_per_second`.
+
+```powershell
+$subset = Join-Path $repo "runs/first-seed11"
+New-Item -ItemType Directory -Path $subset
+foreach ($cell in Get-ChildItem -Path "runs/followup-original/study" -Directory -Filter "*-11") {
+    $destination = Join-Path $subset $cell.Name
+    New-Item -ItemType Directory -Path $destination | Out-Null
+    Copy-Item -LiteralPath (Join-Path $cell.FullName "last.pt") -Destination $destination
+}
+Invoke-BlackStarStudyPython -m examples.check_restarts $subset runs/followup-seed11 runs/followup-restart-check.json
+```
+
+## Author new questions
 
 For new questions omit `--key-file` when authoring A and B in a new
 sibling directory. Copy **only** each `commitment.json` to a separate

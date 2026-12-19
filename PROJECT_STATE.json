@@ -22,13 +22,15 @@
     "P": "Independent numerical refinements, five-seed operators, calibration and PINNs",
     "Q": "Bound Schwarzschild and synthetic gated decay and detector pilots",
     "R": "Fresh same-runtime rerun of all 640 neural fits with weight, prediction and restart checks",
-    "S": "Academy II matched minibatch order, syntax, arithmetic composition and trace supervision across three paired CPU seeds"
+    "S": "Academy II matched minibatch order, syntax, arithmetic composition and trace supervision across three paired CPU seeds",
+    "T": "Five-seed Academy II order and rate comparisons, token-role probes and exact-rational arithmetic diagnostics on two fresh panels"
   },
   "active_research_questions": [
     "Can operand extraction generalize when all anonymized input patterns and expression families are new?",
     "Can a learned decrement avoid nuisance terms across seeds, signs and magnitudes?",
     "Do phase-aware objectives improve long-horizon extrapolation for new systems at matched compute?",
-    "Which verification failures persist on independently authored claims and what coverage is safe under shift?"
+    "Which verification failures persist on independently authored claims and what coverage is safe under shift?",
+    "Does the order effect persist when the time since each family's last practice is matched?"
   ],
   "runtime": {
     "python": "3.12.14",
@@ -163,6 +165,57 @@
       "public_manifest": "results/academy_ii/dataset.json",
       "external_commitment": "results/academy_ii/blind_commitment.json",
       "historical_files": "results/academy_ii/history.json",
+      "private_files_in_git": false
+    },
+    "academy_ii_followup": {
+      "training_catalogue": "academy-ii-1",
+      "train_prompts": 480,
+      "validation_prompts": 84,
+      "panel_commitments": [
+        "results/academy_ii_followup/panel_A.json",
+        "results/academy_ii_followup/panel_B.json"
+      ],
+      "per_panel": {
+        "capacity": {
+          "limit": 24,
+          "max_answer_with_eos": 11,
+          "max_prefix": 19
+        },
+        "factorial": {
+          "families": {
+            "power": 6912
+          },
+          "groups": 288,
+          "prompts": 6912,
+          "targets": 288
+        },
+        "parameter": {
+          "families": {
+            "add": 46,
+            "linear": 96,
+            "power": 25
+          },
+          "groups": 167,
+          "prompts": 167,
+          "targets": 56
+        },
+        "scalar_shift": {
+          "families": {
+            "add": 32,
+            "linear": 32
+          },
+          "groups": 64,
+          "prompts": 64,
+          "targets": 32
+        }
+      },
+      "between_panels": {
+        "shared_derivative_targets": 0,
+        "shared_groups": 0,
+        "shared_scalar_targets": 63
+      },
+      "central_groups": 48,
+      "resampled_suffix_blocks": 16,
       "private_files_in_git": false
     }
   },
@@ -522,6 +575,139 @@
         "restart_bytes_identical": 0,
         "restart_states_identical_without_timing": 63
       }
+    },
+    "academy-followup-1": {
+      "status": "implemented, tested and evaluated",
+      "protocol": "ACADEMY_FOLLOWUP_PROTOCOL.md",
+      "protocol_commit": "0cfd202a365dd3e174093aa3a22f09b6e74f36e7",
+      "design_commit": "8b04df4e0fb76a3d48d6cabb04a6f069c01619b2",
+      "training_lock_commit": "6be045a51e27dddc99fc249f97158683827a2a46",
+      "scorer_commit": "ec2054e8c8b212d6a48184448066130396eaefd3",
+      "results": "ACADEMY_FOLLOWUP_REPORT.md",
+      "reproduction": "ACADEMY_FOLLOWUP_REPRODUCTION.md",
+      "config": "configs/academy_ii_followup.json",
+      "seeds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "neural_fits": 210,
+      "updates_per_fit": 300,
+      "checkpoint": "last",
+      "rates": {
+        "flat": {
+          "schedule": "constant",
+          "lr": 0.0005515
+        },
+        "start": {
+          "schedule": "constant",
+          "lr": 0.001
+        },
+        "cosine": {
+          "schedule": "cosine",
+          "lr": 0.001
+        }
+      },
+      "architectures": [
+        "small",
+        "nano",
+        "rotary"
+      ],
+      "order": [
+        "shuffle",
+        "strict",
+        "replay",
+        "reverse"
+      ],
+      "readers": [
+        "canonical",
+        "varied",
+        "digits",
+        "classes"
+      ],
+      "arithmetic": [
+        "original",
+        "crossed"
+      ],
+      "exposure": "results/academy_ii_followup/exposure.json.gz",
+      "training": "results/academy_ii_followup/training.json.gz",
+      "audit": "results/academy_ii_followup/training_audit.json",
+      "records": "results/academy_ii_followup/tables/index.json",
+      "diagnostics": "results/academy_ii_followup/diagnostics.json.gz",
+      "independent_recount": "results/academy_ii_followup/recount.json",
+      "repeat": "results/academy_ii_followup/repeat.json",
+      "reanalysis": "results/academy_ii_followup/reanalysis.json",
+      "repeated_seed": 11,
+      "panels": {
+        "A": {
+          "summary": "results/academy_ii_followup/A/summary.json",
+          "scores": "results/academy_ii_followup/A/scores.json.gz",
+          "primary_mean_differences": {
+            "arithmetic": 0.06666666666666668,
+            "extraction": 1.0,
+            "order": -0.06021497584541063
+          }
+        },
+        "B": {
+          "summary": "results/academy_ii_followup/B/summary.json",
+          "scores": "results/academy_ii_followup/B/scores.json.gz",
+          "primary_mean_differences": {
+            "arithmetic": 0.06666666666666668,
+            "extraction": 1.0,
+            "order": -0.07604589371980676
+          }
+        }
+      },
+      "positive_in_both": {
+        "arithmetic": true,
+        "extraction": true,
+        "order": false
+      },
+      "difference_units": "fraction",
+      "first_scores": {
+        "A": "38d8d746bb61ab75dbd0556ee4354535931e8450",
+        "B": "a088255bda782aa26d20d3ee82a7168db7238eb4"
+      },
+      "study_sha256": "10b9655fb21f740c8db30b9449416eb46f39082bc91bbc6891608e7da7d3db20",
+      "supervised_decoder_tokens_per_fit": 22400,
+      "restart_comparison": "results/academy_ii_followup/restart_check.json",
+      "seed_repeat_source": "15cacbc62a144155de78a83d2740790a290dbb2d",
+      "prediction_repeat_source": "4a35ba5be3514693339370edd7ba0403e487ac3b",
+      "identical_prediction_logs": 430,
+      "identical_repeat_last_weights": 42,
+      "exploratory": [
+        "results/academy_ii_followup/sensitivity.json",
+        "results/academy_ii_followup/precision_trace.json",
+        "results/academy_ii_followup/pattern_audit.json"
+      ],
+      "unseen_digit_patterns_by_prompt_and_fit": {
+        "A": {
+          "correct": 406,
+          "trials": 32640
+        },
+        "B": {
+          "correct": 426,
+          "trials": 32640
+        }
+      },
+      "true_input_decrements": {
+        "correct": 23109,
+        "wrong": 20091,
+        "unresolved": 0,
+        "rational_changed_integer": 0
+      },
+      "archives": {
+        "Academy-II-followup-runs.zip": {
+          "bytes": 1992638827,
+          "sha256": "8c82cd409d4d8b5d6a11069605753994eeffb12a181a2ac5ab9c94e4ffa3cd9d"
+        },
+        "Academy-II-followup-external.zip": {
+          "bytes": 11886714,
+          "sha256": "92f181b62aae53ba7f6a33acddc359a540e965bc73c7036c126f13416e74630a"
+        }
+      }
     }
   },
   "interfaces": {
@@ -556,10 +742,11 @@
     "The 640 repeat fits share code and hardware with the original experiments.",
     "Neural arithmetic has prescribed output roles. Syntax patterns, parameter and operator reuse constrain transfer claims.",
     "Clean calibration can fail after noise and frequency shifts. No experimental validation on real instruments.",
-    "Academy II uses three fits per learned condition and procedural blinding within known task families. The modular path supplies operation types and rendering."
+    "Academy II uses three fits per learned condition and procedural blinding within known task families. The modular path supplies operation types and rendering.",
+    "The two Academy II follow-up panels share the fitted seeds and 63 scalar targets. Masking collapses all 48 central inputs to one familiar token layout."
   ],
   "next_priorities": [
-    "Separate task recency from learning-rate decay and test operand roles and arithmetic margins on fresh support",
+    "Compare blocked orders at equal final exposure lags and test learned arithmetic on signed, independently scaled operands",
     "Hold out all anonymized forms and new expression trees",
     "Independent external derivation and corruption sets",
     "Matched phase-aware dynamics and new held systems",
@@ -571,15 +758,16 @@
     "main_at_audit": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
-    "development": "research/academy-ii",
-    "review_base": "v0.5-mathematical-transfer",
+    "development": "research/academy-ii-followup",
+    "review_base": "research/academy-ii",
     "integration": "Development branches submitted for review. No release tag or deployment.",
     "pull_requests": {
       "verification": "https://github.com/calebaiken/Black-Star/pull/1",
       "mathematical_transfer": "https://github.com/calebaiken/Black-Star/pull/2",
       "academy_ii": "https://github.com/calebaiken/Black-Star/pull/3"
     },
-    "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3"
+    "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
+    "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7"
   },
   "repeat_audit": {
     "record": "results/v05/complete_audit.json",
@@ -625,6 +813,10 @@
     "REFERENCES.md",
     "ACADEMY_II.md",
     "ACADEMY_II_REPORT.md",
-    "ACADEMY_II_REPRODUCTION.md"
+    "ACADEMY_II_REPRODUCTION.md",
+    "ACADEMY_FOLLOWUP_PROTOCOL.md",
+    "ACADEMY_FOLLOWUP_REPORT.md",
+    "ACADEMY_FOLLOWUP_REPRODUCTION.md",
+    "results/academy_ii_followup/README.md"
   ]
 }
