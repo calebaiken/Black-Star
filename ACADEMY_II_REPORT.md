@@ -61,7 +61,7 @@ also changes which tasks receive the higher learning rates early on.
   paired group interval −0.33 to +8.33). Consistent responses rose from
   241 to 430. Of the latter, 387 agreed on a wrong answer. The shuffled
   model lost 28 correct answers on rewriting and gained 15. The syntax
-  model lost six and gained seven. It solved neither side jointly on
+  model lost six and gained seven. Neither model solved both versions of
   any renamed power, expanded power or external syntax pair.
 
 A control given the task family and always predicting its most frequent
@@ -147,6 +147,21 @@ performance remains unmeasured.
 [family records](results/academy_ii/evaluation/scores.json.gz) ·
 [all estimates](results/academy_ii/evaluation/estimates.json.gz) ·
 [exposure](results/academy_ii/exposure.json)
+
+## Reproducibility and status
+
+* **Implemented and tested.** The split audits, matched schedules, trace
+  masks, role readers, arithmetic controls, checkpoint checks, grading and
+  paired analysis run locally. The original prototype also ran for three
+  steps. Its smoke results serve only as an integration check.
+* **Evaluated.** All 63 trained fits and fixed comparators were scored.
+  A [clean-source repeat](results/academy_ii/repeat.json) matched all
+  126 tensor digests, all 158 prediction logs, scores and estimates on
+  this machine. The [restart states](results/academy_ii/restart_check.json)
+  matched after excluding time and throughput. The operational controls
+  and finite FP32 bounds support only the stated domains.
+* **Open.** Independent replication, general rule selection, stable
+  out-of-range field reading and performance on Windows remain unverified.
 
 ## Next experiment
 

@@ -510,7 +510,18 @@
         ]
       },
       "has_learned_rule_selection_evidence": false,
-      "checkpoints_in_git": false
+      "checkpoints_in_git": false,
+      "same_machine_repeat": {
+        "record": "results/academy_ii/repeat.json",
+        "restarts": "results/academy_ii/restart_check.json",
+        "source": "66aa087d4207de29bf8a201f219d6813a14ae0f4",
+        "model_weight_pairs": 63,
+        "prediction_logs": 158,
+        "same_scores": true,
+        "same_estimates": true,
+        "restart_bytes_identical": 0,
+        "restart_states_identical_without_timing": 63
+      }
     }
   },
   "interfaces": {

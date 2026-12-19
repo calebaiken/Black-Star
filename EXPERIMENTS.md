@@ -11,6 +11,7 @@
 | Exposure | [Ordered batch banks](results/academy_ii/batches.json.gz), [input commitment](results/academy_ii/budget.json), [family, group and difficulty counts](results/academy_ii/exposure.json) |
 | Smoke and training | [Prototype](results/academy_ii/prototype_smoke.json), [integrated smoke](results/academy_ii/smoke.json), [full lock, curves and resources](results/academy_ii/training.json) |
 | First evaluation | [Hashes](results/academy_ii/evaluation/evaluation.json), [counts](results/academy_ii/evaluation/metrics.csv), [changes](results/academy_ii/evaluation/comparisons.csv) |
+| Reproducibility | [Second sweep](results/academy_ii/repeat.json), [restart-state comparison](results/academy_ii/restart_check.json) |
 | Diagnostics | [Training target reuse](results/academy_ii/diagnostics.json.gz), [finite arithmetic bounds](results/academy_ii/rounding.json) |
 
 The study uses 51 decoder fits, six taggers and six numerical fits across

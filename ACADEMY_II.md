@@ -7,6 +7,11 @@ This protocol fixes the comparisons before the 300-update fits. It extends
 `v0.5-mathematical-transfer`, including Verification. The original ten
 [result hashes](results/academy_ii/history.json) refer to `25f5976`.
 
+See the [reported results](ACADEMY_II_REPORT.md) and
+[PowerShell guide](ACADEMY_II_REPRODUCTION.md). The hypothesis section
+below is the original preregistration from `296b606`. The supplementary
+checks and retrospective analyses are separately identified.
+
 ## Questions and fixed endpoints
 
 1. Does ordering **the same homogeneous batches** from addition to linear

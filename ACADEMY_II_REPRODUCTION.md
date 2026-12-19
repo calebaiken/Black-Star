@@ -124,6 +124,30 @@ first checkpoint, use a fresh output directory. No scoring command selects
 a checkpoint. Keep at least 1 GB free for one run after installing Python
 and its dependencies, plus room for separately extracted archives.
 
+### Comparing restart states
+
+If both original and repeated artifacts are available, check the original
+archive first. Then compare the complete trusted local restart states.
+The comparison excludes only `seconds` and `tokens_per_second` from each
+training log.
+
+```powershell
+& $py -m examples.check_restarts runs/academy-original/study "$run/study" "$run/restart_check.json"
+```
+
+The [same-machine repeat](results/academy_ii/repeat.json) ran the entire
+grid sequentially from a clean Git archive of `66aa087`. A separate
+authoring process rebuilt the external sample from its key. The first
+and second training locks differ because of timing data. All 63 paired
+initializations, training histories, exposures, best and last tensor
+digests, both least-squares fits, and all 158 prediction files matched.
+The score and estimate digests matched. The 63 best files matched byte
+for byte. No last file matched byte for byte. [Restart comparison](results/academy_ii/restart_check.json)
+found no remaining differences in models, optimizers, schedulers, RNG
+states or logs. Wall time was 646.09 s for the second sweep and 122.85 s
+for inference and audits. No independent machine or implementation was
+involved in that repeat.
+
 ## Fresh hidden instances without the external archive
 
 The supplied records let anyone audit all aggregate results. For a new

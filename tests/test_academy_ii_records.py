@@ -212,3 +212,29 @@ def test_project_index_consistency(study):
     trials = [v["degree"] for name in direct for v in scores[name].values()]
     assert len(trials) == summary["direct_decoder_fits"]
     assert summary["direct_degree_correct"] == sum(group["verified"] for group in trials)
+
+
+def test_same_runtime_repeat(study):
+    lock, _, _, _ = study
+    repeat = read(RECORDS / "repeat.json")
+    assert repeat["original_lock_sha256"] == sha(lock) != repeat["repeat_lock_sha256"]
+    for name in (
+        "initial_weights",
+        "exposure",
+        "histories",
+        "best_weights_sha256",
+        "last_weights_sha256",
+        "best_file_sha256",
+    ):
+        assert repeat[name] == {"n": 63, "identical": 63, "changed": []}
+    assert repeat["control_weights"]["identical"] == 2
+    assert all(
+        repeat[k] == {"n": 79, "identical": 79, "changed": []} for k in ("public", "blind")
+    )
+    assert repeat["same_scores"] and repeat["same_estimates"]
+    assert set(repeat["last_file_sha256"]["changed"]) == set(lock["fits"])
+    assert read(RECORDS / "restart_check.json") == {
+        "restarts": 63,
+        "excluded_log_keys": ["seconds", "tokens_per_second"],
+        "mismatches": {},
+    }
