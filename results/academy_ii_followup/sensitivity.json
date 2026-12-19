@@ -1,0 +1,1192 @@
+{
+  "panels": {
+    "A": {
+      "parameter_power_hits_per_group": [
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "refused_mismatch_witnesses": {
+        "at_one": 18,
+        "at_two": 0,
+        "unresolved": 0
+      },
+      "rounding": {
+        "crossed-10": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 4936
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "crossed-11": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 6443
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "crossed-7": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 5865
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "crossed-8": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 4802
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "crossed-9": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 7631
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-10": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 4936
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-11": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 6443
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-7": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 5865
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-8": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 4802
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-9": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 7631
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        }
+      },
+      "scores_sha256": "f9a2ab830b365c8271e152229c1c616793f1105af02ee035a1a461c96d3dd080"
+    },
+    "B": {
+      "parameter_power_hits_per_group": [
+        24,
+        13,
+        7,
+        4,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "refused_mismatch_witnesses": {
+        "at_one": 32,
+        "at_two": 0,
+        "unresolved": 0
+      },
+      "rounding": {
+        "crossed-10": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 4837
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "crossed-11": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 6429
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "crossed-7": {
+          "copied": {
+            "decrement_changed": 1,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 5880
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "crossed-8": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 4866
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "crossed-9": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 7557
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-10": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 4837
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-11": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 6429
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-7": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 5880
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-8": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 4866
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        },
+        "original-9": {
+          "copied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 7557
+          },
+          "supplied": {
+            "decrement_changed": 0,
+            "guard_changed": 0,
+            "product_changed": 0,
+            "triples": 889
+          }
+        }
+      },
+      "scores_sha256": "54dd3558e18c9ee9f79911f6d12d7949b1f7ff5729f2a5ef2ab5bbbd2e27ca8d"
+    }
+  },
+  "stage": "post hoc",
+  "study_sha256": "10b9655fb21f740c8db30b9449416eb46f39082bc91bbc6891608e7da7d3db20",
+  "terms": {
+    "crossed-10": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 400,
+          "correct": 1280,
+          "gained": 0,
+          "lost": 320
+        },
+        "drop_b": {
+          "changed_integer": 1440,
+          "correct": 2400,
+          "gained": 800,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1680,
+          "correct": 1920,
+          "gained": 640,
+          "lost": 320
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 1600,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 160,
+          "correct": 640,
+          "gained": 0,
+          "lost": 160
+        },
+        "drop_b": {
+          "changed_integer": 0,
+          "correct": 800,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 160,
+          "correct": 640,
+          "gained": 0,
+          "lost": 160
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 800,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 80,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 1440,
+          "correct": 800,
+          "gained": 800,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1360,
+          "correct": 640,
+          "gained": 640,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "crossed-11": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 0,
+          "correct": 4320,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 0,
+          "correct": 4320,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 0,
+          "correct": 4320,
+          "gained": 0,
+          "lost": 0
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 4320,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "crossed-7": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 2122,
+          "correct": 2080,
+          "gained": 931,
+          "lost": 1191
+        },
+        "drop_b": {
+          "changed_integer": 404,
+          "correct": 2358,
+          "gained": 211,
+          "lost": 193
+        },
+        "drop_both": {
+          "changed_integer": 2202,
+          "correct": 1920,
+          "gained": 851,
+          "lost": 1271
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 2340,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 632,
+          "correct": 640,
+          "gained": 240,
+          "lost": 392
+        },
+        "drop_b": {
+          "changed_integer": 6,
+          "correct": 786,
+          "gained": 0,
+          "lost": 6
+        },
+        "drop_both": {
+          "changed_integer": 632,
+          "correct": 640,
+          "gained": 240,
+          "lost": 392
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 792,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 851,
+          "correct": 800,
+          "gained": 451,
+          "lost": 400
+        },
+        "drop_b": {
+          "changed_integer": 385,
+          "correct": 786,
+          "gained": 211,
+          "lost": 174
+        },
+        "drop_both": {
+          "changed_integer": 931,
+          "correct": 640,
+          "gained": 371,
+          "lost": 480
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 749,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "crossed-8": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 2457,
+          "correct": 3520,
+          "gained": 1748,
+          "lost": 709
+        },
+        "drop_b": {
+          "changed_integer": 254,
+          "correct": 2409,
+          "gained": 91,
+          "lost": 163
+        },
+        "drop_both": {
+          "changed_integer": 2159,
+          "correct": 3840,
+          "gained": 1759,
+          "lost": 400
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 2481,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 795,
+          "correct": 1280,
+          "gained": 635,
+          "lost": 160
+        },
+        "drop_b": {
+          "changed_integer": 2,
+          "correct": 803,
+          "gained": 0,
+          "lost": 2
+        },
+        "drop_both": {
+          "changed_integer": 795,
+          "correct": 1280,
+          "gained": 635,
+          "lost": 160
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 805,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 869,
+          "correct": 960,
+          "gained": 480,
+          "lost": 389
+        },
+        "drop_b": {
+          "changed_integer": 248,
+          "correct": 803,
+          "gained": 91,
+          "lost": 157
+        },
+        "drop_both": {
+          "changed_integer": 571,
+          "correct": 1280,
+          "gained": 491,
+          "lost": 80
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 869,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "crossed-9": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 240,
+          "correct": 1920,
+          "gained": 0,
+          "lost": 160
+        },
+        "drop_b": {
+          "changed_integer": 1440,
+          "correct": 3120,
+          "gained": 1040,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1600,
+          "correct": 2880,
+          "gained": 960,
+          "lost": 160
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 2080,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 80,
+          "correct": 960,
+          "gained": 0,
+          "lost": 80
+        },
+        "drop_b": {
+          "changed_integer": 0,
+          "correct": 1040,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 80,
+          "correct": 960,
+          "gained": 0,
+          "lost": 80
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 1040,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 80,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 1440,
+          "correct": 1040,
+          "gained": 1040,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1440,
+          "correct": 960,
+          "gained": 960,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "original-10": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 1280,
+          "correct": 1280,
+          "gained": 240,
+          "lost": 640
+        },
+        "drop_b": {
+          "changed_integer": 1614,
+          "correct": 2541,
+          "gained": 941,
+          "lost": 80
+        },
+        "drop_both": {
+          "changed_integer": 2320,
+          "correct": 1920,
+          "gained": 880,
+          "lost": 640
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 1680,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 480,
+          "correct": 640,
+          "gained": 160,
+          "lost": 320
+        },
+        "drop_b": {
+          "changed_integer": 47,
+          "correct": 847,
+          "gained": 47,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 480,
+          "correct": 640,
+          "gained": 160,
+          "lost": 320
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 800,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 400,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 1440,
+          "correct": 847,
+          "gained": 847,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1440,
+          "correct": 640,
+          "gained": 640,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "original-11": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 240,
+          "correct": 2880,
+          "gained": 0,
+          "lost": 240
+        },
+        "drop_b": {
+          "changed_integer": 1200,
+          "correct": 4320,
+          "gained": 1200,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1200,
+          "correct": 4320,
+          "gained": 1200,
+          "lost": 0
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 3120,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 1440,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 240,
+          "correct": 0,
+          "gained": 0,
+          "lost": 240
+        },
+        "drop_b": {
+          "changed_integer": 1200,
+          "correct": 1440,
+          "gained": 1200,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1200,
+          "correct": 1440,
+          "gained": 1200,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 240,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "original-7": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 2400,
+          "correct": 1120,
+          "gained": 560,
+          "lost": 769
+        },
+        "drop_b": {
+          "changed_integer": 1621,
+          "correct": 2118,
+          "gained": 838,
+          "lost": 49
+        },
+        "drop_both": {
+          "changed_integer": 2880,
+          "correct": 1920,
+          "gained": 1280,
+          "lost": 689
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 1329,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 720,
+          "correct": 640,
+          "gained": 320,
+          "lost": 321
+        },
+        "drop_b": {
+          "changed_integer": 67,
+          "correct": 706,
+          "gained": 66,
+          "lost": 1
+        },
+        "drop_both": {
+          "changed_integer": 720,
+          "correct": 640,
+          "gained": 320,
+          "lost": 321
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 641,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 880,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 1440,
+          "correct": 706,
+          "gained": 706,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1440,
+          "correct": 640,
+          "gained": 640,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "original-8": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 1585,
+          "correct": 2400,
+          "gained": 631,
+          "lost": 470
+        },
+        "drop_b": {
+          "changed_integer": 1459,
+          "correct": 3360,
+          "gained": 1130,
+          "lost": 9
+        },
+        "drop_both": {
+          "changed_integer": 2301,
+          "correct": 3840,
+          "gained": 1911,
+          "lost": 310
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 2239,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 480,
+          "correct": 1280,
+          "gained": 320,
+          "lost": 160
+        },
+        "drop_b": {
+          "changed_integer": 0,
+          "correct": 1120,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 480,
+          "correct": 1280,
+          "gained": 320,
+          "lost": 160
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 1120,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 484,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 1440,
+          "correct": 1120,
+          "gained": 1120,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1360,
+          "correct": 1280,
+          "gained": 1280,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "original-9": {
+      "all": {
+        "drop_a": {
+          "changed_integer": 480,
+          "correct": 1600,
+          "gained": 0,
+          "lost": 320
+        },
+        "drop_b": {
+          "changed_integer": 1600,
+          "correct": 3120,
+          "gained": 1200,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1760,
+          "correct": 2400,
+          "gained": 800,
+          "lost": 320
+        },
+        "n": 4320,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 1920,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_3": {
+        "drop_a": {
+          "changed_integer": 160,
+          "correct": 800,
+          "gained": 0,
+          "lost": 160
+        },
+        "drop_b": {
+          "changed_integer": 80,
+          "correct": 1040,
+          "gained": 80,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 160,
+          "correct": 800,
+          "gained": 0,
+          "lost": 160
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 960,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "offset_314": {
+        "drop_a": {
+          "changed_integer": 160,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "drop_b": {
+          "changed_integer": 1440,
+          "correct": 1040,
+          "gained": 1040,
+          "lost": 0
+        },
+        "drop_both": {
+          "changed_integer": 1440,
+          "correct": 800,
+          "gained": 800,
+          "lost": 0
+        },
+        "n": 1440,
+        "unchanged": {
+          "changed_integer": 0,
+          "correct": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    }
+  }
+}
