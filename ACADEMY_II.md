@@ -234,3 +234,42 @@ homogeneous-batch idea, uses Black Star's restartable optimizer and existing
 tokenizer, and validates canonical identities and independent sampler data.
 The [integrated smoke](results/academy_ii/smoke.json) checked three updates
 and both checkpoint reloads before the sweep.
+
+## Analysis implementation and evidence
+
+[Grading](blackstar/academy_ii/metrics.py) and
+[paired analysis](blackstar/academy_ii/analysis.py) were committed at
+`baab84e` and `a8ee7f5` before opening the external archive. The pipeline
+uses the following order.
+
+1. Regenerate the training tasks and validate every run's settings, sample
+   counts, optimizer history, validation metrics, initial tensors and
+   checkpoint digests. Fit both derivative readouts using training data.
+   Freeze the [training lock](blackstar/academy_ii/lock.py).
+2. Validate both catalogue commitments and the full leakage audit. Run
+   [inference](blackstar/academy_ii/evaluate.py) using last checkpoints.
+   Record answers for each sample separately. Execute the symbolic solver,
+   exact parser plus exact arithmetic, affine and product controls as fixed
+   comparators. The files for the 25 fitted pipelines have one copy per
+   seed. This gives 79 logs per sample including four fixed controls.
+3. [Grade](blackstar/academy_ii/report.py) only after saving output hashes.
+   Public summaries pool six primary strata. External summaries use the 108
+   external anchors. Report each paired intervention separately. Scalar
+   answers must be constant rational expressions. Polynomial answers use
+   the problem variable and must be defined over the reals. For powers,
+   separately count correct input fields, gradeable monomial coefficients
+   and exponents. Measure raw arithmetic error only when a numerical
+   prediction exists. All joint rates retain missing predictions.
+4. Use the same cluster frequency draw across applicable methods within
+   each split and family. For crossed linear data multiply independently
+   drawn row and column counts. Normalize over all prompts in the draw.
+   Take equal family means for primary strata and original family-size
+   weights for paired views. Paired differences always subtract the second
+   method from the first. The forgetting endpoints use observed development
+   curves, with variability across fits only. A positive difference in
+   forgetting means more loss of skill. No inference uses a validation
+   curve to choose a checkpoint or architecture.
+
+The outputs distinguish exact generated strings, normalized mathematical
+answers, training metadata and hashes of restart files. Exact same-code
+repetition is a separate check from generalization to another sample.

@@ -1,0 +1,4 @@
+# Keep recorded byte-level checksums reproducible on autocrlf checkouts.
+results/**/*.json text eol=lf
+results/**/*.csv text eol=lf
+results/**/*.gz binary
