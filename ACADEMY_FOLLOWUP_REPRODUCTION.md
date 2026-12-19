@@ -42,8 +42,9 @@ if ($LASTEXITCODE -ne 0) { throw "Compact check failed" }
 To include the individual predictions, put the smaller external ZIP
 beside `Black-Star` and use this block. The check recounts the three
 primary paired differences, reconstructs the 277,480 field predictions
-from token assignments and checks the distinct layouts. It uses literal
-decoder matches. The full scorer below also accepts algebraically
+from token assignments and checks the distinct layouts. It also compares
+186,840 literal decoder outputs to their labels and calculates the expected
+matches after reassignment. The full scorer below also accepts algebraically
 equivalent responses.
 
 ```powershell
@@ -63,8 +64,8 @@ shuffled, digits against varied and crossed against original. The
 arithmetic bounds resolve 23,109 correct and 20,091 incorrect decisions.
 The exploratory check of the irrelevant coefficient finds 5,117 changed
 exponents for the original arithmetic units and 4,339 for the crossed
-units, each out of 10,800 pairs. To regenerate the three secondary
-audits as JSON in a new directory, use the following optional commands.
+units, each out of 10,800 pairs. To regenerate the four secondary
+audits in a new directory, use the following optional commands.
 
 ```powershell
 New-Item -ItemType Directory -Path runs/secondary-review
@@ -74,7 +75,9 @@ py -3.12 -S -m examples.audit_academy_arithmetic runs/secondary-review/arithmeti
 if ($LASTEXITCODE -ne 0) { throw "Arithmetic audit failed" }
 py -3.12 -S -m examples.audit_academy_patterns ../review-external runs/secondary-review/pattern_audit.json
 if ($LASTEXITCODE -ne 0) { throw "Layout audit failed" }
-foreach ($name in "order_audit.json","arithmetic_audit.json","pattern_audit.json") {
+py -3.12 -S -m examples.audit_academy_answers ../review-external runs/secondary-review/answer_audit.csv
+if ($LASTEXITCODE -ne 0) { throw "Answer audit failed" }
+foreach ($name in "order_audit.json","arithmetic_audit.json","pattern_audit.json","answer_audit.csv") {
     if ((Get-FileHash "runs/secondary-review/$name").Hash -ne (Get-FileHash "results/academy_ii_followup/$name").Hash) {
         throw "Review output differs in $name"
     }

@@ -682,7 +682,8 @@
         "results/academy_ii_followup/precision_trace.json",
         "results/academy_ii_followup/pattern_audit.json",
         "results/academy_ii_followup/order_audit.json",
-        "results/academy_ii_followup/arithmetic_audit.json"
+        "results/academy_ii_followup/arithmetic_audit.json",
+        "results/academy_ii_followup/answer_audit.csv"
       ],
       "unseen_digit_patterns_by_prompt_and_fit": {
         "A": {
@@ -709,7 +710,8 @@
           "bytes": 11886714,
           "sha256": "92f181b62aae53ba7f6a33acddc359a540e965bc73c7036c126f13416e74630a"
         }
-      }
+      },
+      "audited_direct_responses": 186840
     }
   },
   "interfaces": {

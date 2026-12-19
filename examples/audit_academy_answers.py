@@ -138,14 +138,17 @@ def render(rows):
 
 def parameter_rates(rows):
     """Per-fit observed, reassigned and excess equal-family parameter rates."""
-    collected = defaultdict(list)
-    for panel, fit, split, _, n, _, hits, pairs in rows:
+    collected = defaultdict(dict)
+    for panel, fit, split, family, n, _, hits, pairs in rows:
         if split == "parameter":
-            collected[panel, fit].append((Fraction(hits, n), Fraction(pairs, n * n)))
+            group = collected[panel, fit]
+            if family in group:
+                raise ValueError("duplicate parameter family")
+            group[family] = Fraction(hits, n), Fraction(pairs, n * n)
     for label, cells in collected.items():
-        if len(cells) != 3:
+        if set(cells) != {"add", "linear", "power"}:
             raise ValueError("missing parameter family")
-        observed, reassigned = map(mean, zip(*cells, strict=True))
+        observed, reassigned = map(mean, zip(*cells.values(), strict=True))
         yield *label, observed, reassigned, observed - reassigned
 
 

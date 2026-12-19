@@ -46,6 +46,8 @@ def test_expectation_weights_families_equally():
     ]
     with pytest.raises(ValueError, match="family"):
         list(parameter_rates(rows[1:]))
+    with pytest.raises(ValueError, match="duplicate"):
+        list(parameter_rates(rows + rows[:1]))
 
 
 def test_integer_labels_and_literal_only_graded_outputs():

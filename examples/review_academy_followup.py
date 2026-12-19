@@ -4,6 +4,8 @@ import argparse
 from pathlib import Path
 from statistics import mean
 
+from .audit_academy_answers import audit as answer_audit
+from .audit_academy_answers import render
 from .audit_academy_arithmetic import audit as arithmetic_audit
 from .audit_academy_followup import audit as recount
 from .audit_academy_followup import read
@@ -56,6 +58,10 @@ def review(records=RECORDS, external=None):
         patterns = pattern_audit(external, records)
         if patterns != read(records / "pattern_audit.json"):
             raise ValueError("role or layout recount differs")
+        answers = answer_audit(external, records)
+        if render(answers) != (records / "answer_audit.csv").read_bytes():
+            raise ValueError("literal answers or reassignment counts changed")
+        result["responses"] = sum(row[4] for row in answers)
         result["external"] = primary["external"]["matched"]
         result["copies"] = sum(
             fit["copies_checked"]
@@ -93,7 +99,8 @@ if __name__ == "__main__":
         print("Raw predictions skipped. Pass --external to recount both panels.")
     else:
         print(
-            f"{report['external']} archived files matched, {report['copies']} field predictions checked"
+            f"{report['external']} archived files matched, {report['copies']} field predictions "
+            f"and {report['responses']} direct responses checked"
         )
         print("Mean paired differences in percentage points (literal decoder grade)")
         for panel, d in report["differences"].items():

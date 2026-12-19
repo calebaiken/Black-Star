@@ -230,6 +230,44 @@ and reported no disagreements. It declined 18 primary mismatches in A
 and 32 in B. A post-study integer check at x = 1 gave a counterexample
 for each of these 50 outputs. No primary grades changed.
 
+### How much did the assignment to individual prompts matter?
+
+The [answer audit](results/academy_ii_followup/answer_audit.csv)
+recounted all 186,840 direct responses after scoring. It asks how
+many **literal** matches we would expect after randomly reassigning
+each fit's own outputs within panel, split and family. This keeps
+the model's choice of strings, their frequencies and every failure.
+We calculated the exact expectation over all permutations. No
+responses were resampled or fed back to the models.
+
+For Small at 0.0005515, each entry gives A / B. Accuracy and expectation
+are equal-family means in percent. Excess is observed minus expected
+in percentage points. The last column counts responses that matched
+**any** target in the same family out of 835 parameter responses per
+order and panel (167 prompts × five fits).
+
+| Order | Observed % | Reassigned % | Excess pp | Eligible responses |
+| --- | ---: | ---: | ---: | ---: |
+| Shuffle | 6.02 / 7.60 | 5.32 / 5.18 | +0.70 / +2.43 | 663 / 645 |
+| Strict | 0.00 / 0.00 | 0.01 / 0.03 | −0.01 / −0.03 | 2 / 3 |
+| Replay | 6.42 / 6.67 | 5.20 / 5.27 | +1.22 / +1.40 | 644 / 652 |
+| Reverse | 2.17 / 1.74 | 0.93 / 1.01 | +1.24 / +0.72 | 148 / 161 |
+
+For example, all 480 of shuffled Small's equation responses in A
+belonged to the set of eight possible roots. Reassignment would give
+60 matches in expectation. It actually solved 62. Strict emitted
+none of the eight roots in A and just one eligible root in B.
+
+For strict minus shuffled, the gap after subtracting each order's
+expectation was −0.71 pp in A and −2.45 pp in B (paired SD 0.88 and
+0.79 pp). Much of the original gap survives reassignment because
+strict so rarely emitted a string that could be correct. The excess
+can reflect surface cues and sampling variation. This exploratory
+calculation neither identifies a cause nor tests significance. Across
+all decoder fits, no scalar-shift response matched even another label
+in its own family. On the large derivative grid 21 and 3 outputs
+matched another group's label in A and B.
+
 ## Where did operand extraction fail?
 
 The four readers predict a role for each token. A fixed copier reads
@@ -596,8 +634,9 @@ summary files. Repeating the same code tests reproducibility on this runtime.
 were specified during training, before panel access. The term deletions,
 concentration of derivative hits, integer witnesses, analysis of last
 practice times, recount by unique layout and copied-input precision
-trace followed both sets of scores. The full-support pairs
-and nearest-integer certificates were also added after scoring.
+trace followed both sets of scores. The full-support pairs,
+nearest-integer certificates and within-family answer reassignment
+were also added after scoring.
 Keys and raw logs belong in the external archive. Future tuning needs
 new holdouts.
 

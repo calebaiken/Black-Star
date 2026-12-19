@@ -150,6 +150,20 @@ its enclosure still spans two wrong integers.
 
 ## Exploratory checks after both panels
 
+The [answer audit](answer_audit.csv) includes six split and family
+combinations for each direct fit and panel. The
+[calculation](../../examples/audit_academy_answers.py) reconstructs
+labels from integer syntax. It compares the emitted strings literally.
+`eligible` counts outputs equal to at least one label in that row's
+stratum. `exact` counts hits in their original positions. `matching_pairs`
+counts matches across all output and label positions, including the
+diagonal. If string s occurs as an output f(s) times and as a label g(s)
+times, it contributes f(s) × g(s) matching pairs. Each output is equally
+likely to reach each position under a uniform random permutation.
+Expected accuracy is therefore `matching_pairs / n²`. All n responses
+remain in the denominator. The parameter comparison averages the three
+family rates equally for each fit, then pairs the orders within seed.
+
 [The arithmetic audit](arithmetic_audit.json) records both bounds and
 matched changes in the rounded decrement when varying a or b at fixed n.
 [The calculation](../../examples/audit_academy_arithmetic.py) uses the

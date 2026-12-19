@@ -1,6 +1,7 @@
 """Regression checks on released aggregate data. No panel questions or model files."""
 
 import copy
+import csv
 import math
 from collections import Counter
 
@@ -18,6 +19,7 @@ from blackstar.academy_ii.followup.lock import check_pairs
 from blackstar.academy_ii.report import unpack
 from blackstar.generalization.manifest import file_sha
 from blackstar.generalization.partition import sha
+from examples.audit_academy_answers import SUPPORT, parameter_rates, render
 from examples.check_academy_followup import files
 
 
@@ -175,6 +177,30 @@ def test_recount_and_clean_source_prediction_repeat(study):
             assert counts["same_paired_effects"][contrast] == matches
             if contrast != "order":
                 assert matches
+
+
+def test_post_study_reassignment_counts_all_outputs(study):
+    _, _, panels = study
+    path = ROOT / "answer_audit.csv"
+    with path.open(newline="", encoding="ascii") as f:
+        stream = csv.reader(f)
+        next(stream)
+        rows = [(*r[:4], *map(int, r[4:])) for r in stream]
+    assert render(rows) == path.read_bytes()
+    assert sum(row[4] for row in rows) == 2 * 180 * 519
+    assert len(rows) == len({row[:4] for row in rows}) == 2 * 180 * len(SUPPORT)
+    for panel, name, split, family, n, eligible, exact, pairs in rows:
+        fit = panels[panel][1]["decoders"][name]
+        original = fit[split]["families"][family]
+        assert n == original["n"] and exact == original["exact"]
+        assert 0 <= exact <= eligible <= n
+        # Within each released stratum the target strings are balanced.
+        assert pairs * original["distinct_targets"] == eligible * n
+
+    for panel, fit, observed, reassigned, excess in parameter_rates(rows):
+        data = panels[panel][1]["decoders"][fit]
+        assert math.isclose(observed, data["parameter"]["exact_macro"])
+        assert reassigned + excess == observed
 
 
 def test_secondary_witnesses_and_copied_precision(study):
