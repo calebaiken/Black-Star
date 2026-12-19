@@ -6,6 +6,11 @@ wheel includes the Python library and CLI. It omits study scripts under
 `examples/`, settings, trained weights and recorded data. Do not write to
 `results/` when repeating an experiment.
 
+For **Academy II** use the [dedicated PowerShell guide](ACADEMY_II_REPRODUCTION.md)
+for both archive checks, the separate external sampler, and the exact
+training, scoring and repeat commands. Its 63 fits use a separate workspace
+and fresh weights.
+
 ## Tested environment
 
 Linux x86-64, Python 3.12.14, PyTorch 2.16.0+cpu, NumPy 2.5.5, SciPy 1.17.0,

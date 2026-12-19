@@ -1,5 +1,23 @@
 # Experiment index
 
+## Academy II · controlled mathematical generalization
+
+[Protocol](ACADEMY_II.md) · [Results](ACADEMY_II_REPORT.md) ·
+[CPU commands](ACADEMY_II_REPRODUCTION.md)
+
+| Stage | What to inspect |
+| --- | --- |
+| Catalogue | [Split hashes and group counts](results/academy_ii/dataset.json), [external commitment](results/academy_ii/blind_commitment.json), [historical hashes](results/academy_ii/history.json) |
+| Exposure | [Ordered batch banks](results/academy_ii/batches.json.gz), [input commitment](results/academy_ii/budget.json), [family, group and difficulty counts](results/academy_ii/exposure.json) |
+| Smoke and training | [Prototype](results/academy_ii/prototype_smoke.json), [integrated smoke](results/academy_ii/smoke.json), [full lock, curves and resources](results/academy_ii/training.json) |
+| First evaluation | [Hashes](results/academy_ii/evaluation/evaluation.json), [counts](results/academy_ii/evaluation/metrics.csv), [changes](results/academy_ii/evaluation/comparisons.csv) |
+| Diagnostics | [Training target reuse](results/academy_ii/diagnostics.json.gz), [finite arithmetic bounds](results/academy_ii/rounding.json) |
+
+The study uses 51 decoder fits, six taggers and six numerical fits across
+three seeds. The 29 inference conditions reuse these weights. Two
+least-squares controls, symbolic operations and repeat runs are counted
+separately from the neural fits. No Academy II fits enter the 0.5 counts.
+
 ## 0.5 · Mathematical Transfer
 
 Every row has a CPU [reproduction path](REPRODUCIBILITY.md). See the

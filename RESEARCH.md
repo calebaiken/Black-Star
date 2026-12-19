@@ -1,5 +1,13 @@
 # Black Star 0.5.0 · Mathematical Transfer
 
+## What changes when task exposure is held fixed?
+
+[Academy II](ACADEMY_II_REPORT.md) compares four permutations of identical
+batches across addition, linear equations and differentiation. The 63-fit
+study uses a separate catalogue, independent numerical supervision and a
+300-update budget. Its degree shift is 7–9. The earlier five-seed study
+below uses degrees 12–15 and a different training distribution.
+
 ## Can the models carry a mathematical operation to unfamiliar inputs?
 
 **Some supervised components can. Direct answer generation failed this

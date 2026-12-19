@@ -207,3 +207,45 @@ adaptive trajectories, finite differences, spectral propagation and synthetic
 measurement fits never call a decoder. A verified differential residual,
 a learned trajectory and a reference trajectory are different evidence types.
 See [benchmarks](BENCHMARKS.md) and [gradient analysis](DYNAMICS_GUIDANCE.md).
+
+## Academy II · comparing task order
+
+The [research extension](blackstar/academy_ii) reuses
+[training.fit](blackstar/training.py), [decoder construction and loss](blackstar/language.py),
+the scientific tokenizer and the [existing arithmetic units](blackstar/generalization/arithmetic.py).
+The original Academy, Academy v2 and Dynamics transfer APIs remain available.
+The new unit of scheduling is a whole homogeneous batch.
+
+1. [Development](blackstar/academy_ii/data.py) constructs train and validation
+   rows. [Typed problem reconstruction](blackstar/academy_ii/problems.py)
+   maps a restricted prompt to an exact polynomial or scalar target. It
+   groups differentiation inputs by that target after variable normalization.
+   [The split audit](blackstar/academy_ii/audit.py) uses the full normalized
+   expressions and IDs. Only the evaluator combines the development, public
+   and independently authored external rows.
+2. [Scheduling](blackstar/academy_ii/schedule.py) partitions a frozen integer
+   bank [300,16] into four orderings per seed. Each index refers to one of
+   480 train prompts. The [decoder task](blackstar/academy_ii/decoders.py)
+   gathers input and masked label tensors [16,T]. Transformer logits are
+   [16,T,290]. Cross-entropy is averaged over supervised labels per prompt,
+   then prompts. A second EOS ends optional training traces. Generation
+   retains the outcome of an unsuccessful EOS search. The legacy text API
+   keeps its existing output format.
+3. [Components](blackstar/academy_ii/components.py) learn five token roles
+   in [16,T,5] logits or two scalar outputs from [16,4] real inputs in
+   FP32. The numerical heads have independent input streams and parameters.
+   They share the update counter and global gradient clip. The operator
+   types and assignment to output slots are given. The tagger selects spans,
+   and fixed routines copy and format them.
+4. The [lock](blackstar/academy_ii/lock.py) checks both training files and
+   records last-step tensor digests. The [evaluator](blackstar/academy_ii/evaluate.py)
+   checks file hashes before deserialization. The [inference API](blackstar/academy_ii/predictions.py)
+   receives prompt strings. It cannot inspect a reference label, group,
+   target length or verifier decision. The derivative-only pipelines filter
+   requests by prompt prefix.
+5. [Response grading](blackstar/academy_ii/metrics.py) reads the immutable
+   logs. The [paired analysis](blackstar/academy_ii/analysis.py) uses shared
+   resampling frequencies across methods within a stratum. [A separate
+   program](blackstar/academy_ii/rounding.py) bounds the arithmetic unit's
+   error over finite integer ranges directly from the saved weights.
+   [Evidence and limitations](ACADEMY_II_REPORT.md) preserve the first scores.
