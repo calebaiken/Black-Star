@@ -118,3 +118,23 @@ def test_inference_requires_closed_grid_and_a_first(tmp_path, monkeypatch):
     monkeypatch.setattr(api, "load_lock", lambda d: ({}, {"missing": {}}))
     with pytest.raises(FileNotFoundError, match="last.pt"):
         predict(tmp_path, tmp_path, tmp_path, "A", tmp_path / "logs")
+
+
+def test_binary32_bounds_over_both_widths_and_decision_boundary():
+    from blackstar.academy_ii.followup.diagnostics import enclose, exhaustive
+
+    # Exact tie can round correctly for one parity and incorrectly for the other.
+    x = (2089, 12, 314, 1)
+    error, radius, kind = enclose([Q(0), Q(1), Q(0), Q(-1, 2)], x)
+    assert error == Q(1, 2) and radius > 0 and kind == "unresolved"
+    assert enclose([Q(0), Q(1), Q(0), Q(0)], x)[2] == "wrong"
+    perfect = exhaustive({"multiply": [1, 1, 0, 0.25], "add": [[0], [1], [0], [-1]]})
+    assert perfect["product_identity"]
+    assert perfect["inputs"] == perfect["totals"]["correct"] == 4320
+    assert perfect["totals"]["product_exact"] == 4320
+    assert (
+        perfect["totals"]["batch_changed_integer"]
+        == perfect["totals"]["rational_changed_integer"]
+        == 0
+    )
+    assert len(perfect["cells"]) == 54
