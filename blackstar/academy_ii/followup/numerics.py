@@ -177,5 +177,8 @@ def audit(cases, groups, table, formula, system):
     summary = {
         group: summarize([results[i] for i in subset]) for group, subset in groups.items()
     }
-    indicators = {i: results[i]["decrement"]["correct"] for i in groups["central_base"]}
+    indicators = {
+        level: {i: results[i]["decrement"]["correct"] for i in groups["central_" + level]}
+        for level in ("base", "wide")
+    }
     return summary, indicators
