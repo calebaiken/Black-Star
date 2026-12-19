@@ -11,6 +11,7 @@ from ..data import development
 from ..reproduce import _compare
 from ..sweep import run_grid
 from .design import ROOT, grid, settings
+from .evidence import inspect
 from .lock import check_fit, load_lock
 
 
@@ -61,10 +62,49 @@ def repeat(directory, output, records=ROOT, resume=False):
     return result
 
 
+def compare_predictions(directory, output, records=ROOT):
+    """Compare a fresh inference and score run on the same locked study."""
+    if records.resolve() == directory.resolve():
+        raise ValueError("use a separate measurement directory")
+    audit, _, original = inspect(records)
+    replay_audit, _, replay = inspect(directory)
+    if audit != replay_audit:
+        raise ValueError("different fitted models")
+    result = {"study_sha256": sha(audit), "panels": {}}
+    for panel, (first, _) in original.items():
+        second, _ = replay[panel]
+        result["panels"][panel] = {
+            "logs": _compare(
+                read(records / panel / "predictions.json")["files"],
+                read(directory / panel / "predictions.json")["files"],
+            ),
+            "scores_sha256": second["scores_sha256"],
+            "identical": {
+                k: first[k] == second[k]
+                for k in (
+                    "inventory",
+                    "commitment_sha256",
+                    "scores_sha256",
+                    "estimates",
+                    "differences",
+                    "primary",
+                )
+            },
+        }
+    write(output, result)
+    return result
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--records", type=Path, default=ROOT)
-    p.add_argument("--resume", action="store_true")
-    print(repeat(**vars(p.parse_args())))
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--resume", action="store_true")
+    mode.add_argument("--compare-logs", action="store_true")
+    args = p.parse_args()
+    if args.compare_logs:
+        print(compare_predictions(args.directory, args.output, args.records))
+    else:
+        print(repeat(args.directory, args.output, args.records, args.resume))

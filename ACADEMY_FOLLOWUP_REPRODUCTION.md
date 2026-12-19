@@ -172,6 +172,23 @@ Invoke-BlackStarStudyPython -m "$mod.diagnostics" $locked $fresh "$locked\diagno
 Invoke-BlackStarStudyPython -m "$mod.evidence" --records $locked --export "$locked\tables"
 ```
 
+To repeat only inference and scoring on the original models, use the
+redrawn question directory above and two new output folders. Preserve
+the original model lock. After making the fresh predictions and scores,
+compare the raw file digests, group estimates and paired effects.
+
+```powershell
+$verify = Join-Path $repo "runs\followup-prediction-check"
+$original = (Resolve-Path runs/followup-original/study).Path
+New-Item -ItemType Directory -Path $verify
+Copy-Item -LiteralPath "$records\training_audit.json","$records\training.json.gz" -Destination $verify
+Invoke-BlackStarStudyPython -m "$mod.inference" $original $verify $fresh A "$fresh\verify-A"
+Invoke-BlackStarStudyPython -m "$mod.score" $verify $fresh A "$fresh\verify-A" "$verify\A"
+Invoke-BlackStarStudyPython -m "$mod.inference" $original $verify $fresh B "$fresh\verify-B" --first "$verify\A"
+Invoke-BlackStarStudyPython -m "$mod.score" $verify $fresh B "$fresh\verify-B" "$verify\B" --first "$verify\A"
+Invoke-BlackStarStudyPython -m "$mod.repeat" $verify runs/followup-reanalyzed.json --compare-logs
+```
+
 Run the following separate 42-fit repeat from a clean source export.
 This checks seed 11 across every architecture, order, rate, reader and
 unit. The report compares tensor values, numerical histories and file
