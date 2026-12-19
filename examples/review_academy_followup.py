@@ -1,12 +1,10 @@
 """Review the released study with Python alone. No imports from Black Star or site packages."""
 
 import argparse
-import math
-import struct
-from collections import Counter
 from pathlib import Path
 from statistics import mean
 
+from .audit_academy_arithmetic import audit as arithmetic_audit
 from .audit_academy_followup import audit as recount
 from .audit_academy_followup import read
 from .audit_academy_order import audit as order_audit
@@ -15,61 +13,6 @@ from .audit_academy_patterns import audit as pattern_audit
 from .check_artifacts import compare
 
 RECORDS = Path("results/academy_ii_followup")
-
-
-def integers(weights):
-    """Represent the binary32 dot product coefficients with one power-of-two denominator."""
-    if len(weights) != 4 or any(
-        not math.isfinite(w) or abs(w) > 1 or struct.unpack("f", struct.pack("f", w))[0] != w
-        for w in weights
-    ):
-        raise ValueError("expected four bounded binary32 coefficients")
-    parts = [w.as_integer_ratio() for w in weights]
-    common = max(b for _, b in parts)
-    if common > 2**64:
-        raise ValueError("outside the normal-range argument")
-    return [a * (common // b) for a, b in parts], common
-
-
-def decision(coefficients, denominator, a, n, b):
-    """Clear all denominators in |residual| +/- gamma_7 * sum(|terms|) versus 1/2."""
-    u, v, w, c = coefficients
-    terms = a * u, n * v, b * w, c
-    error = abs(sum(terms) - (n - 1) * denominator)
-    margin = (denominator - 2 * error) * (2**24 - 7)
-    uncertainty = 14 * sum(map(abs, terms))
-    if margin > uncertainty:
-        return "correct"
-    if margin < -uncertainty:
-        return "wrong"
-    return "unresolved"
-
-
-def certify(weights, reference):
-    # With these selectors the output on [a,n,b,1] is a*n. All intermediates
-    # are exactly representable on this support, including the largest product.
-    selectors = weights["multiply"]
-    integers(selectors)
-    if selectors[:3] != [1, 1, 0] or not reference["product_identity"]:
-        raise ValueError("multiplication identity not established")
-    scaled = integers([w for (w,) in weights["add"]])
-    counts = Counter(correct=0, wrong=0, unresolved=0)
-    swaps = [7, 8, 9, 4, 5, 6, 4, 5, 6]
-    for width, start in ((3, 210), (4, 2010)):
-        for n, alternate in enumerate(swaps, 4):
-            for level, b in (("base", 3), ("swap", alternate), ("wide", 314)):
-                cell = reference["cells"][f"{width}/{n}/{level}"]
-                observed = Counter(decision(*scaled, a, n, b) for a in range(start, start + 80))
-                if any(cell[k] != observed[k] for k in counts) or cell["product_exact"] != 80:
-                    raise ValueError("integer certificate disagrees with the recorded cell")
-                counts.update(observed)
-    if (
-        len(reference["cells"]) != 54
-        or sum(counts.values()) != reference["inputs"]
-        or any(counts[k] != reference["totals"][k] for k in counts)
-    ):
-        raise ValueError("inconsistent arithmetic totals")
-    return counts
 
 
 def review(records=RECORDS, external=None):
@@ -94,13 +37,18 @@ def review(records=RECORDS, external=None):
             or report["scores_sha256"] != diagnostics["panels"][panel]["scores_sha256"]
         ):
             raise ValueError("panel or score commitment changed")
-    fits = read(records / "training.json.gz")
-    counts = Counter()
-    for name in ("original", "crossed"):
-        for seed in range(7, 12):
-            k = f"units_{name}-{seed}"
-            counts.update(certify(fits[k]["weights"], diagnostics["integer_boxes"][k]))
-    result = {"fits": orders["fits"], "tables": checks["matched"], "decrement": dict(counts)}
+    numeric = arithmetic_audit(records)
+    if numeric != read(records / "arithmetic_audit.json"):
+        raise ValueError("arithmetic invariance counts changed")
+    counts = numeric["verdicts"]
+    result = {
+        "fits": orders["fits"],
+        "tables": checks["matched"],
+        "decrement": dict(counts),
+        "coefficient_effect": {
+            name: counts["coefficient"] for name, counts in numeric["contrasts"].items()
+        },
+    }
     if external is not None:
         primary = recount(external, records)
         if primary != read(records / "recount.json"):
@@ -136,6 +84,11 @@ if __name__ == "__main__":
     print(
         f"Decrement bounds, {c['correct']} correct, {c['wrong']} wrong, {c['unresolved']} unresolved"
     )
+    for name, row in report["coefficient_effect"].items():
+        print(
+            f"Adding 1800 to a changed {row['changed']} of {row['pairs']} rounded "
+            f"exponents with {name} weights ({row['unresolved']} unresolved)"
+        )
     if "external" not in report:
         print("Raw predictions skipped. Pass --external to recount both panels.")
     else:
