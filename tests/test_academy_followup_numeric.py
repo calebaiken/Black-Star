@@ -29,8 +29,8 @@ from blackstar.nano import prompt_ids
 
 
 def test_reader_receives_masked_tokens_and_copies_raw():
-    source = "diff 278*y**8+3"
-    ids, roles = tagged_operands("278", "8", "3", 6)
+    source = "diff 378*y**8+3"
+    ids, roles = tagged_operands("378", "8", "3", 6)
     assert ids.tolist() == prompt_ids(source)
 
     class Mock:
@@ -39,8 +39,8 @@ def test_reader_receives_masked_tokens_and_copies_raw():
             return F.one_hot(roles, 5).unsqueeze(0)
 
     (result,) = read_operands(Mock(), "reader_classes", [source])
-    assert result.fields == Fields(278, 8, 3, "y")
-    assert operands(result.fields) == (278, 8, 3)
+    assert result.fields == Fields(378, 8, 3, "y")
+    assert operands(result.fields) == (378, 8, 3)
     assert operands(Fields(2, 3, None, "x")) is None
     with pytest.raises(ValueError, match="non-integer"):
         operands(Fields(Q(1, 3), 3, 2, "x"))
@@ -68,10 +68,10 @@ def test_nearest_even_signed_margins_and_roundoff():
 
 
 def test_independent_formula_and_offset_attribution():
-    c = Case(row("factorial", "diff 220*x**7+314", "1540*x**6"), "canonical", "wide")
+    c = Case(row("factorial", "diff 320*x**7+314", "2240*x**6"), "canonical", "wide")
     w = Formula((1, 1, 0, 0), (Q(1, 128), 1, Q(-1, 2), -1))
-    p, d = w.exact((220, 7, 314))
-    assert p == 1540 and d == 6 + Q(220, 128) - 157
+    p, d = w.exact((320, 7, 314))
+    assert p == 2240 and d == 6 + Q(320, 128) - 157
     e = measure(c, (float(p), float(d)), w)
     assert not e["joint"] and e["product"]["correct"]
     assert e["terms"]["offset"] == -157
@@ -90,7 +90,7 @@ def test_numeric_table_reconstructed_and_tampering_detected(tmp_path):
             tuple(map(Q, m.multiply.tolist())), tuple(map(Q, m.add.flatten().tolist()))
         )
     rules["linear"] = Formula(rules["original"].multiply, tuple(w))
-    inputs = [(220, 7, 314), (210, 4, 3), (220, 7, 314)]
+    inputs = [(320, 7, 314), (310, 4, 3), (320, 7, 314)]
     predictions = raw_table(inputs, models, w)
     assert len(predictions) == 2 and predictions[1]["linear"][1] == 6
     key = "supplied-7.json.gz"

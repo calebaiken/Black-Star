@@ -8,29 +8,29 @@ from blackstar.academy_ii.followup.panels import Case
 from blackstar.academy_ii.problems import row
 from blackstar.generalization.interfaces import Fields
 
-CASE = Case(row("factorial", "diff 210*x**7+3", "1470*x**6"), "canonical", "base")
-GOLD = Fields(210, 7, 3, "x")
+CASE = Case(row("factorial", "diff 310*x**7+3", "2170*x**6"), "canonical", "base")
+GOLD = Fields(310, 7, 3, "x")
 
 
-def table(key, p=1470, d=6):
+def table(key, p=2170, d=6):
     return {key: {s: (p, d) for s in SYSTEMS}}
 
 
 def test_distinguish_complete_wrong_offset_and_missing_offset():
-    good = table((210, 7, 3))
+    good = table((310, 7, 3))
     perfect, _ = trial(CASE, GOLD, good, good)
     assert perfect["correct_fields"] == perfect["original_111"] == 1
-    bad, _ = trial(CASE, Fields(210, 7, 4, "x"), table((210, 7, 4)), good)
+    bad, _ = trial(CASE, Fields(310, 7, 4, "x"), table((310, 7, 4)), good)
     assert bad["E"] == bad["readable"] == bad["only_wrong_offset"] == 1
     assert bad["correct_fields"] == bad["E_fields_and_answer"] == 0
-    missing, _ = trial(CASE, Fields(210, 7, None, "x"), {}, good)
+    missing, _ = trial(CASE, Fields(310, 7, None, "x"), {}, good)
     assert missing["E_abstain"] == missing["missing_offset"] == missing["rescue_offset"] == 1
     assert missing["E"] == missing["readable"] == missing["rescue_degree"] == 0
     assert missing["original_010"] == 1
 
 
 def test_two_errors_can_cancel_and_one_repair_is_not_always_enough():
-    wrong = table((210, 7, 3), p=1400)
+    wrong = table((310, 7, 3), p=1400)
     m, _ = trial(CASE, Fields(21, 7, 3, "x"), table((21, 7, 3)), wrong)
     assert m["rescue_coefficient"] == m["original_001"] == 1
     assert m["E"] == m["original_N"] == 0
@@ -47,7 +47,7 @@ def test_rendering_and_pair_denominators():
     assert render(GOLD, None) is None and render(GOLD, (1e10, 2)) is None
     # One identical wrong polynomial, one pair of abstentions, a loss and a gain.
     signals = np.asarray([[x] * len(PAIRED) for x in [0, 0, 0, 0, 1, 0, 0, 1]])
-    wrong, good = ((Q(6), Q(3)),), ((Q(6), Q(1470)),)
+    wrong, good = ((Q(6), Q(3)),), ((Q(6), Q(2170)),)
     values = [
         dict.fromkeys(OUTPUTS, k) for k in (wrong, wrong, None, None, good, None, wrong, good)
     ]
@@ -66,12 +66,12 @@ def test_rendering_and_pair_denominators():
 def test_equal_digits_in_the_wrong_roles_are_visible():
     from blackstar.academy_ii.followup.roles import confusion, reference
 
-    c = Case(row("factorial", "diff 227*x**7+3", "1589*x**6"), "canonical", "base")
+    c = Case(row("factorial", "diff 327*x**7+3", "2289*x**6"), "canonical", "base")
     ids, tags = reference(c)
-    # Interchanging the final 7 in 227 with exponent 7 preserves both copied values.
+    # Interchanging the final 7 in 327 with exponent 7 preserves both copied values.
     z = tags.copy()
     i, j = max(k for k, role in enumerate(tags) if role == 1), tags.index(2)
     z[i], z[j] = z[j], z[i]
-    out = confusion([(ids, tags)], [z], [Fields(227, 7, 3, "x")], {"all": [0]})["all"]
+    out = confusion([(ids, tags)], [z], [Fields(327, 7, 3, "x")], {"all": [0]})["all"]
     assert out["all_tags"] == 0 and out["exact_spans"] == [1, 0, 0, 1, 1]
     assert out["confusion"][1][2] == out["confusion"][2][1] == 1

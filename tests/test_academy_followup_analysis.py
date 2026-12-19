@@ -49,9 +49,9 @@ def test_macro_differs_from_prompt_and_unsupported_is_separate():
         row("parameter", "4+5", "9"),
         row("parameter", "3+6", "9"),
         row("parameter", "solve 2*x+1=15", "7"),
-        row("parameter", "diff 110*x**4+3", "440*x**3"),
+        row("parameter", "diff 101*x**4+3", "404*x**3"),
         row("scalar_shift", "55+62", "117"),
-        row("factorial", "diff 210*x**7+3", "1470*x**6"),
+        row("factorial", "diff 310*x**7+3", "2170*x**6"),
     ]
     predictions = [
         Answer("4+5"),
