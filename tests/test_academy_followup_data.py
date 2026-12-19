@@ -10,6 +10,8 @@ import pytest
 
 from blackstar.academy_ii.data import development
 from blackstar.academy_ii.followup.design import ROOT, banks, create, grid, rates, settings
+from blackstar.academy_ii.followup.factorial import index
+from blackstar.academy_ii.followup.numerics import numeric_groups
 from blackstar.academy_ii.followup.panels import check, disjoint, load_panel
 from blackstar.academy_ii.problems import row
 from examples.academy_followup_holdouts import create as author
@@ -62,6 +64,19 @@ def test_disjoint_dummy_panels_and_independent_labels(tmp_path):
         assert stats["factorial"]["targets"] == stats["factorial"]["groups"] == 288
         assert stats["capacity"]["max_prefix"] + 23 <= 48
         assert sum(c.base for c in cases) == 288
+        powers = [c for c in cases if c.item.family == "power"]
+        groups = numeric_groups(powers)
+        cells, pairs, blocks = index(powers)
+        assert len(groups["all"]) == 864 and len(blocks) == 288
+        assert groups["central_base"] == cells["central_base"]
+        assert len(cells["central_base"]) == 48
+        assert len(pairs["width"]) == len(pairs["rename"]) == 3456
+        assert len(pairs["exchange"]) == 768
+        for i, j in pairs["exchange"]:
+            a, n, b = powers[i].item.problem.params
+            assert powers[j].item.problem.params == (a, b, n)
+        for name in ("rename", "swap", "wide", "commute", "combine", "brackets"):
+            assert all(powers[i].item.group == powers[j].item.group for i, j in pairs[name])
         panels.append(cases)
         sample = next(c.item for c in cases if c.base)
         with pytest.raises(ValueError, match="label"):
