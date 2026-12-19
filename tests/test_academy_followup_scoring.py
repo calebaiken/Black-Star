@@ -6,6 +6,7 @@ import torch
 
 from blackstar.academy_ii.evaluate import record
 from blackstar.academy_ii.followup.design import decoders, settings
+from blackstar.academy_ii.followup.evidence import TABLES, check_counts, check_estimates, rows
 from blackstar.academy_ii.followup.inference import cohorts, files, raw_table
 from blackstar.academy_ii.followup.lock import linear_control
 from blackstar.academy_ii.followup.panels import load_panel
@@ -33,6 +34,9 @@ def synthetic_logs(cases, cfg, folder: Path):
             folder / key, direct, right if name == "small_strict_flat" else wrong
         )
         fits[name + "-7"] = {
+            "meta": {"parameters": 1},
+            "training_seconds": 1.0,
+            "peak_process_bytes": 50,
             "forgetting": {
                 f: {"accuracy_drop": 0, "loss_increase": 0, "peak": 0, "final": 0}
                 for f in FAMILIES
@@ -95,3 +99,11 @@ def test_rehearsal_on_synthetic_key_with_known_contrasts(tmp_path):
         == 0.75
     )
     assert scores["arithmetic"]["crossed-7"]["all"]["joint"] == 864
+
+    check_estimates(result)
+    check_counts(scores)
+    exported = list(rows("dummy", result, scores, fits))
+    assert {k for k, _ in exported} == set(TABLES)
+    assert sum(k == "curriculum" for k, _ in exported) == 36
+    for k in TABLES:
+        assert len({tuple(r) for key, r in exported if key == k}) == 1
