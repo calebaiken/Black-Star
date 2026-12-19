@@ -5,6 +5,12 @@
 [Secondary checks](supplement.md) ·
 [PowerShell commands](../../ACADEMY_FOLLOWUP_REPRODUCTION.md)
 
+From the checkout, run `python -S -m examples.review_academy_followup`.
+The [lightweight review](../../examples/review_academy_followup.py) uses
+the standard library. Pass `--external PATH` for a recount of the original
+prediction files. [Installation-free steps](../../ACADEMY_FOLLOWUP_REPRODUCTION.md#verify-with-python-alone)
+include the archive hash.
+
 ## Read the tables first
 
 | File | Unit of a row | Interpretation |
@@ -130,6 +136,14 @@ the entire enclosure is on one side of the half-unit boundary.
 The multiplication identity check uses the first three weights
 `[1, 1, 0]`, a final input fixed at 1, and products below 2²⁴.
 The bounds concern stored parameters on a finite integer domain.
+
+For a separate check, the lightweight review writes all four coefficients
+over a common denominator D. If S is the sum of scaled products, H the
+sum of their absolute values and t the target, it compares
+`(D − 2|S − Dt|)(2²⁴ − 7)` with `±14H` using integers. A value above
+the upper threshold certifies a hit. A value below the lower threshold
+certifies a miss. Otherwise the bound is inconclusive, including ties.
+The review compares every 80-input cell to its recorded counts.
 
 ## Exploratory checks after both panels
 

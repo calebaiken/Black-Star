@@ -14,6 +14,11 @@ the learned weights preserved every rounded integer, including the errors.
 [Results](ACADEMY_FOLLOWUP_REPORT.md) · [Preregistration](ACADEMY_FOLLOWUP_PROTOCOL.md) ·
 [Reproduction](ACADEMY_FOLLOWUP_REPRODUCTION.md) · [Tables](results/academy_ii_followup/README.md)
 
+Check the schedules and arithmetic bounds from the checkout with
+`python -S -m examples.review_academy_followup`. The
+[raw prediction recount](ACADEMY_FOLLOWUP_REPRODUCTION.md#verify-with-python-alone)
+also runs without installing PyTorch.
+
 **Original Academy II study.** [The matched-batch experiment](ACADEMY_II_REPORT.md)
 compares three task families, four training orders and 63 CPU fits.
 Strict ordering trailed shuffling on held-out parameter combinations in

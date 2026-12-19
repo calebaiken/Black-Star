@@ -10,7 +10,8 @@ A repeat should never write to `results/`.
 
 | Goal | What you need |
 | --- | --- |
-| Inspect scores and verify their internal consistency | The checkout and Python environment |
+| Check the schedules, recorded scores and integer bounds | The checkout and Python 3.12 |
+| Recount primary effects and token positions | Also the external ZIP, still no third-party packages |
 | Regrade the first predictions | Also the external ZIP with both panels and prediction logs |
 | Restore the original weights | The runs ZIP and the checkout |
 | Repeat all 210 fits and score them | The checkout and two released keys in the external ZIP |
@@ -24,6 +25,42 @@ path on Windows. Keep the external archive in a sibling directory outside
 The released samples are regression cases for anyone who has seen them.
 The Python package includes the study modules. The config, frozen banks,
 commands in `examples/` and evidence require the checkout.
+
+## Verify with Python alone
+
+This short path is self-contained. Start inside `Black-Star`. The first
+command checks the 180 decoder records, both panel digests and the four
+CSV files. It independently verifies all 43,200 decrement bounds using
+integer arithmetic on the saved weights. It never loads a checkpoint.
+On Linux use `python3.12` in place of `py -3.12`.
+
+```powershell
+py -3.12 -S -m examples.review_academy_followup
+if ($LASTEXITCODE -ne 0) { throw "Compact check failed" }
+```
+
+To include the individual predictions, put the smaller external ZIP
+beside `Black-Star` and use this block. The check recounts the three
+primary paired differences, reconstructs the 277,480 field predictions
+from token assignments and checks the distinct layouts. It uses literal
+decoder matches. The full scorer below also accepts algebraically
+equivalent responses.
+
+```powershell
+$ErrorActionPreference = "Stop"
+$dataZip = "..\Academy-II-followup-external.zip"
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath $dataZip).Hash -ne "92f181b62aae53ba7f6a33acddc359a540e965bc73c7036c126f13416e74630a") {
+    throw "External archive checksum mismatch"
+}
+Expand-Archive -LiteralPath $dataZip -DestinationPath ..\review-external
+py -3.12 -S -m examples.review_academy_followup --external ../review-external
+if ($LASTEXITCODE -ne 0) { throw "Prediction check failed" }
+```
+
+The expected effects in percentage points are −6.02, +100.00, +6.67
+on A and −7.60, +100.00, +6.67 on B. They compare strict against
+shuffled, digits against varied and crossed against original. The
+arithmetic bounds resolve 23,109 correct and 20,091 incorrect decisions.
 
 ## Install and check the compact evidence
 
@@ -92,24 +129,15 @@ if ((Get-FileHash -Algorithm SHA256 -LiteralPath $externalZip).Hash -ne "92f181b
 Expand-Archive -LiteralPath $externalZip -DestinationPath ..\followup-external
 $external = (Resolve-Path ..\followup-external).Path
 Invoke-BlackStarStudyPython -m examples.check_academy_followup $external --external
-Invoke-BlackStarStudyPython -m examples.audit_academy_followup $external
-New-Item -ItemType Directory -Path runs/patterns
-Invoke-BlackStarStudyPython -S -m examples.audit_academy_patterns $external runs/patterns/counts.json
-if ((Get-FileHash runs/patterns/counts.json).Hash -ne (Get-FileHash "$records/pattern_audit.json").Hash) {
-    throw "Different pattern recount"
-}
+Invoke-BlackStarStudyPython -S -m examples.review_academy_followup --external $external
 ```
 
 The byte checks cover 420 checkpoints and 434 key, question and
 prediction files. The standard-library recount independently identifies
 the central inputs, compares copied fields and uses integer long division
 for ties-to-even rounding. It also recounts literal decoder answers.
-The pattern audit checks the copied values and repeats the masked
-analysis with one observation per layout and fit. Both recounts can
-run with Python 3.12 and no site packages.
-The preregistered order metric accepts rationally equivalent expressions.
-The scoring commands also check metadata. Loading a
-model requires a trusted local file. For example, inspect the original
+The scoring commands also check metadata. Loading a model requires
+a trusted local file. For example, inspect the original
 fixed-budget Small model after completing the runs check.
 
 ```powershell
@@ -122,8 +150,8 @@ The numerical units are reconstructed from eight parameters apiece in
 the lock. The saved direct responses, copied fields, original token roles
 and raw numeric outputs are checked and scored. A difference in the
 numerical forward pass halts regrading. Use the standard-library recount
-to check the archived decisions on hardware with different kernels. This path needs only the
-external archive and Git records.
+to check the archived decisions on hardware with different kernels.
+This path needs only the external archive and Git records.
 
 ```powershell
 $repeat = Join-Path $repo "runs\followup-regraded"
@@ -197,6 +225,17 @@ Invoke-BlackStarStudyPython -m "$mod.inference" $study $locked $fresh B "$fresh/
 Invoke-BlackStarStudyPython -m "$mod.score" $locked $fresh B "$fresh/logs-B" "$locked/B" --first "$locked/A"
 Invoke-BlackStarStudyPython -m "$mod.diagnostics" $locked $fresh "$locked/diagnostics.json.gz"
 Invoke-BlackStarStudyPython -m "$mod.evidence" --records $locked --export "$locked/tables"
+Invoke-BlackStarStudyPython -m "$mod.repeat" $locked "$run/comparison.json" --compare-sweep
+```
+
+The last command compares the two training runs. It reports changes
+in tensors, histories, raw logs, scores, diagnostics and paired estimates.
+An identical training lock is rejected here. For a run with **restored**
+weights use `--compare-logs` as shown below. If you also downloaded and
+checked the original weights, compare all 210 optimizer and RNG states.
+
+```powershell
+Invoke-BlackStarStudyPython -m examples.check_restarts runs/followup-original/study $study "$run/restart-comparison.json"
 ```
 
 ## Check predictions from the original weights
