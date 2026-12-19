@@ -75,3 +75,15 @@ def test_equal_digits_in_the_wrong_roles_are_visible():
     out = confusion([(ids, tags)], [z], [Fields(327, 7, 3, "x")], {"all": [0]})["all"]
     assert out["all_tags"] == 0 and out["exact_spans"] == [1, 0, 0, 1, 1]
     assert out["confusion"][1][2] == out["confusion"][2][1] == 1
+
+
+def test_all_eight_diagnostic_cells_are_reachable():
+    for code in range(8):
+        # A wrong but readable offset preserves the exact derivative. A wrong
+        # coefficient changes it. Keep the two lookup inputs distinct in both cases.
+        predicted = Fields(310 if code & 4 else 31, 7, 4, "x")
+        joint = table((predicted.coefficient, 7, 4), p=2170 if code & 1 else 2000)
+        numeric = table((310, 7, 3), p=2170 if code & 2 else 2000)
+        counts, _ = trial(CASE, predicted, joint, numeric)
+        assert counts["correct_fields"] == 0
+        assert all(counts[f"{s}_{code:03b}"] == 1 for s in SYSTEMS)
