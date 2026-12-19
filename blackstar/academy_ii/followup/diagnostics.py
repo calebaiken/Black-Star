@@ -18,6 +18,7 @@ from ..evaluate import external, recover
 from ..metrics import grade
 from ..report import compress
 from ..rounding import GAMMA, coefficients
+from . import support
 from .design import ROOT, decoders, settings
 from .inference import cohorts, files
 from .lock import load_lock
@@ -173,6 +174,9 @@ def run(records, root, output, commitments=ROOT):
         cases, _ = load_panel(root / panel, panel, commitment)
         direct, _ = cohorts(cases)
         data = verify_responses(direct, external(root / ("logs-" + panel)), saved["files"], cfg)
+        data["effective_inputs"] = support.analyze(
+            cases, external(root / ("logs-" + panel)), saved["files"], cfg
+        )
         result["panels"][panel] = {"scores_sha256": report["scores_sha256"], **data}
     for name, entry in fits.items():
         if name.startswith("units_"):

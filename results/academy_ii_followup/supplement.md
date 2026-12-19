@@ -40,3 +40,16 @@ derivative would be independent of its value. Raw arithmetic inputs use
 shape [1, 4] for each unique triple, with the fourth coordinate fixed at
 one. The original magnitude guard causes abstention above 10⁹. Unsupported
 answers receive a separate status and remain in accuracy denominators.
+
+
+## Effective reader input overlap
+
+Added after the second seed and before panel access. Count exact training
+patterns after the reader's own input transformation, deleting padding
+only. Count inputs with conflicting training tags. Split held-out field
+and token-span accuracy by whether the transformed token sequence was
+seen. In particular, masking all digits of a three-digit coefficient,
+single-digit power and single-digit offset in canonical x order produces
+one familiar sequence. Success there can use memorized positions even
+when the original strings and derivative targets are new. Keep all
+preregistered comparisons and separately report unseen transformed inputs.

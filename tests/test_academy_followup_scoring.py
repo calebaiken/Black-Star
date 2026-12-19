@@ -5,6 +5,7 @@ from pathlib import Path
 import torch
 
 from blackstar.academy_ii.evaluate import record
+from blackstar.academy_ii.followup import support
 from blackstar.academy_ii.followup.design import decoders, settings
 from blackstar.academy_ii.followup.evidence import TABLES, check_counts, check_estimates, rows
 from blackstar.academy_ii.followup.inference import cohorts, files, raw_table
@@ -107,3 +108,18 @@ def test_rehearsal_on_synthetic_key_with_known_contrasts(tmp_path):
     assert sum(k == "curriculum" for k, _ in exported) == 36
     for k in TABLES:
         assert len({tuple(r) for key, r in exported if key == k}) == 1
+
+    overlap = support.analyze(cases, tmp_path, files, cfg)
+    for name, unique, seen in (
+        ("canonical", 160, 0),
+        ("varied", 960, 0),
+        ("digits", 6, 384),
+        ("classes", 3, 768),
+    ):
+        data = overlap[name]
+        assert data["different_training_inputs"] == unique and not data["conflicting_inputs"]
+        assert data["strata"]["all"]["seen"]["n"] == seen
+        assert data["strata"]["all"]["training_layout_and_tags"] == seen
+    d = overlap["digits"]["strata"]
+    assert d["central_base"]["unique_inputs"] == 1 and d["central_base"]["seen"]["n"] == 48
+    assert d["all"]["new"]["counts"]["7"]["exact_tags"] == 6912 - 384
