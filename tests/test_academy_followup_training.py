@@ -99,3 +99,31 @@ def test_gradients_and_resume(name, tmp_path):
     torch.save(changed, tmp_path / "altered.pt")
     with pytest.raises(ValueError, match="incompatible"):
         restore(tmp_path / "altered.pt")
+
+
+def test_fitting_has_no_panel_imports_or_file_reads():
+    import subprocess
+    import sys
+
+    script = """
+import sys
+from pathlib import Path
+
+def guard(event, args):
+    if event != 'open' or not isinstance(args[0],str):
+        return
+    name = Path(args[0]).name
+    if name.startswith(('panel.', 'panel_', 'predictions.', 'scores.')):
+        raise AssertionError('read evaluation data during task construction')
+
+sys.addaudithook(guard)
+from blackstar.academy_ii.followup.train import make_task, settings
+
+for name in ('small_shuffle_flat', 'reader_digits', 'units_crossed'):
+    task, cfg = make_task(settings(),name,7)
+    task.sample(1,cfg,{'exposure':{}})
+for name in ('holdout', 'evaluate', 'followup.panels', 'followup.inference', 'followup.score'):
+    assert 'blackstar.academy_ii.'+name not in sys.modules
+assert 'examples.academy_followup_holdouts' not in sys.modules
+"""
+    subprocess.run([sys.executable, "-c", script], check=True)
