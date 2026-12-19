@@ -148,8 +148,8 @@ class Transfer:
 
 
 @torch.no_grad()
-def predict(model, prompts, limit=25, derive=False):
-    """Batch equal-length prefixes. Never condition on target or its length."""
+def greedy_tokens(model, prompts, limit=25, derive=False):
+    """Batch equal-length prefixes, preserving missing stops separately from bad bytes."""
     context = len(model.angles) if hasattr(model, "angles") else len(model.decoder.position)
     groups = defaultdict(list)
     for i, prompt in enumerate(prompts):
@@ -175,10 +175,19 @@ def predict(model, prompts, limit=25, derive=False):
             if done.all():
                 break
         for i, tail in zip(indices, ids[:, length:].tolist()):
-            try:
-                output[i] = T.decode(tail[: tail.index(stop)])
-            except ValueError:
-                pass
+            if stop in tail:
+                output[i] = tail[: tail.index(stop)]
+    return output
+
+
+def predict(model, prompts, limit=25, derive=False):
+    """Decode answer text, preserving the original None convention on either failure."""
+    output = []
+    for tail in greedy_tokens(model, prompts, limit, derive):
+        try:
+            output.append(T.decode(tail) if tail is not None else None)
+        except ValueError:
+            output.append(None)
     return output
 
 
