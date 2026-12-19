@@ -14,7 +14,7 @@ from ..config import read
 from ..evaluate import external, recover
 from ..report import compress
 from ..train import peak_bytes
-from . import VERSION, factorial, numerics
+from . import VERSION, factorial, numerics, roles
 from .analysis import central_ids, curriculum, decoder_scores, estimates
 from .design import ROOT, decoders, settings
 from .inference import cohorts, files, operands, panels
@@ -37,6 +37,7 @@ def analyze(cases, cfg, summary, fits, directory, manifest):
     direct, powers = cohorts(cases)
     subset = [c for c in cases if c.item.family == "power"]
     layout = factorial.index(subset)
+    positions = [roles.reference(c) for c in subset]
     groups = numerics.numeric_groups(subset)
     inputs = {r.problem.params for r in powers}
     collected = {
@@ -54,6 +55,7 @@ def analyze(cases, cfg, summary, fits, directory, manifest):
             collected["parameter"][name].append(bits)
 
         reads = read_logs(directory, manifest, seed, powers, cfg["followup"]["readers"])
+        tags = roles.recover(directory, manifest, seed, reads)
         triples = {
             k for fields in reads.values() for f in fields if (k := operands(f)) is not None
         }
@@ -73,6 +75,8 @@ def analyze(cases, cfg, summary, fits, directory, manifest):
             scores["readers"][label], bits = factorial.summarize(
                 subset, layout, fields, copied, supplied
             )
+            tokens = roles.confusion(positions, tags[name], fields, layout[0])
+            scores["readers"][label]["tokens"] = tokens
             collected["fields"][name].append([bits[i] for i in central_ids(subset, bits)])
         print(f"Scored all conditions for seed {seed}", flush=True)
     scores["curriculum"] = curriculum(fits, scores["decoders"], cfg)

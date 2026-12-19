@@ -61,3 +61,17 @@ def test_rendering_and_pair_denominators():
         "consistent": 1,
     }
     assert "consistent" not in transitions(pairs, signals, values, False)["E"]
+
+
+def test_equal_digits_in_the_wrong_roles_are_visible():
+    from blackstar.academy_ii.followup.roles import confusion, reference
+
+    c = Case(row("factorial", "diff 227*x**7+3", "1589*x**6"), "canonical", "base")
+    ids, tags = reference(c)
+    # Interchanging the final 7 in 227 with exponent 7 preserves both copied values.
+    z = tags.copy()
+    i, j = max(k for k, role in enumerate(tags) if role == 1), tags.index(2)
+    z[i], z[j] = z[j], z[i]
+    out = confusion([(ids, tags)], [z], [Fields(227, 7, 3, "x")], {"all": [0]})["all"]
+    assert out["all_tags"] == 0 and out["exact_spans"] == [1, 0, 0, 1, 1]
+    assert out["confusion"][1][2] == out["confusion"][2][1] == 1

@@ -9,6 +9,7 @@ from blackstar.academy_ii.followup.design import decoders, settings
 from blackstar.academy_ii.followup.inference import cohorts, files, raw_table
 from blackstar.academy_ii.followup.lock import linear_control
 from blackstar.academy_ii.followup.panels import load_panel
+from blackstar.academy_ii.followup.roles import reference
 from blackstar.academy_ii.followup.score import analyze
 from blackstar.academy_ii.predictions import Answer
 from blackstar.academy_ii.problems import FAMILIES
@@ -46,6 +47,13 @@ def synthetic_logs(cases, cfg, folder: Path):
         name = f"reader_{k}-7.jsonl"
         manifest[name] = record(folder / name, powers, complete if k == "digits" else blank)
 
+    tags = [reference(c)[1] for c in cases if c.item.family == "power"]
+    empty = [[0] * len(t) for t in tags]
+    compress(
+        folder / "tags-7.json.gz",
+        {k: tags if k == "digits" else empty for k in cfg["followup"]["readers"]},
+    )
+    manifest["tags-7.json.gz"] = file_sha(folder / "tags-7.json.gz")
     models = {}
     for name, offset in (("original", 0.25), ("crossed", 0.0)):
         operator = ArithmeticUnits()
@@ -78,6 +86,8 @@ def test_rehearsal_on_synthetic_key_with_known_contrasts(tmp_path):
         assert all(abs(v - 1) < 1e-12 for v in endpoint["group95"])
     assert scores["readers"]["digits-7"]["cells"]["central_base"]["original_100"] == 48
     assert scores["readers"]["digits-7"]["cells"]["central_base"]["crossed_111"] == 48
+    assert scores["readers"]["digits-7"]["tokens"]["all"]["all_tags"] == 6912
+    assert scores["readers"]["varied-7"]["tokens"]["all"]["all_tags"] == 0
     assert scores["readers"]["digits-7"]["groups"]["E"]["all"] == 288
     assert scores["readers"]["varied-7"]["pairs"]["rename"]["E"]["consistent"] == 0
     assert (

@@ -33,7 +33,7 @@ def cohorts(cases):
 
 
 @torch.inference_mode()
-def read_operands(model, name, prompts):
+def read_operands(model, name, prompts, *, trace=None):
     """Tag masked tokens. Copy each field from the unmodified request."""
     result = []
     for group in chunks(prompts):
@@ -41,7 +41,10 @@ def read_operands(model, name, prompts):
         logits = model(mask(pad(source), name))
         roles = logits.argmax(-1).tolist()
         for tokens, tags in zip(source, roles, strict=True):
-            fields = read_fields(tokens.tolist(), tags[: len(tokens)])
+            selected = tags[: len(tokens)]
+            if trace is not None:
+                trace.append(selected)
+            fields = read_fields(tokens.tolist(), selected)
             result.append(Answer(None, fields=fields))
     return result
 
@@ -76,7 +79,7 @@ def files(cfg):
     for seed in f["seeds"]:
         for name in decoders(cfg) + ["reader_" + r for r in f["readers"]]:
             yield f"{name}-{seed}.jsonl"
-        for k in ("copied", "supplied"):
+        for k in ("copied", "supplied", "tags"):
             yield f"{k}-{seed}.json.gz"
 
 
@@ -134,12 +137,17 @@ def predict(study, lock, root, panel, output, *, commitments=ROOT, first=None):
             key = f"{name}-{seed}.jsonl"
             digests[key] = record(output / key, direct, generate(model(name), prompts))
         copied = set()
+        tags = {}
         for reader in cfg["followup"]["readers"]:
             name = "reader_" + reader
-            predictions = read_operands(model(name), name, strings)
+            tags[reader] = []
+            predictions = read_operands(model(name), name, strings, trace=tags[reader])
             key = f"{name}-{seed}.jsonl"
             digests[key] = record(output / key, powers, predictions)
             copied.update(k for p in predictions if (k := operands(p.fields)) is not None)
+        key = f"tags-{seed}.json.gz"
+        compress(output / key, tags)
+        digests[key] = file_sha(output / key)
         operators = {k: model("units_" + k) for k in cfg["followup"]["arithmetic"]}
         # Finish and seal the learned path before the separate supplied-operand control.
         for mode in ("copied", "supplied"):
