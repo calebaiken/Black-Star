@@ -187,3 +187,28 @@ def test_half_integer_boundary_and_invalid_weights():
         bound(w, *args)
     with pytest.raises(ValueError, match="bounded integer"):
         bound(w, (1, 4096), *args[1:])
+
+
+def test_project_index_consistency(study):
+    lock, evaluation, scores, stats = study
+    state = read("PROJECT_STATE.json")
+    data = state["dataset"]["academy_ii"]
+    summary = state["experiments"]["academy-ii-1"]
+    assert data["public_groups"] == evaluation["inventory"]["public_holdout"]["groups"]
+    assert summary["neural_fits"] == len(lock["fits"])
+    assert (
+        summary["small_strict_minus_shuffle_parameter_family_macro"]
+        == stats["paired_differences"]["small_strict - small_shuffle"]["parameter"]
+    )
+    for name, split in (
+        ("degree_correct_per_seed", "degree"),
+        ("external_power_correct_per_seed", "blind"),
+    ):
+        for method, totals in summary[name].items():
+            assert totals == [
+                scores[method][str(s)][split]["verified"] for s in summary["seeds"]
+            ]
+    direct = [model for model in scores if model not in ROUTES and model not in FIXED]
+    trials = [v["degree"] for name in direct for v in scores[name].values()]
+    assert len(trials) == summary["direct_decoder_fits"]
+    assert summary["direct_degree_correct"] == sum(group["verified"] for group in trials)

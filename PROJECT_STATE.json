@@ -21,7 +21,8 @@
     "O": "Paired mechanical guidance and structural models, full gradient histories and phase diagnostic",
     "P": "Independent numerical refinements, five-seed operators, calibration and PINNs",
     "Q": "Bound Schwarzschild and synthetic gated decay and detector pilots",
-    "R": "Fresh same-runtime rerun of all 640 neural fits with weight, prediction and restart checks"
+    "R": "Fresh same-runtime rerun of all 640 neural fits with weight, prediction and restart checks",
+    "S": "Academy II matched minibatch order, syntax, arithmetic composition and trace supervision across three paired CPU seeds"
   },
   "active_research_questions": [
     "Can operand extraction generalize when all anonymized input patterns and expression families are new?",
@@ -144,6 +145,25 @@
       "inventory": "results/v05/partitions.json",
       "final_key": "results/v05/final.seed",
       "protocol_commit": "699065d"
+    },
+    "academy_ii": {
+      "identifier": "academy-ii-1",
+      "train_prompts": 480,
+      "train_groups": 400,
+      "validation_prompts": 84,
+      "primary_public_prompts": 576,
+      "public_groups": 536,
+      "public_targets": 360,
+      "external_anchors": 108,
+      "external_targets": 57,
+      "secondary_views": {
+        "public": 416,
+        "external": 180
+      },
+      "public_manifest": "results/academy_ii/dataset.json",
+      "external_commitment": "results/academy_ii/blind_commitment.json",
+      "historical_files": "results/academy_ii/history.json",
+      "private_files_in_git": false
     }
   },
   "experiments": {
@@ -415,6 +435,82 @@
       "config": "configs/pilots.json",
       "record": "results/v05/pilots.json",
       "scope": "12 bound Schwarzschild orbits and synthetic gated timing and pulse data only."
+    },
+    "academy-ii-1": {
+      "status": "implemented, tested and evaluated",
+      "protocol": "ACADEMY_II.md",
+      "results": "ACADEMY_II_REPORT.md",
+      "reproduction": "ACADEMY_II_REPRODUCTION.md",
+      "config": "configs/academy_ii.json",
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "neural_fits": 63,
+      "updates_per_fit": 300,
+      "checkpoint": "last",
+      "batch_manifest": "results/academy_ii/budget.json",
+      "exposure": "results/academy_ii/exposure.json",
+      "training": "results/academy_ii/training.json",
+      "evaluation": "results/academy_ii/evaluation/evaluation.json",
+      "scores": "results/academy_ii/evaluation/scores.json.gz",
+      "estimates": "results/academy_ii/evaluation/estimates.json.gz",
+      "diagnostics": "results/academy_ii/diagnostics.json.gz",
+      "rounding": "results/academy_ii/rounding.json",
+      "fixed_comparators": [
+        "symbolic",
+        "parsed_exact",
+        "affine",
+        "product"
+      ],
+      "small_strict_minus_shuffle_parameter_family_macro": {
+        "group_interval": [
+          -0.13300057870370371,
+          0.020257523148148132
+        ],
+        "mean": -0.05023148148148148,
+        "sd": 0.031105633611724283,
+        "values": [
+          -0.024305555555555552,
+          -0.04166666666666667,
+          -0.08472222222222223
+        ]
+      },
+      "degree_prompts": 36,
+      "direct_decoder_fits": 51,
+      "direct_degree_correct": 0,
+      "degree_correct_per_seed": {
+        "parsed_units": [
+          12,
+          36,
+          24
+        ],
+        "reader_units": [
+          0,
+          0,
+          2
+        ],
+        "parsed_mlp": [
+          0,
+          0,
+          0
+        ]
+      },
+      "external_power_correct_per_seed": {
+        "parsed_units": [
+          12,
+          36,
+          24
+        ],
+        "reader_units": [
+          0,
+          0,
+          0
+        ]
+      },
+      "has_learned_rule_selection_evidence": false,
+      "checkpoints_in_git": false
     }
   },
   "interfaces": {
@@ -448,9 +544,11 @@
     "Released tests are public regression data. Transfer evaluation covers one derivative curriculum.",
     "The 640 repeat fits share code and hardware with the original experiments.",
     "Neural arithmetic has prescribed output roles. Syntax patterns, parameter and operator reuse constrain transfer claims.",
-    "Clean calibration can fail after noise and frequency shifts. No experimental validation on real instruments."
+    "Clean calibration can fail after noise and frequency shifts. No experimental validation on real instruments.",
+    "Academy II uses three fits per learned condition and procedural blinding within known task families. The modular path supplies operation types and rendering."
   ],
   "next_priorities": [
+    "Separate task recency from learning-rate decay and test operand roles and arithmetic margins on fresh support",
     "Hold out all anonymized forms and new expression trees",
     "Independent external derivation and corruption sets",
     "Matched phase-aware dynamics and new held systems",
@@ -462,13 +560,15 @@
     "main_at_audit": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
-    "development": "v0.5-mathematical-transfer",
-    "review_base": "v0.4-verification",
+    "development": "research/academy-ii",
+    "review_base": "v0.5-mathematical-transfer",
     "integration": "Development branches submitted for review. No release tag or deployment.",
     "pull_requests": {
       "verification": "https://github.com/calebaiken/Black-Star/pull/1",
-      "mathematical_transfer": "https://github.com/calebaiken/Black-Star/pull/2"
-    }
+      "mathematical_transfer": "https://github.com/calebaiken/Black-Star/pull/2",
+      "academy_ii": "https://github.com/calebaiken/Black-Star/pull/3"
+    },
+    "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3"
   },
   "repeat_audit": {
     "record": "results/v05/complete_audit.json",
@@ -511,6 +611,9 @@
     "BENCHMARKS.md",
     "MODEL_CARDS.md",
     "DATASET_CARDS.md",
-    "REFERENCES.md"
+    "REFERENCES.md",
+    "ACADEMY_II.md",
+    "ACADEMY_II_REPORT.md",
+    "ACADEMY_II_REPRODUCTION.md"
   ]
 }
