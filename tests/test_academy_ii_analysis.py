@@ -170,3 +170,92 @@ def test_training_frequency_control_and_second_oracle():
     ]:
         p = Answer(text)
         assert crosscheck(a, p, grade(a, p)) == status
+
+
+def test_inference_requests_are_prompt_only(monkeypatch):
+    from types import SimpleNamespace
+
+    from blackstar.academy_ii import evaluate
+
+    # No target, metadata, family, token length, group, or split attributes exist.
+    prompts = ["3+7", "diff 2*x**3+1"]
+    rows = [SimpleNamespace(prompt=p) for p in prompts]
+    cfg = settings()
+    visited = []
+
+    def capture(model, texts):
+        assert texts == prompts
+        visited.append(model)
+        return [Answer("0") for _ in texts]
+
+    def compose(texts, models, controls):
+        assert texts == [prompts[1]]
+        assert set(models) == {"reader", "reader_varied", "units", "mlp"}
+        assert controls == {"only": "training"}
+        return {name: [Answer("3")] for name in ROUTES}
+
+    monkeypatch.setattr(evaluate, "generate", capture)
+    monkeypatch.setattr(evaluate, "modular", compose)
+    monkeypatch.setattr(evaluate, "locked_model", lambda path, name, seed, lock: (name, seed))
+    log = list(evaluate.infer(rows, None, {"control_weights": {"only": "training"}}, cfg))
+    assert len(set(visited)) == len(visited) == 51
+    assert len(log) == 79
+    assert {f"{name}-{seed}.jsonl" for name, seed, _ in log} == filenames(cfg)
+    assert log[0][2] == [Answer("10"), Answer("6*x**2")]
+
+
+def test_eval_stops_before_unblinding_on_mismatched_artifact(tmp_path, monkeypatch):
+    from blackstar.academy_ii import evaluate
+    from blackstar.academy_ii.config import RECORDS, grid
+
+    monkeypatch.setattr(
+        evaluate, "catalogue", lambda *a: pytest.fail("blind data opened early")
+    )
+
+    def run(public, private):
+        return evaluate.evaluate(
+            tmp_path,
+            RECORDS / "training.json",
+            tmp_path / "holdout",
+            public,
+            private,
+            RECORDS / "blind_commitment.json",
+        )
+
+    with pytest.raises(FileNotFoundError):
+        run(tmp_path / "public", tmp_path / "private")
+    for method, seed in grid(settings()):
+        directory = tmp_path / f"{method}-{seed}"
+        directory.mkdir()
+        (directory / "last.pt").write_bytes(b"not the frozen model")
+    with pytest.raises(ValueError, match="checkpoint"):
+        run(tmp_path / "public", tmp_path / "private")
+    assert not (tmp_path / "private").exists()
+    with pytest.raises(FileExistsError):
+        run(tmp_path, tmp_path / "private")
+    with pytest.raises(ValueError, match="separate"):
+        run(tmp_path / "public", tmp_path / "public" / "private")
+    with pytest.raises(ValueError, match="outside"):
+        run(tmp_path / "public", Path("runs/accidental-release"))
+
+
+def test_training_entry_point_never_imports_evaluation():
+    import subprocess
+    import sys
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            (
+                "import blackstar.academy_ii.train,sys\n"
+                "print(*[m for m in sys.modules if m.startswith('blackstar.academy_ii.')])"
+            ),
+        ],
+        check=True,
+        text=True,
+        capture_output=True,
+    )
+    names = {key.rsplit(".", 1)[-1] for key in result.stdout.strip().split()}
+    assert "train" in names
+    assert names.isdisjoint({"holdout", "audit", "evaluate", "report", "analysis"})
