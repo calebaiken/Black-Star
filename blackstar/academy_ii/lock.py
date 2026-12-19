@@ -34,12 +34,12 @@ def forgetting(curve):
     return result
 
 
-def checked_checkpoint(directory, label, entry):
+def checked_checkpoint(directory, label, entry, reopen=restore):
     path = directory / f"{label}.pt"
     signature = entry["checkpoints"][label]
     if file_sha(path) != signature["file_sha256"]:
         raise ValueError(f"checkpoint bytes changed in {directory.name}")
-    model, log = restore(path)
+    model, log = reopen(path)
     expected = entry["step" if label == "last" else "best_step"]
     if (
         log["step"] != expected
@@ -52,8 +52,14 @@ def checked_checkpoint(directory, label, entry):
 
 def check_fit(directory, method, seed, cfg):
     """Check both saved models, the exact supervision plan and all logged validations."""
-    entry = read(directory / "fit.json")
     task, budget = make_task(cfg, method, seed)
+    return verify_fit(directory, task, budget, cfg, restore)
+
+
+def verify_fit(directory, task, budget, cfg, reopen):
+    """Compare a complete training record with its independently rebuilt task."""
+    entry = read(directory / "fit.json")
+    method, seed = task.metadata["method"], budget.seed
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
         task.metadata["initial_sha256"] = digest_weights(build(method, cfg))
@@ -65,8 +71,8 @@ def check_fit(directory, method, seed, cfg):
         or entry["meta"]["device"] != "cpu"
     ):
         raise ValueError(f"wrong training settings for {directory.name}")
-    checked_checkpoint(directory, "best", entry)
-    model, log = checked_checkpoint(directory, "last", entry)
+    checked_checkpoint(directory, "best", entry, reopen)
+    model, log = checked_checkpoint(directory, "last", entry, reopen)
     curve = [
         {"step": v["step"], **v["validation"]} for v in log["history"] if "validation" in v
     ]

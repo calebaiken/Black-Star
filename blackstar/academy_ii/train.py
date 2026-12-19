@@ -154,15 +154,30 @@ def check_exposure(log, task, method):
 
 
 def run(directory, method, seed, *, smoke=False, resume=False, stop_at=None):
+    return run_fit(
+        directory,
+        method,
+        seed,
+        settings(),
+        make_task,
+        restore,
+        smoke=smoke,
+        resume=resume,
+        stop_at=stop_at,
+    )
+
+
+def run_fit(directory, name, seed, config, prepare, reopen, *, smoke, resume, stop_at):
+    """Shared single-fit lifecycle for registered Academy protocols."""
     start = time.perf_counter()
-    config = settings()
     torch.set_num_threads(config["threads"])
     directory = Path(directory)
     if directory.exists() and (not resume or (directory / "fit.json").exists()):
         raise FileExistsError(directory)
     if resume and not (directory / "last.pt").is_file():
         raise FileNotFoundError("resume requires a last checkpoint")
-    task, cfg = make_task(config, method, seed, smoke)
+    task, cfg = prepare(config, name, seed, smoke)
+    method = task.metadata["method"]
 
     def factory():
         model = build(method, config)
@@ -176,7 +191,7 @@ def run(directory, method, seed, *, smoke=False, resume=False, stop_at=None):
     files = {}
     for label, step in [("best", log["best_step"]), ("last", cfg.steps)]:
         source = directory / f"{label}.pt"
-        model, state = restore(source)
+        model, state = reopen(source)
         with torch.no_grad():
             current = task.validate(model)
         if (
