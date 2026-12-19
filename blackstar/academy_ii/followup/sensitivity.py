@@ -16,7 +16,8 @@ from ..report import unpack
 from .design import ROOT, decoders, settings
 from .diagnostics import boxes
 from .evidence import inspect
-from .inference import cohorts
+from .factorial import assess, render
+from .inference import cohorts, operands
 from .numerics import formulas
 from .panels import load_panel
 
@@ -51,7 +52,7 @@ def delete_terms(rule, operands):
     return {"n": n, **results}
 
 
-def rounding(rule, table, name):
+def rounding(rule, table, name, changes=None):
     """Inspect each distinct triple. A copied triple can be far outside intended support."""
     counts = Counter(triples=0, product_changed=0, decrement_changed=0, guard_changed=0)
     for row in table:
@@ -59,13 +60,53 @@ def rounding(rule, table, name):
         exact = rule.exact(row["input"])
         if len(raw) != 2 or not all(map(math.isfinite, raw)):
             raise ValueError("invalid numerical pair")
+        guard_changed = (max(map(abs, raw)) > 10**9) != (max(map(abs, exact)) > 10**9)
+        if changes is not None and (
+            guard_changed or list(map(round, raw)) != list(map(round, exact))
+        ):
+            changes[tuple(row["input"])] = raw, exact
         counts.update(
             triples=1,
             product_changed=int(round(raw[0]) != round(exact[0])),
             decrement_changed=int(round(raw[1]) != round(exact[1])),
-            guard_changed=int((max(map(abs, raw)) > 10**9) != (max(map(abs, exact)) > 10**9)),
+            guard_changed=int(guard_changed),
         )
     return counts
+
+
+def trace_precision(changes, power_rows, logs, digests, readers, seed):
+    """Count affected uses of each copied triple, without publishing individual answers."""
+    used = set()
+    summary = {}
+    for reader in readers:
+        key = f"reader_{reader}-{seed}.jsonl"
+        predictions = recover(logs / key, digests[key], power_rows)
+        counts = Counter(uses=0, fp32_hits=0, rational_hits=0, changed_success=0)
+        for row, pred in zip(power_rows, predictions, strict=True):
+            fields = pred.fields
+            triple = operands(fields)
+            if triple not in changes:
+                continue
+            used.add(triple)
+            raw, exact = changes[triple]
+            fp, rational = (assess(row, render(fields, values)) for values in (raw, exact))
+            counts.update(
+                uses=1,
+                fp32_hits=fp.ok,
+                rational_hits=rational.ok,
+                changed_success=int(fp.ok != rational.ok),
+                incorrect_extracted_degree=int(triple[1] != row.problem.params[1]),
+                both_exponents_wrong=int(
+                    all(round(v[1]) != row.problem.params[1] - 1 for v in (raw, exact))
+                ),
+                fp32_decrement_tie=int(raw[1].as_integer_ratio()[1] == 2),
+                both_unsupported=int(fp.outcome == rational.outcome == "unsupported"),
+            )
+        if counts["uses"]:
+            summary[reader] = counts
+    if used != set(changes):
+        raise ValueError("unmatched copied operands")
+    return summary
 
 
 def witness_value(text, x):
@@ -122,7 +163,7 @@ def review_decoders(rows, path, digests, config):
     }
 
 
-def study(records, root, commitments):
+def study(records, root, commitments, trace=None):
     audit, fits, panels = inspect(records, commitments)
     config = settings()
     root = external(root)
@@ -145,7 +186,9 @@ def study(records, root, commitments):
         logs = external(root / ("logs-" + p))
         manifest = read(records / p / "predictions.json")
         rows, _ = load_panel(root / p, p, read(commitments / f"panel_{p}.json"))
-        direct, _ = cohorts(rows)
+        direct, power_rows = cohorts(rows)
+        if trace is not None:
+            trace[p] = {}
         report = review_decoders(direct, logs, manifest["files"], config)
         hits = report["parameter_power_hits_per_group"]
         if len(hits) != 25 or sum(hits) != sum(
@@ -156,11 +199,23 @@ def study(records, root, commitments):
         report["rounding"] = {}
         for key, (name, seed, rule) in rules.items():
             report["rounding"][key] = {}
+            changes = {}
             for mode in ("copied", "supplied"):
                 file = logs / f"{mode}-{seed}.json.gz"
                 if file_sha(file) != manifest["files"][file.name]:
                     raise ValueError("changed numeric predictions")
-                report["rounding"][key][mode] = rounding(rule, unpack(file), name)
+                report["rounding"][key][mode] = rounding(
+                    rule, unpack(file), name, changes if mode == "copied" else None
+                )
+            if changes and trace is not None:
+                trace[p][key] = trace_precision(
+                    changes,
+                    power_rows,
+                    logs,
+                    manifest["files"],
+                    config["followup"]["readers"],
+                    seed,
+                )
         result["panels"][p] = report
     return result
 
@@ -171,9 +226,17 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--records", type=Path, default=ROOT)
     parser.add_argument("--commitments", type=Path, default=ROOT)
+    parser.add_argument(
+        "--trace", type=Path, help="optional separate summary of changed copied inputs"
+    )
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
-    output = study(args.records, args.external, args.commitments)
+    if args.trace and (args.trace.exists() or args.trace.resolve() == args.output.resolve()):
+        raise FileExistsError(args.trace)
+    trace = {} if args.trace else None
+    output = study(args.records, args.external, args.commitments, trace)
     write(args.output, output)
+    if args.trace:
+        write(args.trace, {"sensitivity_sha256": sha(output), "panels": trace})
     print("Exploratory review", sha(output))

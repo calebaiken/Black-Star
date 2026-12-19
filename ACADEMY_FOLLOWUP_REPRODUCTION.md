@@ -66,6 +66,15 @@ checksums before extraction. Run just the commands for the archives you
 need. The runs ZIP contains `study/<method>-<seed>/`. The external ZIP
 contains `A/`, `B/`, `logs-A/` and `logs-B/`.
 
+| Archive | Files | Bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| `Academy-II-followup-runs.zip` | 842 | 1,992,638,827 | `8c82cd409d4d8b5d6a11069605753994eeffb12a181a2ac5ab9c94e4ffa3cd9d` |
+| `Academy-II-followup-external.zip` | 438 | 11,886,714 | `92f181b62aae53ba7f6a33acddc359a540e965bc73c7036c126f13416e74630a` |
+
+Extracted sizes are about 2.03 GiB and 44 MiB. Only the smaller archive
+is needed for the recount, regrading and exploratory checks. The external
+archive includes the previously held-out questions, labels and keys.
+
 ```powershell
 Get-FileHash -Algorithm SHA256 ..\Academy-II-followup-runs.zip, ..\Academy-II-followup-external.zip
 Expand-Archive -LiteralPath ..\Academy-II-followup-runs.zip -DestinationPath .\runs\followup-original
@@ -106,6 +115,7 @@ Invoke-BlackStarStudyPython -m "$mod.score" $repeat $external A "$external\logs-
 Invoke-BlackStarStudyPython -m "$mod.score" $repeat $external B "$external\logs-B" "$repeat\B" --first "$repeat\A"
 Invoke-BlackStarStudyPython -m "$mod.evidence" --records $repeat --export "$repeat\tables"
 Invoke-BlackStarStudyPython -m "$mod.diagnostics" $repeat $external "$repeat\diagnostics.json.gz"
+Invoke-BlackStarStudyPython -m "$mod.sensitivity" $external "$repeat\sensitivity.json" --records $repeat --trace "$repeat\precision_trace.json"
 foreach ($panel in "A","B") {
     $first = Get-Content -Raw "$records\$panel\summary.json" | ConvertFrom-Json
     $again = Get-Content -Raw "$repeat\$panel\summary.json" | ConvertFrom-Json

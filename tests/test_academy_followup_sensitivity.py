@@ -54,3 +54,28 @@ def test_recorded_integer_changes_and_rendering_guard_are_separate():
         "decrement_changed": 1,
         "guard_changed": 1,
     }
+
+
+def test_trace_counts_all_uses_and_rejects_unobserved_changes(tmp_path):
+    import pytest
+
+    from blackstar.academy_ii.evaluate import record
+    from blackstar.academy_ii.followup.sensitivity import trace_precision
+    from blackstar.academy_ii.predictions import Answer
+    from blackstar.academy_ii.problems import row
+    from blackstar.generalization.interfaces import Fields
+
+    changes = {(320, 7, 3): ([2240.0, 5.5], (Q(2240), Q(549, 100)))}
+    reader = "canonical"
+    file = "reader_canonical-7.jsonl"
+    items = [row("factorial", f"diff 320*{v}**7+3", f"2240*{v}**6") for v in ("x", "y")]
+    answers = [Answer(None, fields=Fields(Q(320), Q(7), Q(3), v)) for v in ("x", "y")]
+    hashes = {file: record(tmp_path / file, items, answers)}
+    traced = trace_precision(changes, items, tmp_path, hashes, [reader], 7)[reader]
+    assert traced["uses"] == traced["fp32_hits"] == traced["changed_success"] == 2
+    assert traced["rational_hits"] == 0
+    assert traced["fp32_decrement_tie"] == 2
+    with pytest.raises(ValueError, match="unmatched"):
+        trace_precision(
+            {(321, 7, 3): changes[(320, 7, 3)]}, items, tmp_path, hashes, [reader], 7
+        )
