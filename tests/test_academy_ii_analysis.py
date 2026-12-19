@@ -147,3 +147,26 @@ def test_end_to_end_artificial_grid(tmp_path):
     scores["small_strict"].pop("9")
     with pytest.raises(ValueError, match="seed matching"):
         estimate(rows, indicators, scores, lock, cfg)
+
+
+def test_training_frequency_control_and_second_oracle():
+    from blackstar.academy_ii.diagnostics import baselines, crosscheck, distributions
+    from blackstar.academy_ii.metrics import grade
+
+    a = row("parameter", "4+5", "9")
+    b = row("parameter", "4+6", "10")
+    c = row("family", "2*6", "12")
+    with pytest.raises(ValueError, match="train only"):
+        distributions([a])
+    train = [row("train", s, str(y)) for s, y in [("2+7", 9), ("3+6", 9), ("2+8", 10)]]
+    results = baselines([a, b, c], distributions(train))
+    assert results["parameter"]["add"]["mode_accuracy"] == 0.5
+    assert results["parameter"]["add"]["expected_draw_accuracy"] == 0.5
+    assert results["family"]["multiply"]["supported"] == 0
+    for text, status in [
+        ("8+1", "agreed_verified"),
+        ("2", "agreed_mismatch"),
+        ("", "ungradable"),
+    ]:
+        p = Answer(text)
+        assert crosscheck(a, p, grade(a, p)) == status
