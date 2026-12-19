@@ -6,8 +6,12 @@ The [Academy II follow-up](ACADEMY_FOLLOWUP_REPORT.md) used five
 paired seeds, two fresh external samples and the same 480 training
 examples. At 0.0005515 the strict Small decoder lost all correct
 validation answers on addition and equations by step 300. Replay
-retained more of these skills. Interest in task order now turns to
-how recently each family was practiced.
+retained more of these skills. Strict and reverse used the same middle
+block of 100 equation batches. At both constant rates, all 60 blocked
+fits had some correct validation equations at the end of that block
+and none 50 updates later. The [timing audit](results/academy_ii_followup/order_audit.json)
+is exploratory. A matched final practice block could test the role of
+recency more directly.
 
 The varied reader assigned every central exponent digit to the coefficient.
 Digit masking repaired this particular layout. On sequences absent from

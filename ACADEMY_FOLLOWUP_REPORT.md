@@ -159,6 +159,48 @@ for equations. Final loss minus minimum was also lower by 1.196 and 1.838
 respectively. Power validation accuracy stayed at zero for strict Small.
 A zero drop at that floor provides no evidence of retention.
 
+### When did practice stop?
+
+An [exploratory schedule audit](results/academy_ii_followup/order_audit.json)
+reconstructed every order from the five frozen banks using only the
+standard library. It matched the ordered batch digests on all 180
+decoder fits. For each of the 120 fixed-rate fits, the digest of the
+logged rates also matched 300 copies of the specified constant.
+
+These are mean elapsed updates at the end of training, first since any
+batch of the family, then since the last presentation of each individual
+training prompt. We averaged over the five schedules for each order.
+All architectures and rate policies used these same orders.
+
+| Order | Add family | Equation family | Power family | Add prompt | Equation prompt | Power prompt |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shuffle | 1.2 | 3.0 | 1.0 | 25.10 | 27.27 | 24.46 |
+| Strict | 200 | 100 | 0 | 207.88 | 108.03 | 7.98 |
+| Replay | 12.6 | 10.0 | 0 | 92.91 | 62.75 | 9.41 |
+| Reverse | 0 | 100 | 200 | 7.88 | 108.03 | 207.98 |
+
+Strict and reverse used **the very same equation batches at steps
+101–200**, with the same rate at each step. Each entry below counts
+fits that still solved at least one of 32 validation equations.
+There are 15 fits in each row, three architectures and five paired seeds.
+The counts describe a shared validation set and exclude both test panels.
+
+| Rate | Order | Step 200 | 225 | 250 | 275 | 300 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0.0005515 | Strict | 15 | 5 | 0 | 0 | 0 |
+| 0.0005515 | Reverse | 15 | 0 | 0 | 0 | 0 |
+| 0.001 | Strict | 15 | 2 | 0 | 0 | 0 |
+| 0.001 | Reverse | 15 | 0 | 0 | 0 | 0 |
+| Cosine | Strict | 15 | 13 | 6 | 4 | 4 |
+| Cosine | Reverse | 15 | 5 | 5 | 3 | 3 |
+
+All 60 fixed-rate fits fell to zero by the check at step 250. They
+were also at zero at 275 and 300. At step 225, elapsed time alone
+did not predict which fits still got an answer right. The preceding
+block, following block and optimizer state all differ. This comparison
+cannot identify which of these caused the loss. The record includes
+the validation losses and paired changes by architecture and rate.
+
 ### Direct decoder failures
 
 These are repeated predictions across the 180 decoder fits, with one
@@ -474,7 +516,10 @@ both panels from their keys and ran inference from the archived weights.
 All 215 prediction files per panel matched byte for byte. Inventories,
 scores, group intervals and paired differences matched on A and B.
 The [PowerShell checks](ACADEMY_FOLLOWUP_REPRODUCTION.md) ran on Linux.
-Repeating the same code tests reproducibility on this runtime.
+Regrading from the saved outputs without loading checkpoints reproduced
+both compressed score files, all four CSVs and the numerical diagnostics
+byte for byte. Only grading time and peak memory differed in the two
+summary files. Repeating the same code tests reproducibility on this runtime.
 
 ### Order of evidence
 
@@ -493,8 +538,9 @@ Repeating the same code tests reproducibility on this runtime.
 
 [Additional diagnostics](results/academy_ii_followup/supplement.md)
 were specified during training, before panel access. The term deletions,
-concentration of derivative hits, integer witnesses, recount by unique
-layout and copied-input precision trace followed both sets of scores.
+concentration of derivative hits, integer witnesses, analysis of last
+practice times, recount by unique layout and copied-input precision
+trace followed both sets of scores.
 Keys and raw logs belong in the external archive. Future tuning needs
 new holdouts.
 

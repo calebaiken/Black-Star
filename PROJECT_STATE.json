@@ -680,7 +680,8 @@
       "exploratory": [
         "results/academy_ii_followup/sensitivity.json",
         "results/academy_ii_followup/precision_trace.json",
-        "results/academy_ii_followup/pattern_audit.json"
+        "results/academy_ii_followup/pattern_audit.json",
+        "results/academy_ii_followup/order_audit.json"
       ],
       "unseen_digit_patterns_by_prompt_and_fit": {
         "A": {

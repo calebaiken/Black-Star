@@ -26,7 +26,7 @@ can differ in scale, particularly rates versus counts.
 
 * [Design](design.json), [exposure](exposure.json.gz) and external
   commitments [A](panel_A.json) and [B](panel_B.json) precede training.
-  `exposure.json.gz` stores the five [300,16] banks, planned permutations
+  `exposure.json.gz` stores the five [300,16] banks, permutation digests
   and exposure by prompt, mathematical group, family, difficulty and time.
 * [Smoke](smoke.json), [training audit](training_audit.json) and
   [fits](training.json.gz) cover the initial smoke check and all
@@ -132,6 +132,16 @@ The multiplication identity check uses the first three weights
 The bounds concern stored parameters on a finite integer domain.
 
 ## Exploratory checks after both panels
+
+[The order audit](order_audit.json) reconstructs the index permutations
+using the [standard library](../../examples/audit_academy_order.py).
+It checks them against each fit and records the 300 family symbols for
+each schedule. A, L and P denote addition, linear equations and powers.
+For each family it reports the number of updates since its final batch
+and the mean and maximum elapsed updates since the final appearance of
+its 160 individual prompts. In `equations`, `positive_seeds` counts
+fits with any correct exact answers on validation at each indicated
+step. The paired loss increase compares the changes from 200 to 300.
 
 [The layout audit](pattern_audit.json) uses a
 [separate standard-library implementation](../../examples/audit_academy_patterns.py)
