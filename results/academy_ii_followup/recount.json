@@ -1,0 +1,260 @@
+{
+  "external": {
+    "checked": 434,
+    "errors": {},
+    "matched": 434
+  },
+  "order_metric": "literal equal-family mean",
+  "panels": {
+    "A": {
+      "by_seed": {
+        "10": {
+          "counts": {
+            "crossed": 16,
+            "digits": 48,
+            "original": 16,
+            "shuffle": {
+              "add": 2,
+              "linear": 13,
+              "power": 1
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.0,
+            "extraction": 1.0,
+            "order": -0.07296497584541063
+          }
+        },
+        "11": {
+          "counts": {
+            "crossed": 48,
+            "digits": 48,
+            "original": 48,
+            "shuffle": {
+              "add": 2,
+              "linear": 12,
+              "power": 0
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.0,
+            "extraction": 1.0,
+            "order": -0.05615942028985507
+          }
+        },
+        "7": {
+          "counts": {
+            "crossed": 16,
+            "digits": 48,
+            "original": 16,
+            "shuffle": {
+              "add": 4,
+              "linear": 12,
+              "power": 0
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.0,
+            "extraction": 1.0,
+            "order": -0.07065217391304347
+          }
+        },
+        "8": {
+          "counts": {
+            "crossed": 48,
+            "digits": 48,
+            "original": 48,
+            "shuffle": {
+              "add": 1,
+              "linear": 13,
+              "power": 0
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.0,
+            "extraction": 1.0,
+            "order": -0.05238526570048309
+          }
+        },
+        "9": {
+          "counts": {
+            "crossed": 48,
+            "digits": 48,
+            "original": 32,
+            "shuffle": {
+              "add": 1,
+              "linear": 12,
+              "power": 0
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.3333333333333333,
+            "extraction": 1.0,
+            "order": -0.04891304347826087
+          }
+        }
+      },
+      "same_paired_effects": {
+        "arithmetic": true,
+        "extraction": true,
+        "order": true
+      },
+      "scores_sha256": "f9a2ab830b365c8271e152229c1c616793f1105af02ee035a1a461c96d3dd080"
+    },
+    "B": {
+      "by_seed": {
+        "10": {
+          "counts": {
+            "crossed": 16,
+            "digits": 48,
+            "original": 16,
+            "shuffle": {
+              "add": 4,
+              "linear": 12,
+              "power": 0
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.0,
+            "extraction": 1.0,
+            "order": -0.07065217391304347
+          }
+        },
+        "11": {
+          "counts": {
+            "crossed": 48,
+            "digits": 48,
+            "original": 48,
+            "shuffle": {
+              "add": 3,
+              "linear": 12,
+              "power": 1
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.0,
+            "extraction": 1.0,
+            "order": -0.07673913043478262
+          }
+        },
+        "7": {
+          "counts": {
+            "crossed": 16,
+            "digits": 48,
+            "original": 16,
+            "shuffle": {
+              "add": 7,
+              "linear": 12,
+              "power": 0
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.0,
+            "extraction": 1.0,
+            "order": -0.09239130434782608
+          }
+        },
+        "8": {
+          "counts": {
+            "crossed": 48,
+            "digits": 48,
+            "original": 48,
+            "shuffle": {
+              "add": 5,
+              "linear": 10,
+              "power": 0
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.0,
+            "extraction": 1.0,
+            "order": -0.07095410628019323
+          }
+        },
+        "9": {
+          "counts": {
+            "crossed": 48,
+            "digits": 48,
+            "original": 32,
+            "shuffle": {
+              "add": 2,
+              "linear": 12,
+              "power": 1
+            },
+            "strict": {
+              "add": 0,
+              "linear": 0,
+              "power": 0
+            },
+            "varied": 0
+          },
+          "paired_differences": {
+            "arithmetic": 0.3333333333333333,
+            "extraction": 1.0,
+            "order": -0.06949275362318841
+          }
+        }
+      },
+      "same_paired_effects": {
+        "arithmetic": true,
+        "extraction": true,
+        "order": true
+      },
+      "scores_sha256": "54dd3558e18c9ee9f79911f6d12d7949b1f7ff5729f2a5ef2ab5bbbd2e27ca8d"
+    }
+  }
+}
