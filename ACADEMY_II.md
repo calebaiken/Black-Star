@@ -273,3 +273,24 @@ uses the following order.
 The outputs distinguish exact generated strings, normalized mathematical
 answers, training metadata and hashes of restart files. Exact same-code
 repetition is a separate check from generalization to another sample.
+
+## Additional diagnostic checks
+
+After the lock and the start of inference, before inspecting scores, two
+secondary checks were added. Neither changes a prediction, endpoint or
+selection rule.
+
+* For every gradable response try the second, bounded SymPy polynomial
+  parser on the response and compare it to the derivative, integral,
+  solution or value reconstructed directly from the prompt. Count
+  disagreements and narrower-grammar refusals separately.
+* Compare decoder accuracy to predicting each task family's most frequent
+  training target and to the expected accuracy of drawing a target from
+  its training distribution. Give these controls the task family.
+  Break ties by the canonical target tuple. For unseen families abstain.
+  Count how often a decoder emits a training-family target, including when
+  the correct target was held out. Output reuse alone cannot distinguish
+  recall from a correct computation.
+
+The two comparisons are descriptive diagnostics. No additional models
+are fitted or selected.
