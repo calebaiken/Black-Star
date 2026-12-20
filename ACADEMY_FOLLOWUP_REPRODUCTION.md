@@ -206,7 +206,15 @@ leakage and known synthetic effects. The smoke run makes three updates
 and restores both checkpoint types. Review `peak_process_bytes` and
 `elapsed_with_reload` before starting the sweep.
 
+The [full repeat](results/academy_ii_followup/refit/comparison.json)
+used `b4fbecf` for training and scoring, then the current branch for
+comparison. The commands below run all stages from this branch. Its
+training, inference and primary scoring code is identical to that export.
+The environment variable sets Python's hash seed for the repeat. The
+model and schedule seeds remain 7–11.
+
 ```powershell
+$env:PYTHONHASHSEED = "314159"
 $run = Join-Path $repo "runs\followup-new"
 Invoke-BlackStarStudyPython -m pytest -q tests/test_academy_followup_data.py
 Invoke-BlackStarStudyPython -m "$mod.design" "$run/design"
@@ -266,6 +274,12 @@ checked the original weights, compare all 210 optimizer and RNG states.
 ```powershell
 Invoke-BlackStarStudyPython -m examples.check_restarts runs/followup-original/study $study "$run/restart-comparison.json"
 ```
+
+In the [recorded repeat](results/academy_ii_followup/refit/restart_check.json)
+all model tensors, optimizer and scheduler states, RNG states and
+non-timing log fields matched. Expect different bytes in `last.pt`
+because it includes timing data. See [the report](ACADEMY_FOLLOWUP_REPORT.md#clean-repeat-of-the-entire-study)
+for the exact results on Linux.
 
 ## Check predictions from the original weights
 

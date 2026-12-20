@@ -15,10 +15,12 @@
 | What did the exploratory checks find? | [Time since last practice](results/academy_ii_followup/order_audit.json), [answer reassignment](results/academy_ii_followup/answer_audit.csv), [masked layouts](results/academy_ii_followup/pattern_audit.json), [arithmetic invariance](results/academy_ii_followup/arithmetic_audit.json) |
 | Where did the derivative pipeline fail? | [Field repairs](results/academy_ii_followup/tables/readers.csv), [numerical residuals](results/academy_ii_followup/tables/arithmetic.csv), [support and rounding checks](results/academy_ii_followup/diagnostics.json.gz) |
 | Which results were checked again? | [Independent recount](results/academy_ii_followup/recount.json), [seed 11 repeat](results/academy_ii_followup/repeat.json), [inference and grading repeat](results/academy_ii_followup/reanalysis.json) |
+| Did retraining reproduce all measurements? | [Second sweep](results/academy_ii_followup/refit/training_audit.json), [paired comparison](results/academy_ii_followup/refit/comparison.json), [restart state](results/academy_ii_followup/refit/restart_check.json) |
 
 The 210 fits comprise 180 direct decoders, 20 token readers and ten pairs
-of numerical heads. The second panel uses the same models. The 42 repeated
-fits, smoke check and linear control are outside the 210. The earlier
+of numerical heads. The second panel uses the same models. A seed-11
+repeat of 42 fits, a full repeat of 210 fits, the smoke checks and
+the linear control are outside the registered count. The earlier
 measurements below retain their original partitions and budgets.
 
 ## Academy II · controlled mathematical generalization

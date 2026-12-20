@@ -711,7 +711,24 @@
           "sha256": "92f181b62aae53ba7f6a33acddc359a540e965bc73c7036c126f13416e74630a"
         }
       },
-      "audited_direct_responses": 186840
+      "audited_direct_responses": 186840,
+      "full_repeat": {
+        "source": "b4fbecfc44e68c1c56f6807932d49ca9ca3cc24f",
+        "python_hash_seed": 314159,
+        "same_runtime": true,
+        "training": "results/academy_ii_followup/refit/training.json.gz",
+        "audit": "results/academy_ii_followup/refit/training_audit.json",
+        "comparison": "results/academy_ii_followup/refit/comparison.json",
+        "restart_comparison": "results/academy_ii_followup/refit/restart_check.json",
+        "study_sha256": "39bb880c1551e6a953d406cd7ae6194cc67393f4e1f822c73e7348aaa5ff5261",
+        "fits": 210,
+        "updates": 63000,
+        "identical_last_weights": 210,
+        "identical_last_files": 0,
+        "identical_prediction_logs": 430,
+        "same_scores": true,
+        "same_diagnostics": true
+      }
     }
   },
   "interfaces": {

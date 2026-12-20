@@ -325,6 +325,22 @@ def test_followup_project_index(study):
         meta["identical_repeat_last_weights"]
         == read(meta["repeat"])["comparison"]["last_weights_sha256"]["identical"]
     )
+    repeat = meta["full_repeat"]
+    report = read(repeat["comparison"])
+    assert report["replay_study_sha256"] == repeat["study_sha256"] == sha(read(repeat["audit"]))
+    assert repeat["fits"] == len(unpack(repeat["training"])) == report["sweep"]["fits"]
+    assert repeat["fits"] == read(repeat["restart_comparison"])["restarts"]
+    assert repeat["updates"] == report["updates"]
+    assert repeat["same_diagnostics"] == report["same_diagnostics"]
+    assert repeat["same_scores"] == all(
+        v["identical"]["scores_sha256"] for v in report["panels"].values()
+    )
+    assert repeat["identical_prediction_logs"] == sum(
+        v["logs"]["identical"] for v in report["panels"].values()
+    )
+    counts = report["comparison"]
+    assert repeat["identical_last_weights"] == counts["last_weights_sha256"]["identical"]
+    assert repeat["identical_last_files"] == counts["last_file_sha256"]["identical"]
     diagnostics = unpack(ROOT / "diagnostics.json.gz")
     for k, v in meta["true_input_decrements"].items():
         assert sum(x["totals"][k] for x in diagnostics["integer_boxes"].values()) == v

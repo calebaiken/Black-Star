@@ -623,6 +623,31 @@ both compressed score files, all four CSVs and the numerical diagnostics
 byte for byte. Only grading time and peak memory differed in the two
 summary files. Repeating the same code tests reproducibility on this runtime.
 
+### Clean repeat of the entire study
+
+We also [refit all 210 models](results/academy_ii_followup/refit/comparison.json)
+from an export of `b4fbecf`, the last commit before the full training
+records and test scores entered Git. With `PYTHONHASHSEED=314159` the
+[second sweep](results/academy_ii_followup/refit/training_audit.json)
+completed all 63,000 updates in 44 min 09 s, with a peak worker size of
+385.4 MiB. It skipped no fits. Both the original and repeated training
+used the same CPU software environment.
+
+| What was compared | Result |
+| --- | --- |
+| Initial tensors, exposures, learning rates and histories | 210 of 210 matched for each check |
+| Best and final model tensors | 420 of 420 matched |
+| Best and final checkpoint files | All 210 best files matched byte for byte. All 210 final files differed. |
+| [Final restart contents](results/academy_ii_followup/refit/restart_check.json) excluding seconds and throughput | All 210 matched, including optimizer, scheduler, RNG and remaining log fields |
+| Regenerated holdouts and fresh predictions | Both question files and all 430 raw prediction logs were byte-identical |
+| Grading | Both compressed scores, all primary and paired results, the linear control and numerical diagnostics agreed |
+
+The curriculum CSV differed only in training times and peak memory.
+The other three primary CSVs were byte-identical. Manifest hashes
+changed with the timing records. The fresh predictions also passed the
+separate literal, layout, reassignment and interval checks. The repeats
+add no new training seeds or held-out groups to the scientific comparisons.
+
 ### Order of evidence
 
 | Step | Git commit |
@@ -637,6 +662,8 @@ summary files. Repeating the same code tests reproducibility on this runtime.
 | B first scores with the same models and scoring code | `a088255` |
 | Recount, auxiliary checks and tables | `15cacbc` |
 | Exploratory checks and precision trace | `7c6baaf`, `6049ad1` |
+| Reassignment and interval checks | `2244e92`, `e0d52a2` |
+| Full refit from `b4fbecf` and comparison with the first results | `7f4f62f` |
 
 [Additional diagnostics](results/academy_ii_followup/supplement.md)
 were specified during training, before panel access. The term deletions,

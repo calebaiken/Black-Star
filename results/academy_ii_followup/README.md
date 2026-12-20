@@ -62,6 +62,12 @@ can differ in scale, particularly rates versus counts.
   [Reanalysis](reanalysis.json) compares raw
   predictions and score content after redrawing both panels and reloading
   all models. These checks leave the first measurements unchanged.
+* [Refit records](refit/training.json.gz) and the [second training lock](refit/training_audit.json)
+  come from a clean 210-fit run of `b4fbecf`. The [comparison](refit/comparison.json)
+  records both training digests and all differences against the first
+  sweep. The [restart check](refit/restart_check.json) compares the
+  contents of every final file except elapsed seconds and throughput.
+  The original checkpoint archive corresponds to the first lock.
 
 For example, inspect the decrement results for the initial numerical
 unit at each seed without loading a model.
