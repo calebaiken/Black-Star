@@ -1,0 +1,31 @@
+{
+  "actual_updates": 63000,
+  "checkpoint": "last",
+  "config_sha256": "6bb5eb8d048221ecb3beba81f1e235e366257c6afc08cdeb4536769dee5b8ba5",
+  "design_sha256": "c2ac208824315d0d800bca6443ac91c650abd12d86b843a429027909ee67e9ab",
+  "fits_sha256": "126e61fc504a9431ecaf3081b628a0547a85462cdbabce7f071f7b6d25d04436",
+  "legacy": {
+    "comparisons": 45,
+    "mismatches": {}
+  },
+  "linear_control": {
+    "data_sha256": "03265956c4031917bb31c9370a43d4ac4d645f9c6fb7f3173ff15df261ab1cf1",
+    "max_train_residual": 1.7763568394002505e-15,
+    "rank": 4,
+    "rows": 320,
+    "weights": [
+      -5.325449702535599e-18,
+      0.9999999999999997,
+      7.620512314406519e-18,
+      -1.0
+    ]
+  },
+  "peak_process_bytes": 404152320,
+  "sweep": {
+    "elapsed_this_invocation": 2648.8983392359987,
+    "fits": 210,
+    "skipped": []
+  },
+  "training_seconds": 1828.080024974981,
+  "version": "academy-followup-1"
+}

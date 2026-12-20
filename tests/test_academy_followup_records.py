@@ -15,7 +15,8 @@ from blackstar.academy_ii.followup.evidence import (
     export,
     inspect,
 )
-from blackstar.academy_ii.followup.lock import check_pairs
+from blackstar.academy_ii.followup.lock import check_pairs, load_lock
+from blackstar.academy_ii.followup.repeat import compare, diagnostic_content
 from blackstar.academy_ii.report import unpack
 from blackstar.generalization.manifest import file_sha
 from blackstar.generalization.partition import sha
@@ -177,6 +178,61 @@ def test_recount_and_clean_source_prediction_repeat(study):
             assert counts["same_paired_effects"][contrast] == matches
             if contrast != "order":
                 assert matches
+
+
+def test_full_refit_matches_the_locked_fits_and_the_archived_predictions(study):
+    audit, fits, panels = study
+    root = ROOT / "refit"
+    new, repeated = load_lock(root)
+    record = read(root / "comparison.json")
+    assert record["study_sha256"] == sha(audit)
+    assert record["replay_study_sha256"] == sha(new) != sha(audit)
+    assert record["sweep"] == new["sweep"]
+    assert new["sweep"]["fits"] == len(repeated) == 210
+    assert new["sweep"]["skipped"] == []
+    assert (
+        record["updates"] == new["actual_updates"] == sum(v["step"] for v in repeated.values())
+    )
+    assert record["updates"] == audit["actual_updates"] == 63_000
+    for key in ("training_seconds", "peak_process_bytes"):
+        assert record[key] == new[key] > 0
+    assert record["same_linear_control"] and new["linear_control"] == audit["linear_control"]
+    assert record["same_diagnostics"]
+    assert record["diagnostics_content_sha256"] == diagnostic_content(ROOT, audit, panels)
+    assert record["panels"] == read(ROOT / "reanalysis.json")["panels"]
+    assert record["comparison"] == compare(fits, repeated)
+    for key, counts in record["comparison"].items():
+        assert counts["n"] == 210
+        if key == "last_file_sha256":
+            assert counts["identical"] == 0 and set(counts["changed"]) == set(fits)
+        else:
+            assert counts["identical"] == 210 and not counts["changed"]
+    assert read(root / "restart_check.json") == {
+        "restarts": 210,
+        "mismatches": {},
+        "excluded_log_keys": ["seconds", "tokens_per_second"],
+    }
+
+
+def test_full_refit_allows_only_resource_and_restart_file_differences(study):
+    def measurements(record):
+        item = copy.deepcopy(record)
+        for field in (
+            "elapsed_with_reload",
+            "training_seconds",
+            "peak_process_bytes",
+            "tokens_per_second",
+            "presentations_per_second",
+        ):
+            item.pop(field)
+        del item["checkpoints"]["last"]["file_sha256"]
+        return item
+
+    _, original, _ = study
+    refit = unpack(ROOT / "refit/training.json.gz")
+    assert original.keys() == refit.keys()
+    for label in original:
+        assert measurements(original[label]) == measurements(refit[label]), label
 
 
 def test_post_study_reassignment_counts_all_outputs(study):
