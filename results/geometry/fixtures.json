@@ -1,0 +1,173 @@
+{
+  "claims": {
+    "arbitrary_identity": {
+      "assumptions": [],
+      "check": "metric",
+      "derivation": null,
+      "detail": "outside the finite chart and metric library",
+      "error": null,
+      "evidence": [],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "UNSUPPORTED",
+      "relation": "",
+      "version": "sentinel-3"
+    },
+    "missing_exchange": {
+      "assumptions": [],
+      "check": "particles",
+      "derivation": null,
+      "detail": "external source present",
+      "error": null,
+      "evidence": [],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [
+        "account for work, impulse or torque about the declared origin"
+      ],
+      "outcome": "ASSUMPTION_DEPENDENT",
+      "relation": "",
+      "version": "sentinel-3"
+    },
+    "polar_polar": {
+      "assumptions": [
+        "r>0",
+        "-pi<phi<pi",
+        "Cartesian ambient metric",
+        "covariant slots"
+      ],
+      "check": "metric",
+      "derivation": null,
+      "detail": "pullback agrees identically",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "J^T J minus claim is zero",
+          "measurements": {},
+          "method": "symbolic pullback"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "identity",
+      "version": "sentinel-3"
+    },
+    "sphere_inverse_round": {
+      "assumptions": [
+        "R>0",
+        "0<theta<pi",
+        "-pi<phi<pi",
+        "Cartesian ambient metric",
+        "covariant slots"
+      ],
+      "check": "metric",
+      "derivation": null,
+      "detail": "not an identity on this chart",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "At theta=pi/2, phi=0, R=2, J^T J minus claim = Matrix([[15/4, 0], [0, 15/4]])",
+          "measurements": {},
+          "method": "counterexample"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "CONTRADICTED",
+      "relation": "",
+      "version": "sentinel-3"
+    },
+    "sphere_round": {
+      "assumptions": [
+        "R>0",
+        "0<theta<pi",
+        "-pi<phi<pi",
+        "Cartesian ambient metric",
+        "covariant slots"
+      ],
+      "check": "metric",
+      "derivation": null,
+      "detail": "pullback agrees identically",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "J^T J minus claim is zero",
+          "measurements": {},
+          "method": "symbolic pullback"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "identity",
+      "version": "sentinel-3"
+    }
+  },
+  "measurements": {
+    "action_reversibility_rmse": 7.850462293418876e-17,
+    "action_symplectic_defect": 1.1102230246251565e-16,
+    "cartesian_inverse": 0.0,
+    "cartesian_metric": 0.0,
+    "composition_2": 4.440892098500626e-16,
+    "composition_3": 8.881784197001252e-16,
+    "contract": 0.0,
+    "inverse_2": 4.440892098500626e-16,
+    "inverse_3": 7.771561172376096e-16,
+    "joint_equivariance_directed_2": 3.947342862723772e-16,
+    "joint_equivariance_directed_3": 1.8567665628121567e-16,
+    "joint_equivariance_potential_2": 2.6376885820972297e-16,
+    "joint_equivariance_potential_3": 1.3655093217320803e-16,
+    "orthogonal_2": 0.0,
+    "orthogonal_3": 2.220446049250313e-16,
+    "polar_inverse": 0.0,
+    "polar_metric": 2.220446049250313e-16,
+    "potential_net_force": 2.9504581591051765e-16,
+    "potential_torque": 1.4088688899021424e-16,
+    "sphere_inverse": 0.0,
+    "sphere_metric": 8.881784197001252e-16,
+    "stationary_radial": 0.0,
+    "symplectic_reversibility_rmse": 0.0,
+    "symplectic_symplectic_defect": 0.0
+  },
+  "negative_controls": {
+    "directed_net_force": 0.07560256459775495,
+    "directed_torque": 0.007969804953826267,
+    "fixed_external_vector_directed_2": 0.8397817455897912,
+    "fixed_external_vector_directed_3": 0.1841807066933265,
+    "fixed_external_vector_potential_2": 0.3481004552859737,
+    "fixed_external_vector_potential_3": 0.06557869670496297,
+    "stationary_state_error": 0.14509117254834988
+  },
+  "seed": 4511,
+  "tolerance": 1e-10,
+  "verification": {
+    "assumptions": [],
+    "check": "FP64 geometric fixtures",
+    "derivation": null,
+    "detail": "sampled residual only",
+    "error": 8.881784197001252e-16,
+    "evidence": [
+      {
+        "detail": "dimensionless error and resolution screen",
+        "measurements": {
+          "error": 8.881784197001252e-16,
+          "resolution": 4.440892098500626e-16,
+          "sample_count": 24,
+          "tolerance": 1e-10
+        },
+        "method": "sampled maximum"
+      }
+    ],
+    "extraneous": [],
+    "missing": [],
+    "obligations": [],
+    "outcome": "VERIFIED",
+    "relation": "sampled",
+    "version": "sentinel-3"
+  }
+}
