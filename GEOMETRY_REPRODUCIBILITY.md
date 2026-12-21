@@ -228,3 +228,32 @@ was under 315 MiB per worker. Scoring peaked below 455 MiB. Allow several
 GiB of free space for dependencies, the archive and two sets of repeat
 outputs. Hardware and package versions affect runtime. Windows has
 different process accounting and has not been benchmarked.
+
+## Rescoring the archived weights
+
+To reproduce the [post-evaluation comparison](results/geometry/validation.json)
+without retraining, use the original lock directories as read-only inputs.
+Use the same environment as above. The script expects the extracted
+archive in `$archive` and a working `$root`. It checks the trajectory
+digest, the five CSVs and the reference file per stage. A different CPU
+or numerical library may change the output. If so, keep the new output
+and compare the discrepant columns before interpreting the difference.
+
+```powershell
+$validation = Get-Content -Raw results/geometry/validation.json | ConvertFrom-Json
+foreach ($stage in "pilot","confirm") {
+    $saved = "results/geometry/$stage"
+    $score = "$root/archived-score-$stage"
+    $tables = "$root/archived-tables-$stage"
+    Invoke-GeometryPython -m blackstar.geometry.score "$archive/$stage" $saved $score
+    Invoke-GeometryPython -m blackstar.geometry.analysis $score $saved $tables
+    $expected = $validation.post_score_scope_checks.stages.$stage
+    $result = Get-Content -Raw "$tables/analysis.json" | ConvertFrom-Json
+    if ($expected.scores_sha256 -ne $result.scores_sha256) { throw "Scores changed for $stage" }
+    foreach ($file in "estimates.csv","per_seed.csv","contrasts.csv","symmetry.csv","controls.csv","reference.json") {
+        $digest = (Get-FileHash -LiteralPath "$tables/$file" -Algorithm SHA256).Hash
+        if ($expected.$file -ne $digest) { throw "Difference in $stage $file" }
+    }
+    Write-Output "Original records matched for $stage"
+}
+```

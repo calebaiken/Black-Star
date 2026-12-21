@@ -53,6 +53,11 @@ use units of the dimensionless equations, radians for phase, seconds for CPU
 time and bytes for peak memory. A lower error is better. Coverage is a
 fraction and signed phase drift distinguishes lead from lag.
 
+[Engineering validation](validation.json) names the source revision
+tested after the particle scope checks and the hashes from a full rescore
+of the original checkpoints. It separates wheel import checks, smoke
+results and archive comparisons from the registered measurements.
+
 ## Recount and repeat
 
 [Standard-library review](../../examples/review_geometry.py) recalculates

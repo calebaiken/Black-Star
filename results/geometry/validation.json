@@ -1,0 +1,77 @@
+{
+  "source": "8e9264b50ff54a8e456273f7cea63a3fe3f6bf6a",
+  "scope": "Clean Git archive on the Linux CPU environment of the baseline. No new training subjects or held-out data.",
+  "pytest": {
+    "passed": 629,
+    "elapsed_s": 96.37,
+    "baseline_passed": 453
+  },
+  "pip_check": "passed",
+  "ruff_check": "passed",
+  "ruff_format_files": 271,
+  "wheel": {
+    "filename": "blackstar_physics-0.5.0-py3-none-any.whl",
+    "sha256": "ad97594659837ed457f04f9202dd198510b5376fd2caf076606146380b8c08b6",
+    "sources": "Git archive, unchanged release version",
+    "installed_outside_checkout": true,
+    "geometry_submodules": 20,
+    "graph_and_action_forwards": true,
+    "sphere_pullback": true,
+    "nexus_request": "configs/verify_v3.json"
+  },
+  "powershell": {
+    "version": "7.4.19",
+    "os": "Linux",
+    "parsed_blocks": 10,
+    "exercised": [
+      "standard library review",
+      "existing Python environment checks and tests",
+      "design regeneration",
+      "FP64 fixtures",
+      "35-cell smoke and score",
+      "raw archive review and numerical recount",
+      "exploratory diagnostics",
+      "restart comparisons"
+    ],
+    "limits": "Used an existing Linux virtual environment. Full sweeps ran separately. Windows install, filesystem and runtime untested.",
+    "validation_scope": "Nine original blocks plus the standalone archive rescore block in the accompanying guide."
+  },
+  "smoke": {
+    "fits": 35,
+    "checkpoints": 105,
+    "updates": 105,
+    "scores_sha256": "bea68d77387f96e5f1077ef14a0fac55316d64ed2b8dcded3094eac0d75d5bbd",
+    "development_and_final_digest_match": true,
+    "fixture_and_design_regeneration_match": true
+  },
+  "post_score_scope_checks": {
+    "change": "Reject nonplanar, sourced and weighted graphs in packed comparison helpers. Preserve all inputs in Particles.advance.",
+    "method": "Re-score the released raw checkpoint archive with each original lock, then run analysis in fresh directories. Compare original CSVs and reference files by SHA-256, trajectory JSON and analysis values except runtime and memory. No parameter updates.",
+    "stages": {
+      "pilot": {
+        "analysis_except_timing_ram": true,
+        "scores_sha256": "77a1b9c37850b449e24fce5111c0c96b1bd4f0d32d8f056f45f16d0f125dd794",
+        "path_archive_sha256_matches": 6,
+        "contrasts.csv": "d310d95e283cbf4fb22d23165fa01b05ee0cd7ca2de780c6d6fb42766c7ae4d1",
+        "controls.csv": "f8c3c9dd864cf2a15ce61ef164186d6dacdbde1e8f20ee41c3f80a126c0deac4",
+        "estimates.csv": "60c5fc6992acb3324c8fd32808959458548a0249f9588d9c18530ec86a27ed96",
+        "per_seed.csv": "33496dd88547733c9a032b5bfa00fedf07b003b01b47108c52e037aac0c4198d",
+        "reference.json": "6bf36a416e9d3f7e6d01100c03e02562f77d621ff4e2e4df9dda277b65770903",
+        "symmetry.csv": "f39b55e70edc2961652232636c955958306a3e1a6c116d24af382d6ef395af76",
+        "trajectory_json": true
+      },
+      "confirm": {
+        "analysis_except_timing_ram": true,
+        "scores_sha256": "f814f23cf89884e6c93fc7c0437a48e0ca338bc0c04a70bc4b1f22c80babb876",
+        "path_archive_sha256_matches": 6,
+        "contrasts.csv": "b1e10a2ba18eaf3716f113ba9f7fd12300cfced7ac30642f2090b8a233d6f5ef",
+        "controls.csv": "f8e5517eafdceef888882687b4a1837f189cb984799a400f2b14352f3905631c",
+        "estimates.csv": "c9420513c3a0deb0a56df28ce2107d1ee4c5f34317e85152f3bcfc13cee13d02",
+        "per_seed.csv": "4e4bef7933cde0ca5b98de574072489bdc7358b943e7fc5d6eb8360a93b55fbd",
+        "reference.json": "2248c096c07fb24d3e0f3c03aa613528a8662fbb91dfb2f05c40b484c185f94a",
+        "symmetry.csv": "62234a528d0b475ba177f402d00ed0c2bcfe763f1afc708229c4e7cae047753b",
+        "trajectory_json": true
+      }
+    }
+  }
+}

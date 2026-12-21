@@ -769,7 +769,8 @@
         "confirm_first_scores": "21fab4644140627987970e2c64d340234f5e3440",
         "replay_source": "21300130b499693454c6040f025182e49b334110",
         "replay_comparison": "22ef3f49c14191b1e9ba5b92c43413b9a519b2f4",
-        "exploratory_duffing_check": "7677d795a87fc53bdb2f56ca96f26f6d933010a9"
+        "exploratory_duffing_check": "7677d795a87fc53bdb2f56ca96f26f6d933010a9",
+        "scope_checks": "8e9264b50ff54a8e456273f7cea63a3fe3f6bf6a"
       },
       "config": "configs/geometry.json",
       "config_sha256": "7f2abb5b9cef54f83e3a890779a2c6c3bc86d2b6f0daae0210cc221183878f79",
@@ -876,7 +877,9 @@
         "weights_in_git": false,
         "checkpoints": 1260,
         "trajectory_files": 12
-      }
+      },
+      "validation": "results/geometry/validation.json",
+      "tests_at_scope_checks": 629
     }
   },
   "interfaces": {

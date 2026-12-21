@@ -418,6 +418,25 @@ changes supply the checks.
   numerical work checks reference solutions and reported diagnostics.
   Neither adds new training replications or external experimental data.
 
+### Engineering checks after evaluation
+
+A code review found that some planar helpers accepted weighted graphs
+even though the benchmark force callbacks assume unit edges. No registered
+case used those inputs. Revision `8e9264b` added explicit scope checks
+and `Particles.advance` for weighted, spatial or sourced problems.
+After this change both stages were scored again from the released raw
+archive and original locks. The ten CSVs and two reference records matched
+byte for byte. All 12 path files and both score digests matched. The
+original measurements and timing records remain the published results.
+
+A [clean Linux check](results/geometry/validation.json) passed 629 tests,
+Ruff lint and formatting, package dependencies and an installed-wheel
+test outside the checkout. PowerShell 7.4 on Linux parsed the ten
+command blocks. The smoke, archive and replay checks used an existing
+Linux Python environment. Windows execution remains untested. The
+CPU workflow includes the three-update smoke and checkpoint checks.
+Full studies are separate from CI.
+
 ## Next discriminating experiments
 
 1. Reserve new spring laws and group keys. Cross the radial function,
