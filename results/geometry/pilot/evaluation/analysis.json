@@ -1,0 +1,512 @@
+{
+  "guaranteed_maxima": {
+    "equivariance": {
+      "equivariant": 4.851968842632112e-16,
+      "message": 2.535146048235214e-16,
+      "pairwise": 5.738666785742487e-16,
+      "potential": 5.930145310108028e-16
+    },
+    "reversibility_rmse": {
+      "duffing_symplectic": 3.1646225226420963e-16,
+      "duffing_symplectic_phase": 3.236828524569469e-16,
+      "graph_augmented": 3.309641454705087e-17,
+      "graph_equivariant": 3.218991198529193e-17,
+      "graph_message": 4.613625281655389e-17,
+      "graph_mlp": 3.958154709932325e-17,
+      "graph_pairwise": 5.0515910130503314e-17,
+      "graph_potential": 4.046035655711836e-17,
+      "harmonic_action": 3.236828524569469e-16,
+      "harmonic_action_phase": 3.236828524569469e-16,
+      "harmonic_symplectic": 1.5891430519552866e-16,
+      "harmonic_symplectic_phase": 1.7554167342883506e-16,
+      "pendulum_symplectic": 1.6184142622847344e-16,
+      "pendulum_symplectic_phase": 1.5700924586837752e-16
+    },
+    "symplectic_defect": {
+      "duffing_symplectic": 2.220446049250313e-16,
+      "duffing_symplectic_phase": 2.220446049250313e-16,
+      "graph_pairwise": 1.9772913374743726e-16,
+      "graph_potential": 1.7329129323371466e-16,
+      "harmonic_action": 2.220446049250313e-16,
+      "harmonic_action_phase": 2.220446049250313e-16,
+      "harmonic_symplectic": 3.330669073875469e-16,
+      "harmonic_symplectic_phase": 2.220446049250313e-16,
+      "pendulum_symplectic": 2.220446049250313e-16,
+      "pendulum_symplectic_phase": 3.330669073875469e-16
+    }
+  },
+  "manifest": {
+    "config_sha256": "7f2abb5b9cef54f83e3a890779a2c6c3bc86d2b6f0daae0210cc221183878f79",
+    "development": {
+      "train": {
+        "damped": 8.019651609458833e-11,
+        "driven": 1.5030476863131526e-10,
+        "duffing": 1.4472959497524585e-09,
+        "graph": 8.881784197001252e-16,
+        "harmonic": 0.0,
+        "pendulum": 8.280140462169072e-11
+      },
+      "validation": {
+        "damped": 8.171885390595435e-11,
+        "driven": 1.3958303957117835e-10,
+        "duffing": 1.6450558693037465e-09,
+        "graph": 4.440892098500626e-16,
+        "harmonic": 0.0,
+        "pendulum": 7.716133287871685e-11
+      }
+    },
+    "lock_sha256": "f42ab2f9a097117fe8e1e3d8ced96e4ec69e1eb23ae414253ccd87f38a576b92",
+    "stage": "pilot",
+    "systems": {
+      "damped": {
+        "cpu_s": 6.777893239999997,
+        "elapsed_s": 6.791460209999059,
+        "peak_process_bytes": 429838336,
+        "reference_elapsed_s": 4.862520325999867,
+        "sha256": "18835c6c73711f059bc1e3c54ee23eb85bac03c512096a1f9906364df4239191",
+        "trajectory_file_sha256": "1917106b2a8456da33f7464ecda73f1b168e667deb3fd7ddf9d0a1af9af64a22"
+      },
+      "driven": {
+        "cpu_s": 8.105643964999999,
+        "elapsed_s": 8.125016603000404,
+        "peak_process_bytes": 429838336,
+        "reference_elapsed_s": 6.4366958899991005,
+        "sha256": "d2a8aa4c183d159eda3ac88db5e0f8f801f0b41610e49230e32ba7a35ec93f4a",
+        "trajectory_file_sha256": "49180419439e7e22f4563d06bb6f46960d51cafd7152623a692761d37aa566e0"
+      },
+      "duffing": {
+        "cpu_s": 17.772854728999995,
+        "elapsed_s": 17.806206547998954,
+        "peak_process_bytes": 429838336,
+        "reference_elapsed_s": 10.195932456999799,
+        "sha256": "92ecb750ab573d2ffba0f47dfad90579b85158dadf47eaff8b405f0bc3b9d3c5",
+        "trajectory_file_sha256": "6b15eacac7a330ba86a03deff90fb4414f5238ca5aca17d6c5db0a493e070021"
+      },
+      "graph": {
+        "cpu_s": 29.251003479,
+        "elapsed_s": 29.27728383700014,
+        "peak_process_bytes": 428941312,
+        "reference_elapsed_s": 3.993071296999915,
+        "sha256": "621ffb9fca8e0b6711ffdcd21256e399d58eb26c346b672fd5fe85c1c14c8f72",
+        "trajectory_file_sha256": "4a4828ed0a97441b957a7917e0536bbcf5c7cc50918fde3ef5cdc818235f5e24"
+      },
+      "harmonic": {
+        "cpu_s": 15.285104658999998,
+        "elapsed_s": 15.296595592000813,
+        "peak_process_bytes": 429838336,
+        "reference_elapsed_s": 5.195648622999215,
+        "sha256": "201758dba525020794a1a9178ca4f767e45236bbc34c62c310aa6a3065a28487",
+        "trajectory_file_sha256": "bf317a942a9ad3c915afc11d49013cba45215d54a7341021790188d0f20a5b7b"
+      },
+      "pendulum": {
+        "cpu_s": 13.121287152999997,
+        "elapsed_s": 13.144032976000744,
+        "peak_process_bytes": 429838336,
+        "reference_elapsed_s": 5.447713104000286,
+        "sha256": "c9504359e5fcbaa560b0346b87c37dad0ae1cb6bc6fe54ade90d3047dc0561c0",
+        "trajectory_file_sha256": "f02e2d6372c796968ef5f9817606af01817fe8a301c3b412f40f8dc47379dd76"
+      }
+    },
+    "test_sha256": "1570ebffca116b1f748d2041c9d4af15ba6668298ecdd9f4410a651f98e026c1"
+  },
+  "primary": {
+    "G1": {
+      "contrast": "potential-message",
+      "metric": "state_nrmse",
+      "negative_mean_all_resolved": true,
+      "ood": {
+        "last": {
+          "groups_per_seed": 40,
+          "interval": [
+            -0.562778583677393,
+            -0.4805137890495215
+          ],
+          "mean": -0.5222392146429021,
+          "resolved": [
+            40,
+            40,
+            40
+          ],
+          "sd": 0.027982364832061166,
+          "values": [
+            -0.49001947980517935,
+            -0.5362445020954286,
+            -0.5404536620280984
+          ]
+        },
+        "step_150": {
+          "groups_per_seed": 40,
+          "interval": [
+            -0.5429007305748504,
+            -0.478538225090475
+          ],
+          "mean": -0.5110446214022938,
+          "resolved": [
+            40,
+            40,
+            40
+          ],
+          "sd": 0.002123714882437382,
+          "values": [
+            -0.5087478180376239,
+            -0.5114489225336837,
+            -0.5129371236355739
+          ]
+        },
+        "step_30": {
+          "groups_per_seed": 40,
+          "interval": [
+            -0.6703141635722326,
+            -0.5718995868610742
+          ],
+          "mean": -0.6176935086164987,
+          "resolved": [
+            40,
+            40,
+            40
+          ],
+          "sd": 0.04411871650050958,
+          "values": [
+            -0.591957138401346,
+            -0.6686364961761403,
+            -0.59248689127201
+          ]
+        }
+      },
+      "system": "graph"
+    },
+    "G2": {
+      "contrast": "equivariant-message",
+      "metric": "state_nrmse",
+      "negative_mean_all_resolved": true,
+      "ood": {
+        "last": {
+          "groups_per_seed": 40,
+          "interval": [
+            -0.5480717401589061,
+            -0.47919855187802884
+          ],
+          "mean": -0.5138223865024526,
+          "resolved": [
+            40,
+            40,
+            40
+          ],
+          "sd": 0.013850772169997047,
+          "values": [
+            -0.5131677969474566,
+            -0.500310514972292,
+            -0.5279888475876091
+          ]
+        },
+        "step_150": {
+          "groups_per_seed": 40,
+          "interval": [
+            -0.5255258772601367,
+            -0.45202391504078393
+          ],
+          "mean": -0.4878833706416436,
+          "resolved": [
+            40,
+            40,
+            40
+          ],
+          "sd": 0.020193480123362022,
+          "values": [
+            -0.4668648885686027,
+            -0.5071358489505684,
+            -0.48964937440575973
+          ]
+        },
+        "step_30": {
+          "groups_per_seed": 40,
+          "interval": [
+            -0.3853074591216491,
+            -0.2905743190942771
+          ],
+          "mean": -0.3395298556920074,
+          "resolved": [
+            40,
+            40,
+            40
+          ],
+          "sd": 0.04846090097634582,
+          "values": [
+            -0.3827971514286762,
+            -0.3486275397695214,
+            -0.2871648758778245
+          ]
+        }
+      },
+      "system": "graph"
+    },
+    "G3": {
+      "contrast": "potential-equivariant",
+      "metric": "momentum_drift",
+      "negative_mean_all_resolved": true,
+      "ood": {
+        "last": {
+          "groups_per_seed": 40,
+          "interval": [
+            -0.01716345522966636,
+            -0.011803477764929734
+          ],
+          "mean": -0.014451155304997845,
+          "resolved": [
+            40,
+            40,
+            40
+          ],
+          "sd": 0.0016177302346836635,
+          "values": [
+            -0.01258342171253024,
+            -0.015412031967682644,
+            -0.015358012234780654
+          ]
+        },
+        "step_150": {
+          "groups_per_seed": 40,
+          "interval": [
+            -0.04892939523488667,
+            -0.03173358985357649
+          ],
+          "mean": -0.040246166669881026,
+          "resolved": [
+            40,
+            40,
+            40
+          ],
+          "sd": 0.006571017522370426,
+          "values": [
+            -0.032703342149256596,
+            -0.043305104391982006,
+            -0.044730053468404474
+          ]
+        },
+        "step_30": {
+          "groups_per_seed": 40,
+          "interval": [
+            -0.023615367330323035,
+            -0.011182989595861554
+          ],
+          "mean": -0.01747679203445979,
+          "resolved": [
+            40,
+            40,
+            40
+          ],
+          "sd": 0.0061558662575453785,
+          "values": [
+            -0.01855868016745371,
+            -0.010851702347454481,
+            -0.023019993588471184
+          ]
+        }
+      },
+      "system": "graph"
+    },
+    "P1": {
+      "contrast": "phase-data",
+      "metric": "circular_mse",
+      "negative_mean_all_resolved": false,
+      "ood": {
+        "last": {
+          "groups_per_seed": 24,
+          "interval": [
+            0.03285457632661598,
+            0.07886032222903591
+          ],
+          "mean": 0.059818730419165,
+          "resolved": [
+            24,
+            24,
+            24
+          ],
+          "sd": 0.02436291866469379,
+          "values": [
+            0.07782746045930747,
+            0.03209763391043801,
+            0.06953109688774951
+          ]
+        },
+        "step_150": {
+          "groups_per_seed": 24,
+          "interval": [
+            0.04986018662182148,
+            0.07874234480406382
+          ],
+          "mean": 0.06273185580928198,
+          "resolved": [
+            24,
+            24,
+            24
+          ],
+          "sd": 0.01429693399587144,
+          "values": [
+            0.060694965507011735,
+            0.07793799387028418,
+            0.04956260805055002
+          ]
+        },
+        "step_30": {
+          "groups_per_seed": 24,
+          "interval": [
+            -0.2672659578997692,
+            0.09923752333639314
+          ],
+          "mean": -0.06230185378138168,
+          "resolved": [
+            24,
+            24,
+            24
+          ],
+          "sd": 0.18911395353034624,
+          "values": [
+            -0.014932473836800138,
+            -0.2705974692229614,
+            0.09862438171561651
+          ]
+        }
+      },
+      "system": "harmonic"
+    },
+    "P2": {
+      "contrast": "symplectic_phase-symplectic",
+      "metric": "circular_mse",
+      "negative_mean_all_resolved": false,
+      "ood": {
+        "last": {
+          "groups_per_seed": 24,
+          "interval": [
+            0.012361917143418218,
+            0.025417563653100224
+          ],
+          "mean": 0.018773366446161708,
+          "resolved": [
+            24,
+            24,
+            24
+          ],
+          "sd": 0.005435979878065803,
+          "values": [
+            0.023622382355456415,
+            0.012897024085246955,
+            0.01980069289778176
+          ]
+        },
+        "step_150": {
+          "groups_per_seed": 24,
+          "interval": [
+            0.01164632220551346,
+            0.035533687194221494
+          ],
+          "mean": 0.023624534584696797,
+          "resolved": [
+            24,
+            24,
+            24
+          ],
+          "sd": 0.007502392836393572,
+          "values": [
+            0.023537926094306494,
+            0.016165820934777742,
+            0.03116985672500616
+          ]
+        },
+        "step_30": {
+          "groups_per_seed": 24,
+          "interval": [
+            -0.0254010426864883,
+            0.009721762423828792
+          ],
+          "mean": -0.00782965715717405,
+          "resolved": [
+            24,
+            24,
+            24
+          ],
+          "sd": 0.014661444446425819,
+          "values": [
+            0.009092318575352884,
+            -0.016729969774000975,
+            -0.01585132027287406
+          ]
+        }
+      },
+      "system": "harmonic"
+    },
+    "P3": {
+      "contrast": "action_phase-phase",
+      "metric": "true_energy_drift",
+      "negative_mean_all_resolved": true,
+      "ood": {
+        "last": {
+          "groups_per_seed": 24,
+          "interval": [
+            -0.23152408017404827,
+            -0.13154856002516316
+          ],
+          "mean": -0.17913519196450492,
+          "resolved": [
+            24,
+            24,
+            24
+          ],
+          "sd": 0.048294163186904514,
+          "values": [
+            -0.16936332469084756,
+            -0.23156804091045627,
+            -0.136474210292211
+          ]
+        },
+        "step_150": {
+          "groups_per_seed": 24,
+          "interval": [
+            -0.2691245404869774,
+            -0.16487609486038468
+          ],
+          "mean": -0.21327859051540718,
+          "resolved": [
+            24,
+            24,
+            24
+          ],
+          "sd": 0.05122510786053665,
+          "values": [
+            -0.19269056050827696,
+            -0.17555061638229927,
+            -0.27159459465564534
+          ]
+        },
+        "step_30": {
+          "groups_per_seed": 24,
+          "interval": [
+            -0.5535169832984808,
+            -0.06772792602525575
+          ],
+          "mean": -0.23930900864504503,
+          "resolved": [
+            24,
+            24,
+            24
+          ],
+          "sd": 0.28584971192282826,
+          "values": [
+            -0.07736130600726294,
+            -0.07120503274095286,
+            -0.5693606871869193
+          ]
+        }
+      },
+      "system": "harmonic"
+    }
+  },
+  "rows": {
+    "contrasts": 2396,
+    "controls": 687,
+    "estimates": 2261,
+    "per_seed": 438,
+    "symmetry": 120
+  },
+  "scores_sha256": "77a1b9c37850b449e24fce5111c0c96b1bd4f0d32d8f056f45f16d0f125dd794"
+}
