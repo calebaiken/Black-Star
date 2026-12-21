@@ -99,10 +99,7 @@ def spring_adaptive(batch: Particles, h, steps, rtol, atol):
     import numpy as np
     from scipy.integrate import solve_ivp
 
-    if batch.source is not None or not torch.equal(
-        batch.edges, 1 - torch.eye(batch.q.size(1), dtype=batch.q.dtype).expand_as(batch.edges)
-    ):
-        raise ValueError("reference requires an isolated unit complete graph")
+    batch.require_study()
     times = np.arange(steps + 1) * h
     d = incidence(batch.q)
     paths = []
@@ -129,6 +126,9 @@ def spring_adaptive(batch: Particles, h, steps, rtol, atol):
 
 
 def particle_path(batch: Particles, force, h, steps, substeps=1):
+    batch.require_study()
+    if any(type(n) is not int or n < 1 for n in (steps, substeps)):
+        raise ValueError("expected positive integer step counts")
     q, p = batch.q, batch.p
     path = [pack(q, p)]
     for _ in range(steps):

@@ -69,17 +69,12 @@ def clock_metrics(system, t, path, truth, h, *, model=None, step=None):
 
 @torch.no_grad()
 def particle_metrics(batch: Particles, path, truth, *, model=None, step=None):
-    if batch.source is not None or batch.boundary != "free":
-        raise ValueError("closed-system diagnostics are not applicable")
+    batch.require_study()
     result = accuracy(path, truth)
     q, p = unpack(path)
     b, s, n, d = q.shape
     if not torch.equal(batch.q, q[:, 0]) or not torch.equal(batch.p, p[:, 0]):
         raise ValueError("wrong particle initial conditions")
-    if not torch.equal(
-        batch.edges, (1 - torch.eye(n, dtype=q.dtype, device=q.device)).expand_as(batch.edges)
-    ):
-        raise ValueError("study metrics require complete unit edges")
     kinetic = (p.square() / batch.mass[:, None]).sum((-2, -1)) / 2
     positions = q.reshape(b * s, n, d)
     true = kinetic + spring_energy(positions).reshape(b, s)
@@ -102,7 +97,13 @@ def particle_metrics(batch: Particles, path, truth, *, model=None, step=None):
 
 
 def particle_map(batch, force, h, substeps=1):
+    batch.require_study()
+    if type(substeps) is not int or substeps < 1:
+        raise ValueError("expected positive integer substeps")
+
     def advance(state):
+        if state.shape != (batch.q.size(0), 4 * batch.q.size(1)):
+            raise ValueError("expected one packed planar state per graph")
         q, p = unpack(state)
         for _ in range(substeps):
             q, p = kick_drift_kick(force, q, p, batch.mass, h / substeps)
@@ -130,8 +131,7 @@ def transformations(n):
 @torch.no_grad()
 def symmetry(batch, model, h):
     """Measure force and full one-step map, including unequal mass, momentum and relabeling."""
-    if batch.source is not None:
-        raise ValueError("the learned benchmark is isolated")
+    batch.require_study()
 
     def field(q):
         return spring_force(q) if model is None else predict(model, q)

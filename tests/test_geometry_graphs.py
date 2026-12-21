@@ -177,3 +177,80 @@ def test_volume_preservation_does_not_imply_symplecticity():
     j = torch.diag(torch.tensor([2.0, 0.5, 1.0, 1.0], dtype=D))
     assert j.det() == 1
     assert symplectic_defect(j) > 0.1
+
+
+@pytest.mark.parametrize("dim", [2, 3])
+@pytest.mark.parametrize("field", ["directed", "conservative", "exact"])
+def test_weighted_step_transforms_both_kicks_and_both_edge_ends(dim, field):
+    torch.manual_seed(419)
+    x = batch(5, dim, source=True)
+    order = torch.tensor([2, 0, 3, 1, 4])
+    motion = action(dim, True)
+    model = {
+        "directed": EquivariantGraph().double(),
+        "conservative": ConservativeGraph().double(),
+        "exact": spring_force,
+    }[field]
+    with torch.no_grad():
+        actual = x.transform(motion, order).advance(model, 0.08)
+        step = x.advance(model, 0.08)
+        expected = step.transform(motion, order)
+        for attr in ("q", "p", "mass", "source", "edges"):
+            torch.testing.assert_close(
+                getattr(actual, attr), getattr(expected, attr), atol=1e-12, rtol=1e-12
+            )
+        recovered = step.advance(model, -0.08)
+        torch.testing.assert_close(recovered.q, x.q, atol=1e-12, rtol=1e-12)
+        torch.testing.assert_close(recovered.p, x.p, atol=1e-12, rtol=1e-12)
+        if field != "directed":
+            impulse = (step.p - x.p).sum(1)
+            torch.testing.assert_close(impulse, 0.08 * x.source.sum(1), atol=1e-12, rtol=1e-12)
+
+
+def test_zero_edges_reduce_to_exact_constant_acceleration():
+    x = batch(4, 3, source=True)
+    y = Particles(x.q, x.p, x.mass, torch.zeros_like(x.edges), x.source)
+    h = 0.3
+    moved = y.advance(spring_force, h)
+    torch.testing.assert_close(moved.p, x.p + h * x.source)
+    torch.testing.assert_close(moved.q, x.q + (h * x.p + 0.5 * h * h * x.source) / x.mass)
+
+
+def test_reject_silent_broadcast_and_nonphysical_kicks():
+    x = batch(3, 2)
+    for h in [None, True, math.inf, math.nan]:
+        with pytest.raises(ValueError):
+            x.advance(spring_force, h)
+    for mass in (x.mass[:, 0], x.mass * 0, x.mass * -1):
+        with pytest.raises(ValueError):
+            kick_drift_kick(spring_force, x.q, x.p, mass, 0.1)
+    with pytest.raises(ValueError):
+        kick_drift_kick(lambda q: q[:, :1], x.q, x.p, x.mass, 0.1)
+    for field in (spring_force, spring_energy):
+        with pytest.raises(ValueError):
+            field(x.q, x.edges.tril())
+
+
+def test_planar_study_rejects_ignored_edges_sources_and_dimensions():
+    from blackstar.geometry.measure import particle_map, symmetry
+    from blackstar.geometry.reference import particle_path
+
+    weighted = batch(4, 2)
+    other = batch(4, 3)
+    spatial = Particles(other.q, other.p, other.mass, complete(other.q))
+    sourced = Particles(weighted.q, weighted.p, weighted.mass, complete(weighted.q), weighted.p)
+    for x in (weighted, spatial, sourced):
+        with pytest.raises(ValueError, match="study requires"):
+            symmetry(x, None, 0.1)
+        with pytest.raises(ValueError, match="study requires"):
+            particle_path(x, spring_force, 0.1, 2)
+        with pytest.raises(ValueError, match="study requires"):
+            particle_map(x, spring_force, 0.1)
+    planar = Particles(weighted.q, weighted.p, weighted.mass, complete(weighted.q))
+    with pytest.raises(ValueError):
+        particle_map(planar, spring_force, 0.1, substeps=0)
+    with pytest.raises(ValueError):
+        particle_path(planar, spring_force, 0.1, 0)
+    step = particle_map(planar, spring_force, 0.1)
+    with pytest.raises(ValueError):
+        step(torch.zeros(1, 16, dtype=D))

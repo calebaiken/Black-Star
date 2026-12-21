@@ -78,6 +78,15 @@ problems. A fixed-field invariance claim would require a separate check.
 With external sources the isolated-system balance check requests explicit
 exchanges. Torque and angular momentum in the plane are signed pseudoscalars.
 
+Use `batch.advance(field, h)` for a `Particles` object with a weighted graph
+or an external force. The field receives positions and the full weight
+matrix at both kicks. The external force is constant in the declared
+Cartesian frame. Transform the batch before evaluating a new frame.
+Keep the scalar edge weights fixed during differentiation. The packed
+study helpers for scores and adaptive references reject nonplanar,
+externally sourced and non-unit graphs. Their state layout is specific
+to the registered planar comparison.
+
 ### Two heads with identical scalar networks
 
 Let `dᵢⱼ = qⱼ − qᵢ`, `sᵢⱼ = |dᵢⱼ|²/4`. The scalar network forms
