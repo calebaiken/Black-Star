@@ -1,5 +1,16 @@
 # Black Star 0.5.0 · Mathematical Transfer
 
+## Which symmetries helped extrapolation?
+
+In the [geometric dynamics study](GEOMETRIC_DYNAMICS_REPORT.md) both
+geometric graphs reduced larger-separation errors across all five
+confirmation pairs versus MessageGraph. Enforcing the potential gradient
+also removed the directed model's spurious net impulse. The phase loss
+increased circular error for both harmonic comparisons. In the Duffing
+study, a continuous escape certificate explains selected large excursions
+despite symplectic integration. These tests share the training laws with
+the evaluation groups. Transfer to new laws remains untested.
+
 ## Do the order and arithmetic effects survive tighter controls?
 
 The [Academy II follow-up](ACADEMY_FOLLOWUP_REPORT.md) used five

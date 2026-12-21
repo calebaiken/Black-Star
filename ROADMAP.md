@@ -57,6 +57,29 @@ its early order. Include a common interleaved final block. Compare
 forgetting just before and after that block. Require transfer on new
 mathematical groups at the same budget.
 
+## Geometric reasoning
+
+The [first comparison](GEOMETRIC_DYNAMICS_REPORT.md) is implemented,
+tested, evaluated and repeated on the same CPU software stack. It uses
+local geometric representations, two new Euclidean force graphs, a
+harmonic action map and a phase-aware training objective. New groups of
+initial conditions test extrapolation within a physical law. Learning
+on a sphere or across physical laws remains an open question.
+
+These next steps are proposals. Each requires a fresh protocol and test
+catalogue. Keep a known-geometry control separate from any learned metric.
+
+| Stage | Experiment | Required control or reason to abstain |
+| --- | --- | --- |
+| Confinement and frequency | Compare a coercive background plus bounded correction with tanh-only potentials. Hold out interaction laws and frequencies. | Check known turning points, learned energy barriers and frequency independently. Distinguish a supplied asymptotic law from a learned one. |
+| Configuration-dependent mechanics | Extend the constant-mass Lagrangian to a smooth positive definite metric M(q). Derive the metric derivative terms and canonical momentum p=M(q)v. | Reproduce constant mass and a known curved chart. Check geodesic residuals. Reject ill-conditioned metric solves. Ordinary separable Verlet needs a different integrator here. |
+| Intrinsic dynamics | Begin with a rotor on S¹, great circles on S² and torque-free SO(3) rotations. Compare tangent updates and exponential maps with ambient prediction and projection. | Track wrapped angle, geodesic distance, tangency, norm, determinant and orthogonality. Test antipodes, cut loci and chart changes. Do not count equivalent quaternion signs as different attitudes. |
+| Chart-independent inference | Declare base point and transition maps. Predict the same trajectory in overlapping charts and transform vectors, covectors and metrics at each point. | Check overlap identities, transformed derivatives and invariant lengths. Abstain outside overlap. Transport between distinct points requires a connection and a path. |
+| Tensor calculus and curvature | Add typed covariant derivatives, Levi-Civita connection and an explicit curvature sign convention. | Require vanishing plane curvature even in polar coordinates and Gaussian curvature 1/R² on a sphere. Test the non-tensorial connection law and index symmetries. |
+| Guided proof search | Have a small network rank legal tensor identities or coordinate steps. SENTINEL checks each step and returns remaining domain obligations. | Compare against a fixed search order at equal proof checks. Use independently authored valid and corrupted derivations. Keep unsupported expressions separate from counterexamples. |
+| Lorentzian and GR checks | Introduce signature, causal class, time orientation and units before extending the Schwarzschild pilot. | Check Minkowski boosts, proper time, null limits, and pericenter advance against independent quadrature. Separate coordinate singularities from curvature. Refuse Euclidean norm assumptions on indefinite metrics. |
+| Optional research clients | Design versioned, local adapters for Clanker-Research and Polyloquy through NEXUS, once separately authorized. | Return model or algorithm identity, frame, units, assumptions, certificate status, residuals and unsupported cases. Require contract and malformed-input tests before any deployment decision. |
+
 ## Research priorities
 
 1. **Transfer.** Reserve new signed magnitudes, expression trees and

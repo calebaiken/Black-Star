@@ -5,6 +5,21 @@ scientific provider. **0.5.0 · Mathematical Transfer** tests how far small
 models carry a learned relationship beyond their training examples.
 The local tools work without a Polyloquy installation or an external service.
 
+**Geometric reasoning.** Across five paired confirmation seeds, normalized
+rollout error on larger spring configurations was 0.624 for MessageGraph,
+0.052 for a directed equivariant model and 0.041 for a potential gradient.
+Adding a phase loss increased harmonic circular error in both matched
+comparisons. A learned model can conserve energy yet predict the wrong
+orbit. [Full results](GEOMETRIC_DYNAMICS_REPORT.md) ·
+[Architecture](GEOMETRY_ARCHITECTURE.md) ·
+[Preregistration](GEOMETRIC_REASONING_PROTOCOL.md) ·
+[CPU and PowerShell guide](GEOMETRY_REPRODUCIBILITY.md) ·
+[Data](results/geometry/README.md)
+
+From the checkout, run `python -S -m examples.review_geometry` to
+recalculate split counts, training budgets and the six primary differences
+with the Python standard library.
+
 **Academy II follow-up.** On two fresh holdouts, strict training trailed
 shuffling by 6.02 and 7.60 percentage points for Small at a constant
 learning rate. Digit masking solved the central extraction test, where
