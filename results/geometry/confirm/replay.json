@@ -1,0 +1,110 @@
+{
+  "checkpoints": 840,
+  "file_mismatches": {
+    "last": 175,
+    "step_200": 1,
+    "step_212": 1,
+    "step_235": 1,
+    "step_237": 1,
+    "step_251": 1,
+    "step_253": 1,
+    "step_261": 1,
+    "step_271": 1,
+    "step_276": 1,
+    "step_295": 1
+  },
+  "first_lock_sha256": "e239a012af99a6e9453226f87a343f05c5e0197ce8f9be211acdaff132c73b60",
+  "fits": 175,
+  "maximum_review_process_bytes": 311009280,
+  "repeat_lock": {
+    "audit_peak_bytes": 280449024,
+    "checkpoints": 840,
+    "cpu_update_s": 169.623422322,
+    "finished": {
+      "elapsed_this_invocation": 203.9109714160004,
+      "fits": 175,
+      "peak_process_bytes": 334340096,
+      "skipped": []
+    },
+    "fit_elapsed_s": 187.4527421570092,
+    "fits": 175,
+    "paired_system_seeds": 30,
+    "schedule_sha256": "e2326c52e371a9b80b7270d423e36ce2cec5f5713ece84139e131ff9a0bb3dac",
+    "stage": "confirm",
+    "training_sha256": "257368e52080ae6298866df6379b430f6752375fb3a834e07a5b03571fbce6ed",
+    "updates": 52500,
+    "worker_peak_bytes": 334340096
+  },
+  "restarted_cells": [
+    "damped_balance-201",
+    "damped_data-201",
+    "damped_symplectic-201",
+    "driven_balance-201",
+    "driven_data-201",
+    "driven_symplectic-201",
+    "duffing_balance-201",
+    "duffing_data-201",
+    "duffing_hamiltonian-201",
+    "duffing_lagrangian-201",
+    "duffing_phase-201",
+    "duffing_symplectic-201",
+    "duffing_symplectic_phase-201",
+    "graph_augmented-201",
+    "graph_equivariant-201",
+    "graph_message-201",
+    "graph_mlp-201",
+    "graph_pairwise-201",
+    "graph_potential-201",
+    "harmonic_action-201",
+    "harmonic_action_phase-201",
+    "harmonic_balance-201",
+    "harmonic_data-201",
+    "harmonic_hamiltonian-201",
+    "harmonic_lagrangian-201",
+    "harmonic_phase-201",
+    "harmonic_symplectic-201",
+    "harmonic_symplectic_phase-201",
+    "pendulum_balance-201",
+    "pendulum_data-201",
+    "pendulum_hamiltonian-201",
+    "pendulum_lagrangian-201",
+    "pendulum_phase-201",
+    "pendulum_symplectic-201",
+    "pendulum_symplectic_phase-201"
+  ],
+  "semantic_mismatches": {
+    "audit": [],
+    "best_step": [],
+    "curve": [],
+    "metadata": [],
+    "restart": [],
+    "weights": []
+  },
+  "stage": "confirm",
+  "systems": {
+    "damped": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "driven": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "duffing": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "graph": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "harmonic": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "pendulum": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    }
+  }
+}
