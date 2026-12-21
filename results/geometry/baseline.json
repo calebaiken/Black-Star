@@ -1,0 +1,74 @@
+{
+  "audit_utc": "2026-12-21T06:38:59Z",
+  "baseline_sha": "50891cd6e19b987e50920cf1b3456f8da75c6381",
+  "development": "research/geometric-reasoning",
+  "clean_tree_before_and_after": true,
+  "ancestors": {
+    "main": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+    "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
+    "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
+    "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
+    "research/academy-ii-followup": "50891cd6e19b987e50920cf1b3456f8da75c6381"
+  },
+  "open_review_dependencies": [
+    {
+      "number": 1,
+      "branch": "v0.4-verification",
+      "base": "main"
+    },
+    {
+      "number": 2,
+      "branch": "v0.5-mathematical-transfer",
+      "base": "v0.4-verification"
+    },
+    {
+      "number": 3,
+      "branch": "research/academy-ii",
+      "base": "v0.5-mathematical-transfer"
+    },
+    {
+      "number": 4,
+      "branch": "research/academy-ii-followup",
+      "base": "research/academy-ii"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "os": "Linux",
+    "arch": "x86_64",
+    "threads": 1,
+    "torch": "2.16.0+cpu",
+    "sympy": "1.14.0",
+    "scipy": "1.17.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "ruff": "0.17.8",
+    "jsonschema": "4.26.0"
+  },
+  "commands": [
+    "python -m pip check",
+    "python -m ruff check .",
+    "python -m ruff format --check .",
+    "python -m pytest -q"
+  ],
+  "baseline_log": [
+    "Mon Dec 21 06:38:59 UTC 2026",
+    "50891cd6e19b987e50920cf1b3456f8da75c6381",
+    "## research/geometric-reasoning",
+    "Python 3.12.14",
+    "No broken requirements found.",
+    "All checks passed!",
+    "229 files already formatted",
+    "........................................................................ [ 15%]",
+    "........................................................................ [ 31%]",
+    "........................................................................ [ 47%]",
+    "........................................................................ [ 63%]",
+    "........................................................................ [ 79%]",
+    "........................................................................ [ 95%]",
+    ".....................                                                    [100%]",
+    "453 passed in 79.07s (0:01:19)",
+    "## research/geometric-reasoning",
+    "Mon Dec 21 06:40:21 UTC 2026"
+  ],
+  "log_sha256": "5f35074ac927941be404285c5b9803a86568260585943f3f38ec12cb56b8998e"
+}
