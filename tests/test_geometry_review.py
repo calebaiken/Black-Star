@@ -40,6 +40,7 @@ def test_central_moment_force_and_complex_angular_momentum():
 
 @pytest.mark.parametrize("name", OSCILLATORS)
 def test_independent_stepping_and_phase(name):
+    pytest.importorskip("scipy")
     rows = locked("smoke_test")["ood"]["oscillator"]
     initial, law = oscillator_grid(name, rows)
     t, z = starts(name, rows, 4)

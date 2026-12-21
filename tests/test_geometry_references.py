@@ -26,6 +26,8 @@ from blackstar.geometry.reference import (
     unpack,
 )
 
+pytest.importorskip("scipy")
+
 
 @pytest.mark.parametrize("system", OSCILLATORS)
 def test_analytic_clocks_and_refinement(system):

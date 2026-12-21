@@ -48,6 +48,10 @@ jobs:
       - run: python -m blackstar evaluate runs/quick/small-mixed-7/last.pt
       - run: python -m blackstar inspect runs/quick/small-mixed-7/best.pt
       - run: python -m blackstar request configs/verify_v3.json
+      - name: Run the three-update geometry smoke and reload its checkpoints
+        run: |
+          python -m blackstar.geometry.train runs/geometry-smoke --stage smoke
+          python -m blackstar.geometry.lock runs/geometry-smoke runs/geometry-smoke-lock
       - run: python -m pip wheel --no-deps . -w dist
 
       - name: Check installed wheel outside the checkout
@@ -56,4 +60,5 @@ jobs:
           cd "$RUNNER_TEMP"
           export PYTHONPATH="$RUNNER_TEMP/installed"
           python -c 'import blackstar, pathlib; assert pathlib.Path(blackstar.__file__).resolve().is_relative_to(pathlib.Path("installed").resolve())'
+          python -c 'from blackstar.geometry import verify_metric; assert verify_metric("sphere", "round").outcome.value == "VERIFIED"'
           python -m blackstar request "$GITHUB_WORKSPACE/configs/verify_v3.json"
