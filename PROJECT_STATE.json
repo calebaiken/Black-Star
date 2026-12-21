@@ -23,14 +23,17 @@
     "Q": "Bound Schwarzschild and synthetic gated decay and detector pilots",
     "R": "Fresh same-runtime rerun of all 640 neural fits with weight, prediction and restart checks",
     "S": "Academy II matched minibatch order, syntax, arithmetic composition and trace supervision across three paired CPU seeds",
-    "T": "Five-seed Academy II order and rate comparisons, token-role probes and exact-rational arithmetic diagnostics on two fresh panels"
+    "T": "Five-seed Academy II order and rate comparisons, token-role probes and exact-rational arithmetic diagnostics on two fresh panels",
+    "U": "Typed geometry, local metric verification, two geometric force graphs and paired phase-space experiments with 280 CPU fits"
   },
   "active_research_questions": [
     "Can operand extraction generalize when all anonymized input patterns and expression families are new?",
     "Can a learned decrement avoid nuisance terms across seeds, signs and magnitudes?",
     "Do phase-aware objectives improve long-horizon extrapolation for new systems at matched compute?",
     "Which verification failures persist on independently authored claims and what coverage is safe under shift?",
-    "Does the order effect persist when the time since each family's last practice is matched?"
+    "Does the order effect persist when the time since each family's last practice is matched?",
+    "Does the force-learning advantage transfer to unseen interaction laws and variable graph topology?",
+    "Can learned confining potentials and frequency supervision improve extrapolation on fresh amplitude groups?"
   ],
   "runtime": {
     "python": "3.12.14",
@@ -94,7 +97,18 @@
       "status": "trained and evaluated",
       "config": "configs/operand_width.json"
     },
-    "other_cards": "MODEL_CARDS.md"
+    "other_cards": "MODEL_CARDS.md",
+    "geometry": {
+      "status": "trained and evaluated on synthetic groups",
+      "config": "configs/geometry.json",
+      "architecture": "GEOMETRY_ARCHITECTURE.md",
+      "parameters": {
+        "equivariant": 1759,
+        "potential": 1759,
+        "action": 673,
+        "separable": 672
+      }
+    }
   },
   "dataset": {
     "version": "academy-2.0",
@@ -217,6 +231,16 @@
       "central_groups": 48,
       "resampled_suffix_blocks": 16,
       "private_files_in_git": false
+    },
+    "geometry": {
+      "version": "geometry-1",
+      "design": "results/geometry/design/index.json",
+      "distinct_groups_including_smoke": {
+        "graph": 1448,
+        "oscillator": 386
+      },
+      "between_orbit_collisions": 0,
+      "status": "released regression groups. Use fresh groups to test new claims."
     }
   },
   "experiments": {
@@ -729,6 +753,130 @@
         "same_scores": true,
         "same_diagnostics": true
       }
+    },
+    "geometry-1": {
+      "status": "implemented, evaluated and repeated on the same Linux CPU stack",
+      "base": "50891cd6e19b987e50920cf1b3456f8da75c6381",
+      "baseline": "results/geometry/baseline.json",
+      "baseline_tests": 453,
+      "commits": {
+        "design": "8e81dbaaa4899439e4dc9a2629e456edecfb771d",
+        "protocol": "07262cc15835609691949650104be792e65094c6",
+        "analysis": "dcf4f4f71d03e0b670fb60c47413b0c0cc938646",
+        "pilot_lock": "8127fb9ad4a78a7b4b73922eb631698132674015",
+        "confirm_lock": "9083362ba07e1f3a9d6c37165c75d2989c8ff9c1",
+        "pilot_first_scores": "7d8fa8708e1590825b82a85a7e1b7550f06565ef",
+        "confirm_first_scores": "21fab4644140627987970e2c64d340234f5e3440",
+        "replay_source": "21300130b499693454c6040f025182e49b334110",
+        "replay_comparison": "22ef3f49c14191b1e9ba5b92c43413b9a519b2f4",
+        "exploratory_duffing_check": "7677d795a87fc53bdb2f56ca96f26f6d933010a9"
+      },
+      "config": "configs/geometry.json",
+      "config_sha256": "7f2abb5b9cef54f83e3a890779a2c6c3bc86d2b6f0daae0210cc221183878f79",
+      "protocol": "GEOMETRIC_REASONING_PROTOCOL.md",
+      "report": "GEOMETRIC_DYNAMICS_REPORT.md",
+      "fixtures": "results/geometry/fixtures.json",
+      "commands": "GEOMETRY_REPRODUCIBILITY.md",
+      "review": "python -S -m examples.review_geometry",
+      "cpu_prefixes": "results/geometry/pilot/budget.json",
+      "threads": 1,
+      "batch": 16,
+      "systems": [
+        "graph",
+        "harmonic",
+        "duffing",
+        "pendulum",
+        "damped",
+        "driven"
+      ],
+      "cells_per_seed": 35,
+      "neural_fits": 280,
+      "optimizer_updates": 84000,
+      "stages": {
+        "pilot": {
+          "seeds": [
+            101,
+            102,
+            103
+          ],
+          "fits": 105,
+          "updates": 31500,
+          "schedule_sha256": "ed09b8dfad27c90d9726032337f43ed0a9daf57f94910d568dc74c4b2eeff007",
+          "lock": "results/geometry/pilot/lock.json",
+          "lock_sha256": "f42ab2f9a097117fe8e1e3d8ced96e4ec69e1eb23ae414253ccd87f38a576b92",
+          "training": "results/geometry/pilot/training.json.gz",
+          "analysis": "results/geometry/pilot/evaluation/analysis.json",
+          "scores_sha256": "77a1b9c37850b449e24fce5111c0c96b1bd4f0d32d8f056f45f16d0f125dd794",
+          "paired_means": {
+            "G1": -0.5222392146429021,
+            "G2": -0.5138223865024526,
+            "G3": -0.014451155304997845,
+            "P1": 0.059818730419165,
+            "P2": 0.018773366446161708,
+            "P3": -0.17913519196450492
+          },
+          "checkpoints": 420,
+          "identical_replayed_weights": 420,
+          "identical_replayed_files": 315,
+          "deliberate_restarts": 35,
+          "replay": "results/geometry/pilot/replay.json",
+          "path_recount": "results/geometry/pilot/path_check.json",
+          "exploratory_speed": "results/geometry/pilot/action_speed.json",
+          "exploratory_escape": "results/geometry/pilot/duffing_escape.json",
+          "peak_training_process_bytes": 329539584,
+          "peak_scoring_process_bytes": 429838336
+        },
+        "confirm": {
+          "seeds": [
+            201,
+            202,
+            203,
+            204,
+            205
+          ],
+          "fits": 175,
+          "updates": 52500,
+          "schedule_sha256": "e2326c52e371a9b80b7270d423e36ce2cec5f5713ece84139e131ff9a0bb3dac",
+          "lock": "results/geometry/confirm/lock.json",
+          "lock_sha256": "e239a012af99a6e9453226f87a343f05c5e0197ce8f9be211acdaff132c73b60",
+          "training": "results/geometry/confirm/training.json.gz",
+          "analysis": "results/geometry/confirm/evaluation/analysis.json",
+          "scores_sha256": "f814f23cf89884e6c93fc7c0437a48e0ca338bc0c04a70bc4b1f22c80babb876",
+          "paired_means": {
+            "G1": -0.5828322895362463,
+            "G2": -0.5722158960056379,
+            "G3": -0.016568845510613016,
+            "P1": 0.047267306814094745,
+            "P2": 0.046482691650833255,
+            "P3": -0.13911433876169052
+          },
+          "checkpoints": 840,
+          "identical_replayed_weights": 840,
+          "identical_replayed_files": 655,
+          "deliberate_restarts": 35,
+          "replay": "results/geometry/confirm/replay.json",
+          "path_recount": "results/geometry/confirm/path_check.json",
+          "exploratory_speed": "results/geometry/confirm/action_speed.json",
+          "exploratory_escape": "results/geometry/confirm/duffing_escape.json",
+          "peak_training_process_bytes": 329748480,
+          "peak_scoring_process_bytes": 476815360
+        }
+      },
+      "confirmation_interpretation": [
+        "Both geometric graphs lowered larger-separation rollout NRMSE relative to MessageGraph.",
+        "Adding the specified phase loss increased harmonic circular MSE for both paired architectures.",
+        "True energy preservation did not ensure accurate phase. Selected Duffing potentials provably permit continuous escape."
+      ],
+      "evidence_scope": "Six fixed laws. Four dependent phases per amplitude. Secondary quantities and post-score diagnostics are separate from the primary decisions.",
+      "raw_archive": {
+        "name": "Black-Star-Geometry-runs.zip",
+        "bytes": 441110837,
+        "sha256": "96973c5167f40f27742ec6e5b8b8a8703feff9331bcca823174e3a9b19f4f4b1",
+        "root": "runs/geometry/",
+        "weights_in_git": false,
+        "checkpoints": 1260,
+        "trajectory_files": 12
+      }
     }
   },
   "interfaces": {
@@ -764,13 +912,15 @@
     "Neural arithmetic has prescribed output roles. Syntax patterns, parameter and operator reuse constrain transfer claims.",
     "Clean calibration can fail after noise and frequency shifts. No experimental validation on real instruments.",
     "Academy II uses three fits per learned condition and procedural blinding within known task families. The modular path supplies operation types and rendering.",
-    "The two Academy II follow-up panels share the fitted seeds and 63 scalar targets. Masking collapses all 48 central inputs to one familiar token layout."
+    "The two Academy II follow-up panels share the fitted seeds and 63 scalar targets. Masking collapses all 48 central inputs to one familiar token layout.",
+    "The geometric comparison tests planar springs and prescribed oscillators with fresh initial conditions. It does not test novel laws.",
+    "The harmonic action chart is supplied. The sphere is a local chart. The escape proof applies only to the stated continuous one-dimensional Hamiltonian."
   ],
   "next_priorities": [
     "Compare blocked orders at equal final exposure lags and test learned arithmetic on signed, independently scaled operands",
     "Hold out all anonymized forms and new expression trees",
     "Independent external derivation and corruption sets",
-    "Matched phase-aware dynamics and new held systems",
+    "Test coercive learned potentials, variable frequencies and disjoint interaction laws with matched evaluation counts",
     "Test uncertainty bands across prespecified shifts"
   ],
   "reproduction": "REPRODUCIBILITY.md",
@@ -779,8 +929,8 @@
     "main_at_audit": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
-    "development": "research/academy-ii-followup",
-    "review_base": "research/academy-ii",
+    "development": "research/geometric-reasoning",
+    "review_base": "research/academy-ii-followup",
     "integration": "Development branches submitted for review. No release tag or deployment.",
     "pull_requests": {
       "verification": "https://github.com/calebaiken/Black-Star/pull/1",
@@ -789,7 +939,8 @@
       "academy_ii_followup": "https://github.com/calebaiken/Black-Star/pull/4"
     },
     "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
-    "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7"
+    "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
+    "research/academy-ii-followup": "50891cd6e19b987e50920cf1b3456f8da75c6381"
   },
   "repeat_audit": {
     "record": "results/v05/complete_audit.json",
@@ -839,6 +990,11 @@
     "ACADEMY_FOLLOWUP_PROTOCOL.md",
     "ACADEMY_FOLLOWUP_REPORT.md",
     "ACADEMY_FOLLOWUP_REPRODUCTION.md",
-    "results/academy_ii_followup/README.md"
+    "results/academy_ii_followup/README.md",
+    "GEOMETRY_ARCHITECTURE.md",
+    "GEOMETRIC_REASONING_PROTOCOL.md",
+    "GEOMETRIC_DYNAMICS_REPORT.md",
+    "GEOMETRY_REPRODUCIBILITY.md",
+    "results/geometry/README.md"
   ]
 }
