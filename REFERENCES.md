@@ -74,3 +74,18 @@ performance of Black Star.
 The arithmetic study used the published methods source and author code.
 The arXiv PDF host was unavailable in the study environment. Article links
 identify the works. The study did not rerun the authors' original experiments.
+
+## Geometry and structure-preserving learning
+
+* Satorras, Hoogeboom and Welling (2021),
+  [E(n) Equivariant Graph Neural Networks](https://arxiv.org/abs/2102.09844).
+  The [authors' coordinate update](https://github.com/vgsatorras/egnn/blob/3c079e7267dad0aa6443813ac1a12425c3717558/models/egnn_clean/egnn_clean.py)
+  combines relative vectors with scalar messages. The Black Star experiment
+  uses a single shared neighborhood summary and a force readout.
+* Schütt et al. (2017), [SchNet](https://papers.nips.cc/paper/6700-schnet-a-continuous-filter-convolutional-neural-network-for-modeling-quantum-interactions).
+  See the [SchNetPack authors' implementation of energy gradients](https://github.com/atomistic-machine-learning/schnetpack/blob/69d26f3842a012f1f1e461ad7f1984d353843c8d/src/schnetpack/atomistic/response.py).
+  Here the scalar potential is constructed from a small directed-edge network.
+* SciPy [Jacobi elliptic functions](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.ellipj.html)
+  and [incomplete elliptic integral of the first kind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.ellipkinc.html).
+  Both use the parameter m, equal to the squared elliptic modulus. The
+  Duffing and pendulum solutions are cross-checked with DOP853.

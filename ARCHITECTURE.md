@@ -1,5 +1,9 @@
 # Black Star architecture
 
+For typed tensors and charts, invariant potentials, phase-aware objectives
+and the scope of the geometric checks, see the
+[geometric reasoning architecture](GEOMETRY_ARCHITECTURE.md).
+
 For the current inference and physical validation paths, see [Mathematical Transfer](#mathematical-transfer) and the [model cards](MODEL_CARDS.md).
 
 Version 0.2 has two executable paths. The mathematics path learns short answers.
