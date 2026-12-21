@@ -52,3 +52,18 @@ def test_independent_stepping_and_phase(name):
     diagnostics = clock_metrics(name, t, prediction, path, 0.1)
     for k, array in errors(name, prediction.numpy(), path.numpy()).items():
         np.testing.assert_allclose(array, diagnostics[k].numpy(), atol=1e-11)
+
+
+def test_analytic_angular_speed_recount():
+    from blackstar.geometry.dynamics import ActionAngle
+    from examples.audit_action_speed import predicted_metrics, speed
+
+    torch.manual_seed(399)
+    model = ActionAngle("harmonic").double()
+    action = torch.tensor([0.0, 0.1, 0.91, 1.48], dtype=torch.float64, requires_grad=True)
+    predicted = speed(model.state_dict(), action.detach().numpy())
+    slope = torch.autograd.grad(model.hamiltonian(action[:, None]).sum(), action)[0]
+    np.testing.assert_allclose(predicted, slope.numpy(), atol=1e-13, rtol=1e-13)
+    exact = predicted_metrics(np.array([1.0, 0.75]))
+    assert exact["phase_drift"][1] == pytest.approx(-4.8)
+    assert all(metric[0] == 0 for metric in exact.values())
