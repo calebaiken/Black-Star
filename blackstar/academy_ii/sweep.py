@@ -16,7 +16,7 @@ def sweep(directory, resume=False):
     run_grid(directory, resume, config, grid(config), "blackstar.academy_ii.train")
 
 
-def run_grid(directory, resume, config, cells, worker):
+def run_grid(directory, resume, config, cells, worker, *, publish=write):
     """Keep first results intact and use a fresh process per fit."""
     directory = Path(directory)
     if resume:
@@ -26,7 +26,7 @@ def run_grid(directory, resume, config, cells, worker):
             raise FileExistsError("sweep already finished")
     else:
         directory.mkdir(parents=True, exist_ok=False)
-        write(directory / "plan.json", config)
+        publish(directory / "plan.json", config)
     start = time.perf_counter()
     skipped = []
     for method, seed in cells:
@@ -51,7 +51,7 @@ def run_grid(directory, resume, config, cells, worker):
                 continue
             cmd.append("--resume")
         subprocess.run(cmd, check=True)
-    write(
+    publish(
         directory / "finished.json",
         {
             "elapsed_this_invocation": time.perf_counter() - start,

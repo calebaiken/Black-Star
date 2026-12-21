@@ -199,7 +199,9 @@ def fit(factory, task, cfg, directory, *, resume=False, stop_at=None):
                     "rng": rng_state(device),
                 },
             )
-            (directory / "history.json").write_text(json.dumps(log, indent=2) + "\n")
+            history = directory / "history.tmp"
+            history.write_text(json.dumps(log, indent=2) + "\n")
+            os.replace(history, directory / "history.json")
             if cfg.patience and log["stale"] >= cfg.patience:
                 break
     return log
