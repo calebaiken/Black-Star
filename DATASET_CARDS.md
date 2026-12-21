@@ -181,3 +181,45 @@ training seeds answer different questions.
   traces plus 512 paired tests per waveform condition (seed 63108). Assumptions,
   physical units and [noise settings](configs/pilots.json) are fixed. No
   claim about an operating detector or a measured lifetime is implied.
+
+## Geometry 1 · synthetic particle and oscillator states
+
+[Split commitments](results/geometry/design/index.json) ·
+[Generation](blackstar/geometry/design.py) ·
+[Protocol](GEOMETRIC_REASONING_PROTOCOL.md)
+
+Each stage has independent draws. The pilot and confirmation stages each
+use the following populations. A physical group stays together in every
+resampling operation. Inputs are exact integer descriptors scaled into FP64
+initial conditions. No experimental measurements enter the study.
+
+| Family | Train | Validation | ID test | Larger-scale test | Other held groups |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Planar springs | 480 | 30 | 40 | 40 | 40 larger graphs and 42 for transformation tests |
+| Oscillators | 120 | 12 | 24 | 24 | Four starts per amplitude, reused across the five laws |
+
+Spring positions, momenta and masses are stored in 10⁻⁴ units. The sampler
+rejects shapes outside their pair-distance RMS band. After centering it
+adds a common offset with each component in [−0.2,0.2], up to integer
+rounding. The sorted squared distances, the number of particles and the
+comparison bands are properties of the configuration, independent of its
+placement. Exclusion of any repeated distance multiset is conservative.
+It can reject distinct shapes, even when the masses also differ. The
+unseen-size test uses seven or eight particles. Packed baselines have no
+examples in those final slots. The symmetry panel measures equivariance
+using transformations of the same graph.
+
+For clocks, radius is an integer in 10⁻⁴ units. Phase and drive fields
+are integer millionths of the relevant period. The noiseless labels
+are four successive states. Harmonic training uses exact rotations.
+Other training paths use eight RK4 subdivisions per supervised step.
+Closed oscillator trajectories can differ by a shift of phase without
+being independent orbits. Distinct held amplitudes keep these orbits
+separate from training. Damping and forcing allow trajectories to
+visit a range of amplitudes. Their split concerns initial conditions only.
+
+The dedicated smoke populations have different seeds and no shared orbit
+keys. Existing historical studies have different generators. The new study
+makes no claim of changing the physical law between training and test.
+These public configurations become regression inputs after release. New
+transfer claims require fresh commitments and a new protocol.
