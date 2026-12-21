@@ -1,0 +1,308 @@
+{
+  "results": {
+    "symplectic": {
+      "pooled_descriptive": {
+        "1": {
+          "max_abs_q": 30.624142788292097,
+          "max_true_drift": 45084.57353582184,
+          "mean_true_drift": 444.5247527125769,
+          "median_true_drift": 0.43253257885652363,
+          "views": 288
+        },
+        "2": {
+          "max_abs_q": 30.46738973624355,
+          "max_true_drift": 44181.27160183343,
+          "mean_true_drift": 432.35063655319937,
+          "median_true_drift": 0.4292134099909733,
+          "views": 288
+        },
+        "4": {
+          "max_abs_q": 30.428723581300137,
+          "max_true_drift": 43960.569874999404,
+          "mean_true_drift": 429.3897825963044,
+          "median_true_drift": 0.4287976982879316,
+          "views": 288
+        }
+      },
+      "seeds": {
+        "101": {
+          "1": {
+            "max_abs_q": 21.211505962084892,
+            "max_true_drift": 11195.618480613239,
+            "mean_true_drift": 181.59719626881986,
+            "median_true_drift": 0.4390904056573308,
+            "views": 96
+          },
+          "2": {
+            "max_abs_q": 20.987788155257817,
+            "max_true_drift": 10755.145117006317,
+            "mean_true_drift": 173.1359123762301,
+            "median_true_drift": 0.4375820776137729,
+            "views": 96
+          },
+          "4": {
+            "max_abs_q": 20.93239791111911,
+            "max_true_drift": 10648.17174956215,
+            "mean_true_drift": 171.09678777580214,
+            "median_true_drift": 0.4371951569147997,
+            "views": 96
+          },
+          "archived_max_gap": 3.6656788715561106e-13
+        },
+        "102": {
+          "1": {
+            "max_abs_q": 30.624142788292097,
+            "max_true_drift": 45084.57353582184,
+            "mean_true_drift": 1054.1449452743598,
+            "median_true_drift": 0.44560746945007673,
+            "views": 96
+          },
+          "2": {
+            "max_abs_q": 30.46738973624355,
+            "max_true_drift": 44181.27160183343,
+            "mean_true_drift": 1032.1102047215256,
+            "median_true_drift": 0.4440134534823529,
+            "views": 96
+          },
+          "4": {
+            "max_abs_q": 30.428723581300137,
+            "max_true_drift": 43960.569874999404,
+            "mean_true_drift": 1026.7241978411053,
+            "median_true_drift": 0.4436029002827325,
+            "views": 96
+          },
+          "archived_max_gap": 9.035582611977011e-13
+        },
+        "103": {
+          "1": {
+            "max_abs_q": 18.2994874302886,
+            "max_true_drift": 6373.220773665267,
+            "mean_true_drift": 97.83211659455124,
+            "median_true_drift": 0.3613103445921896,
+            "views": 96
+          },
+          "2": {
+            "max_abs_q": 18.047192393071438,
+            "max_true_drift": 6050.384506020982,
+            "mean_true_drift": 91.80579256184234,
+            "median_true_drift": 0.358860068308832,
+            "views": 96
+          },
+          "4": {
+            "max_abs_q": 17.98430639434362,
+            "max_true_drift": 5971.909175321415,
+            "mean_true_drift": 90.34836217200596,
+            "median_true_drift": 0.35825371433783637,
+            "views": 96
+          },
+          "archived_max_gap": 2.3102353363668726e-13
+        }
+      },
+      "selected": {
+        "adaptive_final": [
+          30.415881048688046,
+          1.5749547137758888
+        ],
+        "adaptive_tightening": 1.8590569084153685e-09,
+        "amplitude": 1.795,
+        "checkpoint_sha256": "7e76bbe759461dde55bae4f808743e0f7448a48a2cf0a52c9d208f94932b15be",
+        "continuous_learned": {
+          "assumptions": [
+            "continuous, autonomous unit-mass Hamiltonian H=p\u00b2/2+V(q) on the real line",
+            "V is two tanh layers and an unbiased linear output with the supplied coefficients",
+            "initial data and weights interpreted as exact binary fractions"
+          ],
+          "check": "escape",
+          "derivation": null,
+          "detail": "the continuous learned orbit leaves every bounded interval in forward time",
+          "error": null,
+          "evidence": [
+            {
+              "detail": "p\u00b2/2 exceeds 1/2 on the forward ray. The momentum cannot change sign. The bounded smooth potential and conserved energy give global existence.",
+              "measurements": {
+                "direction": 1,
+                "intervals": 4,
+                "kinetic_lower": 0.8937970278784633
+              },
+              "method": "rational interval cover"
+            }
+          ],
+          "extraneous": [],
+          "missing": [],
+          "obligations": [],
+          "outcome": "VERIFIED",
+          "relation": "sufficient",
+          "version": "sentinel-3"
+        },
+        "discrete_max_gaps_to_adaptive": {
+          "1": 0.20826173960405114,
+          "2": 0.051508687555504196,
+          "4": 0.012842532612090451
+        },
+        "initial": [
+          -0.7697800791891588,
+          2.764890900415488
+        ],
+        "seed": 102,
+        "true_energy_at_abs_q_1_8_and_rest": "10611/2500",
+        "true_energy_fraction": "110745715469056238753078606486586331438069127789475002960815097105/26328072917139296674479506920917608079723773850137277813577744384",
+        "view_index": 69
+      }
+    },
+    "symplectic_phase": {
+      "pooled_descriptive": {
+        "1": {
+          "max_abs_q": 30.553167396594453,
+          "max_true_drift": 44910.62306399205,
+          "mean_true_drift": 460.4549113202814,
+          "median_true_drift": 0.44082501394578266,
+          "views": 288
+        },
+        "2": {
+          "max_abs_q": 30.39798568687436,
+          "max_true_drift": 44019.31298278049,
+          "mean_true_drift": 447.8100318208376,
+          "median_true_drift": 0.4350548836591662,
+          "views": 288
+        },
+        "4": {
+          "max_abs_q": 30.359706128503785,
+          "max_true_drift": 43801.515723758486,
+          "mean_true_drift": 444.7320845208442,
+          "median_true_drift": 0.4345553925595922,
+          "views": 288
+        }
+      },
+      "seeds": {
+        "101": {
+          "1": {
+            "max_abs_q": 21.413458701554262,
+            "max_true_drift": 11606.58016091978,
+            "mean_true_drift": 197.63690827523385,
+            "median_true_drift": 0.44748748405476635,
+            "views": 96
+          },
+          "2": {
+            "max_abs_q": 21.1922157109327,
+            "max_true_drift": 11158.70163974129,
+            "mean_true_drift": 188.6190380433748,
+            "median_true_drift": 0.4460590547540677,
+            "views": 96
+          },
+          "4": {
+            "max_abs_q": 21.137455880799255,
+            "max_true_drift": 11049.922856465813,
+            "mean_true_drift": 186.44073567531936,
+            "median_true_drift": 0.4457047442688775,
+            "views": 96
+          },
+          "archived_max_gap": 4.018313459752676e-13
+        },
+        "102": {
+          "1": {
+            "max_abs_q": 30.553167396594453,
+            "max_true_drift": 44910.62306399205,
+            "mean_true_drift": 1078.5174572637975,
+            "median_true_drift": 0.4490301897835429,
+            "views": 96
+          },
+          "2": {
+            "max_abs_q": 30.39798568687436,
+            "max_true_drift": 44019.31298278049,
+            "mean_true_drift": 1055.8705046702562,
+            "median_true_drift": 0.4474110205906637,
+            "views": 96
+          },
+          "4": {
+            "max_abs_q": 30.359706128503785,
+            "max_true_drift": 43801.515723758486,
+            "mean_true_drift": 1050.333029073047,
+            "median_true_drift": 0.44701812498306975,
+            "views": 96
+          },
+          "archived_max_gap": 5.915407053080912e-13
+        },
+        "103": {
+          "1": {
+            "max_abs_q": 18.521163747188073,
+            "max_true_drift": 6663.073798687318,
+            "mean_true_drift": 105.21036842181303,
+            "median_true_drift": 0.36331634212167263,
+            "views": 96
+          },
+          "2": {
+            "max_abs_q": 18.271617653492278,
+            "max_true_drift": 6332.508458598454,
+            "mean_true_drift": 98.94055274888204,
+            "median_true_drift": 0.36079756998349294,
+            "views": 96
+          },
+          "4": {
+            "max_abs_q": 18.209432179113954,
+            "max_true_drift": 6252.129806518777,
+            "mean_true_drift": 97.42248881416594,
+            "median_true_drift": 0.36014877950517876,
+            "views": 96
+          },
+          "archived_max_gap": 1.977445984735482e-13
+        }
+      },
+      "selected": {
+        "adaptive_final": [
+          30.346991596482393,
+          1.5589372355885533
+        ],
+        "adaptive_tightening": 2.314578750883811e-09,
+        "amplitude": 1.795,
+        "checkpoint_sha256": "7348a23901bd349e5d5538f9e1b31e7e7af1e07aa6908e9d98cb6ee92d4fca57",
+        "continuous_learned": {
+          "assumptions": [
+            "continuous, autonomous unit-mass Hamiltonian H=p\u00b2/2+V(q) on the real line",
+            "V is two tanh layers and an unbiased linear output with the supplied coefficients",
+            "initial data and weights interpreted as exact binary fractions"
+          ],
+          "check": "escape",
+          "derivation": null,
+          "detail": "the continuous learned orbit leaves every bounded interval in forward time",
+          "error": null,
+          "evidence": [
+            {
+              "detail": "p\u00b2/2 exceeds 1/2 on the forward ray. The momentum cannot change sign. The bounded smooth potential and conserved energy give global existence.",
+              "measurements": {
+                "direction": 1,
+                "intervals": 4,
+                "kinetic_lower": 0.922738793771714
+              },
+              "method": "rational interval cover"
+            }
+          ],
+          "extraneous": [],
+          "missing": [],
+          "obligations": [],
+          "outcome": "VERIFIED",
+          "relation": "sufficient",
+          "version": "sentinel-3"
+        },
+        "discrete_max_gaps_to_adaptive": {
+          "1": 0.20617580011206016,
+          "2": 0.050994090391967006,
+          "4": 0.012714532021398384
+        },
+        "initial": [
+          -0.7697800791891588,
+          2.764890900415488
+        ],
+        "seed": 102,
+        "true_energy_at_abs_q_1_8_and_rest": "10611/2500",
+        "true_energy_fraction": "110745715469056238753078606486586331438069127789475002960815097105/26328072917139296674479506920917608079723773850137277813577744384",
+        "view_index": 69
+      }
+    }
+  },
+  "scope": "same initial states and coefficients, no refitting, views and seeds are dependent",
+  "selection": "largest absolute displacement over all 300-update views per arm and stage",
+  "split": "ood",
+  "stage": "pilot",
+  "status": "exploratory after both stages were scored",
+  "step": "0.1 divided by the key, sampled every 0.1 from t=0 to 19.2"
+}

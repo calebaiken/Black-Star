@@ -158,3 +158,42 @@ fixes the missing-angle penalty at evaluation. For nonlinear oscillators
 the polar angle need not advance uniformly. For damped or driven motion,
 energy change must be interpreted alongside signed work. Only the
 autonomous closed systems receive the canonical map checks.
+
+## SENTINEL check for a failure of confinement
+
+The [escape checker](blackstar/geometry/confinement.py) is an exploratory
+addition after both stages were scored. It concerns the **continuous**
+Hamiltonian `H=p²/2+V(q)` on the real line. Its only potential family
+is two affine tanh layers followed by an unbiased linear readout. The
+checker accepts local CPU binary64 state tensors with hidden width at most
+24. It checks shapes and bounds coefficients and initial values by 64 in
+magnitude. Weights and initial data denote exact binary fractions.
+
+Let `d=sign(p₀)`. The checker bounds the initial energy from below and
+the potential over the full ray `q=q₀+d s` for `s≥0` from above. If
+`E_lower − V_upper > 1/2` everywhere, conservation gives `|p|>1`. By
+continuity p cannot switch signs. Therefore the trajectory never leaves
+that ray and `d(q(t)−q₀)>t` for t>0. Smoothness gives local existence.
+The globally bounded potential bounds the speed at any fixed energy and
+ensures global existence. This is sufficient to prove escape. Failure to
+enclose the whole ray returns `INCONCLUSIVE` and conveys no evidence for
+confinement. It says nothing about exact energy conservation of a numerical
+step or stability of another model.
+
+* Compactify the ray by `s=u/(1−u)` for `0≤u<1`. Bisect failed intervals
+  to depth 16, with a limit of 512 examined boxes. In the final half-line
+  use the first affine layer's monotonicity and the appropriate tanh limit
+  at infinity. Zero coefficients give constants. Propagate intervals
+  with signed linear bounds through each remaining layer.
+* Use odd symmetry and, for x≥8, `1−2/2¹⁶ < tanh(x) < 1`. Otherwise
+  truncate a nonnegative argument downward to 32 fractional bits.
+  On [0,1] the degree-10 Taylor polynomial for exp has remainder in
+  `[0,2/11!]` by a geometric bound. Apply it to the truncated x divided
+  by 8 and raise both rational endpoints to power 16. The increasing
+  function `(E−1)/(E+1)` then bounds tanh. Round outward and add one
+  grid unit on the right for the input truncation since `|tanh′|≤1`.
+* The [independent check](examples/audit_duffing_escape.py) additionally
+  compares initial energy in the **true** quartic potential with its value
+  at rest at |q|=1.8, using rational arithmetic. A separate NumPy derivative
+  drives step refinement and DOP853. Those integrations provide empirical
+  checks. The escape proof does not use their numerical accuracy.
