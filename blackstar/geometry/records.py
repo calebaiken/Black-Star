@@ -30,6 +30,11 @@ def publish(path: Path, data):
         payload = gzip.compress(payload, compresslevel=9, mtime=0)
     else:
         payload = (json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+    publish_bytes(path, payload)
+
+
+def publish_bytes(path: Path, payload: bytes):
+    path.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
         temp = Path(out.name)
         out.write(payload)
