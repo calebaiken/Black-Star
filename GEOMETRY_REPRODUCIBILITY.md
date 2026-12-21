@@ -162,13 +162,22 @@ foreach ($stage in "pilot","confirm") {
 Keep the optional raw archive and its contents outside the checkout. It
 contains the original two sets of weights and the predicted states.
 Only use trusted downloads. Verify the archive against the supplied
-checksums before extracting. The following example expects the extracted
+checksums before extracting. The archive
+`Black-Star-Geometry-runs.zip` has 441,110,837 bytes. Its SHA-256 is
+`96973c5167f40f27742ec6e5b8b8a8703feff9331bcca823174e3a9b19f4f4b1`.
+It contains 1,260 checkpoints, 12 trajectory archives, 560 fit and history
+files and four plan and completion records. On PowerShell, place the ZIP
+next to the source folder, then from the source root use
+`Get-FileHash ../Black-Star-Geometry-runs.zip -Algorithm SHA256` followed
+after verification by
+`Expand-Archive ../Black-Star-Geometry-runs.zip ../Black-Star-Geometry-runs`.
+Use an empty destination. The following example expects the extracted
 folder to contain `pilot`, `confirm`, `score-pilot` and `score-confirm`.
 The standard-library command reads the bytes without deserializing weights.
 The second checker reads archived trajectories with PyTorch's restricted
 tensor loader. It recomputes state, phase and invariant diagnostics with
 a separate NumPy implementation and checks the paired bootstrap intervals.
-Neither audit adds new model fits. Use the original releases here because
+These audits add no new model fits. Use the original releases here because
 timing information changes the checkpoint hashes of a new run.
 
 ```powershell
@@ -176,8 +185,18 @@ $archive = "../Black-Star-Geometry-runs"
 Invoke-GeometryPython -S -m examples.review_geometry --archive "$archive"
 foreach ($stage in "pilot","confirm") {
     Invoke-GeometryPython -m examples.check_geometry_paths "$archive" $stage "$root/recount-$stage.json"
+    Invoke-GeometryPython -m examples.audit_action_speed "$archive" $stage "$root/speed-$stage.json"
+    Invoke-GeometryPython -m examples.audit_duffing_escape "$archive" $stage "$root/escape-$stage.json"
 }
 ```
+
+The last two commands rerun the exploratory checks on angular speeds and
+Duffing escape. The second uses rational interval bounds on the loaded
+binary64 coefficients and an independent learned-ODE integration. Verify
+the expected initial data, potential hashes and lower bounds against the
+[additional audit records](results/geometry/README.md#recount-and-repeat).
+Different numerical libraries may produce small differences in the
+adaptive solver.
 
 To compare a completed in-process replay with the original archives, run
 the comparison on the original and repeat directories. It reports differing
@@ -188,3 +207,24 @@ foreach ($stage in "pilot","confirm") {
     Invoke-GeometryPython -m examples.replay_geometry "$repeat" $stage --compare "$archive" --output "$root/restart-$stage.json"
 }
 ```
+
+## What to expect
+
+The [published repeat](GEOMETRIC_DYNAMICS_REPORT.md#numerical-checks-and-replication)
+used a clean Git archive at `21300130b499693454c6040f025182e49b334110` for
+the training, locking, scoring and tabulation commands. It used the later
+checkout containing the original results for comparison. The current
+branch contains all the required files. The comparison requires the
+original checkpoint archive. With the source tree alone, compare every
+repeated `tables-<stage>/analysis.json` field named `scores_sha256` to
+`results/geometry/<stage>/evaluation/analysis.json`. Timing-dependent
+lock hashes are expected to differ.
+
+On the measured Linux host the two sweeps took 441 and 721 seconds,
+including fresh interpreter startup for each fit. The single-interpreter
+repeats took 110 and 204 seconds. Add roughly four minutes for scoring,
+plus locking, analysis and environment setup. The original training peak
+was under 315 MiB per worker. Scoring peaked below 455 MiB. Allow several
+GiB of free space for dependencies, the archive and two sets of repeat
+outputs. Hardware and package versions affect runtime. Windows has
+different process accounting and has not been benchmarked.
