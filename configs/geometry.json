@@ -1,0 +1,41 @@
+{
+  "version": "geometry-1",
+  "threads": 1,
+  "graph": {
+    "methods": ["mlp", "augmented", "message", "pairwise", "equivariant", "potential"],
+    "train_sizes": [2, 3, 4, 5, 6],
+    "held_sizes": [7, 8],
+    "dt": 0.04,
+    "horizon": 80
+  },
+  "oscillator": {
+    "systems": ["harmonic", "duffing", "pendulum", "damped", "driven"],
+    "closed": ["data", "balance", "phase", "hamiltonian", "lagrangian", "symplectic", "symplectic_phase"],
+    "harmonic_extra": ["action", "action_phase"],
+    "open": ["data", "balance", "symplectic"],
+    "dt": 0.1,
+    "horizon": 192,
+    "segment": 4,
+    "auxiliary_weight": 0.2,
+    "width": 24,
+    "phases": 4
+  },
+  "training": {
+    "batch": 16, "steps": 300, "lr": 0.004, "schedule": "constant",
+    "validate_every": 30, "precision": "float64", "clip": 1.0
+  },
+  "sample_steps": [30, 150],
+  "study": {
+    "smoke": {"seeds": [819], "draw": 1732001, "steps": 3, "train": 80, "validation_graph": 1, "test_graph": 1, "size_graph": 1, "symmetry_graph": 1, "validation_groups": 2, "test_groups": 2},
+    "pilot": {"seeds": [101, 102, 103], "draw": 6005813, "train": 480, "validation_graph": 6, "test_graph": 8, "size_graph": 20, "symmetry_graph": 6, "validation_groups": 12, "test_groups": 24},
+    "confirm": {"seeds": [201, 202, 203, 204, 205], "draw": 7003963, "train": 480, "validation_graph": 6, "test_graph": 8, "size_graph": 20, "symmetry_graph": 6, "validation_groups": 12, "test_groups": 24}
+  },
+  "analysis": {
+    "bootstrap_seed": 70019,
+    "draws": 4000,
+    "check_rtol": 1e-12,
+    "check_atol": 1e-14,
+    "reference_max": 1e-7,
+    "fixture_tolerance": 1e-10
+  }
+}

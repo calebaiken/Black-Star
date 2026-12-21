@@ -1,0 +1,209 @@
+{
+  "config_sha256": "7f2abb5b9cef54f83e3a890779a2c6c3bc86d2b6f0daae0210cc221183878f79",
+  "orbit_audit": {
+    "between_orbit_collisions": 0,
+    "distinct_orbits": {
+      "graph": 1448,
+      "oscillator": 386
+    },
+    "partitions": {
+      "confirm": {
+        "id": {
+          "graph": {
+            "groups": 40,
+            "orbit_sha256": "ea3ee8917a364c2f4bad0f8a0e5b53e1e14186342fa6fe61d30fb7cada8875ce"
+          },
+          "oscillator": {
+            "groups": 24,
+            "orbit_sha256": "d85735e8306de035883b46c4b4e80f159deb5b31d087a40ae4c4e29a7cff0ea0"
+          }
+        },
+        "ood": {
+          "graph": {
+            "groups": 40,
+            "orbit_sha256": "60e90918c7ed42ea5f8b99e3c7d78f7eecd43cb3edbfdddd98e7ffd61b58aed3"
+          },
+          "oscillator": {
+            "groups": 24,
+            "orbit_sha256": "aac9d3f0906b9a65ccb4f7287d5e62cd1c8e9cce386dcf92fac2c2dd5efc5679"
+          }
+        },
+        "size": {
+          "graph": {
+            "groups": 40,
+            "orbit_sha256": "764401682080857255f208d660a62f121ff11dc7b3274196209c64741390b364"
+          },
+          "oscillator": {
+            "groups": 0,
+            "orbit_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "symmetry": {
+          "graph": {
+            "groups": 42,
+            "orbit_sha256": "e70ef0bdadb7370b2a96a53fa6f06d32aa3e6bbf01e2b338dbc4b9e6b9758444"
+          },
+          "oscillator": {
+            "groups": 0,
+            "orbit_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "train": {
+          "graph": {
+            "groups": 480,
+            "orbit_sha256": "aae06197e6e11c55c8244bd3417d682fd61648a40a1e13ee62b0d8b5be607332"
+          },
+          "oscillator": {
+            "groups": 120,
+            "orbit_sha256": "abce5bca179e367bc519281402bac956f996e996d2ba45eb77f0deda19e28578"
+          }
+        },
+        "validation": {
+          "graph": {
+            "groups": 30,
+            "orbit_sha256": "4519fb7353e8599e5f5904aa57f9f250fdf911e2d3af831645461dfae6293d6d"
+          },
+          "oscillator": {
+            "groups": 12,
+            "orbit_sha256": "7f4338624fd088a2dc79e52eb0e83dcdb2212b50e14a0efcc0aa2e1db3ff0b74"
+          }
+        }
+      },
+      "pilot": {
+        "id": {
+          "graph": {
+            "groups": 40,
+            "orbit_sha256": "897a40fec8bea8d8be6f617650e73ca990f5de560e18988c0230d98f077d347c"
+          },
+          "oscillator": {
+            "groups": 24,
+            "orbit_sha256": "8e46a3a5977b231a4c7aa4ddab40072f3d556b8708b415086ebe6883f188daaa"
+          }
+        },
+        "ood": {
+          "graph": {
+            "groups": 40,
+            "orbit_sha256": "50903f8b8422ecb72b6e5adf3b217fad79110fce7b6f3c24692454887ffd4f7d"
+          },
+          "oscillator": {
+            "groups": 24,
+            "orbit_sha256": "318c6e2819a63389b414c9adc4434c20e7d2fe2eac9706b9e94f8ddbd9618113"
+          }
+        },
+        "size": {
+          "graph": {
+            "groups": 40,
+            "orbit_sha256": "f1982b38d386c5e9b1c12b8e76e1e41d93d941c67d94a1a8ba2c0ef32971a9b9"
+          },
+          "oscillator": {
+            "groups": 0,
+            "orbit_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "symmetry": {
+          "graph": {
+            "groups": 42,
+            "orbit_sha256": "bd51884e13df39f5f020d4e3f7c128b789f66d9fc40f63b6ae3c2ebbf13d21ee"
+          },
+          "oscillator": {
+            "groups": 0,
+            "orbit_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "train": {
+          "graph": {
+            "groups": 480,
+            "orbit_sha256": "7e2e11c659cd8e1bfd7049af6362949526880acecfdc9672bbbbaaffb646ebaf"
+          },
+          "oscillator": {
+            "groups": 120,
+            "orbit_sha256": "84bbaa67d78fc273bf365198d4adb9864da57818615e81405225f9ad803f6f75"
+          }
+        },
+        "validation": {
+          "graph": {
+            "groups": 30,
+            "orbit_sha256": "f2dad97a5bc6bdefa1ccfe873d5e00d971332594f7dcb6f79f2e474b3eeab5c4"
+          },
+          "oscillator": {
+            "groups": 12,
+            "orbit_sha256": "3c88375998ae07b11049d7bafbfcbf860171ac3b8c09d1e6e13eef128f492fdd"
+          }
+        }
+      },
+      "smoke": {
+        "id": {
+          "graph": {
+            "groups": 5,
+            "orbit_sha256": "6226cc418d0b6fe83ec198d2b9e000bddad407241d705ab7c213efc2dffe5648"
+          },
+          "oscillator": {
+            "groups": 2,
+            "orbit_sha256": "ceafe3ab19ef21460e1d5684d6843d725961584b365fd0dabc1ce178b085e12b"
+          }
+        },
+        "ood": {
+          "graph": {
+            "groups": 5,
+            "orbit_sha256": "6a6df60ee44949f99b9034d1a747997ddc843e85f0c37bd0c37ca02c1047de25"
+          },
+          "oscillator": {
+            "groups": 2,
+            "orbit_sha256": "2236b28b5f38dc7f12cb01a859d2aab81d750b242db11c424a57976817aee802"
+          }
+        },
+        "size": {
+          "graph": {
+            "groups": 2,
+            "orbit_sha256": "85ed0de19605b49b2ba05376e44bbf56d876bf7f84885a7653fec3c04caec239"
+          },
+          "oscillator": {
+            "groups": 0,
+            "orbit_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "symmetry": {
+          "graph": {
+            "groups": 7,
+            "orbit_sha256": "63112cafac851200b0e03c42a796756e724066f00ed34430ccd24119a6973a7e"
+          },
+          "oscillator": {
+            "groups": 0,
+            "orbit_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "train": {
+          "graph": {
+            "groups": 80,
+            "orbit_sha256": "5d75589202f046c35ab307ec39f04ee35a03d824bbc03e1ffbc2b0636cd5c79c"
+          },
+          "oscillator": {
+            "groups": 20,
+            "orbit_sha256": "6fed95194047890f0c0c546fde0b9b97a74f4f6f34c1abf20f1f4e3a54438946"
+          }
+        },
+        "validation": {
+          "graph": {
+            "groups": 5,
+            "orbit_sha256": "b3582008407aba0fd95e7b5d3d8fd0dd730287325136156cfb091005b368b79d"
+          },
+          "oscillator": {
+            "groups": 2,
+            "orbit_sha256": "76c2718d26862b2071e9bf3016ebdc0c07c3aa530e1b1241579d7c2bfe1feab2"
+          }
+        }
+      }
+    }
+  },
+  "records": {
+    "confirm_banks": "cb1d9200913727c2848bac3d905cf6c85f09c703b171714db3d2166b3bf493ae",
+    "confirm_development": "b592a9989cf8b620eef42aea38faabe46beebf7a03bfeca4e19b5972236d88d2",
+    "confirm_test": "b22bca675b29a74dc3f7f24098000ca688c1c6c80c976761f57da824000e3436",
+    "pilot_banks": "0f41865493bfd58423450c112632521fbb6ed45c20b79b53cbd7f2264bed48c1",
+    "pilot_development": "95b590028eca7914e201fa45223528b2184fabe038cfca304eb7f0a051a62cbb",
+    "pilot_test": "1570ebffca116b1f748d2041c9d4af15ba6668298ecdd9f4410a651f98e026c1",
+    "smoke_banks": "3611920fb530f90c093269527449f833dbefb6b3904ce091f405e64eae2fcd62",
+    "smoke_development": "6675222d7f2e41f715295016f1e50208b4ce114d048eca77972e1662a1165ada",
+    "smoke_test": "a5366eb2591412cb5f9d62e07a2fbf95ec4b898c42008a610ac174d646b7760f"
+  }
+}
