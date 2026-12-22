@@ -217,3 +217,61 @@ about discovery of the supplied library or uniqueness outside it.
   defects, extrapolation and escape flags. Do not call a surviving finite
   integration a confinement proof. A separate commitment fixes parameter
   ranges, tolerances, steps, stencils and analysis before fitting.
+### C locked design
+
+See [configuration](configs/autonomy_laws.json) and
+[adaptive checks](results/autonomy/laws/design/index.json). For clocks draw
+q₀ in [0.64,1.15] ([1.28,1.58] at scale), v₀ in [−0.60,0.35] and k₀ in
+[0.95,1.35]. Match initial force −k₀q₀ by adjusting the linear term.
+Use b in [0.08,0.23] or [−0.14,−0.08], γ in [0.10,0.25], d in
+[0.10,0.20]. The omitted laws add −cq⁵ with c in [0.025,0.06] or
+use −Aq exp(−q²/2) alone. Nine observations at 0.125 spacing precede
+240 RK4 steps of 0.05. Use geometric phase in (q,−v), winding only
+where resolved. Measure true energy and model energy separately.
+For open systems integrate work along the **predicted** path by the
+composite trapezoid rule. Report conditional symplectic defects only for
+conservative target systems.
+
+Use five particles on paths and forks, six on the held-out star.
+Masses lie in [0.85,1.75], edge weights in [0.6,1.15] and initial
+link lengths in [0.85,1.12] or [1.32,1.56]. At initial squared length s₀
+use pairs of coefficients g satisfying g(s₀)=k or g(s₀)=−r, for
+k in [0.28,0.56], r in [0.018,0.046]. Positive twins use a constant
+or a+b s with a in [−0.42,−0.12], negative twins a constant or
+−r(1+s₀)/(1+s). Unseen laws multiply the initial value by
+exp(−β(s−s₀)), β in {0.25,0.85}. Nine observations at 0.10 intervals
+precede 100 kick-drift-kick steps of 0.04. Probe translations, rotations,
+reflections and relabelings with every measured feature transformed.
+On both systems the noise panel adds independent Gaussian measurement
+noise σ=0.01 to forces, sharing the initial noise within identical sets.
+Use centered canonical Jacobian differences with displacement 10⁻⁵ and
+fixed observation context. A nonfinite state or component exceeding 64
+stops that path. Assign rollout score 10. Otherwise use RMSE divided by
+RMS of the reference over post-start states, capped at 10 for this
+endpoint. Retain failures and conditional raw errors. The probe-force
+denominator is the individual episode's true force RMS (floor 10⁻¹²).
+
+Use per-system development sets of 480 episodes, 12 independent probe
+states per episode, 300 updates of 16 episodes in binary64 at lr 0.003.
+Every group shares probes across its laws. Pilot has eight groups per
+panel, confirmation twenty. Use identical orders within system. A
+width-32 encoder maps the measured history to twelve channels. The
+initial-only basis model repeats its first observation nine times and
+shares initialization with the full-history basis. Exact equations
+enter solely as explicit basis features, the sparse comparator, the
+privileged grading control and independent reference construction.
+
+For sparse identification enumerate supports in
+[identification.py](blackstar/autonomy/identification.py). Minimize force
+RMS residual plus 10⁻¹⁰ per active column. Use SVD thresholds 10⁻⁸ relative
+and 10⁻¹⁰ absolute. Require full dictionary rank, correct sign restrictions
+and residual ≤10⁻⁸ for exact-data compatibility. Noise can prevent a
+verdict. Corroboration additionally requires a known family, correct class,
+maximum absolute coefficient error <10⁻⁶, relative probe error <10⁻⁶ and
+rollout score <0.05. Report nearest-support projections for model outputs
+as diagnostics. A class label from projecting neural predictions is not
+an assertion of sparse recovery. Report the learned coefficients for
+the basis/hybrid heads, projected coefficients for implicit fields and
+direct estimates for sparse fits. DOP853 labels use relative tolerance
+2×10⁻¹² and absolute 2×10⁻¹⁴, with a 100× looser run and absolute
+difference gate 2×10⁻⁶. No tuning follows confirmation.

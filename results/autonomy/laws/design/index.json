@@ -1,0 +1,784 @@
+{
+  "audit": {
+    "confirm": {
+      "clock": {
+        "id": {
+          "batch_rhs": 1382,
+          "counts": {
+            "damped": 20,
+            "driven": 20,
+            "hard": 20,
+            "harmonic": 20,
+            "soft": 20
+          },
+          "episodes": 100,
+          "groups": 20,
+          "groups_sha256": "99f172bae6537615fa7905dd1fcf5578f05c56dccf990a09a915e7b653fde5d1",
+          "harmonic_max": 1.2898571100095069e-12,
+          "loose_batch_rhs": 782,
+          "tightening_max": 2.6071074743505562e-09,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "large": {
+          "batch_rhs": 1574,
+          "counts": {
+            "damped": 20,
+            "driven": 20,
+            "hard": 20,
+            "harmonic": 20,
+            "soft": 20
+          },
+          "episodes": 100,
+          "groups": 20,
+          "groups_sha256": "ef8d9b23fbd7e296a1812cb37f5469244db7143194b9c9c20ed469d5de03c9c4",
+          "harmonic_max": 7.454037387333301e-13,
+          "loose_batch_rhs": 899,
+          "tightening_max": 2.1533801408679665e-09,
+          "twin_roundoff_max": 4.440892098500626e-16,
+          "twins": 5
+        },
+        "noise": {
+          "batch_rhs": 1427,
+          "counts": {
+            "damped": 20,
+            "driven": 20,
+            "hard": 20,
+            "harmonic": 20,
+            "soft": 20
+          },
+          "episodes": 100,
+          "groups": 20,
+          "groups_sha256": "1a5e06f697bf6d1b32496532f087da52f9755c337d2017ca2a84861edf44acd3",
+          "harmonic_max": 1.226796442210798e-12,
+          "loose_batch_rhs": 797,
+          "tightening_max": 1.868830756812656e-09,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "novel": {
+          "batch_rhs": 1898,
+          "counts": {
+            "quintic": 20,
+            "saturating": 20
+          },
+          "episodes": 40,
+          "groups": 20,
+          "groups_sha256": "15cb2414bad309de085e368bfcfd516d6e08f52fdc6242f0c0424bab9eae9ad0",
+          "loose_batch_rhs": 1166,
+          "tightening_max": 3.3146071998224613e-09,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 2
+        },
+        "train": {
+          "batch_rhs": 122,
+          "counts": {
+            "damped": 96,
+            "driven": 96,
+            "hard": 96,
+            "harmonic": 96,
+            "soft": 96
+          },
+          "episodes": 480,
+          "groups": 96,
+          "groups_sha256": "14a55c48aab41d652f7306f0c3cb46aef675442ce2232e904da52c127dcf0608",
+          "harmonic_max": 4.856115509710435e-13,
+          "loose_batch_rhs": 77,
+          "tightening_max": 9.264470302028371e-10,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "validation": {
+          "batch_rhs": 122,
+          "counts": {
+            "damped": 8,
+            "driven": 8,
+            "hard": 8,
+            "harmonic": 8,
+            "soft": 8
+          },
+          "episodes": 40,
+          "groups": 8,
+          "groups_sha256": "85220de4ba59964e332b3268e9a16f75f6e3592a31aa0ee251c046610859ddac",
+          "harmonic_max": 3.461675390781238e-13,
+          "loose_batch_rhs": 77,
+          "tightening_max": 2.922959652096324e-10,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        }
+      },
+      "graph": {
+        "id": {
+          "batch_rhs": 797,
+          "counts": {
+            "core": 20,
+            "pull": 20,
+            "push": 20,
+            "screened": 20
+          },
+          "episodes": 80,
+          "groups": 20,
+          "groups_sha256": "0e1758cd975a6b2476ede6e0ab81633a00d87da8eb77df71bf9b2ec53c0ac672",
+          "loose_batch_rhs": 461,
+          "net_force_max": 1.7763568394002505e-15,
+          "tightening_max": 9.209626672390669e-10,
+          "topology": {
+            "fork": 8,
+            "path": 12
+          },
+          "twin_roundoff_max": 6.661338147750939e-16,
+          "twins": 2
+        },
+        "large": {
+          "batch_rhs": 812,
+          "counts": {
+            "core": 20,
+            "pull": 20,
+            "push": 20,
+            "screened": 20
+          },
+          "episodes": 80,
+          "groups": 20,
+          "groups_sha256": "a2ed1b8a9afe7a0fd55cb2874c44583027accf17ff4305b8b8d8da93a375afd8",
+          "loose_batch_rhs": 461,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 1.7454130363248055e-09,
+          "topology": {
+            "fork": 9,
+            "path": 11
+          },
+          "twin_roundoff_max": 8.881784197001252e-16,
+          "twins": 2
+        },
+        "noise": {
+          "batch_rhs": 758,
+          "counts": {
+            "core": 20,
+            "pull": 20,
+            "push": 20,
+            "screened": 20
+          },
+          "episodes": 80,
+          "groups": 20,
+          "groups_sha256": "3b1dbf0b965392ffa4891f313fa606f982fa89d0c47944faedb0a6039f5e665f",
+          "loose_batch_rhs": 446,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 3.999496289708304e-09,
+          "topology": {
+            "fork": 10,
+            "path": 10
+          },
+          "twin_roundoff_max": 6.106226635438361e-16,
+          "twins": 2
+        },
+        "novel": {
+          "batch_rhs": 677,
+          "counts": {
+            "gaussian": 80
+          },
+          "episodes": 80,
+          "groups": 20,
+          "groups_sha256": "641d7a32b6add27083ae09d39ce3038ffc6bafd8cc258b8488e50610d1cc0b43",
+          "loose_batch_rhs": 404,
+          "net_force_max": 1.6653345369377348e-16,
+          "tightening_max": 1.3660397257808654e-09,
+          "topology": {
+            "fork": 13,
+            "path": 7
+          },
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 2
+        },
+        "star": {
+          "batch_rhs": 731,
+          "counts": {
+            "core": 20,
+            "pull": 20,
+            "push": 20,
+            "screened": 20
+          },
+          "episodes": 80,
+          "groups": 20,
+          "groups_sha256": "718c71c3e11d9312d73c71fbe6068abfc9e82838f99fb258e7158a59e141538c",
+          "loose_batch_rhs": 434,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 1.1576821584702301e-09,
+          "topology": {
+            "star": 20
+          },
+          "twin_roundoff_max": 4.440892098500626e-16,
+          "twins": 2
+        },
+        "train": {
+          "batch_rhs": 161,
+          "counts": {
+            "core": 120,
+            "pull": 120,
+            "push": 120,
+            "screened": 120
+          },
+          "episodes": 480,
+          "groups": 120,
+          "groups_sha256": "1ef7f879c15de8a7414d0e75b9eb049a2edc6676e5bd1127d11a55aebe5d2e01",
+          "loose_batch_rhs": 107,
+          "net_force_max": 2.220446049250313e-15,
+          "tightening_max": 4.759672933563053e-10,
+          "topology": {
+            "fork": 67,
+            "path": 53
+          },
+          "twin_roundoff_max": 6.106226635438361e-16,
+          "twins": 2
+        },
+        "validation": {
+          "batch_rhs": 149,
+          "counts": {
+            "core": 8,
+            "pull": 8,
+            "push": 8,
+            "screened": 8
+          },
+          "episodes": 32,
+          "groups": 8,
+          "groups_sha256": "a026fb1bb68cccb5bc3a4a10007bf8c1d52695f207bf54b4159494111677025c",
+          "loose_batch_rhs": 92,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 2.185204794891149e-10,
+          "topology": {
+            "fork": 5,
+            "path": 3
+          },
+          "twin_roundoff_max": 3.3306690738754696e-16,
+          "twins": 2
+        }
+      }
+    },
+    "new_radii_shapes": [
+      344,
+      426
+    ],
+    "pilot": {
+      "clock": {
+        "id": {
+          "batch_rhs": 1397,
+          "counts": {
+            "damped": 8,
+            "driven": 8,
+            "hard": 8,
+            "harmonic": 8,
+            "soft": 8
+          },
+          "episodes": 40,
+          "groups": 8,
+          "groups_sha256": "042ce8a8acfb8c266c98497d0868159a296b2d961546a2ef6d215d738d473d30",
+          "harmonic_max": 8.095746295566641e-13,
+          "loose_batch_rhs": 782,
+          "tightening_max": 1.279287231703563e-09,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "large": {
+          "batch_rhs": 1574,
+          "counts": {
+            "damped": 8,
+            "driven": 8,
+            "hard": 8,
+            "harmonic": 8,
+            "soft": 8
+          },
+          "episodes": 40,
+          "groups": 8,
+          "groups_sha256": "a3455d16967fcc6e2c0d1f970e50a33efd5595f2beb9174035a42a631b5d5b01",
+          "harmonic_max": 6.379341499496149e-13,
+          "loose_batch_rhs": 923,
+          "tightening_max": 2.6156020682677195e-09,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "noise": {
+          "batch_rhs": 1397,
+          "counts": {
+            "damped": 8,
+            "driven": 8,
+            "hard": 8,
+            "harmonic": 8,
+            "soft": 8
+          },
+          "episodes": 40,
+          "groups": 8,
+          "groups_sha256": "2a7617cbc039f65d8513ba1fed5f855fc56477389f8317350b69c1a778ede43f",
+          "harmonic_max": 9.072742557236779e-13,
+          "loose_batch_rhs": 794,
+          "tightening_max": 2.1155207585721314e-09,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "novel": {
+          "batch_rhs": 1763,
+          "counts": {
+            "quintic": 8,
+            "saturating": 8
+          },
+          "episodes": 16,
+          "groups": 8,
+          "groups_sha256": "857ed973e441df0d45b2eabcfa4257c94326439998e8790954329152ffe77f6c",
+          "loose_batch_rhs": 1112,
+          "tightening_max": 1.899556067996855e-09,
+          "twin_roundoff_max": 1.1102230246251565e-16,
+          "twins": 2
+        },
+        "train": {
+          "batch_rhs": 122,
+          "counts": {
+            "damped": 96,
+            "driven": 96,
+            "hard": 96,
+            "harmonic": 96,
+            "soft": 96
+          },
+          "episodes": 480,
+          "groups": 96,
+          "groups_sha256": "9ba952829cb75fe928dae24d07794b4f2e1c790240891988f5cac1bdf972d7c9",
+          "harmonic_max": 4.0178971261184415e-13,
+          "loose_batch_rhs": 77,
+          "tightening_max": 6.324980539318403e-10,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "validation": {
+          "batch_rhs": 122,
+          "counts": {
+            "damped": 6,
+            "driven": 6,
+            "hard": 6,
+            "harmonic": 6,
+            "soft": 6
+          },
+          "episodes": 30,
+          "groups": 6,
+          "groups_sha256": "8e4e2e2664819689825e53cdca3454de2cb90aa37870797fe76f39f5033adc27",
+          "harmonic_max": 1.1183276527049202e-12,
+          "loose_batch_rhs": 77,
+          "tightening_max": 4.498195149693629e-10,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        }
+      },
+      "graph": {
+        "id": {
+          "batch_rhs": 824,
+          "counts": {
+            "core": 8,
+            "pull": 8,
+            "push": 8,
+            "screened": 8
+          },
+          "episodes": 32,
+          "groups": 8,
+          "groups_sha256": "13b66c8b1c0b80601535e947d3be10a2757e873eb8b0ebceb0a0b0c87bf12f16",
+          "loose_batch_rhs": 500,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 6.277793007658516e-10,
+          "topology": {
+            "fork": 2,
+            "path": 6
+          },
+          "twin_roundoff_max": 5.551115123125783e-16,
+          "twins": 2
+        },
+        "large": {
+          "batch_rhs": 839,
+          "counts": {
+            "core": 8,
+            "pull": 8,
+            "push": 8,
+            "screened": 8
+          },
+          "episodes": 32,
+          "groups": 8,
+          "groups_sha256": "27d797a24082377001dd8bbfbf09e0c857c4995579da37ae7e3970db86fbfe3c",
+          "loose_batch_rhs": 488,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 1.8680429703099577e-09,
+          "topology": {
+            "fork": 4,
+            "path": 4
+          },
+          "twin_roundoff_max": 6.661338147750939e-16,
+          "twins": 2
+        },
+        "noise": {
+          "batch_rhs": 728,
+          "counts": {
+            "core": 8,
+            "pull": 8,
+            "push": 8,
+            "screened": 8
+          },
+          "episodes": 32,
+          "groups": 8,
+          "groups_sha256": "a47312f3b522a3bc781772d28b70d13018bdf6f4f34c1b48bca02be29c418628",
+          "loose_batch_rhs": 443,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 1.1274122746485205e-09,
+          "topology": {
+            "fork": 3,
+            "path": 5
+          },
+          "twin_roundoff_max": 4.996003610813204e-16,
+          "twins": 2
+        },
+        "novel": {
+          "batch_rhs": 734,
+          "counts": {
+            "gaussian": 32
+          },
+          "episodes": 32,
+          "groups": 8,
+          "groups_sha256": "7068bb94d1443ff64267be7505d7d314e8d39f3ec6dce1b2ea81cf18d020166e",
+          "loose_batch_rhs": 431,
+          "net_force_max": 1.6653345369377348e-16,
+          "tightening_max": 1.1790758369656373e-09,
+          "topology": {
+            "fork": 5,
+            "path": 3
+          },
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 2
+        },
+        "star": {
+          "batch_rhs": 755,
+          "counts": {
+            "core": 8,
+            "pull": 8,
+            "push": 8,
+            "screened": 8
+          },
+          "episodes": 32,
+          "groups": 8,
+          "groups_sha256": "cb67751460b35d16c0d4ffad2b0effa15f3366124d9d0d67edaa682b807abad9",
+          "loose_batch_rhs": 458,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 9.783724108647363e-10,
+          "topology": {
+            "star": 8
+          },
+          "twin_roundoff_max": 6.661338147750939e-16,
+          "twins": 2
+        },
+        "train": {
+          "batch_rhs": 161,
+          "counts": {
+            "core": 120,
+            "pull": 120,
+            "push": 120,
+            "screened": 120
+          },
+          "episodes": 480,
+          "groups": 120,
+          "groups_sha256": "58d976dc82c74f4a39e8ed990fc7d64c04848738f5de9232c602a9f4fab6eabe",
+          "loose_batch_rhs": 107,
+          "net_force_max": 2.6645352591003757e-15,
+          "tightening_max": 3.079058119581646e-10,
+          "topology": {
+            "fork": 64,
+            "path": 56
+          },
+          "twin_roundoff_max": 1.3322676295501878e-15,
+          "twins": 2
+        },
+        "validation": {
+          "batch_rhs": 161,
+          "counts": {
+            "core": 6,
+            "pull": 6,
+            "push": 6,
+            "screened": 6
+          },
+          "episodes": 24,
+          "groups": 6,
+          "groups_sha256": "28ad74d1ea5de7155ec9c34c4281f30815ad56e4493c3a4d8923567c660132df",
+          "loose_batch_rhs": 107,
+          "net_force_max": 4.440892098500626e-16,
+          "tightening_max": 8.485179225914408e-11,
+          "topology": {
+            "fork": 3,
+            "path": 3
+          },
+          "twin_roundoff_max": 3.3306690738754696e-16,
+          "twins": 2
+        }
+      }
+    },
+    "prior_radii_shapes": [
+      2860,
+      4528
+    ],
+    "smoke": {
+      "clock": {
+        "id": {
+          "batch_rhs": 152,
+          "counts": {
+            "damped": 2,
+            "driven": 2,
+            "hard": 2,
+            "harmonic": 2,
+            "soft": 2
+          },
+          "episodes": 10,
+          "groups": 2,
+          "groups_sha256": "62652bdcbf4bd8ccb776a69d0aa12a9ad64618b9d35844dc603958c9ff3cbddb",
+          "harmonic_max": 4.949374243778948e-13,
+          "loose_batch_rhs": 92,
+          "tightening_max": 7.757707809474823e-10,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "large": {
+          "batch_rhs": 179,
+          "counts": {
+            "damped": 2,
+            "driven": 2,
+            "hard": 2,
+            "harmonic": 2,
+            "soft": 2
+          },
+          "episodes": 10,
+          "groups": 2,
+          "groups_sha256": "d041e52c6c6efbc5e342fb84e68dfb8e264956311ed3064101c30d5ffe45fd79",
+          "harmonic_max": 5.140332604014475e-13,
+          "loose_batch_rhs": 107,
+          "tightening_max": 1.0722460697110137e-09,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "noise": {
+          "batch_rhs": 167,
+          "counts": {
+            "damped": 2,
+            "driven": 2,
+            "hard": 2,
+            "harmonic": 2,
+            "soft": 2
+          },
+          "episodes": 10,
+          "groups": 2,
+          "groups_sha256": "6a93638882adb71df93b35f08ab11815b3e74c5bfd9b9f3d1a270a009c146d08",
+          "harmonic_max": 1.2574385976904523e-12,
+          "loose_batch_rhs": 119,
+          "tightening_max": 7.542514945946266e-10,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "novel": {
+          "batch_rhs": 248,
+          "counts": {
+            "quintic": 2,
+            "saturating": 2
+          },
+          "episodes": 4,
+          "groups": 2,
+          "groups_sha256": "62775b33cdf1e19f1c4da3f45cc715bfe3846e5bda2e98ab4d72b827ecc56cd0",
+          "loose_batch_rhs": 161,
+          "tightening_max": 3.526685610211189e-10,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 2
+        },
+        "train": {
+          "batch_rhs": 122,
+          "counts": {
+            "damped": 16,
+            "driven": 16,
+            "hard": 16,
+            "harmonic": 16,
+            "soft": 16
+          },
+          "episodes": 80,
+          "groups": 16,
+          "groups_sha256": "3133dc91c6558c3a9d63e4065edf137de12159d02e4d95f702e201889ec8e968",
+          "harmonic_max": 3.2884805989397137e-13,
+          "loose_batch_rhs": 77,
+          "tightening_max": 5.740043995672295e-10,
+          "twin_roundoff_max": 2.220446049250313e-16,
+          "twins": 5
+        },
+        "validation": {
+          "batch_rhs": 122,
+          "counts": {
+            "damped": 2,
+            "driven": 2,
+            "hard": 2,
+            "harmonic": 2,
+            "soft": 2
+          },
+          "episodes": 10,
+          "groups": 2,
+          "groups_sha256": "3c4b0d06a546a1c80fbdde66b77e6f456948270870b6c50620605c05040f40ef",
+          "harmonic_max": 2.887690087050032e-13,
+          "loose_batch_rhs": 89,
+          "tightening_max": 3.3900382501173e-10,
+          "twin_roundoff_max": 1.1102230246251565e-16,
+          "twins": 5
+        }
+      },
+      "graph": {
+        "id": {
+          "batch_rhs": 167,
+          "counts": {
+            "core": 2,
+            "pull": 2,
+            "push": 2,
+            "screened": 2
+          },
+          "episodes": 8,
+          "groups": 2,
+          "groups_sha256": "9e25b82b7cd8c76b08b8fad2f32c31f11f0f2be400120df076d2b2b33abd84d0",
+          "loose_batch_rhs": 107,
+          "net_force_max": 2.498001805406602e-16,
+          "tightening_max": 8.137771012606265e-11,
+          "topology": {
+            "path": 2
+          },
+          "twin_roundoff_max": 1.942890293094024e-16,
+          "twins": 2
+        },
+        "large": {
+          "batch_rhs": 194,
+          "counts": {
+            "core": 2,
+            "pull": 2,
+            "push": 2,
+            "screened": 2
+          },
+          "episodes": 8,
+          "groups": 2,
+          "groups_sha256": "440aa16e94e7fa53ee38760ac32e05b2cd6b82208a3113aefa4bf9bc532212b0",
+          "loose_batch_rhs": 122,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 6.019606479945594e-10,
+          "topology": {
+            "fork": 1,
+            "path": 1
+          },
+          "twin_roundoff_max": 6.106226635438361e-16,
+          "twins": 2
+        },
+        "noise": {
+          "batch_rhs": 167,
+          "counts": {
+            "core": 2,
+            "pull": 2,
+            "push": 2,
+            "screened": 2
+          },
+          "episodes": 8,
+          "groups": 2,
+          "groups_sha256": "a2564dca9f104fda9127387c014293f53b991c28dc8ad74333a7af5760a1e276",
+          "loose_batch_rhs": 107,
+          "net_force_max": 8.881784197001252e-16,
+          "tightening_max": 8.005848761705181e-11,
+          "topology": {
+            "path": 2
+          },
+          "twin_roundoff_max": 2.7755575615628914e-16,
+          "twins": 2
+        },
+        "novel": {
+          "batch_rhs": 191,
+          "counts": {
+            "gaussian": 8
+          },
+          "episodes": 8,
+          "groups": 2,
+          "groups_sha256": "b7297595a12fbc34c41374ff67c804470d819ebf38b2d7b0b1e790804d8c72a4",
+          "loose_batch_rhs": 119,
+          "net_force_max": 1.1102230246251565e-16,
+          "tightening_max": 2.2195728588414454e-10,
+          "topology": {
+            "fork": 2
+          },
+          "twin_roundoff_max": 1.1102230246251565e-16,
+          "twins": 2
+        },
+        "star": {
+          "batch_rhs": 194,
+          "counts": {
+            "core": 2,
+            "pull": 2,
+            "push": 2,
+            "screened": 2
+          },
+          "episodes": 8,
+          "groups": 2,
+          "groups_sha256": "d61dda16d20730f8daa377e5889a386eadc7d08274661df9015001881f28e396",
+          "loose_batch_rhs": 122,
+          "net_force_max": 4.440892098500626e-16,
+          "tightening_max": 2.4036903023549883e-10,
+          "topology": {
+            "star": 2
+          },
+          "twin_roundoff_max": 2.7755575615628914e-16,
+          "twins": 2
+        },
+        "train": {
+          "batch_rhs": 161,
+          "counts": {
+            "core": 20,
+            "pull": 20,
+            "push": 20,
+            "screened": 20
+          },
+          "episodes": 80,
+          "groups": 20,
+          "groups_sha256": "29ee3cc912b75051983221e589faaf491c897371005d53d493ba29a724930458",
+          "loose_batch_rhs": 92,
+          "net_force_max": 2.6645352591003757e-15,
+          "tightening_max": 3.366383283243124e-10,
+          "topology": {
+            "fork": 11,
+            "path": 9
+          },
+          "twin_roundoff_max": 4.440892098500626e-16,
+          "twins": 2
+        },
+        "validation": {
+          "batch_rhs": 173,
+          "counts": {
+            "core": 2,
+            "pull": 2,
+            "push": 2,
+            "screened": 2
+          },
+          "episodes": 8,
+          "groups": 2,
+          "groups_sha256": "a812c88c83c5e30c8eb39d99ef6b171ec4a125ca33e0aa696c73412b3a73611e",
+          "loose_batch_rhs": 107,
+          "net_force_max": 2.220446049250313e-16,
+          "tightening_max": 5.332696506599177e-10,
+          "topology": {
+            "fork": 1,
+            "path": 1
+          },
+          "twin_roundoff_max": 4.440892098500626e-16,
+          "twins": 2
+        }
+      }
+    },
+    "unique_coefficients": 3334
+  },
+  "config_sha256": "cb5837c1e2a62f2ae5430c47fa3df605daa419d87d3a7eccb93f963bb9634f85",
+  "records": {
+    "confirm_banks": "d09b3c6598dc1a541d4b14e63617cd84034c021610068edd29a6b6a7b61b8efc",
+    "confirm_development": "1d1aeca3fc003144441bca9aa8ebad5e0a32dfe20bb131342e754bfb3d670265",
+    "confirm_reference": "c61ea1583179db4c6ee5a810380a3e7d55bc4ee225ae9d594ff02c6638c060a2",
+    "confirm_test": "a3614e0e56b737e2816192b7d3deda0c3dce377a90091daac892e85640bd850f",
+    "pilot_banks": "5e52f016abd4bd2636e3103632ce40492a5cd5ea0409af98119a3bcc4b397053",
+    "pilot_development": "c1f52caf81dc3a4501369197c0aeea91be4dd859c6e5134b4bb20dec8f3d0d34",
+    "pilot_reference": "c90d3467719613edfb6e3dcfffc3dc616662af5cf5dd4ae905ebd119979e43ee",
+    "pilot_test": "c2fac7c5111336a160c3715a141f27ec443f25f10700b6690fabc3f746d85220",
+    "smoke_banks": "665c3bd4e1df0a14df4cb26f7745f150bfbdfa55dbf5f6a547ecfdc2e086cac9",
+    "smoke_development": "9891099153eaa06c9a56825d1c90d1d59392f75bfdbed9f6d89f413fc285fb3e",
+    "smoke_reference": "e8d7011f3982c518ad5d433805d827ae79a74538dddfcbb9187b5fec425d998f",
+    "smoke_test": "03f05f9e7e41e4d28d1f75056485fb57054dc974efb9d0f31aa9a777ce4dfcda"
+  }
+}
