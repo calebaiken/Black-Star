@@ -61,4 +61,16 @@ jobs:
           export PYTHONPATH="$RUNNER_TEMP/installed"
           python -c 'import blackstar, pathlib; assert pathlib.Path(blackstar.__file__).resolve().is_relative_to(pathlib.Path("installed").resolve())'
           python -c 'from blackstar.geometry import verify_metric; assert verify_metric("sphere", "round").outcome.value == "VERIFIED"'
+          python - <<'PY'
+          from blackstar.composition import Expr, parse
+          from blackstar.composition.derivations import Limits, search
+          from blackstar.composition.potentials import PotentialMap
+          from blackstar.geometry.round import Round
+
+          assert Expr.deserialize(parse("x+1/3").serialize()).key() == parse("1/3+x").key()
+          result = search("(x+7)*(16+3)", "compact", Limits(9, 12), assumption="positive")
+          assert result.outcome == "VERIFIED"
+          assert Round(2).dimension == 2
+          assert sum(p.numel() for p in PotentialMap("hybrid").parameters() if p.requires_grad) == 674
+          PY
           python -m blackstar request "$GITHUB_WORKSPACE/configs/verify_v3.json"
