@@ -233,8 +233,10 @@ measurements of a population of physical systems.
 The training wrapper is off by default. Every fitted joint arm adds a
 16-hidden-unit predictor at training time. The EMA target is a frozen
 copy of the encoder only. Ordinary inference needs just the observable
-weights under `model.backbone`. No pretrained weights are bundled.
-Trained here means trained on a finite synthetic task only.
+weights under `model.backbone`. The library ships without weights.
+[Plain exports](results/jepa/deployment.json) can be checked with
+[public inputs alone](JEPA_REPRODUCTION.md#check-only-the-ordinary-models).
+These models were trained on finite synthetic tasks.
 
 | Arm family | Visible data | Observable loss and supplied structure | Learned code |
 | --- | --- | --- | --- |
@@ -246,6 +248,8 @@ The phase label for a probe comes from the observable training state.
 It does not enter H1 or H2 fitting. H3 has a supplied phase objective
 and rotation. Its invariant code cannot determine the initial phase.
 Probe fitting uses frozen training encoders and no held-out labels.
+The [post-hoc inverse test](JEPA_PHASE_AUDIT.md) concerns the raw H1
+and H3 codes. Its supplied algebraic inverse is never part of a learner.
 
 ### Other auxiliary targets
 

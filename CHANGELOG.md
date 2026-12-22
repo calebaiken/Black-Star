@@ -1,3 +1,19 @@
+# Research branch · auxiliary latent prediction
+
+* Added an [optional JEPA-style training head](JEPA_ARCHITECTURE.md)
+  with stopped targets, an optional moving teacher and separate clipping.
+  A zero weight keeps the original model and checkpoint keys.
+* Compared the joint loss with paired original, observation, detached
+  and shuffled controls in [nine settings](JEPA_REPORT.md). None passed
+  the full comparison. The default weight remains zero.
+* Added a [CPU replay](JEPA_REPRODUCTION.md), verification of plain
+  exported weights and an offline viewer. The [exploratory inverse
+  check](JEPA_PHASE_AUDIT.md) distinguishes loss of phase information
+  from failure of a linear probe.
+* Corrected the Academy II blind-archive guard for a separately
+  installed package used with an extracted source ZIP. The registered
+  catalogues, measurements, NEXUS contracts and version 0.5.0 are unchanged.
+
 # Research branch · geometric and compositional intelligence
 
 * Added bounded polynomial trees, operand readers and signed primitive

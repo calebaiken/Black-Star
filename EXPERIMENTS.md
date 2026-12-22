@@ -13,8 +13,9 @@
 
 [First results](results/jepa/CONFIRMATION.md) include every registered
 comparison, the incomplete latent-flow winding comparison and the
-actual optimizer time ratios. A later polar decomposition is exploratory.
-Use fresh groups and a new protocol for subsequent claims.
+actual optimizer time ratios. The later [polar decomposition](JEPA_REPORT.md#exploratory-error-decomposition)
+and [frozen-encoder analysis](JEPA_PHASE_AUDIT.md) are exploratory. Use
+fresh groups and a new protocol for subsequent claims.
 
 ## Geometric and compositional studies
 

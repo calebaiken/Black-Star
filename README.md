@@ -14,6 +14,11 @@ the original and joint readers both scored 0%. Ten joint examples in
 training took both to 100%. The experiment separates reading, supplied
 arithmetic, verification and the cost of extra training.
 
+A [follow-up on the frozen models](JEPA_REPORT.md#what-the-encoders-retain)
+recovered the initial position and momentum from every saved H1 code
+in the 300-update confirmation comparison. A large drop in the linear
+probe's accuracy coexisted with an invertible representation.
+
 [Research report](JEPA_REPORT.md) · [All paired effects](results/jepa/CONFIRMATION.md) ·
 [Implementation](JEPA_ARCHITECTURE.md) · [Evidence](results/jepa/README.md) ·
 [CPU setup, replay and visualizations](JEPA_REPRODUCTION.md)
