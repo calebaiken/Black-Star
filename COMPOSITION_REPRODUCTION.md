@@ -228,3 +228,21 @@ used about 24 MiB on this filesystem. Linux PowerShell 7.4.19 parsed
 all five PowerShell blocks. With a Linux interpreter path and a fresh
 output path it also ran the public recount and table checksum checks.
 This only validates that subset on Linux.
+
+## Inspect the paired differences and example paths
+
+Run `python -m examples.explore_composition runs/comparisons.html`
+to build a self-contained file with the standard library. In PowerShell
+use `Invoke-CompositionPython` in place of `python`. Open the resulting
+local HTML file in a browser. The viewer makes no network requests.
+
+With the original archive available, use
+`python -m examples.explore_composition runs/paths.html --archive runs/composition`.
+This adds 1,720 confirmation paths at final weights. It checks each
+payload against the published job hashes and recomputes the displayed
+state NRMSE from the original FP64 samples. For B it uses the first
+phase at all 24 larger amplitudes for the Duffing force and unit
+harmonic models. For F it takes the first case of every combination
+of size, topology and α at scale, giving 16 shapes. All five seeds
+are available. The selected paths illustrate individual cases.
+The paired comparisons use all registered observations.

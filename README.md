@@ -30,6 +30,10 @@ python -m examples.review_composition
 python -m examples.replay_composition runs/composition-smoke --exercise-restart
 ```
 
+To explore the paired differences in a local browser, build the
+[offline viewer](COMPOSITION_REPRODUCTION.md#inspect-the-paired-differences-and-example-paths)
+with `python -m examples.explore_composition runs/comparisons.html`.
+
 These are experimental modules on a research branch. The package
 version, tokenizer, local NEXUS contracts and Polyloquy remain unchanged.
 
