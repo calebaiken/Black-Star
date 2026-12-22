@@ -1,0 +1,21 @@
+{
+  "physical": {
+    "harmonic": {
+      "radii": 688,
+      "shapes": 0
+    },
+    "prior_radii": 1296,
+    "prior_shapes": 3560,
+    "transfer": {
+      "radii": 876,
+      "shapes": 968
+    }
+  },
+  "trees": {
+    "held_structures": 22,
+    "new_polynomials": 5214,
+    "new_sources": 1738,
+    "ordered_values_per_polynomial": 10,
+    "prior_comparable_polynomials": 11202
+  }
+}
