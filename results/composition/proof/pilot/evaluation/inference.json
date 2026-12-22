@@ -1,0 +1,56 @@
+{
+  "601": {
+    "cpu_s": 0.16364497800000022,
+    "elapsed_s": 0.1637362490000669,
+    "file_sha256": "fbcd4e460a7fdb9fb06d0367ff1f7bf6fb1563770bcdd200c9995abe8c3df2c5",
+    "job": "601",
+    "outputs_sha256": "5bbbf768c3ad24c28b2db40aef0e103f6f139c48677271611acbcf8a482abed4",
+    "peak_bytes": 280166400,
+    "plan_sha256": "b206115d5fd28614ff74719d6a2ea87ec71e7367f3231d0957083387d817f6a6"
+  },
+  "602": {
+    "cpu_s": 0.15661690700000008,
+    "elapsed_s": 0.1566176579999592,
+    "file_sha256": "47ff446862ae09f9acc116881cd0e405da2ee14923f9b0ab6a52eccfb8b3674a",
+    "job": "602",
+    "outputs_sha256": "5bbbf768c3ad24c28b2db40aef0e103f6f139c48677271611acbcf8a482abed4",
+    "peak_bytes": 280428544,
+    "plan_sha256": "b206115d5fd28614ff74719d6a2ea87ec71e7367f3231d0957083387d817f6a6"
+  },
+  "603": {
+    "cpu_s": 0.16420284799999996,
+    "elapsed_s": 0.16423750499961898,
+    "file_sha256": "e59153d6936d6e263af1fac84b9821035088703171bedbc7b4a2757b277c91c1",
+    "job": "603",
+    "outputs_sha256": "5bbbf768c3ad24c28b2db40aef0e103f6f139c48677271611acbcf8a482abed4",
+    "peak_bytes": 280690688,
+    "plan_sha256": "b206115d5fd28614ff74719d6a2ea87ec71e7367f3231d0957083387d817f6a6"
+  },
+  "compact": {
+    "cpu_s": 0.12173754400000014,
+    "elapsed_s": 0.12173896700005571,
+    "file_sha256": "f9732e4618a58028463c4a071640407a8c3beb633a3a907ff0cb4a752769a8c2",
+    "job": "compact",
+    "outputs_sha256": "f64c5471ae33e92e73ef0cdc14c569fb92da8eeca4b88aa3f8e44b5ef54dd9cc",
+    "peak_bytes": 269811712,
+    "plan_sha256": "b206115d5fd28614ff74719d6a2ea87ec71e7367f3231d0957083387d817f6a6"
+  },
+  "inner": {
+    "cpu_s": 0.23260519599999996,
+    "elapsed_s": 0.23263025699998252,
+    "file_sha256": "fc288d829a381ea6af2ed3f9bfef420835b1b5568ce4f6f76872de505573b642",
+    "job": "inner",
+    "outputs_sha256": "d5f9c4d3ee5a859ac9d415a16f330cc45e6d42ce68fd5130730f193ff2b98688",
+    "peak_bytes": 269811712,
+    "plan_sha256": "b206115d5fd28614ff74719d6a2ea87ec71e7367f3231d0957083387d817f6a6"
+  },
+  "outer": {
+    "cpu_s": 0.34154174000000004,
+    "elapsed_s": 0.3415555760002462,
+    "file_sha256": "af3443f455e6def4ba2451e92c9df8cba06bce9b9e18a3b0c0bf1eca6abef6ee",
+    "job": "outer",
+    "outputs_sha256": "e45ae409c3393e16f92d156aef0232cdd84ba158eb21552a1ac437e36e1bb1e8",
+    "peak_bytes": 269156352,
+    "plan_sha256": "b206115d5fd28614ff74719d6a2ea87ec71e7367f3231d0957083387d817f6a6"
+  }
+}
