@@ -246,3 +246,30 @@ The phase label for a probe comes from the observable training state.
 It does not enter H1 or H2 fitting. H3 has a supplied phase objective
 and rotation. Its invariant code cannot determine the initial phase.
 Probe fitting uses frozen training encoders and no held-out labels.
+
+### Other auxiliary targets
+
+[Transfer registration](JEPA_TRANSFER_PROTOCOL.md) ·
+[Composition registration](JEPA_COMPOSITION_PROTOCOL.md)
+
+| Family | Backbone | Training labels and supplied operations | Predictor input in addition to lag |
+| --- | --- | --- | --- |
+| T1 | PR #6 hybrid, 674 weights | Duffing force, positive polynomial basis, bounded correction, Verlet | 24 features of position, momentum |
+| T2 | Balance transition, 722 | Four future states, damping work | 24 features of position and velocity |
+| T3 | Balance transition, 770 | Four future states, drive work | 24 features of position, velocity and drive phase |
+| T4 | PR #6 positive radial graph, 1,010 | Planar force, mass and time step, symmetric attractive central forces | 19 edge features and four pair scalars |
+| X1, X2 | PR #6 global tree reader, 8,303 | Token roles, shift and product bits, supplied AXIOM syntax, arithmetic and derivative rendering | 64 pooled features, no selected node |
+
+The T1 and T4 auxiliaries see **additional training trajectories**.
+Their non-JEPA observation control also sees those trajectories.
+The supplied central-force sign and symmetry in T4 already determine
+which forces are admissible in this isolated domain. It has no learned total energy. Activation
+sensitivity to α need not give accurate forces. T2 and T3 do not
+assert an ordinary symplectic map or conservation of mechanical energy.
+
+X's training-only transforms are differentiation and multiplication by
+the variable. An exact structural reader supplies the deterministic
+control. Its coefficient checks never select tags in the learned paths.
+A tagger can copy entire literal spans without learning arithmetic.
+After a failed read there is no repair or symbolic fallback. Treat the
+private checkpoint archive as trusted input only after checking hashes.
