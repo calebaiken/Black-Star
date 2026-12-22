@@ -182,3 +182,14 @@ probes on H1. Flag global collapse at centered mean feature variance
 collapse. Examine covariance of both raw and normalized codes. A flat
 target or a successful probe cannot establish the quality of the decoded
 trajectory. Distinguish this diagnostic from training supervision.
+
+### H supplementary checks fixed before the first pilot fit
+
+Use the existing SENTINEL v3 sampled balance test per decoded trajectory
+with the true harmonic energy, declared conservative environment and
+absolute tolerance 10⁻⁶ (dimensionless energy units). Also score state
+NRMSE through times 0.8, 3.2 and 9.6 when the grid supports them.
+These checks are secondary. A stationary path is an intentional example
+of exact energy balance and incorrect phase. A successful sampled check
+addresses only the declared balance. Never route a verdict into a fit,
+model choice or decoder. The primary endpoints above are unchanged.
