@@ -200,3 +200,132 @@ the triangle inequality gives
 (RMSE(z,a)+RMSE(z,b))/2 ≥ RMSE(a,b)/2. This uses the same coordinates
 and normalization by the **number** of entries. Dividing each error
 by a different target amplitude would invalidate that bound.
+
+
+## C · Metric mechanics and round geometry
+
+[Local implementation](blackstar/geometry/riemannian.py) ·
+[Round manifolds](blackstar/geometry/round.py) ·
+[Tests](tests/test_metric_mechanics.py)
+
+Use a fixed regular chart, a coordinate column q and velocity v=q̇,
+both shape `[d]`. Components are real and unbatched, d=1,2,3. A local
+metric is a trusted differentiable field of symmetric positive definite
+`[d,d]` matrices, and V a scalar. Both are time-independent. Take unit
+mass, or include mass in g. For a general metric
+
+$$
+ L=\tfrac12 g_{ij}v^iv^j-V,\quad
+ p_i=g_{ij}v^j,\quad
+ H=\tfrac12 p_i g^{ij}p_j+V .
+$$
+
+Momentum is a covector. Under q′=f(q) with Jacobian T, v′=Tv and
+p=Tᵀp′. Differentiating p and taking the coordinate derivative of L gives
+
+$$
+ g_{i\ell}a^\ell +(\partial_k g_{ij})v^kv^j
+ = \tfrac12(\partial_i g_{jk})v^jv^k -\partial_i V.
+$$
+
+Symmetrize the second term in j,k and raise i by solving a linear system.
+With `dg[i,j,k]` equal to ∂ₖgᵢⱼ and `gamma[i,j,k]` equal to Γⁱⱼₖ,
+
+$$
+ \Gamma^i_{jk} =
+ \tfrac12 g^{i\ell}(\partial_j g_{\ell k}+\partial_k g_{\ell j}
+ -\partial_\ell g_{jk}),\qquad
+ a^i=-\Gamma^i_{jk}v^jv^k-g^{ij}\partial_j V.
+$$
+
+A constant mass drops the entire connection term. In general H mixes
+q and p, so an ordinary separable kick–drift–kick step is inappropriate.
+`MetricMechanics.step` is local RK4 in (q,v). Every stage checks the chart,
+and there is no claim of exact symplecticity. It rejects a nonpositive
+spectrum or λ_min/λ_max ≤√ε, where ε is the dtype machine epsilon. Field
+derivatives use PyTorch autograd. The caller must supply smooth fields
+with the graph intact, even when a returned value happens to be constant.
+No field comes from an executable user string.
+
+* On the polar plane g=diag(1,r²), r>0, φ∈(−π,π). The only nonzero
+  symbols are Γʳφφ=−r and Γᵠrφ=Γᵠφr=1/r. For V=0 this reproduces
+  Cartesian straight lines.
+* On the round sphere, θ is colatitude in (0,π), φ is longitude in
+  (−π,π), g=R² diag(1,sin²θ). Then Γᶿφφ=−sin θ cos θ and
+  Γᵠθφ=Γᵠφθ=cot θ. On the rotor, angle lies in (−π,π), g=R²
+  and Γ vanishes. Angles are in radians.
+* Two opposing frames cover S¹. Three cyclic right-handed frames
+  place the seam and poles in different locations on S². If J and J′
+  are the ambient embedding Jacobians on an overlap,
+  T=(J′ᵀJ′)⁻¹J′ᵀJ. The tests check both the derivative of the transition
+  and g=Tᵀg′T. A chart may refuse a near-pole point that another accepts.
+  The atlas experiment selects a patch before each local step. Arbitrary
+  large steps across a seam require event handling outside this pilot.
+
+For ‖x‖=R and x·v=0, the tangent projector is I−xxᵀ/R².
+The force-free geodesic has constant speed and acceleration
+−‖v‖²x/R². Let ω=‖v‖/R. The exact time-h solution is
+
+$$
+ x_h = \cos(\omega h)x + h\,\mathrm{sinc}(\omega h)v,\qquad
+ v_h = \cos(\omega h)v-h\omega^2\,\mathrm{sinc}(\omega h)x ,
+$$
+
+where sinc(z)=sin(z)/z and sinc(0)=1. A series in (ωh)² gives a smooth
+zero-speed limit. `exp(x,u)` uses h=1 and a tangent based exactly at x.
+A tangent at a different point must be transported or recomputed first.
+The shortest distance is 2R atan2(‖x−y‖,‖x+y‖). For a unique shortest
+arc, `log` scales the tangent projection of y−x to this length.
+At antipodes there is no unique shortest direction. The code refuses
+logarithms for ‖x+y‖/R≤8√ε. The distance remains defined and the
+forward exponential can traverse the cut locus.
+
+The projection comparator normalizes x+h v, then orthogonally projects v
+into the new tangent plane. Its angle is atan(hω), and speed is multiplied
+by 1/√(1+h²ω²). Thus after j such steps speed is exactly
+‖v₀‖/√(1+j h²ω₀²) in real arithmetic. Rescaling to the known speed
+prevents this loss but leaves angle lag ωh−atan(ωh) per step.
+
+## D · AXIOM–LOGOS–SENTINEL derivations
+
+A [search state](blackstar/composition/derivations.py) stores its exact
+ordered tree and the indices of admitted edges connecting it to the
+source. A candidate consists of a supplied rule, a binary child address
+from the root, and the changed tree. Search enumerates the legal changes
+before asking for an order. The optional ranker returns one finite scalar
+per candidate. Its inputs are typed local features. No result string can
+be inserted by the ranker.
+
+For each actual attempt we recompute the listed change at that site
+and ask SENTINEL v3 to prove a whole-expression identity on the declared
+domain. An equality report cannot verify the provenance of a rule. A
+legal rule also cannot bypass a rejected or conditional report. Only
+verified steps without open obligations enter the search. The assumption
+context is fixed for the entire path. The grammar accepts one dimensionless
+real symbol with optional positivity or nonzero restriction. No rule
+divides by a variable. Input size is at most 25 tree nodes with cost
+at most 16 and rendered length ≤192. Square is the only supported power.
+The underlying parser and verifier may impose tighter bounds.
+
+A goal expression has no sum under multiplication, no unevaluated
+constant subexpressions, no removable neutral or absorbing factor, no
+identical subtraction, and no unresolved compound square. There is no
+requirement to combine like terms or sort a polynomial. Successful paths
+are connected sequences of identities satisfying this syntactic predicate.
+An already normal input returns UNCHANGED. An empty frontier or exhausted
+budget returns INCONCLUSIVE with the outstanding goal. All rejected edges
+retain their reports. Malformed syntax, unsupported expressions and a
+refuted claim remain distinct.
+
+```python
+from blackstar.composition.derivations import Limits, search
+
+trial = search("(x+7)*(16+3)", "compact", Limits(9, 12), assumption="positive")
+assert trial.outcome == "VERIFIED"
+assert all(trial.attempts[i].accepted for i in trial.path)
+evidence = trial.record()
+```
+
+This in-process interface is for local, trusted research inputs. Continue
+to use the isolated NEXUS verifier for external requests. No RPC,
+capability or deployment contract has changed.

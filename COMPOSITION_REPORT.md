@@ -265,3 +265,81 @@ for unit motion, 0.182–0.215 s for variable k, and 0.356–0.385 s for
 graphs. Matching the pilot median cost is approximate. Backpropagation
 through forces, number of supervised coordinates, and model sizes
 differ. [Every budget and seed](results/composition/physics/confirm/evaluation/budgets.csv)
+
+
+## Study C · Projection, intrinsic motion and chart integration
+
+[Protocol](COMPOSITION_PROTOCOL.md) ·
+[Pilot](results/composition/manifold/pilot/analysis.json) ·
+[Confirmation](results/composition/manifold/confirm/analysis.json) ·
+[All measurements](results/composition/manifold/confirm/paths.csv)
+
+At 32 steps, intrinsic minus projected NRMSE was −0.10994 in pilot
+and **−0.12660** [−0.14508, −0.10526] in confirmation (C1).
+Rescaling the projected velocity to its initial speed instead gave
+−0.10397 in pilot and **−0.11958** [−0.13689, −0.09956] in confirmation
+(C2). Both registered directions held. The intervals enumerate whole
+blocks of starting conditions. There are five confirmation blocks
+with four S¹ and four S² starts each, 40 physical starts in total.
+
+| Algorithm | 16 steps | 32 steps | 64 steps |
+| --- | ---: | ---: | ---: |
+| Ambient linear motion | 1.670 | 1.630 | 1.611 |
+| Normalize and project | 0.2256 | 0.1266 | 0.06785 |
+| Also restore speed | 0.02808 | 0.007019 | 0.001745 |
+| Exact geodesic | 6.03×10⁻¹⁶ | 1.03×10⁻¹⁵ | 2.13×10⁻¹⁵ |
+| Local metric RK4 on S² only | 4.58×10⁻⁵ | 2.29×10⁻⁶ | 1.41×10⁻⁷ |
+
+Entries are means of path NRMSE. The last row isolates the nonconstant
+metric, with 20 starts. The spherical RK4 errors decreased by factors
+of about 20 and 16 on refinement. At 32 steps a spherical path changed
+charts 2.25 times on average. Projection retained only 87.0% of the
+original speed at the end on average. The [speed formula](COMPOSITION_ARCHITECTURE.md)
+matches every recorded projection trajectory. Free ambient linear
+motion kept speed perfectly but left the sphere. A distance along the
+sphere is undefined for these off-manifold predictions.
+
+The first pre-score comparison of adaptive references failed its
+refinement screen. After tightening both solvers the maximum refined
+change across pilot and confirmation was 2.56×10⁻¹¹ or less. The
+maximum difference from the analytic control was below 2.58×10⁻¹².
+The largest intrinsic NRMSE was 6.72×10⁻¹⁵ or less. The exponential
+arm is an exact supplied solution. These checks concern free motion
+on round spheres and local metric equations. They supply no evidence
+about a learned metric, general curvature or nonintegrable dynamics.
+
+## Study D · Bounded derivation search
+
+[Protocol](COMPOSITION_PROTOCOL.md) ·
+[Pilot](results/composition/proof/pilot/evaluation/analysis.json) ·
+[Confirmation](results/composition/proof/confirm/evaluation/analysis.json) ·
+[Proof traces](results/composition/proof/confirm/evaluation/traces.json.gz)
+
+| ID | First − second | Pilot Δ | First | Second | Δ | 95% interval for Δ | Direction met |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| D1 | learned − outer | 0.7 | 0.8 | 0 | 0.8 | [0.8, 0.8] | yes |
+| D2 | learned − inner | 0 | 0.8 | 0.8 | 0 | [0, 0] | no |
+| D3 | learned − compact | 0 | 0.8 | 0.8 | 0 | [0, 0] | no |
+
+
+Every learned seed solved 48/60 problems. Both innermost and compact
+matched it. Outermost solved none at the nine-node limit. The 1,320
+parameter imitation policy reached 100% validation recommendation
+agreement after 300 updates. It showed **no advantage over the stronger
+deterministic orderings**. The learned, inner and compact methods had
+the same success rates at 4, 6 and 8 verifier calls (0%, 60% and 80%).
+Each averaged 6.6 calls per search. Successful solutions averaged six
+steps. All twenty percent left unsolved by these three methods came
+from the chain family. Each new family contributed just one commutative
+shape. The degenerate intervals reflect identical outcomes across
+seeds and examples within those fixed strata. They do not quantify
+uncertainty for new shapes.
+
+The three deterministic traversals each ran once per group. Over all
+480 confirmation searches, 336 reached the goal and 144 exhausted
+the node budget. All 3,312 checks on proposed steps verified. There
+were no rejected calls in this generated sample. Separate regression
+tests cover wrong identities, false rule attribution and inconclusive
+edges. A verified intermediate step alone does not satisfy the terminal
+condition. The policy selected an ordering over a supplied rule library.
+This is a finite imitation and search experiment.
