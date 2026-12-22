@@ -13,7 +13,7 @@ from statistics import median
 import numpy as np
 
 from .composition_checks import close, identical, recount, table
-from .regrade_physics import decode, drift, states
+from .regrade_physics import decode, drift, graph, states
 from .repeat_composition import digest, load, read, require
 
 ROOT = Path("results/jepa")
@@ -118,7 +118,7 @@ def recount_metrics(plan, phase, inputs, report, entries):
         panel = spec["primary"]
         identical(panel, effect["panel"], "registered primary panel")
         rows = inputs[spec["input"]][panel]
-        groups = [str(r["k"]) for r in rows]
+        groups = [str(r["alpha2" if system == "graph" else "k"]) for r in rows]
         values = {}
         for arm in (effect["first"], effect["second"]):
             items = [
@@ -195,6 +195,17 @@ def verify_clock(path, truth, rows, system, dt):
     metrics["frequency_error"] = metrics["absolute_drift"] / (dt * (x.shape[1] - 1))
     e = np.square(abs(x)) / 2
     e *= np.repeat([np.sqrt(row["k"] / 100) for row in rows], 4)[:, None]
+    if system == "duffing":
+        e += x.real**4 / 4
+    if system in ("damped", "driven"):
+        v = -x.imag
+        t0 = np.repeat([r["drive"] * np.pi / 1e6 for r in rows], 4)[:, None]
+        t = t0 + dt * np.arange(path.shape[1])
+        power = -0.2 * v**2 if system == "damped" else 0.3 * v * np.cos(2 * t)
+        work = np.cumsum((power[:, :-1] + power[:, 1:]) * (dt / 2), 1)
+        imbalance = abs(e[:, 1:] - e[:, :1] - work)
+        metrics["work_balance_mae"] = imbalance.mean(1)
+        metrics["work_balance_final"] = imbalance[:, -1]
     metrics["true_energy_drift"] = drift(e)
     return metrics
 
@@ -221,12 +232,11 @@ def verify_raw(plan, phase, archive, ledger, inputs, reference, entries):
             for split, raw in blocks.items():
                 sample = selected.pop((system, arm, seed, step, split))
                 rows = inputs[source][split]
-                values = verify_clock(
-                    decode(raw["path"]),
-                    decode(reference[source][split]),
-                    rows,
-                    system,
-                    plan["clock"]["dt"],
+                pred, truth = decode(raw["path"]), decode(reference[source][split])
+                values = (
+                    graph(pred, truth, rows)
+                    if system == "graph"
+                    else verify_clock(pred, truth, rows, system, plan["clock"]["dt"])
                 )
                 for metric, computed in values.items():
                     target = np.asarray(sample["metrics"][metric], float)

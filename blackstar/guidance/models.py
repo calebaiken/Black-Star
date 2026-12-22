@@ -21,6 +21,13 @@ ARCHITECTURES = ("parity", "neural_ode", "force", "hamiltonian", "lagrangian", "
 METHODS = LOSS_METHODS + ARCHITECTURES
 
 
+def transition_inputs(system, t, z):
+    """Known state and drive phase, shared by the transition and its encoder view."""
+    if system == "driven":
+        return torch.cat((z, (2 * t).cos(), (2 * t).sin()), -1)
+    return z
+
+
 class Transition(nn.Module):
     def __init__(self, system, method, width):
         super().__init__()
@@ -42,9 +49,7 @@ class Transition(nn.Module):
             raise ValueError("unknown architecture")
 
     def inputs(self, t, z):
-        if self.system == "driven":
-            return torch.cat((z, (2 * t).cos(), (2 * t).sin()), -1)
-        return z
+        return transition_inputs(self.system, t, z)
 
     def field(self, t, z):
         if self.method == "neural_ode":
