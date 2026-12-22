@@ -1,5 +1,26 @@
 # Experiment index
 
+## Geometric and compositional studies
+
+[Results](COMPOSITION_REPORT.md) · [Protocol](COMPOSITION_PROTOCOL.md) ·
+[Derivations](COMPOSITION_ARCHITECTURE.md) ·
+[CPU reproduction](COMPOSITION_REPRODUCTION.md) ·
+[Manifest guide](results/composition/README.md) ·
+[All paired differences](results/composition/overview/contrasts.csv)
+
+| Study | Main question | Primary comparisons | Fitted models, pilot + confirmation |
+| --- | --- | ---: | ---: |
+| A · algebra | Do structured readers, arithmetic inputs and the order of practice transfer? | 9 | 51 + 85 |
+| B · physics | Do coercive potentials, rate objectives and force symmetries transfer? | 11 | 78 + 130 |
+| C · manifold | What does projection lose on a free geodesic? | 2 | No fits, 360 + 600 paths |
+| D · proof | Can a learned ordering beat a deterministic proof search? | 3 | 3 + 5 |
+| E · locality | Does identifying the power fix the missed shift? | 4 | 9 + 15 |
+| F · restoring | Does a sign constraint prevent the long-edge failures? | 5 | 12 + 20 |
+
+E and F were registered separately after observing A and B. They use
+new groups. All six studies are now public regression data. The
+registered analysis keeps repeated views and related paths together.
+
 ## Geometry · particle symmetries, phase and energy
 
 [First results](GEOMETRIC_DYNAMICS_REPORT.md) ·

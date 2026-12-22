@@ -6,6 +6,61 @@ recordings, human labels, external training corpora or Polyloquy inputs enter
 these studies. Released seeds allow reruns. Further comparisons on them are
 exploratory. Use a new commitment before tuning future systems.
 
+## Composition 1 · frozen mathematical and physical groups
+
+[Protocol](COMPOSITION_PROTOCOL.md) ·
+[Stage manifests and hashes](results/composition/README.md) ·
+[Reproduction](COMPOSITION_REPRODUCTION.md)
+
+Pilot and confirmation use different examples. Seeds within a stage
+share the catalogue, except C where each seed defines a block of
+physical starts. A group can have several views. A transformation,
+a solver step or a second measurement from the same state does not
+increase the independent group count. All tasks are dimensionless.
+The counts below describe the two full stages. Smoke is separate.
+
+| Study | Development per stage | Pilot test | Confirmation test | Exclusions or dependence |
+| --- | --- | ---: | ---: | --- |
+| A · derivative groups | 480 train, 48 validation | 252 | 336 | Each has an anchor and two paired changes. Exclude all repeated input and derivative polynomials even across roles. |
+| A · primitive grids | 640 train, 32 validation | 2 × 768 | 2 × 768 | Crossed signs. No repeated absolute factor pair or training target in the stage's tests. Resample unsigned levels, keeping signs together. |
+| B · Duffing and unit clocks, each | 80 train, 8 validation amplitudes | 32 | 48 | Four phases per amplitude. No reused radius. |
+| B · variable clock | 80 train, 8 validation amplitudes | 64 | 96 | As above, stratified by stiffness. |
+| B · interaction graphs | 320 train, 16 validation | 184 | 276 | Plus 18 and 24 symmetry fixtures. Two laws from one initial state count as one shape. |
+| C · round geodesics | No training | 24 | 40 | Use one independent seed block for both dimensions. All refinements and methods paired. |
+| D · local rewrites | 320 train, 32 validation | 40 | 60 | Canonical polynomials and masked test layouts disjoint. Five fixed held-out shapes per panel. |
+| E · shift recognition | 480 train, 48 validation | 144 | 192 | No derivative generation. Four templates per test panel, including a balanced new cubic base. |
+| F · sign of graph forces | 320 train, 16 validation | 128 | 192 | Plus 12 and 16 symmetry fixtures. Exclude previous shapes even after rescaling. |
+
+A compares whole layouts after masking digits and names. Familiar
+commutative trees reappear with different orderings. Only the final
+joint combination holds out a new commutative shape. The full design
+including smoke has 1,712 canonical input groups and 1,712 distinct
+derivative groups. The prior catalogue has 6,263 canonical keys. For
+arithmetic only, the aligned ablation duplicates rows by tying the
+nuisance sign to the degree sign. Degree labels repeat deliberately
+inside each panel. E excludes 10,532 prior keys, then reserves 2,976
+new input and target keys. Both studies are synthetic single-variable
+tasks. Neither addresses arbitrary expressions or author styles.
+
+Across all stages B holds 910 distinct new radii and 1,271 new graph
+shapes. B excludes the earlier 386 amplitudes and 1,448 shapes.
+Compare sorted squared distances on the integer lattice. F divides
+each distance multiset by its common divisor for scale exclusion and
+adds 1,108 shapes. This test may reject distinct configurations. It
+does not guarantee disjoint later trajectory points. Clocks and graphs
+use analytic checks or DOP853 refinement, as described in the
+[reference audit](COMPOSITION_REPORT.md). The kernel switch in B is
+deliberately hidden. The held-out α is visible.
+
+C checks the round metric and free motion only. D has 845 new sources
+including smoke and 740 checked teacher actions. Search sees only
+the source and assumptions. Verification covers identities and rule
+provenance inside a bounded real polynomial domain. Policy performance
+depends on the teacher, goal and search caps.
+
+The commitments are public. Replays are tests of repeatability. New
+claims need fresh groups and a plan fixed before fitting or scoring.
+
 ## Academy II
 
 [The protocol](ACADEMY_II.md) gives the support and the canonical equivalence

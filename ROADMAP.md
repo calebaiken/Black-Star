@@ -66,14 +66,56 @@ harmonic action map and a phase-aware training objective. New groups of
 initial conditions test extrapolation within a physical law. Learning
 on a sphere or across physical laws remains an open question.
 
-These next steps are proposals. Each requires a fresh protocol and test
-catalogue. Keep a known-geometry control separate from any learned metric.
+## Geometric and compositional research · evaluated
+
+[Studies A–F](COMPOSITION_REPORT.md) test structured reading, primitive
+arithmetic, coercive potentials, harmonic rate objectives, interaction
+graphs, round geodesics and a finite search policy. The reader and graph
+follow-ups used new commitments after earlier failures. These data now
+serve as regression cases. See [the derivations](COMPOSITION_ARCHITECTURE.md)
+for the operations and physical restrictions supplied in each arm.
+
+### Next experiments
+
+Use new frozen groups and budget-matched controls. Each of the following
+comparisons could change the scientific interpretation.
+
+1. **Learn the power location.** Compare an oracle address, a supervised
+   pointer, a latent pointer and a second global pass. Use two powers with
+   conflicting offsets and unseen nesting. Keep the encoder, candidate
+   contexts, compute and copied labels matched. Measure location accuracy,
+   both operation choices and verified derivatives separately.
+2. **Disentangle arithmetic redundancy and rounding.** Add one nuisance
+   operand at a time with independently crossed signs and scales. Track
+   coefficient error and decisions at half-integers against exact evaluation
+   of the learned weights. Test practice order only on a development task
+   where the chosen readers are away from the accuracy floor.
+3. **Separate confinement from force accuracy.** Hold out a restoring
+   law outside the quadratic and quartic span. Compare matched size,
+   partial basis misspecification, constrained correction, true force
+   and refined integration. Test the force and the energy envelope
+   independently. On clocks compare amplitude-independent and learned
+   rates on a genuinely nonisochronous family using observed periods.
+4. **Identify the interaction law.** Add a short observation prefix
+   for laws indistinguishable at an initial state. Use a hidden switch
+   between pure attraction and a repulsive core. Contrast signed,
+   positive and potential-gradient models. Measure true energy, force
+   error, virial and rollout error at equal evaluations and CPU time.
+5. **Test search difficulty.** Use independently authored goals requiring
+   different first moves from the compact teacher. Vary the node and
+   call caps independently. Compare direct deterministic orders and
+   learned ranking with all failures retained. Include genuinely
+   conditional steps with unresolved domain restrictions.
+
+### Longer geometric programme
+
+Use a fresh protocol and test catalogue for each extension. Keep a
+known-geometry control separate from any learned metric.
 
 | Stage | Experiment | Required control or reason to abstain |
 | --- | --- | --- |
-| Confinement and frequency | Compare a coercive background plus bounded correction with tanh-only potentials. Hold out interaction laws and frequencies. | Check known turning points, learned energy barriers and frequency independently. Distinguish a supplied asymptotic law from a learned one. |
-| Configuration-dependent mechanics | Extend the constant-mass Lagrangian to a smooth positive definite metric M(q). Derive the metric derivative terms and canonical momentum p=M(q)v. | Reproduce constant mass and a known curved chart. Check geodesic residuals. Reject ill-conditioned metric solves. Ordinary separable Verlet needs a different integrator here. |
-| Intrinsic dynamics | Begin with a rotor on S¹, great circles on S² and torque-free SO(3) rotations. Compare tangent updates and exponential maps with ambient prediction and projection. | Track wrapped angle, geodesic distance, tangency, norm, determinant and orthogonality. Test antipodes, cut loci and chart changes. Do not count equivalent quaternion signs as different attitudes. |
+| Configuration-dependent mechanics | Learn a smooth positive definite metric after fixing scale and coordinate gauge. Compare to the tested polar and spherical metric controls. | Test momentum and acceleration in overlapping charts. Require well-conditioned solves. Compare adaptive or implicit integration with the supplied chart RK4 reference. |
+| Intrinsic dynamics | Extend free S¹ and S² controls to learned tangent dynamics and then torque-free SO(3). | Track geodesic distance, tangency, norm, determinant and orthogonality. Test antipodes and chart changes. Represent equivalent quaternion signs as one attitude. |
 | Chart-independent inference | Declare base point and transition maps. Predict the same trajectory in overlapping charts and transform vectors, covectors and metrics at each point. | Check overlap identities, transformed derivatives and invariant lengths. Abstain outside overlap. Transport between distinct points requires a connection and a path. |
 | Tensor calculus and curvature | Add typed covariant derivatives, Levi-Civita connection and an explicit curvature sign convention. | Require vanishing plane curvature even in polar coordinates and Gaussian curvature 1/R² on a sphere. Test the non-tensorial connection law and index symmetries. |
 | Guided proof search | Have a small network rank legal tensor identities or coordinate steps. SENTINEL checks each step and returns remaining domain obligations. | Compare against a fixed search order at equal proof checks. Use independently authored valid and corrupted derivations. Keep unsupported expressions separate from counterexamples. |
@@ -82,13 +124,9 @@ catalogue. Keep a known-geometry control separate from any learned metric.
 
 ## Research priorities
 
-1. **Transfer.** Reserve new signed magnitudes, expression trees and
-   layouts disjoint after masking digits and names. Compare the
-   previous tagger, a grammar-constrained reader and
-   an order-aware model. Include a rank-checked linear decrement, learned
-   sparse arithmetic and deterministic controls. Score success jointly
-   over extraction, numeric outputs, syntax and verification. Require
-   paired evidence on new families before increasing model size.
+1. **Transfer.** Test learned locations and operation ordering on new
+   mathematical families. Require paired evidence for a benefit before
+   increasing model size. Preserve deterministic controls.
 2. **Verification.** Have an independent evaluator write and withhold
    derivations. Specify the branch, variable dependencies, units, expected
    directions of implication and proof obligations first. Include

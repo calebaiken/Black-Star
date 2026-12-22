@@ -1,3 +1,16 @@
+# Research branch · geometric and compositional intelligence
+
+* Added bounded polynomial trees, operand readers and signed primitive
+  comparisons with matched final practice.
+* Compared coercive potentials, harmonic rate learning and conditional
+  force graphs. Added local metric mechanics and round geodesics.
+* Added finite algebraic searches with provenance checks, SENTINEL
+  verification and an optional trained candidate ranker.
+* Published [six registered studies](COMPOSITION_REPORT.md), including
+  two new follow-ups on failed shift and long-edge predictions.
+  Added [a sequential replay](COMPOSITION_REPRODUCTION.md) and an
+  independent recount of the scores. Package version remains 0.5.0.
+
 # Research branch · geometric reasoning
 
 * Added bounded tensor, chart, group-action and SENTINEL metric checks.
