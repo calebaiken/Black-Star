@@ -1,0 +1,61 @@
+"""Fast checks of the first sealed data. No checkpoint loading or fitting."""
+
+import copy
+
+import numpy as np
+import pytest
+
+from examples.regrade_algebra import correct
+from examples.regrade_physics import graph
+from examples.repeat_composition import RESULTS, compare, read
+from examples.review_composition import recount, verify
+
+
+@pytest.mark.parametrize("study", ("algebra", "physics"))
+@pytest.mark.parametrize("stage", ("pilot", "confirm"))
+def test_paired_scientific_records(study, stage):
+    verify(study, stage)
+
+
+def test_crossed_level_uncertainty_requires_all_signed_cells():
+    root = RESULTS / "algebra/confirm/evaluation"
+    arms = read(root / "primary.json.gz")["A7"]
+    data = read(root / "analysis.json")
+    summary = copy.deepcopy(data["primary"]["A7"])
+    plan = {"seed": 430781, "draws": 4000}
+    summary["interval"][1] += 0.1
+    with pytest.raises(ValueError, match="interval"):
+        recount("A7", summary, data["seeds"], plan, arms)
+
+
+def test_same_source_digests():
+    path = RESULTS / "algebra/pilot"
+    record = compare(path, path)
+    assert record["identical_checkpoint_files"] == record["identical_weight_digests"] == 132
+
+
+def test_independent_unisolvent_checks_reject_unsupported_and_sample_collisions():
+    ref = ((1, "3"),)
+    assert correct("(x+x)+x", "x", ref)
+    assert not correct("3*x+x*(x-1)*(x-2)", "x", ref)
+    for unsupported in ("3*y", "3*x+0/x", "3*x+f(1)", "x.__class__", "(x**99)**99"):
+        assert not correct(unsupported, "x", ref)
+
+
+def test_reference_pair_energy_sign_mass_and_coordinate_order():
+    # Unit separation springs, moving from 1 to 2, w=.5, alpha=1, unequal masses.
+    y = np.array(
+        [[[0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0]]]
+    )
+    record = {
+        "q": [[0, 0], [10000, 0]],
+        "p": [[0, 0], [0, 0]],
+        "mass": [10000, 20000],
+        "edges": [[0, 1, 5000]],
+        "alpha2": 2,
+        "law": "algebraic",
+    }
+    row = graph(y, y, [record])
+    assert row["angular_momentum_drift"][0] == 4
+    assert row["momentum_drift"][0] == 2
+    assert row["true_energy_drift"][0] == pytest.approx(1 + 0.5 * (0.3 + 0.4 * np.log(5 / 2)))
