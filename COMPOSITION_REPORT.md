@@ -1,0 +1,267 @@
+# What transferred in Black Star?
+
+## Study A · Structure, operand binding and arithmetic
+
+A supplied parse tree made a large difference on unfamiliar layouts of
+trained structures. **One structurally new combination defeated it.**
+The tree network recovered all four operands on all 240 confirmation
+attempts at `v a(v+b)^n`. It identified the outer product 240 times
+and the inner shift zero times. It consistently routed to the wrong
+calculus template. The five seeds share 48 underlying problems. In
+contrast, the joint success rate was 480/480 on mixed layouts of the
+three familiar families. The fixed parser and symbolic controls solved
+both. Exact differentiation rules, copying and arithmetic are supplied
+in this comparison.
+
+[Protocol and endpoints](COMPOSITION_PROTOCOL.md) ·
+[Pilot](results/composition/algebra/pilot/evaluation/analysis.json) ·
+[Confirmation](results/composition/algebra/confirm/evaluation/analysis.json) ·
+[Matched group scores](results/composition/algebra/confirm/evaluation/primary.json.gz)
+
+The tables show unweighted paired means over fixed groups and seeds.
+All columns after pilot refer to confirmation. Δ is first minus second.
+The last column applies the registered strict mean direction, even when
+the interval reaches or crosses zero. Each linked analysis includes raw
+paired differences by seed, SD and grouped percentile intervals. These
+are conditional estimates, with no multiple-comparison correction.
+
+| ID | First − second | Pilot Δ | First | Second | Δ | 95% interval for Δ | Direction met |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| A1 | masked − raw | 0 | 0 | 0.0041667 | -0.0041667 | [-0.01875, 0] | no |
+| A2 | grammar − masked | 0.22685 | 0.19375 | 0 | 0.19375 | [0.13542, 0.2563] | yes |
+| A3 | tree − grammar | 0 | 0 | 0.025 | -0.025 | [-0.0875, 0] | no |
+| A4 | tree − grammar | 0.77315 | 1 | 0.19375 | 0.80625 | [0.7437, 0.86458] | yes |
+| A5 | masked strict − masked shuffle | 0 | 0 | 0 | 0 | [0, 0] | no |
+| A6 | Small strict − Small shuffle | 0 | 0 | 0 | 0 | [0, 0] | no |
+| A7 | multiply crossed − multiply aligned | -2.7735e7 | 0 | 1.0774e7 | -1.0774e7 | [-2.2201e7, 0] | yes |
+| A8 | decrement crossed − decrement aligned | 0.82464 | 5.6857 | 1.9418 | 3.7439 | [-0.07462, 7.8988] | no |
+| A9 | decrement degree − decrement crossed | -1.5321 | 0 | 5.6857 | -5.6857 | [-12.307, -0.76032] | yes |
+
+
+A1–A5 use joint operand and switch accuracy. A3 alone uses the withheld
+composition. A6 uses equivalent derivatives on the layout panel. All
+are fractions, higher is better. A7–A9 use absolute error on the large
+signed grid before rounding, lower is better. The arithmetic bootstrap
+samples seeds and unsigned levels of a and n, keeping signs and the two
+nuisance magnitudes together. The layout bootstrap keeps family counts
+fixed and all related syntax views out of the primary denominator.
+
+### What the comparisons isolate
+
+* **Scope of transfer.** Across all stages the 1,712 source groups
+  and their derivatives gave 3,424 distinct canonical polynomials.
+  No collision was found against 6,263 prior canonical keys. There
+  were 18 training, 18 validation and 48 test layouts after collapsing
+  digit runs and replacing letters. Only the composition panel adds
+  a new commutative shape. A new magnitude or an unfamiliar ordering
+  alone does not test structural recombination.
+* **Constraints.** On the layout panel, masked and grammar use the
+  same logits. Each got 83.33% of switch pairs right. Whole-operand
+  recovery rose from zero to 28.13% and joint accuracy reached 19.38%.
+  The exact grammar still lets the model put a four-digit coefficient
+  into an exponent slot. Only 47.92% returned a derivative. An abstention
+  counts as an unsuccessful attempt in this endpoint.
+* **Views.** Reordering a layout case lost 14.79% and gained 16.04%
+  of all grammar attempts. The net change of 1.25 percentage points
+  hides both effects. Renaming changed none of its successes. The tree
+  retained all layout successes under both interventions. On the
+  simultaneous-negative, larger-magnitude, larger-degree and rational
+  panels it got every joint assignment right. These are all familiar
+  operator trees with altered leaves. The symbolic and exact-template
+  controls are ceilings inside the supported language.
+* **Coverage.** Confirmation keeps 193,536 derivative responses across
+  methods, snapshots and views. Of these, 24,692 were equivalent, 58,551
+  wrong, 87,536 abstained, 15,256 had unsupported answers, 7,476 were
+  malformed and 25 reached the decoding limit. These correlated totals
+  are a bookkeeping check. They do not estimate accuracy of a single
+  method. The 2,304 off-task responses are separate.
+* **Curriculum.** For a given reader and seed, only the order of the
+  first 240 minibatches changes. The common final 60 batches equalize
+  recent practice. The masked strict and shuffled arms both finished
+  at zero layout joint accuracy, as did both Small arms on equivalent
+  answers. Floor effects limit any inference about ordering. On validation,
+  masked strict power accuracy averaged 7.5% at its pre-block peak,
+  0% immediately before common practice and 15% after. Product moved
+  from a 21.25% peak to 3.75% to 0%. Shuffled masked power moved from
+  16.25% to 7.5% to 6.25%. The tree reached 100% for all three families
+  in validation. The validation metric requires every tag including
+  both routing bits. The causal baseline got no exact validation matches.
+  See [all four orders](results/composition/algebra/confirm/evaluation/retention.csv).
+* **Primitive errors.** The crossed and factor-only multiplication
+  fits were exact on the scale grid. Three aligned fits also succeeded,
+  while seeds 311 and 314 produced very large errors. Two runs drive
+  A7. The signed-grid decrement comparison went in the opposite direction
+  to the prediction. Crossed NAU had MAE 5.686 and rounded accuracy
+  6.25%, versus 1.942 and 32.08% aligned. Supplying only degree and
+  intercept removed that error. The same omission of a prevents product
+  learning. Least squares on the linear inputs had product MAE 58,760.5,
+  and decrement MAE below 10⁻¹². A supplied product column brought
+  product MAE below 2×10⁻¹¹. These are controls on the representation.
+* **Rounding.** No crossed or aligned decrement changed integer output
+  when reevaluating its fitted binary coefficients over exact rationals.
+  The nuisance weights amplify at large magnitudes. The mean crossed
+  decrement margin was −5.186. Aligned multiplication had 1,064 FP32
+  versus rational integer flips across 3,840 scale trials. A flip need
+  not correct the answer. With exact parsing, crossed neural arithmetic
+  solved 8.75% of layout cases. Restricting multiplication to a,n and
+  decrement to n,1 gave 100% on layout and composition, yet only 56.25%
+  on half-integer coefficients. Integer rounding cannot express a
+  nonintegral product. With the learned tree, even restricted arithmetic
+  left composition at zero.
+
+[Paired syntax views](results/composition/algebra/confirm/evaluation/reader_means.csv)
+· [Outcome bins](results/composition/algebra/confirm/evaluation/outcomes.json.gz)
+· [Raw error summaries](results/composition/algebra/confirm/evaluation/arithmetic.csv)
+· [Fitted coefficients](results/composition/algebra/confirm/evaluation/weights.json)
+
+
+## Study B · Dynamics with supplied physical structure
+
+[Registered comparisons](COMPOSITION_PROTOCOL.md) ·
+[Pilot](results/composition/physics/pilot/evaluation/analysis.json) ·
+[Confirmation](results/composition/physics/confirm/evaluation/analysis.json) ·
+[All seed rows](results/composition/physics/confirm/evaluation/per_seed.csv)
+
+All B contrasts favor a negative Δ. B1–B4 use large-amplitude Duffing
+state NRMSE. B5 measures direct absolute rate error at large action on the
+unit clock. B6 uses its circular MSE. B7 holds out harmonic stiffness and
+B8 holds out stiffness and amplitude, both scored on direct rate error.
+B9–B11 use state NRMSE for the new interaction exponent, larger graph scale
+and unseen star topology respectively. B4 alone matches training force
+calls. Other primary comparisons use equal updates and examples.
+
+| ID | First − second | Pilot Δ | First | Second | Δ | 95% interval for Δ | Direction met |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| B1 | force tail − force bounded | -2.907 | 0.87375 | 4.7773 | -3.9036 | [-4.6947, -3.1162] | yes |
+| B2 | force hybrid − force augmented | -3.2588 | 0.52978 | 4.8733 | -4.3435 | [-5.1284, -3.5799] | yes |
+| B3 | force polynomial − force hybrid | -0.43796 | 0.027448 | 0.52978 | -0.50233 | [-0.62755, -0.36546] | yes |
+| B4 | rollout hybrid − force hybrid | 0.69674 | 1.1981 | 0.52978 | 0.66829 | [0.55552, 0.78553] | no |
+| B5 | unit derivative − unit energy | 0.069784 | 0.30063 | 0.30265 | -0.0020215 | [-0.036755, 0.031234] | yes |
+| B6 | unit multi − unit short | 0.0096146 | 1.9677 | 1.9589 | 0.0088544 | [-0.003485, 0.023022] | no |
+| B7 | variable frequency − variable derivative | 0.0020325 | 0.078528 | 0.076562 | 0.0019668 | [-0.0020336, 0.0062648] | no |
+| B8 | variable context − variable frequency | -0.14257 | 0.080226 | 0.20216 | -0.12194 | [-0.15806, -0.087457] | yes |
+| B9 | graph potential − graph message | -0.21152 | 0.19491 | 0.39387 | -0.19896 | [-0.27734, -0.13097] | yes |
+| B10 | graph symmetric − graph directed | 1.5009 | 24.424 | 27.481 | -3.0578 | [-9.3579, 0.4909] | yes |
+| B11 | graph potential − graph symmetric | 0.00059673 | 0.054144 | 0.055986 | -0.0018426 | [-0.0064351, 0.00079265] | yes |
+
+
+### Duffing · A useful constraint still permits the wrong law
+
+| Force fit or control | Parameters | ID NRMSE | Scale NRMSE | Fraction above 3 | Mean absolute true energy drift | Learned drift |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bounded | 672 | 0.1173 | 4.777 | 0.7458 | 64,840 | 0.0082 |
+| Bounded plus two features | 674 | 0.0953 | 4.873 | 0.7750 | 67,960 | 0.0084 |
+| True quartic tail | 672 | 0.0572 | 0.8738 | 0 | 0.2301 | 0.0169 |
+| Learned positive polynomial | 2 | 0.0061 | 0.0274 | 0 | 0.0301 | 0.0210 |
+| Polynomial plus bounded correction | 674 | 0.0664 | 0.5298 | 0 | 0.1405 | 0.0187 |
+| True force, Verlet h | 0 | 0.0118 | 0.0628 | 0 | 0.0212 | — |
+| True force, Verlet h/2 | 0 | 0.0029 | 0.0156 | 0 | 0.0053 | — |
+
+The last three columns use larger amplitudes, four phases per group and
+five seeds for the learned arms. Crossing 3 means ever reaching |q| > 3
+within 19.2 units. The true system cannot reach it from these starts.
+The bounded force model shows why small learned energy drift offers
+little reassurance about the true motion.
+
+The best force model has the exact two-term basis supplied. Its mean
+quadratic and quartic multipliers were 1.00248 and 0.99018 against
+1 and 1. The hybrid averaged 0.77989 and 0.91471. A learned correction
+can fit part of the in-range force, so those coefficients have a different
+interpretation. The true quartic tail also supplies privileged information.
+All coercive maps stayed within their continuous position estimates over
+these finite steps. The continuous guarantee depends on the assumptions
+in [the derivation](COMPOSITION_ARCHITECTURE.md). It does not follow from this test.
+
+The polynomial fit beat the true-law integrator at h=0.1 on this waveform
+metric. Halving the step reversed that comparison. A small coefficient
+bias can compensate for numerical phase error. This result cannot identify
+a more accurate force than the known law.
+
+**Escape witnesses.** The fixed selection rule chose one large excursion
+per original bounded fit across the two losses. The rational ray cover
+certified continuous escape on 6/6 pilot and 10/10 confirmation selections.
+The same weights entered a separately coded chain rule and DOP853 check.
+Tightened confirmation paths changed by at most 4.59×10⁻⁹. Refining
+Verlet from h to h/2 to h/4 reduced maximum discrepancies from roughly
+0.13 to 0.033 to 0.0082. The verified statement concerns the whole
+continuous ray at each selected start. It gives neither an escape rate
+for other starts nor a proof that a bounded potential must escape.
+[Evidence and all starts](results/composition/physics/confirm/evaluation/witnesses.json)
+
+### Harmonic motion · Frequency and conservation separate cleanly
+
+The unit energy and derivative arms kept mean true energy drift below
+7×10⁻¹⁵ on larger amplitudes. They still accumulated mean absolute phase
+drifts of 5.81 and 5.77 radians in 19.2 units. A stationary control had
+exactly zero energy drift and missed 19.2 radians. The unit rate regression
+reduced direct error to 0.123. Giving it amplitude independence reduced
+that to 3.69×10⁻⁵. The supplied linear energy fit H=cI recovered c=1.
+The same slope fit ignores changing k and missed the joint-shift frequency
+by 0.454. Directly conditioning on k alone reduced that error to 0.0802
+but left 0.779 state NRMSE. The exact rotation's corresponding NRMSE
+was 5.53×10⁻¹⁵. The phase-accurate controls have access to the rate law
+or its linear form.
+
+B5 changed sign between stages, and the interval includes zero. B6
+did not support a benefit from the four-horizon loss. B7 also failed
+to show an advantage for direct frequency supervision over derivative
+supervision on unseen k. The larger B8 effect supplies the true lack
+of amplitude dependence for this system. Nonlinear oscillators can have
+an action-dependent rate.
+
+### Graphs · An extrapolation failure despite symmetry
+
+| 1,010 parameters each | ID | Larger n | Stars | New α | Larger scale | Exponential kernel |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MessageGraph | 0.1452 | 0.1365 | 0.1926 | 0.3939 | **0.2015** | 0.1625 |
+| Directed | 0.0563 | 0.0510 | 0.0567 | 0.2060 | 27.48 | 0.1106 |
+| Symmetric | 0.0558 | 0.0511 | 0.0560 | 0.2071 | 24.42 | 0.1102 |
+| Potential | 0.0538 | 0.0486 | 0.0541 | 0.1949 | 14.27 | 0.1114 |
+
+These are last-weight rollout NRMSEs. The potential model improved over
+MessageGraph on the new law parameter and on stars. B10 and B11 both
+reversed their pilot directions and their confirmation intervals include
+zero. The scale panel gives the opposite practical ranking. One-step
+normalized errors of 0.0472 for potential and 0.00877 for MessageGraph
+grew to 14.27 and 0.2015 over 80 steps. The true-law control reached
+0.000279 and its half-step version 0.0000697. The energy gradient of
+a general invariant scalar need not restore widely separated particles.
+
+An exploratory tail check from the released trajectory metrics found
+161 of 240 potential predictions with NRMSE above one, median 3.94,
+maximum 195.27. The count includes five replicates of 48 configurations.
+None exceeded one for MessageGraph. The symmetric force had mean angular
+momentum drift 7.49×10⁻¹³ on scale but mean symplectic defect 3.25×10⁻⁴.
+For the potential model these were 2.37×10⁻¹³ and 1.44×10⁻¹⁶.
+The registered applicable screens across systems passed with maximum
+normalized force and map defects of 5.98×10⁻¹⁶ and 5.35×10⁻¹⁶,
+symplectic defect 4.45×10⁻¹⁶ or less, and reversal RMSE below 6.48×10⁻¹⁶.
+MessageGraph reached 0.481 normalized force defect on the independent
+symmetry fixtures. [All transformations](results/composition/physics/confirm/evaluation/symmetry.csv)
+
+Two different forces share every visible input on the kernel challenge.
+The mean half-separation lower bound for one prediction on both was
+0.01771 in raw state RMSE. Potential gave 0.01733 on the familiar kernel
+and 0.03867 on the unseen one, averaging 0.02800. The predictor cannot
+select a hidden kernel deterministically from that initial observation.
+These paired worlds count once. The held-out α experiment instead
+provides α explicitly.
+
+### Budget sensitivity
+
+The hybrid rollout minus force comparison was **+0.6683** at equal force
+calls. Rollout training used just 75 updates there. At equal updates
+it was **−0.02384** [−0.03251, −0.01509], using four times as many
+force evaluations and state targets. At the approximate CPU prefixes
+(76 and 189 updates) the difference was **+0.3538**. A ranking without
+a budget convention would be misleading.
+
+The other CPU-prefix differences for B1–B3 were −3.962, −4.202 and
+−0.8143. B5–B8 gave +0.00052, +0.0226, +0.00272 and −0.1229. B9–B11
+gave −0.2112, −2.721 and +0.00429. B5 and B11 reverse the signs of
+their primary differences. Prefixes used 76–300 updates. Average actual
+CPU times per prefix were 0.181–0.199 s for Duffing, 0.189–0.229 s
+for unit motion, 0.182–0.215 s for variable k, and 0.356–0.385 s for
+graphs. Matching the pilot median cost is approximate. Backpropagation
+through forces, number of supervised coordinates, and model sizes
+differ. [Every budget and seed](results/composition/physics/confirm/evaluation/budgets.csv)
