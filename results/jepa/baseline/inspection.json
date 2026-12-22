@@ -1,0 +1,100 @@
+{
+  "base": "7aefd982e76810c376974347f34254e2fd495bd7",
+  "branch": "research/geometric-compositional-intelligence",
+  "version": "0.5.0",
+  "existing_heads": {
+    "main": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+    "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
+    "research/academy-ii-followup": "50891cd6e19b987e50920cf1b3456f8da75c6381",
+    "research/geometric-compositional-intelligence": "7aefd982e76810c376974347f34254e2fd495bd7",
+    "research/geometric-reasoning": "096953f7919a5e28cdff254b69debf24798eb3a1",
+    "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+    "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
+    "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3"
+  },
+  "proposals": [
+    {
+      "baseRefName": "main",
+      "headRefName": "v0.4-verification",
+      "headRefOid": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
+      "number": 1,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/1"
+    },
+    {
+      "baseRefName": "v0.4-verification",
+      "headRefName": "v0.5-mathematical-transfer",
+      "headRefOid": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
+      "number": 2,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/2"
+    },
+    {
+      "baseRefName": "v0.5-mathematical-transfer",
+      "headRefName": "research/academy-ii",
+      "headRefOid": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
+      "number": 3,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/3"
+    },
+    {
+      "baseRefName": "research/academy-ii",
+      "headRefName": "research/academy-ii-followup",
+      "headRefOid": "50891cd6e19b987e50920cf1b3456f8da75c6381",
+      "number": 4,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/4"
+    },
+    {
+      "baseRefName": "research/academy-ii-followup",
+      "headRefName": "research/geometric-reasoning",
+      "headRefOid": "096953f7919a5e28cdff254b69debf24798eb3a1",
+      "number": 5,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/5"
+    },
+    {
+      "baseRefName": "research/geometric-reasoning",
+      "headRefName": "research/geometric-compositional-intelligence",
+      "headRefOid": "7aefd982e76810c376974347f34254e2fd495bd7",
+      "number": 6,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/6"
+    }
+  ],
+  "historical_files": 370,
+  "historical_tree_sha256": "1ae11f59e91c7ce52953e9bca47334ab3e6ca63806c97a7d930c2ccf5c75d205",
+  "tests": "823 passed in 124.68s (0:02:04)",
+  "ruff_lint": "passed",
+  "ruff_format_files": 339,
+  "pip_check": "passed",
+  "cpu_checks": [
+    "https://github.com/calebaiken/Black-Star/actions/runs/50984503650",
+    "https://github.com/calebaiken/Black-Star/actions/runs/50984522937"
+  ],
+  "history": "python -S -m examples.audit_composition_commits passed",
+  "raw_review": [
+    "algebra pilot \u00b7 51 fits, 21600 updates, 132 checkpoint hashes, 9 contrasts",
+    "Dual checks on 756 sources, 11931/87696 derivatives verified, 41472 arithmetic predictions recounted",
+    "algebra confirm \u00b7 85 fits, 36000 updates, 220 checkpoint hashes, 9 contrasts",
+    "Dual checks on 1008 sources, 24692/193536 derivatives verified, 62976 arithmetic predictions recounted",
+    "physics pilot \u00b7 78 fits, 23400 updates, 171 checkpoint hashes, 11 contrasts",
+    "State and invariant diagnostics reconstructed for 17424 trajectories",
+    "physics confirm \u00b7 130 fits, 39000 updates, 395 checkpoint hashes, 11 contrasts",
+    "State and invariant diagnostics reconstructed for 68196 trajectories",
+    "manifold pilot \u00b7 360 paths across 24 orbits",
+    "manifold confirm \u00b7 600 paths across 40 orbits",
+    "proof pilot \u00b7 3 fits, 900 updates, 6 checkpoint hashes, 3 contrasts",
+    "All 1668 proof checks accounted for",
+    "proof confirm \u00b7 5 fits, 1500 updates, 10 checkpoint hashes, 3 contrasts",
+    "All 3312 proof checks accounted for",
+    "locality pilot \u00b7 9 fits, 2700 updates, 18 checkpoint hashes, 4 contrasts",
+    "Checked 1296 readings against supplied sources",
+    "locality confirm \u00b7 15 fits, 4500 updates, 30 checkpoint hashes, 4 contrasts",
+    "Checked 2880 readings against supplied sources",
+    "restoring pilot \u00b7 12 fits, 3600 updates, 24 checkpoint hashes, 5 contrasts",
+    "State and invariant diagnostics reconstructed for 2176 trajectories",
+    "restoring confirm \u00b7 20 fits, 6000 updates, 55 checkpoint hashes, 5 contrasts",
+    "State and invariant diagnostics reconstructed for 9024 trajectories"
+  ]
+}
