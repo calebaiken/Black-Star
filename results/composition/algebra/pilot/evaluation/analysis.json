@@ -1,0 +1,249 @@
+{
+  "analysis_cpu_s": 2.5991343469999997,
+  "derivative_outputs": 87696,
+  "groups": 252,
+  "inference_cpu_s": 90.60141984200001,
+  "lock_sha256": "6352e7d84b8e64ce5d14fd2dfc9e6a75513cfbbe2151825da7cf3cf6c917fb33",
+  "off_task_outputs": 1392,
+  "outputs_sha256": "07db7c788af28a65d9af8e642dad3f45f887975318220dbe39de7570d885e48e",
+  "peak_analysis_bytes": 337846272,
+  "peak_inference_bytes": 421556224,
+  "primary": {
+    "A1": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "masked_shuffle",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "layout",
+      "sd": 0.0,
+      "second": "raw_shuffle",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "301": 0.0,
+        "302": 0.0,
+        "303": 0.0
+      },
+      "shape": [
+        3,
+        72
+      ],
+      "supported": false
+    },
+    "A2": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "grammar_shuffle",
+      "first_mean": 0.22685185185185186,
+      "interval": [
+        0.12962962962962962,
+        0.33333333333333326
+      ],
+      "mean": 0.22685185185185183,
+      "population": "layout",
+      "sd": 0.08138146218169881,
+      "second": "masked_shuffle",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "301": 0.3194444444444444,
+        "302": 0.16666666666666666,
+        "303": 0.19444444444444445
+      },
+      "shape": [
+        3,
+        72
+      ],
+      "supported": true
+    },
+    "A3": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "tree_shuffle",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "compose",
+      "sd": 0.0,
+      "second": "grammar_shuffle",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "301": 0.0,
+        "302": 0.0,
+        "303": 0.0
+      },
+      "shape": [
+        3,
+        36
+      ],
+      "supported": false
+    },
+    "A4": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "tree_shuffle",
+      "first_mean": 1.0,
+      "interval": [
+        0.6666666666666666,
+        0.8703703703703702
+      ],
+      "mean": 0.7731481481481483,
+      "population": "layout",
+      "sd": 0.08138146218169882,
+      "second": "grammar_shuffle",
+      "second_mean": 0.22685185185185186,
+      "seed_differences": {
+        "301": 0.6805555555555556,
+        "302": 0.8333333333333334,
+        "303": 0.8055555555555556
+      },
+      "shape": [
+        3,
+        72
+      ],
+      "supported": true
+    },
+    "A5": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "masked_strict",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "layout",
+      "sd": 0.0,
+      "second": "masked_shuffle",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "301": 0.0,
+        "302": 0.0,
+        "303": 0.0
+      },
+      "shape": [
+        3,
+        72
+      ],
+      "supported": false
+    },
+    "A6": {
+      "direction": "higher",
+      "endpoint": "equivalent",
+      "first": "small_strict",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "layout",
+      "sd": 0.0,
+      "second": "small_shuffle",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "301": 0.0,
+        "302": 0.0,
+        "303": 0.0
+      },
+      "shape": [
+        3,
+        72
+      ],
+      "supported": false
+    },
+    "A7": {
+      "direction": "lower",
+      "endpoint": "absolute",
+      "first": "multiply_crossed",
+      "first_mean": 0.0,
+      "interval": [
+        -30938325.72315538,
+        -24395877.28963758
+      ],
+      "mean": -27735130.823350694,
+      "population": "scale",
+      "sd": 1864457.5681074464,
+      "second": "multiply_aligned",
+      "second_mean": 27735130.823350694,
+      "seed_differences": {
+        "301": -29711469.063802082,
+        "302": -27486398.916666668,
+        "303": -26007524.489583332
+      },
+      "shape": [
+        3,
+        12,
+        4
+      ],
+      "supported": true
+    },
+    "A8": {
+      "direction": "lower",
+      "endpoint": "absolute",
+      "first": "decrement_crossed",
+      "first_mean": 1.5321368487137887,
+      "interval": [
+        -0.025227351114153862,
+        2.23555691728058
+      ],
+      "mean": 0.8246390965456762,
+      "population": "scale",
+      "sd": 1.2303944064724397,
+      "second": "decrement_aligned",
+      "second_mean": 0.7074977521681123,
+      "seed_differences": {
+        "301": 0.26358771945039433,
+        "302": 2.235556933718423,
+        "303": -0.02522736353178819
+      },
+      "shape": [
+        3,
+        12,
+        4
+      ],
+      "supported": false
+    },
+    "A9": {
+      "direction": "lower",
+      "endpoint": "absolute",
+      "first": "decrement_degree",
+      "first_mean": 0.0,
+      "interval": [
+        -2.9972513808558383,
+        -0.7094259864185005
+      ],
+      "mean": -1.5321368487137887,
+      "population": "scale",
+      "sd": 1.272025213530582,
+      "second": "decrement_crossed",
+      "second_mean": 1.5321368487137887,
+      "seed_differences": {
+        "301": -0.7094259758790334,
+        "302": -2.997251393583914,
+        "303": -0.8897331766784191
+      },
+      "shape": [
+        3,
+        12,
+        4
+      ],
+      "supported": true
+    }
+  },
+  "primitive_outputs": 41472,
+  "seeds": [
+    301,
+    302,
+    303
+  ],
+  "test_sha256": "8fab766023dd0228813ef9607a772ced118e8eb6f9b0f8ed3aea481ea85a9d3e",
+  "views": 756
+}
