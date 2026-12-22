@@ -1,0 +1,576 @@
+{
+  "audit": {
+    "fresh_radii": 688,
+    "prior_radii": 1296,
+    "prior_sha256": "227bf86e8d3ff6ecca298dee52a08a4d09fdc17ccfc730b201534cb1f0b735d5",
+    "sections": {
+      "confirm": {
+        "unit": {
+          "id": {
+            "groups": 32,
+            "k_counts": {
+              "100": 32
+            },
+            "radii_sha256": "4074cfe80f62da335a2a39f3170e3f8a69d126915f616504487117f2453c9467",
+            "reference": {
+              "analytic_max": 1.6736612096224235e-12,
+              "calls": 1622,
+              "initial_max": 0.0,
+              "loose_calls": 932,
+              "paths": 128,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 1.7218360071069583e-10
+            }
+          },
+          "scale": {
+            "groups": 32,
+            "k_counts": {
+              "100": 32
+            },
+            "radii_sha256": "9008ce1c02d72b458142f8f146809325e773d453242e6b0b9af73969147d40ba",
+            "reference": {
+              "analytic_max": 3.6044500717480332e-12,
+              "calls": 1637,
+              "initial_max": 2.220446049250313e-16,
+              "loose_calls": 932,
+              "paths": 128,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 3.5890002081373495e-10
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "100": 80
+            },
+            "radii_sha256": "efafda2d7a2f3c8a508c7649c084edf6be7bcc41a2eb51de0096f512cac6e058",
+            "reference": {
+              "analytic_max": 1.315725306483273e-12,
+              "calls": 62,
+              "initial_max": 5.551115123125783e-17,
+              "loose_calls": 47,
+              "paths": 320,
+              "rate_max": 5.551115123125783e-16,
+              "tightening_max": 8.196665568505068e-12
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "6a73ebb3f05679d91b7818991a27763174884ca34864f1a7cff52f0835628d2b",
+            "reference": {
+              "analytic_max": 3.148592497836944e-13,
+              "calls": 62,
+              "initial_max": 0.0,
+              "loose_calls": 47,
+              "paths": 32,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 1.546274219776933e-11
+            }
+          }
+        },
+        "variable": {
+          "frequency": {
+            "groups": 32,
+            "k_counts": {
+              "169": 8,
+              "196": 8,
+              "225": 8,
+              "256": 8
+            },
+            "radii_sha256": "54c4d5670f83161dd2fbc25b645ebdb0f77f2976c499c959213fdcdf9078e90d",
+            "reference": {
+              "analytic_max": 3.108957535857826e-12,
+              "calls": 2417,
+              "initial_max": 2.7755575615628914e-17,
+              "loose_calls": 1367,
+              "paths": 128,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 3.2331465282808836e-10
+            }
+          },
+          "id": {
+            "groups": 32,
+            "k_counts": {
+              "121": 8,
+              "144": 8,
+              "64": 8,
+              "81": 8
+            },
+            "radii_sha256": "680c4a1403a1a06924c78201c1c9739204c54d8bc5c2a973371fc22c6701d500",
+            "reference": {
+              "analytic_max": 3.1207258999188525e-12,
+              "calls": 1802,
+              "initial_max": 0.0,
+              "loose_calls": 1022,
+              "paths": 128,
+              "rate_max": 4.440892098500626e-16,
+              "tightening_max": 3.3381952757594036e-10
+            }
+          },
+          "joint": {
+            "groups": 32,
+            "k_counts": {
+              "169": 8,
+              "196": 8,
+              "225": 8,
+              "256": 8
+            },
+            "radii_sha256": "1dd1b450c1e91471925afa643816957a34118e93d8a1dbbf0dddce431ed3d065",
+            "reference": {
+              "analytic_max": 7.977063454234212e-12,
+              "calls": 2432,
+              "initial_max": 2.220446049250313e-16,
+              "loose_calls": 1367,
+              "paths": 128,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 7.637896981549375e-10
+            }
+          },
+          "scale": {
+            "groups": 32,
+            "k_counts": {
+              "121": 8,
+              "144": 8,
+              "64": 8,
+              "81": 8
+            },
+            "radii_sha256": "a9ced3298af34de9466b0fbc37410f9341e4b3611549f022dead8579bc0cdf3f",
+            "reference": {
+              "analytic_max": 6.681544206799117e-12,
+              "calls": 1802,
+              "initial_max": 0.0,
+              "loose_calls": 1022,
+              "paths": 128,
+              "rate_max": 4.440892098500626e-16,
+              "tightening_max": 7.299680859773616e-10
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "121": 20,
+              "144": 20,
+              "64": 20,
+              "81": 20
+            },
+            "radii_sha256": "7d293a58c659e235d4956003b344ecd5b6d73137eec3a64f11bc27232ca41bf7",
+            "reference": {
+              "analytic_max": 2.3561153028595072e-12,
+              "calls": 317,
+              "initial_max": 1.1102230246251565e-16,
+              "loose_calls": 197,
+              "paths": 320,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 2.5172031126174943e-10
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "121": 2,
+              "144": 2,
+              "64": 2,
+              "81": 2
+            },
+            "radii_sha256": "54275309776232ccc470bfd9c6e3c10d3d027c1ad3938ee8a816957dacd0f5cb",
+            "reference": {
+              "analytic_max": 2.4470425685763075e-12,
+              "calls": 317,
+              "initial_max": 0.0,
+              "loose_calls": 197,
+              "paths": 32,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 2.2112778275129585e-10
+            }
+          }
+        }
+      },
+      "pilot": {
+        "unit": {
+          "id": {
+            "groups": 16,
+            "k_counts": {
+              "100": 16
+            },
+            "radii_sha256": "445e74d1cf1a2c68165ea2c14c6932a3aeb4436b12660ea343741f9dc7f022d0",
+            "reference": {
+              "analytic_max": 1.6342482922482304e-12,
+              "calls": 1622,
+              "initial_max": 5.551115123125783e-17,
+              "loose_calls": 917,
+              "paths": 64,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 1.7048396028229718e-10
+            }
+          },
+          "scale": {
+            "groups": 16,
+            "k_counts": {
+              "100": 16
+            },
+            "radii_sha256": "40785c8ba17c3233de72c39a716950198398552511b3013cd5852906c65efde2",
+            "reference": {
+              "analytic_max": 3.488986877187017e-12,
+              "calls": 1637,
+              "initial_max": 0.0,
+              "loose_calls": 932,
+              "paths": 64,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 3.6211988962975283e-10
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "100": 80
+            },
+            "radii_sha256": "4aeeba34eff15c2203d204121c4c8d619955abdc2c5010525422933b9d82c6af",
+            "reference": {
+              "analytic_max": 1.1148859613285822e-12,
+              "calls": 62,
+              "initial_max": 1.1102230246251565e-16,
+              "loose_calls": 47,
+              "paths": 320,
+              "rate_max": 4.440892098500626e-16,
+              "tightening_max": 1.5871748360041238e-12
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "a8e2aecc163542cefebc45e652398869083ba3ce6a884f27e8dc050001b30c87",
+            "reference": {
+              "analytic_max": 1.1249889908526711e-12,
+              "calls": 62,
+              "initial_max": 0.0,
+              "loose_calls": 47,
+              "paths": 32,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 4.319655744211559e-12
+            }
+          }
+        },
+        "variable": {
+          "frequency": {
+            "groups": 16,
+            "k_counts": {
+              "169": 4,
+              "196": 4,
+              "225": 4,
+              "256": 4
+            },
+            "radii_sha256": "b8d2d5b301f61399b0bd5fac358d28c024c734f8face6a63fbae6f07de5ecda9",
+            "reference": {
+              "analytic_max": 4.162670208529562e-12,
+              "calls": 2417,
+              "initial_max": 0.0,
+              "loose_calls": 1367,
+              "paths": 64,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 4.064337755238512e-10
+            }
+          },
+          "id": {
+            "groups": 16,
+            "k_counts": {
+              "121": 4,
+              "144": 4,
+              "64": 4,
+              "81": 4
+            },
+            "radii_sha256": "8812547b9576f3b4f28a856ad49bd16d12616f44d5ee9863ad7d68082707174a",
+            "reference": {
+              "analytic_max": 3.45690143177535e-12,
+              "calls": 1802,
+              "initial_max": 0.0,
+              "loose_calls": 1022,
+              "paths": 64,
+              "rate_max": 4.440892098500626e-16,
+              "tightening_max": 3.3914332453477414e-10
+            }
+          },
+          "joint": {
+            "groups": 16,
+            "k_counts": {
+              "169": 4,
+              "196": 4,
+              "225": 4,
+              "256": 4
+            },
+            "radii_sha256": "eccfe126702a244e17b48fabb601cfd66a8f56bdde29656096d778e007a85cab",
+            "reference": {
+              "analytic_max": 7.211897745662554e-12,
+              "calls": 2432,
+              "initial_max": 5.551115123125783e-17,
+              "loose_calls": 1367,
+              "paths": 64,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 7.281613090270866e-10
+            }
+          },
+          "scale": {
+            "groups": 16,
+            "k_counts": {
+              "121": 4,
+              "144": 4,
+              "64": 4,
+              "81": 4
+            },
+            "radii_sha256": "16e3dcce0b496257343c059801105a39669045c5540ab44741f3184c7fb614dc",
+            "reference": {
+              "analytic_max": 7.2123418348724044e-12,
+              "calls": 1802,
+              "initial_max": 2.220446049250313e-16,
+              "loose_calls": 1022,
+              "paths": 64,
+              "rate_max": 4.440892098500626e-16,
+              "tightening_max": 7.905627263937731e-10
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "121": 20,
+              "144": 20,
+              "64": 20,
+              "81": 20
+            },
+            "radii_sha256": "5a75f1cc2754ed91d05b0b2562a51741a8a8fed2162cf0b57f2707daec4487f0",
+            "reference": {
+              "analytic_max": 2.3477886301748185e-12,
+              "calls": 317,
+              "initial_max": 1.1102230246251565e-16,
+              "loose_calls": 197,
+              "paths": 320,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 2.3136603743978412e-10
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "121": 2,
+              "144": 2,
+              "64": 2,
+              "81": 2
+            },
+            "radii_sha256": "7eec2e31dc2c3e061663ad952c34df5c181a9974b256bf36bb6cddf715814e27",
+            "reference": {
+              "analytic_max": 2.112976460466598e-12,
+              "calls": 317,
+              "initial_max": 0.0,
+              "loose_calls": 182,
+              "paths": 32,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 2.354326733566836e-10
+            }
+          }
+        }
+      },
+      "smoke": {
+        "unit": {
+          "id": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "9bd5138d8bb5f328b502e115afbb9bca85d7887d06833d4709cde551bc5a7a91",
+            "reference": {
+              "analytic_max": 1.47182266374557e-12,
+              "calls": 332,
+              "initial_max": 0.0,
+              "loose_calls": 197,
+              "paths": 16,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 1.2345258149082383e-10
+            }
+          },
+          "scale": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "5a88c9fcf06286d2f2d9a9ecd675f52bf4ae2983efabf61318618762e6a1e12a",
+            "reference": {
+              "analytic_max": 2.618349981275969e-12,
+              "calls": 332,
+              "initial_max": 0.0,
+              "loose_calls": 197,
+              "paths": 16,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 2.6836155520015836e-10
+            }
+          },
+          "train": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "9ad216ccd7659500edb42b2b94adf25e6fdc02aeca06e8ef875ad61c27fa9e66",
+            "reference": {
+              "analytic_max": 1.3067324999838092e-12,
+              "calls": 62,
+              "initial_max": 0.0,
+              "loose_calls": 47,
+              "paths": 32,
+              "rate_max": 4.440892098500626e-16,
+              "tightening_max": 5.542122316626319e-12
+            }
+          },
+          "validation": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "892a1008770ba7909846539fb3dbb93da8098699549bb376c22691c0748c57de",
+            "reference": {
+              "analytic_max": 7.877032359715486e-13,
+              "calls": 62,
+              "initial_max": 0.0,
+              "loose_calls": 47,
+              "paths": 16,
+              "rate_max": 4.440892098500626e-16,
+              "tightening_max": 1.202038468761657e-12
+            }
+          }
+        },
+        "variable": {
+          "frequency": {
+            "groups": 4,
+            "k_counts": {
+              "169": 1,
+              "196": 1,
+              "225": 1,
+              "256": 1
+            },
+            "radii_sha256": "d5c7a7f542e471f808b73b7bb92d08a005773ba4ab4020a7d2d6dea62bfb6a6c",
+            "reference": {
+              "analytic_max": 1.1943224187405121e-12,
+              "calls": 467,
+              "initial_max": 0.0,
+              "loose_calls": 272,
+              "paths": 16,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 1.229844004413394e-10
+            }
+          },
+          "id": {
+            "groups": 4,
+            "k_counts": {
+              "121": 1,
+              "144": 1,
+              "64": 1,
+              "81": 1
+            },
+            "radii_sha256": "9aa8dd00cf24b67512fcb73c2b7794ebb9db31b08532a54a8e0f16514fb78c44",
+            "reference": {
+              "analytic_max": 2.0773383013761304e-12,
+              "calls": 362,
+              "initial_max": 0.0,
+              "loose_calls": 212,
+              "paths": 16,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 2.0842638726037421e-10
+            }
+          },
+          "joint": {
+            "groups": 4,
+            "k_counts": {
+              "169": 1,
+              "196": 1,
+              "225": 1,
+              "256": 1
+            },
+            "radii_sha256": "e23ff2be4184e14b37a0c492358e6da9aa400b96b45de4b17d0e0d7344e7a930",
+            "reference": {
+              "analytic_max": 4.014788501649491e-12,
+              "calls": 467,
+              "initial_max": 0.0,
+              "loose_calls": 272,
+              "paths": 16,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 4.2852232873258345e-10
+            }
+          },
+          "scale": {
+            "groups": 4,
+            "k_counts": {
+              "121": 1,
+              "144": 1,
+              "64": 1,
+              "81": 1
+            },
+            "radii_sha256": "f5f79dc682d7143cf9f7b79b2b2732dd3d05d9d2ab6afc7339c4d58370876e21",
+            "reference": {
+              "analytic_max": 5.666356273081874e-12,
+              "calls": 362,
+              "initial_max": 0.0,
+              "loose_calls": 212,
+              "paths": 16,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 5.055955654142963e-10
+            }
+          },
+          "train": {
+            "groups": 8,
+            "k_counts": {
+              "121": 2,
+              "144": 2,
+              "64": 2,
+              "81": 2
+            },
+            "radii_sha256": "fa122dd85e302a12b4742dca8b82dda474504dd337355f66e4b446ef40c5c416",
+            "reference": {
+              "analytic_max": 2.0546897516737772e-12,
+              "calls": 317,
+              "initial_max": 0.0,
+              "loose_calls": 182,
+              "paths": 32,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 1.8263557333142444e-10
+            }
+          },
+          "validation": {
+            "groups": 4,
+            "k_counts": {
+              "121": 1,
+              "144": 1,
+              "64": 1,
+              "81": 1
+            },
+            "radii_sha256": "922d9f3e49f3dae7914ddc9935601bf554153bf0d2db0b602f4e8816821e8610",
+            "reference": {
+              "analytic_max": 1.425526363618701e-12,
+              "calls": 317,
+              "initial_max": 0.0,
+              "loose_calls": 197,
+              "paths": 16,
+              "rate_max": 2.220446049250313e-16,
+              "tightening_max": 1.6911338995839742e-10
+            }
+          }
+        }
+      }
+    }
+  },
+  "config_sha256": "4e1e6b932b18aab3ea6198874131a1ae8d64ed09c2ea2b41a35363ddc0d09861",
+  "records": {
+    "confirm_banks": "72f8f5bbbab0e56e06a00093c0af590679a8907110f6bc42157bee009f070e9c",
+    "confirm_development": "40797483a91889c5a9e0acb8fde6027e6145fc39c3d9f9a85bbc830ca507cb64",
+    "confirm_inputs": "9ba0dc2f9165daf24a5c5b380d8ea77b28bafac6afc23c74d8cd60f0dd59b652",
+    "confirm_reference": "89a95eac8aaa693b5a6dea035f31fbcc3c74a33f5c7c13e2d3f384ec4f60e19c",
+    "pilot_banks": "281774177d650bd6f72a2fcb47bf8eba95951624f00457a02d25f214b9eca2c3",
+    "pilot_development": "1128a4262d7849ec27996a763b5e0aec921b5797902c25c7d82c4e26b7dd01d0",
+    "pilot_inputs": "42defc19c702d46c3267b45f8d234114ee88e4820355e0e39ade950264b44660",
+    "pilot_reference": "639b9040c60d952eb32bf8cc1099172b33340958db3d09275f016b9b59dc92ce",
+    "smoke_banks": "716b27aa6148cf48d2fbe10bd4cb307829e7ca09ac2cb453091f66ae4e208eb8",
+    "smoke_development": "aa2b8ec065bdf036f838784a59138aa539e5827fc4b16bbfcf3cc5ddca9a2c7b",
+    "smoke_inputs": "426d2e53f82fb3f6f46c9a733ed2a5c2e47a4a3d13109d6467f780facbfb1e09",
+    "smoke_reference": "7fa0fb96a5e458ed3de4b0c3a7d5bcf5d3aa11ee425e586bbfddd05177c47b21"
+  }
+}

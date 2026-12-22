@@ -1,0 +1,20 @@
+{
+  "version": "jepa-harmonic-1",
+  "study": "harmonic",
+  "threads": 1,
+  "systems": {
+    "harmonic": {"code":"H1","dimension":24,"observed":2,"primary":"scale","horizons":[1,2,4],"input":"unit","labels":8},
+    "flow": {"code":"H2","dimension":8,"observed":3,"primary":"joint","horizons":[1,4,8],"input":"variable","labels":27},
+    "rate": {"code":"H3","dimension":24,"observed":3,"primary":"joint","horizons":[1,4,16,32],"input":"variable","labels":8}
+  },
+  "clock": {"dt":0.1,"horizon":192,"views":4,"targets":[1,4,16,32],"excursion":3.0},
+  "training": {"steps":300,"batch":16,"clip":1.0,"lr":0.004,"validate_every":30,"schedule":"constant","precision":"float64","device":"cpu"},
+  "head": {"width":16,"decay":0.99,"weights":[0.001,0.01,0.05]},
+  "reference": {"rtol":1e-12,"atol":1e-14,"looser_factor":100,"max":1e-7},
+  "bootstrap": {"seed":953862,"draws":4000},
+  "stages": {
+    "smoke": {"seeds":[1099],"draw":10718343,"steps":4,"train":32,"validation":4,"clock":4,"horizon":36},
+    "pilot": {"seeds":[1001,1002,1003],"draw":10813436,"train":320,"validation":8,"clock":16},
+    "confirm": {"seeds":[1011,1012,1013,1014,1015],"draw":10984302,"train":320,"validation":8,"clock":32}
+  }
+}
