@@ -10,7 +10,7 @@ from ..composition.design import STAGES
 from ..generalization.partition import sha
 from ..geometry.records import locked, publish, read, require_hash
 
-STUDIES = ("harmonic", "transfer")
+STUDIES = ("harmonic", "transfer", "trees")
 ARMS = ("base", "joint", "observable", "detached", "shuffled", "stop", "short")
 PILOT = ("light", "heavy")
 

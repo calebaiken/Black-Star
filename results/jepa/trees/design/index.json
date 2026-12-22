@@ -1,0 +1,363 @@
+{
+  "audit": {
+    "new_input_groups": 1738,
+    "prior_keys": 13508,
+    "prior_layouts": 420,
+    "prior_layouts_out_of_grammar": 1,
+    "sections": {
+      "confirm": {
+        "bridge": {
+          "train": {
+            "count": 480,
+            "derivative_trees": 4,
+            "layouts": 186,
+            "multiple_trees": 26,
+            "switches": {
+              "00": 130,
+              "01": 230,
+              "10": 110,
+              "11": 10
+            },
+            "templates": 26,
+            "tokens": 22572,
+            "trees": 26
+          },
+          "validation": {
+            "count": 96,
+            "derivative_trees": 3,
+            "layouts": 79,
+            "multiple_trees": 24,
+            "switches": {
+              "00": 24,
+              "01": 48,
+              "10": 24
+            },
+            "templates": 24,
+            "tokens": 4709,
+            "trees": 24
+          }
+        },
+        "combo": {
+          "count": 96,
+          "derivative_trees": 1,
+          "layouts": 31,
+          "multiple_trees": 4,
+          "switches": {
+            "11": 96
+          },
+          "templates": 4,
+          "tokens": 5183,
+          "trees": 4
+        },
+        "novel": {
+          "count": 96,
+          "derivative_trees": 2,
+          "layouts": 31,
+          "multiple_trees": 4,
+          "switches": {
+            "01": 48,
+            "11": 48
+          },
+          "templates": 4,
+          "tokens": 5378,
+          "trees": 4
+        },
+        "seen": {
+          "count": 96,
+          "derivative_trees": 1,
+          "layouts": 29,
+          "multiple_trees": 4,
+          "switches": {
+            "01": 96
+          },
+          "templates": 4,
+          "tokens": 5179,
+          "trees": 4
+        },
+        "shuffle": {
+          "bridge": {
+            "examples": 24000,
+            "same_derivative_shape": 7834,
+            "same_multiple_shape": 0
+          },
+          "strict": {
+            "examples": 24000,
+            "same_derivative_shape": 8338,
+            "same_multiple_shape": 0
+          }
+        },
+        "strict": {
+          "train": {
+            "count": 480,
+            "derivative_trees": 3,
+            "layouts": 183,
+            "multiple_trees": 24,
+            "switches": {
+              "00": 120,
+              "01": 240,
+              "10": 120
+            },
+            "templates": 24,
+            "tokens": 22572,
+            "trees": 24
+          },
+          "validation": {
+            "count": 96,
+            "derivative_trees": 3,
+            "layouts": 79,
+            "multiple_trees": 24,
+            "switches": {
+              "00": 24,
+              "01": 48,
+              "10": 24
+            },
+            "templates": 24,
+            "tokens": 4709,
+            "trees": 24
+          }
+        }
+      },
+      "pilot": {
+        "bridge": {
+          "train": {
+            "count": 480,
+            "derivative_trees": 4,
+            "layouts": 184,
+            "multiple_trees": 26,
+            "switches": {
+              "00": 130,
+              "01": 230,
+              "10": 110,
+              "11": 10
+            },
+            "templates": 26,
+            "tokens": 22581,
+            "trees": 26
+          },
+          "validation": {
+            "count": 96,
+            "derivative_trees": 3,
+            "layouts": 81,
+            "multiple_trees": 24,
+            "switches": {
+              "00": 24,
+              "01": 48,
+              "10": 24
+            },
+            "templates": 24,
+            "tokens": 4708,
+            "trees": 24
+          }
+        },
+        "combo": {
+          "count": 48,
+          "derivative_trees": 1,
+          "layouts": 27,
+          "multiple_trees": 4,
+          "switches": {
+            "11": 48
+          },
+          "templates": 4,
+          "tokens": 2492,
+          "trees": 4
+        },
+        "novel": {
+          "count": 48,
+          "derivative_trees": 2,
+          "layouts": 28,
+          "multiple_trees": 4,
+          "switches": {
+            "01": 24,
+            "11": 24
+          },
+          "templates": 4,
+          "tokens": 2696,
+          "trees": 4
+        },
+        "seen": {
+          "count": 48,
+          "derivative_trees": 1,
+          "layouts": 24,
+          "multiple_trees": 4,
+          "switches": {
+            "01": 48
+          },
+          "templates": 4,
+          "tokens": 2495,
+          "trees": 4
+        },
+        "shuffle": {
+          "bridge": {
+            "examples": 14400,
+            "same_derivative_shape": 4678,
+            "same_multiple_shape": 0
+          },
+          "strict": {
+            "examples": 14400,
+            "same_derivative_shape": 4994,
+            "same_multiple_shape": 0
+          }
+        },
+        "strict": {
+          "train": {
+            "count": 480,
+            "derivative_trees": 3,
+            "layouts": 181,
+            "multiple_trees": 24,
+            "switches": {
+              "00": 120,
+              "01": 240,
+              "10": 120
+            },
+            "templates": 24,
+            "tokens": 22581,
+            "trees": 24
+          },
+          "validation": {
+            "count": 96,
+            "derivative_trees": 3,
+            "layouts": 81,
+            "multiple_trees": 24,
+            "switches": {
+              "00": 24,
+              "01": 48,
+              "10": 24
+            },
+            "templates": 24,
+            "tokens": 4708,
+            "trees": 24
+          }
+        }
+      },
+      "smoke": {
+        "bridge": {
+          "train": {
+            "count": 48,
+            "derivative_trees": 4,
+            "layouts": 45,
+            "multiple_trees": 25,
+            "switches": {
+              "00": 13,
+              "01": 23,
+              "10": 11,
+              "11": 1
+            },
+            "templates": 25,
+            "tokens": 2253,
+            "trees": 25
+          },
+          "validation": {
+            "count": 48,
+            "derivative_trees": 3,
+            "layouts": 48,
+            "multiple_trees": 24,
+            "switches": {
+              "00": 12,
+              "01": 24,
+              "10": 12
+            },
+            "templates": 24,
+            "tokens": 2355,
+            "trees": 24
+          }
+        },
+        "combo": {
+          "count": 4,
+          "derivative_trees": 1,
+          "layouts": 4,
+          "multiple_trees": 2,
+          "switches": {
+            "11": 4
+          },
+          "templates": 2,
+          "tokens": 200,
+          "trees": 2
+        },
+        "novel": {
+          "count": 8,
+          "derivative_trees": 2,
+          "layouts": 8,
+          "multiple_trees": 4,
+          "switches": {
+            "01": 4,
+            "11": 4
+          },
+          "templates": 4,
+          "tokens": 433,
+          "trees": 4
+        },
+        "seen": {
+          "count": 4,
+          "derivative_trees": 1,
+          "layouts": 4,
+          "multiple_trees": 2,
+          "switches": {
+            "01": 4
+          },
+          "templates": 2,
+          "tokens": 199,
+          "trees": 2
+        },
+        "shuffle": {
+          "bridge": {
+            "examples": 48,
+            "same_derivative_shape": 18,
+            "same_multiple_shape": 0
+          },
+          "strict": {
+            "examples": 48,
+            "same_derivative_shape": 19,
+            "same_multiple_shape": 0
+          }
+        },
+        "strict": {
+          "train": {
+            "count": 48,
+            "derivative_trees": 3,
+            "layouts": 46,
+            "multiple_trees": 24,
+            "switches": {
+              "00": 12,
+              "01": 24,
+              "10": 12
+            },
+            "templates": 24,
+            "tokens": 2253,
+            "trees": 24
+          },
+          "validation": {
+            "count": 48,
+            "derivative_trees": 3,
+            "layouts": 48,
+            "multiple_trees": 24,
+            "switches": {
+              "00": 12,
+              "01": 24,
+              "10": 12
+            },
+            "templates": 24,
+            "tokens": 2355,
+            "trees": 24
+          }
+        }
+      }
+    },
+    "unique_new_polynomials": 5214,
+    "unseen_trees": 22
+  },
+  "config_sha256": "8a6d12f22b9000df349d14a5941844e64c2cd4c59a0215d84c0da3f18aef1386",
+  "records": {
+    "confirm_banks": "cbfbe17878ccdc1def0fcfeb8cff3b230e7da9d9238e83884025d9d78a43dfe9",
+    "confirm_development": "f27ef800bcf9ad19f636087518132cb5fd39c6dedf552ae0f0f9acf29ba02b29",
+    "confirm_inputs": "aad5afacfe5c9eaf886a5270bc183f49f03047db4fe0f12077c6d783164f9542",
+    "confirm_reference": "b6e726322ff497b306a473a229cc0a304c7af0862b525349c2761d0e59d115e2",
+    "pilot_banks": "70790ea37400bbace1c12212ebe38fcc61ed4e4d86ea3efecb7f3879d2ee45a4",
+    "pilot_development": "094acefece187e5b05e380c6a17b0a3c4f1fb65b9f6a6f8c202504b3f806a273",
+    "pilot_inputs": "8ce5aae056502a8fecb7ff481c0d9ecdf4fa2f9ac899d1eab4d51cf60da109ca",
+    "pilot_reference": "4687a70a02ba2368e8a0f7510295d60c881189bf4feb489fc2dfc7e8e73243fd",
+    "smoke_banks": "47b262390b9ce922d92ddbe2091138a89f6cdb20c7ff961c71cfb0cc094c954e",
+    "smoke_development": "40e55c3bf410a047767e3bad3aa2e18eaaf2216348b1b110e2dd65335e7657ae",
+    "smoke_inputs": "e381626a36237603aa869c2674281c561131900e55f1cc8ffb1fc06e44c82a7b",
+    "smoke_reference": "69d232ffa6514c70234c2e8fc2581fc0b35d95197d1fb8a27df017ae753eb122"
+  }
+}
