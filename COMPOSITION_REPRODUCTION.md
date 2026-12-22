@@ -56,6 +56,16 @@ Invoke-CompositionPython -m pytest -q
 
 ## Check existing measurements and exercise every path
 
+In a full Git clone of the research branch,
+`python -S -m examples.audit_composition_commits` checks the first-parent
+order of design, protocol, fit locks, scores and replays against project
+state. It checks that prior results, frozen designs, archived scoring
+sources and first recorded measurements have the expected Git objects.
+In PowerShell use `Invoke-CompositionPython -S -m examples.audit_composition_commits`.
+This optional history check needs the branch history. The public data
+checks below also work in a source ZIP. Commit order cannot establish
+when an uncommitted local fit occurred or what someone saw.
+
 The first command needs NumPy. It checks the public commitments,
 training grids, sample counts, paired effects and intervals without
 importing a trained model. The second recreates the overview tables.
