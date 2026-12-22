@@ -8,7 +8,7 @@ from ..generalization.partition import sha
 from ..geometry.records import locked, publish, read, require_hash
 
 STAGES = ("smoke", "pilot", "confirm")
-STUDIES = ("algebra",)
+STUDIES = ("algebra", "physics")
 
 
 @dataclass(frozen=True)
@@ -52,6 +52,10 @@ class Study:
             from .algebra_data import design
 
             records, audit = design(plan, read(self.root / "prior.json.gz"))
+        elif self.name == "physics":
+            from .physics_reference import design
+
+            records, audit = design(plan)
         else:
             raise ValueError("no generator")
         destination.mkdir(exist_ok=False, parents=True)
