@@ -8,7 +8,7 @@ from ..generalization.partition import sha
 from ..geometry.records import locked, publish, read, require_hash
 
 STAGES = ("smoke", "pilot", "confirm")
-STUDIES = ("algebra", "physics", "proof", "locality")
+STUDIES = ("algebra", "physics", "proof", "locality", "restoring")
 
 
 @dataclass(frozen=True)
@@ -62,6 +62,10 @@ class Study:
             records, audit = design(plan)
         elif self.name == "locality":
             from .locality_data import design
+
+            records, audit = design(plan)
+        elif self.name == "restoring":
+            from .restoring_data import design
 
             records, audit = design(plan)
         else:

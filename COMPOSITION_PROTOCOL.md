@@ -593,3 +593,63 @@ groups within each of the four fixed templates. A one-class combination
 panel cannot identify an always-positive classifier. Inspect the seen
 and balanced novel panels together with it. No claim extends to learning
 how to locate the power or how to apply the calculus rule.
+
+
+## F · Follow-up on graph failure at large distances
+
+Register after B and before fitting on these new groups. Use the
+[graph law and independent controls of B](blackstar/composition/physics_reference.py)
+with fresh [orbits](blackstar/composition/restoring_data.py), [batches](results/composition/restoring/design/index.json)
+and [configuration](configs/composition_restoring.json). Test a specific
+mechanism, learned repulsion along long edges. This law is attractive
+at every finite separation. No claim extends to general interactions.
+
+The four trained arms have 1,010 parameters. MessageGraph and the
+signed symmetric control are unchanged from B. Let u denote the mean
+of the two directed scalar readouts **before** multiplying by the
+positive edge weight. The other two symmetric models replace u by
+u+0.6 or 0.01+softplus(b+λu). Choose b=log(expm1(0.59)) and
+λ=1/(1−exp(−0.59)). This gives the same value and first derivative
+at zero as the offset control. It does not equate the functions at
+all starting logits. The positive head supplies a sign and lower
+bound. The offset supplies a scale prior. Additionally, apply max(u,0)
+to the trained signed model at inference. This clipping intervention
+uses its exact loaded tensors, so it changes no fitting choices.
+A zeroed edge can also weaken an attractive interaction. Neither
+intervention guarantees a conservative field.
+
+Draw three to six particles as in B. Use a new random path or cycle
+per configuration and fixed positive edge weights. Exclude any match
+to the earlier geometric or B groups and every internal match even
+after uniform rescaling. Divide the sorted squared integer distances
+by their greatest common divisor before comparing. This can exclude
+unrelated shapes. Each stage has 320 development training and 16
+validation configurations. Test ID, the earlier scale range, a
+separate far range with RMS pair distances [3.4,4.8], and held-out
+α=1.5 at ID scale. The far range dilates freshly drawn positions and
+leaves the momenta and masses in the usual ranges. No original view
+of these shapes enters another panel. Use 8 cases per particle count
+in pilot and 12 in confirmation, plus separate symmetry fixtures.
+
+Use the B graph training recipe (300 constant FP64 updates at 0.004,
+batch 16, validation every 30). Use 801–803 and 811–815 for paired
+pilot and confirmation. All architectures share starts, force labels,
+rate, updates and training force calls. The three central models share
+initial tensors. Freeze an approximate CPU prefix by the B rule within
+these four fits. Report sensitivity at those prefixes. Reuse the
+signed prefix for clipping. Every learned rollout has two force calls
+per step for 80 steps of size 0.04. Count sign diagnostics on saved
+states separately. The four-update smoke is separate.
+
+All primary endpoints are last-step-model rollout state NRMSE. Lower
+is better. Use the B paired stratification by n, topology and α with
+bootstrap seed 840233. F1 compares positive minus offset on scale.
+F2 compares clipped minus signed on scale. F3 compares positive minus
+signed on far. F4 compares positive minus MessageGraph on scale. F5
+compares positive minus signed on unseen α. Record mean errors,
+dispersion, sign of initial and any later pair coefficients, whether
+the total force virial ever exceeds 10⁻¹², growth of centered position
+norm, momentum, torque, true energy, symplectic and transformation
+diagnostics. Require normalized equivariance defects ≤10⁻¹⁰ on the
+guaranteed maps. A negative pair coefficient, net outward force
+virial and large rollout error are three distinct events.
