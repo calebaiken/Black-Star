@@ -155,3 +155,15 @@ def test_interaction_sign_and_energies(alpha, law):
     zero = torch.zeros_like(b.q)
     assert exact_force(zero, b.edges, k, law).abs().max() == 0
     assert exact_potential(zero, b.edges, k, law).abs().max() == 0
+
+
+def test_log_law_context_derivative_at_removable_singularity():
+    b = graph()
+    k = as_real([[1]]).requires_grad_()
+    (dk,) = torch.autograd.grad(exact_potential(b.q, b.edges, k), k)
+    eps = 1e-5
+    fd = (exact_potential(b.q, b.edges, k + eps) - exact_potential(b.q, b.edges, k - eps)) / (
+        2 * eps
+    )
+    torch.testing.assert_close(dk[:, 0], fd, atol=1e-9, rtol=1e-9)
+    assert dk.item() < -0.01

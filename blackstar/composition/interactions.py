@@ -89,8 +89,12 @@ def exact_potential(q, edges, alpha, law="algebraic"):
     if law == "algebraic":
         log = torch.log1p(s)
         x = 1 - k
-        # Resolve the removable singularity at alpha=1 without an inactive 0/0 branch.
-        integral = torch.where(x == 0, log, torch.expm1(x * log) / torch.where(x == 0, 1.0, x))
+        # Preserve the derivative in alpha at the log limit as well as the position force.
+        u = x * log
+        small = u.abs() < 1e-4
+        t = torch.where(small, u, 0.0)
+        series = log * (1 + t * (1 / 2 + t * (1 / 6 + t * (1 / 24 + t / 120))))
+        integral = torch.where(small, series, torch.expm1(u) / torch.where(small, 1.0, x))
     elif law == "exponential":
         integral = -torch.expm1(-k * s) / k
     else:
