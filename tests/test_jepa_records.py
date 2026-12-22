@@ -130,3 +130,22 @@ def test_plot_handles_constant_embedding_and_keeps_pairwise_geometry():
         return np.linalg.norm(x[:, None] - x[None, :], axis=2)
 
     np.testing.assert_allclose(distances(np.array(result["xy"])), distances(data), atol=1e-6)
+
+
+@pytest.mark.parametrize("system", ["damped", "driven"])
+def test_open_orbit_distinct_radii_can_still_share_a_trajectory(system):
+    from examples.audit_jepa_groups import orbit_coordinate
+
+    def solution(t):
+        if system == "damped":
+            w = np.sqrt(0.99)
+            return np.exp(-0.1 * t) * np.array(
+                [np.cos(w * t), -0.1 * np.cos(w * t) - w * np.sin(w * t)]
+            )
+        return np.array([np.cos(t) - 0.1 * np.cos(2 * t), -np.sin(t) + 0.2 * np.sin(2 * t)])
+
+    x, y = solution(0.7), solution(2.3)
+    assert abs(np.linalg.norm(x) - np.linalg.norm(y)) > 0.01
+    label = orbit_coordinate(system, *x, 0.7)
+    assert label == pytest.approx(orbit_coordinate(system, *y, 2.3), abs=1e-12)
+    assert abs(label - orbit_coordinate(system, 2 * y[0], 2 * y[1], 2.3)) > 0.01

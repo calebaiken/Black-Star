@@ -2,10 +2,12 @@
 
 import argparse
 import ast
+import cmath
 import json
+import math
 from fractions import Fraction
 from functools import lru_cache
-from itertools import combinations
+from itertools import combinations, pairwise
 from pathlib import Path
 
 from .regrade_algebra import _dual, _parse
@@ -32,13 +34,52 @@ def shape(r):
     return tuple(Fraction(s, distances[0]) for s in distances)
 
 
+def orbit_coordinate(system, q, v, t):
+    """Recalculate from scalar initial conditions, without trajectory generators."""
+    if system == "damped":
+        # Undo decay to unit radius in the normal coordinates, modulo a sign.
+        omega = math.sqrt(0.99)
+        z = complex(q, -(v + q / 10) / omega)
+        flight = 10 * math.log(abs(z))
+        return cmath.phase(z * cmath.exp(1j * omega * flight)) % math.pi
+    if system == "driven":
+        # Subtract the particular solution in phase space.
+        return abs(complex(q + 0.1 * math.cos(2 * t), v - 0.2 * math.sin(2 * t)))
+    raise ValueError("unknown open oscillator")
+
+
+def separations(catalogues):
+    recorded = read(ROOT / "jepa/transfer/design/index.json")["audit"][
+        "min_trajectory_separation"
+    ]
+    for system, rows in catalogues.items():
+        points = []
+        for i, row in enumerate(rows):
+            t = row["drive"] * math.pi / 1_000_000
+            for view in range(4):
+                arg = -math.tau * (row["phase"] / 1_000_000 + view / 4)
+                z = cmath.rect(row["radius"] / 10_000, arg)
+                points.append((orbit_coordinate(system, z.real, z.imag, t), i))
+        points.sort()
+        if system == "damped":
+            points.append((points[0][0] + math.pi, points[0][1]))
+        gap = min(b - a for (a, i), (b, j) in pairwise(points) if i != j)
+        require(
+            gap > 1e-10 and math.isclose(gap, recorded[system], abs_tol=2e-13),
+            "open orbit separation",
+        )
+
+
 def physical():
     radii, shapes = set(), set()
+    clocks = {"damped": [], "driven": []}
     for stage in STAGES:
         for role in ("test", "development"):
             for p in block("geometry", stage, role).values():
                 radii.update(r["radius"] for r in p["oscillator"])
                 shapes.update(map(shape, p["graph"]))
+                for rows in clocks.values():
+                    rows.extend(p["oscillator"])
             for study in ("physics", "restoring"):
                 for system, panels in block("composition/" + study, stage, role).items():
                     for panel in panels.values():
@@ -55,6 +96,8 @@ def physical():
                 for system, panels in block("jepa/" + study, stage, role).items():
                     for panel in panels.values():
                         rows = panel["inputs"] if role == "development" else panel
+                        if system in clocks:
+                            clocks[system].extend(rows)
                         for r in rows:
                             if system == "graph":
                                 key = shape(r)
@@ -65,6 +108,7 @@ def physical():
                                 require(key not in radii, "reused turning level")
                                 radii.add(key)
         counts[study] = {"radii": len(radii) - before[0], "shapes": len(shapes) - before[1]}
+    separations(clocks)
     return {"prior_radii": old[0], "prior_shapes": old[1], **counts}
 
 
