@@ -1538,6 +1538,15 @@
         "matched_comparisons": 151,
         "matching_deployment_panels": 135
       },
+      "packaging": {
+        "commit": "50f2f21df908e145ba8b376e6ba3b5c56e286ce0",
+        "record": "results/jepa/packaging.json",
+        "wheel_replay": "results/jepa/packaging_replay.json",
+        "backward_replay": "results/jepa/backward_replay.json",
+        "wheel_sha256": "f5e72b392ded65d28642f3421c9a68ca1477cb4a994b41ff1d4297db15362f7c",
+        "source_commit": "6a976394237213bf32ebc2ee4a6c128babe17303",
+        "scope": "Rechecked PR #6 and JEPA after fixing the Academy II external archive guard for extracted studies. First measurements unchanged."
+      },
       "runtime_validation": "Linux x86_64 CPU, isolated wheel, source regression and PowerShell 7.4.19 command checks on Linux. Native Windows remains untested."
     }
   },

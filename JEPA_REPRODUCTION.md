@@ -387,6 +387,12 @@ for running Windows or a different physical CPU.
 
 ### Check the installed library against a source ZIP
 
+The [packaging record](results/jepa/packaging.json) identifies the
+corrected build and two earlier failures. Its
+[JEPA replay](results/jepa/packaging_replay.json) and
+[parent replay](results/jepa/backward_replay.json) use the same
+commands and CPU dependencies as the first runs.
+
 An editable checkout can mask an installation problem. To isolate the
 library, extract a **fresh** full project ZIP elsewhere and use its root
 as the working directory. Keep the pinned dependencies from the environment

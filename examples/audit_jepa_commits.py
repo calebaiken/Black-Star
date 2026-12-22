@@ -104,6 +104,22 @@ def main():
     unchanged([kernels["observations"]], tree(record), tip)
     print("CPU comparison code preceded the deployment records")
 
+    second = info["packaging"]
+    checks = json.loads(git("show", "HEAD:" + second["record"]))
+    corrected = checks["wheel"]["source_commit"]
+    ordered([replay["commit"], corrected, second["commit"]], positions)
+    archive = tree(second["commit"])
+    paths = [second[k] for k in ("record", "wheel_replay", "backward_replay")]
+    print("Packaging and backward replay records", unchanged(paths, archive, tip))
+
+    # Only the inherited Academy II path guard changed between installed builds.
+    before, after = tree(wheel), tree(corrected)
+    combined = before.keys() | after.keys() | archive.keys()
+    library = sorted(p for p in combined if p.startswith("blackstar/") or p == "pyproject.toml")
+    changed = [p for p in library if before.get(p) != after.get(p)]
+    require(changed == checks["fix"]["files"], "unexpected library change")
+    unchanged(library, after, archive)
+
 
 if __name__ == "__main__":
     main()

@@ -606,6 +606,32 @@ registered measurements come from the original study.
   Another compatibility check restored the original 2,321 geometric
   and compositional checkpoints and verified file and tensor hashes.
 
+### Installed wheel and extracted studies
+
+At `f0aae44` the checkout passed all 906 tests. Running the same suite
+from an extracted source ZIP with the installed package first on
+the import path gave **904 passes and two failures**. The inherited
+Academy II archive guard could miss the separate study root when it
+lacked Git metadata. Both failures involved dummy test files. The
+[corrected guard](blackstar/academy_ii/audit.py) uses one resolved-path
+check for the reader and evaluator. It also recognizes a source study
+by its project and Academy II configuration files. The
+[regression tests](tests/test_academy_archive_paths.py) cover extracted
+studies, Git worktrees, symlinks and unrelated directories. The
+[packaging record](results/jepa/packaging.json) retains the original
+failures and identifies the two changed library sources.
+
+The [corrected wheel](results/jepa/packaging_replay.json) repeated the
+entire experiment with the same 144 planned interruptions in
+1,772 s wall time, using 689.8 MiB peak process memory. The per-stage
+results and decoded comparisons matched the first wheel run. A
+[second PR #6 replay](results/jepa/backward_replay.json) then used the
+installed library with the auxiliary disabled. All 408 inherited fits,
+139,200 updates, 1,061 weight digests, aggregate prediction digests and
+both geodesic panels agreed with the original. 635 checkpoint files were
+byte-identical. Both replays used the same CPU dependency versions and
+contribute no additional seeds to the reported effects.
+
 ## Exploratory error decomposition
 
 This analysis was added **after** the first scores. It changes no

@@ -95,3 +95,9 @@ deployment diagnostic. All 135 panels were run at three PyTorch CPU
 settings on one host. The [comparison](../../examples/compare_jepa_outputs.py)
 measures exact agreement and the size of any changes after inference.
 It uses the original forecasts as a reference for repeatability.
+
+[Packaging checks](packaging.json) retain the initial failures found
+with a wheel and a separate source ZIP. The corrected installation ran
+the [JEPA grid](packaging_replay.json) and [PR #6 grid](backward_replay.json)
+again, including deliberate interruptions. These are compatibility
+checks on the same CPU stack. They add no observations to the study.

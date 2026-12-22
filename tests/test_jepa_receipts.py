@@ -124,3 +124,78 @@ def test_deployment_manifests_commit_only_confirmed_backbones():
             count += 1
             panels += out["panels"]
     assert (count, panels) == (45, 135)
+
+
+def test_corrected_wheel_retains_first_archive_failures_and_jepa_replay():
+    state = read(Path("PROJECT_STATE.json"))["experiments"]["jepa-1"]
+    package = state["packaging"]
+    checks = read(Path(package["record"]))
+    original = read(Path(state["repeat"]["record"]))
+    first = checks["first_combined_check"]
+    assert first["wheel_sha256"] == original["wheel_sha256"] != checks["wheel"]["sha256"]
+    assert first["checkout"] == {"passed": 906, "tests": 906, "failed": []}
+    extracted = first["installed_wheel_with_source_zip"]
+    assert extracted["tests"] == 906 and extracted["passed"] == 904
+    assert set(extracted["failed"]) == {
+        "tests/test_academy_ii_analysis.py::test_prediction_and_checkpoint_guards",
+        "tests/test_academy_ii_analysis.py::test_eval_stops_before_unblinding_on_mismatched_artifact",
+    }
+    assert package["wheel_sha256"] == checks["wheel"]["sha256"]
+    assert (
+        package["source_commit"]
+        == checks["wheel"]["source_commit"]
+        == checks["fix"]["source_commit"]
+    )
+    metadata = checks["replay"]
+    assert metadata["record"] == package["wheel_replay"]
+    repeat = read(Path(package["wheel_replay"]))
+    assert repeat["strict"] is True
+    assert repeat["studies"] == read(ROOT / "wheel_replay.json")["studies"]
+    assert (
+        metadata["numerically_matching_prediction_jobs"]
+        == original["same_stack"]["predictions"]
+    )
+    assert (
+        metadata["byte_identical_ordinary_weights"]
+        == original["deployments"]["ordinary_models"]
+    )
+    assert metadata["matched_head_free_panels"] == original["deployments"]["verified_panels"]
+
+
+def test_pr6_fits_and_geodesics_still_agree_after_integration():
+    state = read(Path("PROJECT_STATE.json"))["experiments"]["jepa-1"]
+    package = state["packaging"]
+    checks = read(Path(package["record"]))["backward"]
+    assert checks["record"] == package["backward_replay"]
+    assert checks["same_baseline_recount"] is True
+    before = read(Path(checks["original_record"]))
+    after = read(Path(checks["record"]))
+    assert before.keys() == after.keys()
+    assert before["manifold"] == after["manifold"]
+    totals = {
+        "identical_fits_excluding_resources_resume_and_file_encoding": 0,
+        "updates": 0,
+        "identical_weight_digests": 0,
+        "restarted_fits": 0,
+    }
+    for name, stages in before.items():
+        assert stages.keys() == after[name].keys() == {"pilot", "confirm"}
+        if name == "manifold":
+            continue
+        for stage, prior in stages.items():
+            now = after[name][stage]
+            assert now.keys() == prior.keys()
+            # Rerun timing, archive bytes and the hashes covering those may differ.
+            for key in now:
+                if not key.startswith("repeat_") and key != "identical_checkpoint_files":
+                    assert now[key] == prior[key]
+            for key in totals:
+                totals[key] += now[key]
+    assert totals == {
+        "identical_fits_excluding_resources_resume_and_file_encoding": state[
+            "historical_counts"
+        ]["pr6_fits"],
+        "updates": state["historical_counts"]["pr6_updates"],
+        "identical_weight_digests": state["historical_counts"]["pr6_matching_weight_digests"],
+        "restarted_fits": 102,
+    }
