@@ -1,0 +1,16 @@
+{
+  "config_sha256": "698e84dfa5cc1625b112120e9c1a2f9efeee3b0f181fe0d16eb08a7909659b5f",
+  "median_update_cpu_s": {
+    "graph_message": 0.38563630600000004,
+    "graph_offset": 0.511792592,
+    "graph_positive": 0.517041383,
+    "graph_signed": 0.48922000800000004
+  },
+  "prefixes": {
+    "graph_message": 300,
+    "graph_offset": 226,
+    "graph_positive": 224,
+    "graph_signed": 236
+  },
+  "target_s": 0.38563630600000004
+}
