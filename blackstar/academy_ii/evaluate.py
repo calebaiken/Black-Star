@@ -11,7 +11,7 @@ import torch
 from ..generalization.manifest import file_sha
 from ..generalization.partition import sha, write
 from . import VERSION
-from .audit import audit, blind_rows, inventory, public_manifest
+from .audit import audit, blind_rows, inside_checkout, inventory, public_manifest
 from .components import OPERATIONS, READERS
 from .config import RECORDS, methods, read, settings
 from .data import development
@@ -36,9 +36,7 @@ def methods_and_seeds(cfg):
 
 def external(path):
     path = Path(path).resolve()
-    if path.is_relative_to(Path(__file__).resolve().parents[2]) or any(
-        (p / ".git" / "HEAD").is_file() or (p / ".git").is_file() for p in (path, *path.parents)
-    ):
+    if inside_checkout(path):
         raise ValueError("blind inputs and outputs must stay outside any checkout")
     return path
 
