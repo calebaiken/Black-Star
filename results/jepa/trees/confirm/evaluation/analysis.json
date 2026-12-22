@@ -1,0 +1,555 @@
+{
+  "analysis_cpu_s": 73.070932144,
+  "effects": {
+    "X1.joint.base.cpu": {
+      "budget": "cpu",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "strict"
+    },
+    "X1.joint.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "strict"
+    },
+    "X1.joint.detached.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "detached",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "strict"
+    },
+    "X1.joint.observable.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "observable",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "strict"
+    },
+    "X1.joint.shuffled.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "shuffled",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "strict"
+    },
+    "X1.operands.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "operands",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "strict"
+    },
+    "X1.product.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "product",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 0.9,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 0.9,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "strict"
+    },
+    "X1.shift.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "shift",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "strict"
+    },
+    "X1.verified.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "verified",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "strict"
+    },
+    "X2.joint.base.cpu": {
+      "budget": "cpu",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "bridge"
+    },
+    "X2.joint.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "bridge"
+    },
+    "X2.joint.detached.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "detached",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "bridge"
+    },
+    "X2.joint.observable.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "observable",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "bridge"
+    },
+    "X2.joint.shuffled.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "joint",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "shuffled",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "bridge"
+    },
+    "X2.operands.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "operands",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "bridge"
+    },
+    "X2.product.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "product",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "bridge"
+    },
+    "X2.shift.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "shift",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "bridge"
+    },
+    "X2.verified.base.last": {
+      "budget": "last",
+      "direction": "higher",
+      "endpoint": "verified",
+      "favorable_interval": false,
+      "first": "joint",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "panel": "combo",
+      "sd": 0.0,
+      "second": "base",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "1211": 0.0,
+        "1212": 0.0,
+        "1213": 0.0,
+        "1214": 0.0,
+        "1215": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "status": "complete",
+      "system": "bridge"
+    }
+  },
+  "inference_cpu_s": 38.026274053000016,
+  "inputs_sha256": "aad5afacfe5c9eaf886a5270bc183f49f03047db4fe0f12077c6d783164f9542",
+  "lock_sha256": "120571e0590154f242d1375f638cd4b017e4597ebc2e111dd69c7f2b7b3fd827",
+  "observation_sha256": "a79cdd9bc8c6e476c4301782ede2829febaa16dd453432101d56cf56ea82692f",
+  "outputs_sha256": "387e0bdccd2e5706889afc5fcdb9c57a2771bb338e34610ced9171c6c9941197",
+  "peak_analysis_bytes": 510189568,
+  "peak_inference_bytes": 387678208,
+  "reference_sha256": "b6e726322ff497b306a473a229cc0a304c7af0862b525349c2761d0e59d115e2",
+  "stage": "confirm",
+  "study": "trees"
+}
