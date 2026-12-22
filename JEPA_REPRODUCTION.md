@@ -214,6 +214,22 @@ foreach ($study in "harmonic", "transfer", "trees") {
 }
 ```
 
+## Check only the ordinary models
+
+With the original 45 plain state dictionaries under `runs/jepa/deployed`,
+run `python -m examples.check_jepa_backbones runs/jepa/deployed` or
+`Invoke-BlackStarPython -m examples.check_jepa_backbones runs/jepa/deployed`
+in the environment above. This works without the training archive.
+The checker uses the [trusted digests](results/jepa/deployment.json)
+from the project and ignores any manifest beside the supplied files.
+It checks each file before loading, then verifies the state dictionary,
+parameter count, decoded predictions and current codes. It reads only
+the confirmation inputs from the frozen data. Expect 15 harmonic models
+and 50 panels, 20 transfer models and 55 panels, 10 readers and 30 panels.
+A matching prediction digest measures repeatability, even for a wrong
+answer. Run the verifier only with trusted files on the original CPU
+stack. A different serializer or numerical kernel can change a digest.
+
 ## Inspect a replay and remove the head
 
 Once a strict full replay has completed, use its output directory for
@@ -232,6 +248,7 @@ digest with another linear algebra library.
 
 ```bash
 python -m examples.export_jepa runs/jepa-repeat runs/jepa-export
+python -m examples.check_jepa_backbones runs/jepa-export --output runs/jepa-plain.json
 python -m examples.jepa_atlas runs/jepa-repeat runs/jepa-gallery
 python -m examples.jepa_error_budget runs/jepa-repeat runs/jepa-polar.csv
 cmp results/jepa/polar_exploratory.csv runs/jepa-polar.csv
@@ -240,6 +257,7 @@ python -m examples.jepa_phase_audit runs/jepa-repeat runs/jepa-phase.json.gz
 
 ```powershell
 Invoke-BlackStarPython -m examples.export_jepa runs/jepa-repeat runs/jepa-export
+Invoke-BlackStarPython -m examples.check_jepa_backbones runs/jepa-export --output runs/jepa-plain.json
 Invoke-BlackStarPython -m examples.jepa_atlas runs/jepa-repeat runs/jepa-gallery
 Invoke-BlackStarPython -m examples.jepa_error_budget runs/jepa-repeat runs/jepa-polar.csv
 Assert-BlackStarMatch results/jepa/polar_exploratory.csv runs/jepa-polar.csv

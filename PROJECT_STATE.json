@@ -1478,6 +1478,11 @@
       "settings_passing_all_five_intervals": 0,
       "tested_settings": 9,
       "checked_deployments": 45,
+      "plain_inference": {
+        "command": "python -m examples.check_jepa_backbones runs/jepa/deployed",
+        "receipt": "results/jepa/plain_inference.json",
+        "panels_without_training_or_reference_files": 135
+      },
       "exploratory": {
         "after_scoring": "Radius and direction contributions to full trajectory NRMSE",
         "observations": "results/jepa/polar_exploratory.csv",

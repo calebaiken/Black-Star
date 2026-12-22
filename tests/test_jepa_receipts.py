@@ -98,10 +98,21 @@ def test_installed_replay_scoped_to_all_stages():
 
 
 def test_deployment_manifests_commit_only_confirmed_backbones():
+    from blackstar.generalization.partition import sha
+
     entries = read(ROOT / "deployment.json")
+    ordinary = read(ROOT / "plain_inference.json")
+    assert ordinary.keys() == entries.keys()
     count = panels = 0
     assert set(entries) == {"harmonic", "transfer", "trees"}
     for name, archive in entries.items():
+        scores = read(ROOT / name / "confirm/evaluation/analysis.json")
+        assert ordinary[name] == {
+            "models": len(archive),
+            "matched_panels": sum(r["panels"] for r in archive.values()),
+            "trusted_manifest_sha256": sha(archive),
+            "confirmed_inputs_sha256": scores["inputs_sha256"],
+        }
         fits = read(ROOT / name / "confirm/training.json.gz")
         selected = {f"{r['name']}-{r['seed']}": r for r in fits if r["name"].endswith("-joint")}
         assert selected.keys() == archive.keys()

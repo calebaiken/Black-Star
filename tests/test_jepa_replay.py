@@ -5,6 +5,7 @@ import pytest
 from blackstar.geometry.records import read
 from blackstar.jepa.design import STUDIES, Study
 from blackstar.jepa.score import Scoring
+from examples.check_jepa_backbones import verify
 from examples.export_jepa import export
 from examples.replay_jepa import replay
 
@@ -49,6 +50,24 @@ def test_smoke_recovery_and_prediction_barrier(tmp_path, monkeypatch, study):
     result = export(output, deployment, study, "smoke")
     assert len(result) == len(Study(study).plan()["systems"])
     assert result == read(deployment / "manifest.json")
+
+    def inputs_only(self, stage, part):
+        assert stage == "smoke" and part == "inputs"
+        return data(self, stage, part)
+
+    # No optimizer files, future labels or adjacent manifest are needed once exported.
+    with monkeypatch.context() as m:
+        m.setattr(Study, "data", inputs_only)
+        (deployment / "manifest.json").write_text("not trusted", encoding="ascii")
+        receipt = verify(deployment, Study(study), "smoke", result)
+        assert receipt["matched_panels"] == sum(item["panels"] for item in result.values())
+        first = next(deployment.glob("*.pt"))
+        first.write_bytes(b"changed")
+        with pytest.raises(ValueError, match="unrecognized weight file"):
+            verify(deployment, Study(study), "smoke", result)
+        first.rename(first.with_suffix(".removed"))
+        with pytest.raises(ValueError, match="complete plain model grid"):
+            verify(deployment, Study(study), "smoke", result)
     with pytest.raises(FileExistsError):
         export(output, deployment, study, "smoke")
     with pytest.raises(ValueError, match="already complete"):

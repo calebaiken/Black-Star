@@ -545,6 +545,14 @@ Removing the predictor and EMA left the recorded observable outputs and
 current codes unchanged on **every** panel. No new NEXUS method or
 inference-time head is required.
 
+The [standalone checker](examples/check_jepa_backbones.py) ran a second
+test in a separate directory with the installed package. The directory
+contained only the verification script, three configurations, three
+design indexes, three initial input files, one trusted digest record
+and the 45 plain weight files. Without any training state, future
+references or auxiliary networks, [all 135 panels](results/jepa/plain_inference.json)
+matched their original prediction and current-code digests.
+
 ### Full replay and file-level audit
 
 An [isolated wheel run](results/jepa/wheel_replay.json) repeated all

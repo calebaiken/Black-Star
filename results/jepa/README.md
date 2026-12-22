@@ -84,3 +84,8 @@ byte differences. The [export manifest](deployment.json) ties each
 of 45 plain state dictionaries to its training checkpoint, ordinary
 model digest and head-free inference across every panel. The primary
 comparisons do not use any timing from the replay.
+
+[Standalone verification](plain_inference.json) checks the same 135
+panels in a minimal directory without training checkpoints or future
+labels. The [checker](../../examples/check_jepa_backbones.py) uses only
+the released inputs, plain exports and the public deployment digests.

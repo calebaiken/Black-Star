@@ -1,0 +1,20 @@
+{
+  "harmonic": {
+    "confirmed_inputs_sha256": "9ba0dc2f9165daf24a5c5b380d8ea77b28bafac6afc23c74d8cd60f0dd59b652",
+    "matched_panels": 50,
+    "models": 15,
+    "trusted_manifest_sha256": "4e45df4fc95ead80927ae302f1a7f1c4f5fa2f8171605043e94838fbbc426a40"
+  },
+  "transfer": {
+    "confirmed_inputs_sha256": "6ef389479c214d63bea5fa6dfc92c11fddbf3bce1ad286d60c3f25e5498a95a5",
+    "matched_panels": 55,
+    "models": 20,
+    "trusted_manifest_sha256": "20defae42d9c77b6e2c2afff50d616f58276b62df71aabd2931bcf2bf6adecb3"
+  },
+  "trees": {
+    "confirmed_inputs_sha256": "aad5afacfe5c9eaf886a5270bc183f49f03047db4fe0f12077c6d783164f9542",
+    "matched_panels": 30,
+    "models": 10,
+    "trusted_manifest_sha256": "4cc9152c7535defb0f95bf88bd6c334ffba3afcc3b7ae28b6b75dde6a696531d"
+  }
+}
