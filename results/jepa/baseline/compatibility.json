@@ -1,0 +1,68 @@
+{
+  "base": "7aefd982e76810c376974347f34254e2fd495bd7",
+  "checked_with": "3007649c44f3889b92eca8548db23d6c33cda1b9",
+  "cli_equal_sha256": {
+    "historical.json": "7f348cbe0eb6b409e6203c744d2474880c1023e30b7796eb471bbe359998be93",
+    "nexus1.json": "120c98ee6403027068aa770c06fd445bd0e139e24bad28695f69597f1947d3f7",
+    "nexus2.json": "f305511aacb7cd0bf154b5eccd1b01aaa9a8479dcd0cddb8892e0815810acce0",
+    "schemas.json": "97f0d08d3526e0cdd1f9223305e544a7cb5903efba2d02b932f8462a1a9478ef"
+  },
+  "cli_commands": [
+    "request configs/verify.json",
+    "request configs/verify_v3.json",
+    "schema",
+    "evaluate /workspace/Black-Star/runs/quick/small-mixed-7/last.pt"
+  ],
+  "checkpoint_check": "Verified original bytes against stage commitments, then loaded weights and checked step and tensor digest.",
+  "stages": {
+    "geometry/pilot": {
+      "fits": 105,
+      "checkpoints": 420
+    },
+    "algebra/pilot": {
+      "fits": 51,
+      "checkpoints": 132
+    },
+    "physics/pilot": {
+      "fits": 78,
+      "checkpoints": 171
+    },
+    "proof/pilot": {
+      "fits": 3,
+      "checkpoints": 6
+    },
+    "locality/pilot": {
+      "fits": 9,
+      "checkpoints": 18
+    },
+    "restoring/pilot": {
+      "fits": 12,
+      "checkpoints": 24
+    },
+    "geometry/confirm": {
+      "fits": 175,
+      "checkpoints": 840
+    },
+    "algebra/confirm": {
+      "fits": 85,
+      "checkpoints": 220
+    },
+    "physics/confirm": {
+      "fits": 130,
+      "checkpoints": 395
+    },
+    "proof/confirm": {
+      "fits": 5,
+      "checkpoints": 10
+    },
+    "locality/confirm": {
+      "fits": 15,
+      "checkpoints": 30
+    },
+    "restoring/confirm": {
+      "fits": 20,
+      "checkpoints": 55
+    }
+  },
+  "restored": 2321
+}
