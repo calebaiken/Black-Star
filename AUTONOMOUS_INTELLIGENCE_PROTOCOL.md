@@ -364,3 +364,37 @@ against the starting target code at each head's own lags. Skill is
 denominator ≤10⁻¹². Average within orbits before inference on effects.
 The [design index](results/autonomy/signals/design/index.json) binds
 generated observations, labels, negative-control permutations and banks.
+## E · Can a learned positive metric transfer across a chart overlap?
+
+Plane, polar, circle and sphere compatibility/transport tests and an
+independent Gauss equation check precede this registration. The separate
+SO(3) test is limited to a free rotor with scalar inertia. Restrict
+learning to a sphere of radius 2.5, outside the PR #6 range. Predict
+free geodesics from measured position and tangent velocity. Use both
+stereographic charts of each held orbit. Fit on a single chart with
+coordinate norm <1. Evaluate its reciprocal-radius overlap in the other
+chart on the **same** initial condition, then test faster orbits. The
+unit of inference is a whole angular speed. Re-orientations and chart
+changes cannot add independent cases.
+
+Compare a Cartesian acceleration MLP, projected deployment of that
+same network, a chart acceleration MLP, an SPD field
+gθ=LθLθᵀ+10⁻⁴I, a second SPD field with extra squared-speed measurements
+and a rotationally symmetric conformal SPD field. Use the exact chart
+and embedding derivatives to compare accelerations in common ambient
+units. A supplied metric with local RK4 and an exponential-map control
+bound integration error. Use the same updates, examples and final step
+for every learned field. Geometry, chart choices and the rule generating
+geodesics are supplied where used. No arbitrary-metric Verlet step.
+
+Primary comparison is the radial conformal prior against generic SPD
+on held overlap rollout NRMSE (lower). Also compare the calibrated SPD
+field against generic SPD on **absolute-scale relative metric error**
+on the training-side chart, and the generic SPD field against direct
+chart acceleration on overlap NRMSE. Record chart consistency, raw and
+gauge-normalized errors, curvature, condition numbers, constraint errors
+and losses of chart validity. Scalar multiplication of a metric leaves
+its unforced connection unchanged. A single scale observation can fix
+only this one ambiguity. Additional speed supervision is a separate
+experimental condition and does not count as trajectory-only learning.
+No Lorentzian interpretation.
