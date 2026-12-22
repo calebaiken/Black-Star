@@ -424,3 +424,44 @@ for successful dynamics solely because the sphere constraint holds.
 Independent references and refinement use the PR #6 ambient DOP853
 and complex-exponential solvers, agreement ≤10⁻⁹.
 See [new groups and checks](results/autonomy/metrics/design/index.json).
+## F · Bounded, goal-directed derivation search
+
+Give the searcher the two sides of an identity, the requested domain
+and finite budgets. Reaching a symbolic equivalent by an arbitrary
+operation is insufficient. A solution must transform the source into
+the **specified ordered tree** using the registered local moves. Unlike
+the PR #6 regression, this is a target-directed task with reversible
+moves and cycles. Proving a given transformation does not discover a
+new law. No hidden derivation or destination address is supplied.
+
+Use the PR #6 expansion and contraction library, adding commutation,
+reassociation, square collection, extraction of shared factors and
+restricted removal of an explicit nonzero divisor at the root.
+Limit proposals to parsed and typed expressions. Require legal
+provenance and an independent SENTINEL verification without outstanding
+obligations for each expanded edge. Reject a dropped domain even for
+algebraically cancelling factors. Keep failed attempts, remaining
+obligations and complete successful paths inspectable. No external
+corpus or arbitrarily executed model text.
+
+Compare greedy visited-state search with compact, inner, outer, goal
+distance, learned ranking and learned cost-to-go priorities. Add
+breadth-first search and width-two beams with the same deterministic,
+ranking and value priorities. Count every expanded state and every
+verification request. Compare at 12 nodes/16 calls, with early-budget
+diagnostics at 5/6. Measure exact verified success, unconditional calls
+and expansions, conditional proof length, rejected proposals and
+obligations. No reward for an unresolved or unsupported path.
+Independent coefficient maps check the endpoints and accepted edges.
+
+For training use single local subgoals in distracting contexts. Supply
+only the development search distances, truncated at three remaining
+steps, to supervise ranking and cost-to-go. For held-out evaluation,
+compose independently written subproofs with different first moves and
+lengths. Freeze unique polynomial groups, masked problem structures and
+the witness sequences. Training and learned scoring never see evaluation
+witnesses. Group dependent views before comparisons. Primary hypotheses
+on composite identities favor learned ranking and cost-to-go over
+greedy goal distance and their beams over the goal-distance beam, on
+verified success. Preserve all ties, negative results and comparisons
+with the fastest deterministic methods.
