@@ -1,5 +1,13 @@
 # Black Star architecture
 
+The [opt-in JEPA head](JEPA_ARCHITECTURE.md) shares existing activations
+with a causal predictor. It adds a normalized latent loss while training
+and discards the teacher and predictor for deployment. Its disabled
+path returns the original model. The registered adapters cover COSMOS
+latent dynamics, the phase and work models, NOETHER force embeddings
+and the unmarked tree reader. SENTINEL checks decoded outputs in a
+separate step. NEXUS retains its existing request schemas.
+
 The [compositional research modules](COMPOSITION_ARCHITECTURE.md)
 add bounded AXIOM trees and source spans, LOGOS role and tree readers,
 NOETHER potentials and conditional force graphs, COSMOS flow and rate

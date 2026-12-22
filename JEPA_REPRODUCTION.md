@@ -32,7 +32,9 @@ python -m pytest -q
 
 ### Windows 11, PowerShell
 
-Native Windows execution has not been validated. Use NTFS and a short
+PowerShell 7.4.19 on Linux parsed these examples and ran the public
+recount and summary-file comparisons. Native Windows execution has
+not been validated. Use NTFS and a short
 checkout name such as `C:\bs`. These commands invoke the virtual
 environment's interpreter directly without a script execution policy change.
 
@@ -155,3 +157,147 @@ With the trusted original geometry and composition archives installed
 under `runs/`, use `python -m examples.check_jepa_compatibility runs`.
 The second audit checks original file hashes before restoring weights.
 For PowerShell substitute `Invoke-BlackStarPython` in each command.
+
+## Rebuild the evidence without fitting models
+
+[Results index](results/jepa/README.md) ·
+[All paired results](results/jepa/CONFIRMATION.md)
+
+These commands generate **new** files. The histories need a real
+unshallowed Git checkout. Skip those two commands in an exported source
+ZIP. All other checks in this section use only the public source. The
+design checks call the original analytical and numerical references,
+including SciPy. Use the same Python and solver versions to compare
+compressed bytes. A failure of byte equality across platforms should
+be investigated separately from the numerical values.
+
+```bash
+mkdir -p runs
+python -S -m examples.audit_composition_commits
+python -S -m examples.audit_jepa_commits
+python -m examples.audit_jepa_groups --output runs/jepa-exclusions.json
+cmp results/jepa/groups.json runs/jepa-exclusions.json
+python -m examples.jepa_tables runs/jepa-confirmation.md
+cmp results/jepa/CONFIRMATION.md runs/jepa-confirmation.md
+for stage in pilot confirm; do
+  python -m examples.jepa_tree_effects "$stage" "runs/jepa-$stage.json"
+  cmp "results/jepa/trees/${stage}_templates.json" "runs/jepa-$stage.json"
+done
+for study in harmonic transfer trees; do
+  python -m blackstar.jepa.design "$study" "runs/jepa-design/$study"
+  diff -r "results/jepa/$study/design" "runs/jepa-design/$study"
+done
+```
+
+```powershell
+New-Item -ItemType Directory -Path runs -Force | Out-Null
+function Assert-BlackStarMatch($expected, $actual) {
+    if ((Get-FileHash $expected).Hash -ne (Get-FileHash $actual).Hash) {
+        throw "File differs from $expected"
+    }
+}
+Invoke-BlackStarPython -S -m examples.audit_composition_commits
+Invoke-BlackStarPython -S -m examples.audit_jepa_commits
+Invoke-BlackStarPython -m examples.audit_jepa_groups --output runs/jepa-exclusions.json
+Assert-BlackStarMatch results/jepa/groups.json runs/jepa-exclusions.json
+Invoke-BlackStarPython -m examples.jepa_tables runs/jepa-confirmation.md
+Assert-BlackStarMatch results/jepa/CONFIRMATION.md runs/jepa-confirmation.md
+foreach ($stage in "pilot", "confirm") {
+    Invoke-BlackStarPython -m examples.jepa_tree_effects $stage "runs/jepa-$stage.json"
+    Assert-BlackStarMatch "results/jepa/trees/$($stage)_templates.json" "runs/jepa-$stage.json"
+}
+foreach ($study in "harmonic", "transfer", "trees") {
+    Invoke-BlackStarPython -m blackstar.jepa.design $study "runs/jepa-design/$study"
+    foreach ($item in (Get-ChildItem "results/jepa/$study/design" -File)) {
+        Assert-BlackStarMatch $item.FullName "runs/jepa-design/$study/$($item.Name)"
+    }
+}
+```
+
+## Inspect a replay and remove the head
+
+Once a strict full replay has completed, use its output directory for
+these commands. The raw output payloads must match the first forecasts.
+Alternatively replace `runs/jepa-repeat` with `runs/jepa/first` after
+extracting the original archive. The prediction reader for the atlas
+never loads a checkpoint. The export command reads trusted training
+state and verifies every panel after stripping. The polar calculation
+is an exploratory decomposition introduced after the first analysis.
+
+```bash
+python -m examples.export_jepa runs/jepa-repeat runs/jepa-export
+python -m examples.jepa_atlas runs/jepa-repeat runs/jepa-gallery
+python -m examples.jepa_error_budget runs/jepa-repeat runs/jepa-polar.csv
+cmp results/jepa/polar_exploratory.csv runs/jepa-polar.csv
+```
+
+```powershell
+Invoke-BlackStarPython -m examples.export_jepa runs/jepa-repeat runs/jepa-export
+Invoke-BlackStarPython -m examples.jepa_atlas runs/jepa-repeat runs/jepa-gallery
+Invoke-BlackStarPython -m examples.jepa_error_budget runs/jepa-repeat runs/jepa-polar.csv
+Assert-BlackStarMatch results/jepa/polar_exploratory.csv runs/jepa-polar.csv
+```
+
+Open `runs/jepa-gallery/index.html` locally. The self-contained viewer
+can select a system, seed, arm and example, display trajectories and
+latent projections, and inspect the original prompt and attempted
+derivative. The plots use the primary panel and the first trajectory
+group for each setting. A plot is an illustration. Tables use all
+groups. The `--subset` option restricts the build to static figures.
+
+To check the secondary zero-update study, use the **first** raw archive
+so the original checkpoint file hashes also match. The command
+`python -m examples.transfer_jepa_probes runs/jepa/first runs/jepa-zero.json`
+regenerates [the transfer record](results/jepa/transfer/zero_update.json).
+On PowerShell replace `python` with `Invoke-BlackStarPython`.
+
+### Load one exported COSMOS backbone
+
+This example runs from the repository root with either a local export
+or an extracted backbone archive. For the latter, set `root` to
+`Path("runs/jepa/deployed/harmonic")`. Check the archive digest
+separately before using any supplied weights.
+
+```python
+from pathlib import Path
+
+import torch
+
+from blackstar.generalization.manifest import file_sha
+from blackstar.generalization.train import digest_weights
+from blackstar.geometry.records import read
+from blackstar.jepa.harmonic import build
+from blackstar.training import load
+
+torch.set_num_threads(1)
+root = Path("runs/jepa-export/harmonic")
+name = "flow-joint-1011"
+record = read(root / "manifest.json")[name]
+weights = root / (name + ".pt")
+assert file_sha(weights) == record["deployment_file_sha256"]
+spec = read(Path("configs/jepa_harmonic.json"))["systems"]["flow"]
+core = build("flow", spec).double().eval()
+core.load_state_dict(load(weights), strict=True)
+assert digest_weights(core) == record["model_sha256"]
+with torch.no_grad():
+    x = torch.tensor([[0.75, 0.0, 1.21]], dtype=torch.float64)
+    path = core(x, 0.1, 8)
+assert path.shape == (1, 9, 3)
+assert torch.isfinite(path).all()
+```
+
+The coordinates are Q,P,κ. Entry zero of this example is the decoded
+reconstruction. Scoring uses the exact initial observation for
+time-zero drift and evaluates reconstruction separately. Head-free
+weights contain no optimizer or target. Resume using the full training
+archive only.
+
+### Machine and storage budget
+
+The first complete set occupied about 926 MiB under `runs/`. Allow extra
+space for a separate strict run and intermediate files. First fitting
+peaked below 426 MiB. Analysis peaked below 635 MiB. These are Linux
+process measurements, independent of system RAM and disk overhead.
+The [stage table](results/jepa/overview/stages.csv) reports CPU seconds
+and fit elapsed time separately. This study keeps the full grid outside
+the CI job.
