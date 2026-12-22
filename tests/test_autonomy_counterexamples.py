@@ -1,0 +1,42 @@
+"""Post-fit counterexamples. These do not replace predictions in any recorded score."""
+
+from blackstar.autonomy.calculus import propose, request, structural
+from blackstar.generalization.interfaces import Query, check, derivative_claim
+from blackstar.sentinel_v3 import Context, Outcome, Step, verify_step
+
+
+def test_large_form_abstains_but_a_separate_local_certificate_is_possible():
+    # The original input reaches (1 + 2^4)^3 syntactic terms before simplification.
+    term = "(x-4*x)**4*x"
+    equivalent = "81*x**5"
+    answer = "7971615*x**14+590490*x**9+10935*x**4"
+    ctx = Context(symbols={"x": "1"})
+
+    def derivative(inner, candidate):
+        return check(derivative_claim(Query(f"diff (3+({inner}))**3", "real"), candidate))
+
+    original = derivative(term, answer)
+    assert original.outcome == Outcome.UNSUPPORTED and "budget" in original.detail
+    # Congruence under the same polynomial context is a supplied mathematical step.
+    claim = verify_step(Step(term, equivalent, "identity", "polynomial identity"), ctx)
+    assert claim.outcome == Outcome.VERIFIED and not claim.obligations
+    assert derivative(equivalent, answer).outcome == Outcome.VERIFIED
+    assert derivative(equivalent, answer + "+1").outcome == Outcome.CONTRADICTED
+    assert (
+        verify_step(Step(term, "80*x**5", "identity", "corrupt coefficient"), ctx).outcome
+        == Outcome.CONTRADICTED
+    )
+
+
+def test_compound_constant_does_not_activate_both_edges_of_subtraction():
+    expr = "(9-7)-(((3+x)*x**2)*((10*x+x*x)**2))"
+    decisions = structural(request(expr).expression)
+    assert decisions[0] == [0, 2, 0, 1]
+    valid = propose(expr, "real", decisions)
+    assert valid["status"] == "decoded"
+    assert (
+        check(derivative_claim(Query("diff " + expr, "real"), valid["answer"])).outcome
+        == Outcome.VERIFIED
+    )
+    decisions[0][0] = 1
+    assert propose(expr, "real", decisions)["status"] == "abstain"
