@@ -89,3 +89,9 @@ comparisons do not use any timing from the replay.
 panels in a minimal directory without training checkpoints or future
 labels. The [checker](../../examples/check_jepa_backbones.py) uses only
 the released inputs, plain exports and the public deployment digests.
+
+[CPU kernel differences](cpu_kernels.json.gz) report a separate
+deployment diagnostic. All 135 panels were run at three PyTorch CPU
+settings on one host. The [comparison](../../examples/compare_jepa_outputs.py)
+measures exact agreement and the size of any changes after inference.
+It uses the original forecasts as a reference for repeatability.

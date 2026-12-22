@@ -95,6 +95,14 @@ def main():
     ):
         unchanged([followup[key]], tree(commit), tip)
     print("Exploratory phase plan, method and first record checked after scoring")
+    kernels = info["exploratory"]["cpu_kernels"]
+    method, record = kernels["commits"]
+    ordered([replay["commit"], method, record], positions)
+    unchanged(
+        [kernels["method"], "examples/check_jepa_backbones.py"], tree(method), tree(record)
+    )
+    unchanged([kernels["observations"]], tree(record), tip)
+    print("CPU comparison code preceded the deployment records")
 
 
 if __name__ == "__main__":

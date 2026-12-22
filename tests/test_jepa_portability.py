@@ -47,3 +47,39 @@ def test_path_changes_keep_all_panels_and_reject_broadcasting():
         discrepancy(out, prior)
     with pytest.raises(ValueError, match="panel"):
         discrepancy(out, {"a": state})
+
+
+def test_portability_record_counts_changes_even_with_perfect_answer_agreement():
+    from pathlib import Path
+
+    from blackstar.generalization.partition import sha
+    from blackstar.geometry.records import read
+
+    info = read(Path("PROJECT_STATE.json"))["experiments"]["jepa-1"]["exploratory"][
+        "cpu_kernels"
+    ]
+    records = read(Path(info["observations"]))
+    trusted = read(Path("results/jepa/deployment.json"))
+    assert records.keys() == info["exact_models"].keys() == {"native", "avx2", "default"}
+    for mode, audit in records.items():
+        assert audit["threads"] == 1 and audit["manifest_sha256"] == sha(trusted)
+        assert audit["models"].keys() == trusted.keys()
+        rows = []
+        for study, results in audit["models"].items():
+            assert results.keys() == trusted[study].keys()
+            for job, row in results.items():
+                prior = trusted[study][job]
+                assert row["panels"] == prior["panels"]
+                assert row["exact"] == (
+                    row["output_sha256"] == prior["predictions_without_head_sha256"]
+                )
+                rows.append(row)
+        assert sum(row["panels"] for row in rows) == 135
+        assert (
+            sum(row["answers"] for row in rows) == info["unchanged_answer_records_per_setting"]
+        )
+        assert sum(row["changed_answers"] for row in rows) == 0
+        assert sum(row["exact"] for row in rows) == info["exact_models"][mode]
+        paths = [row["numeric"]["path"] for row in rows if "path" in row["numeric"]]
+        assert sum(r["count"] for r in paths) == 5_093_120
+        assert sum(r["unequal"] for r in paths) == (722_794 if mode == "default" else 0)

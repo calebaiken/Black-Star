@@ -1500,6 +1500,21 @@
           "h1_quadrants_recovered_by_supplied_inverse": 8960,
           "h3_identical_antipodal_codes": 17920,
           "h2_reconstruction_nrmse_delta": 0.00662703
+        },
+        "cpu_kernels": {
+          "scope": "Deployment only. Three PyTorch dispatch settings on the same Linux x86-64 CPU. No refitting or test-set selection.",
+          "method": "examples/compare_jepa_outputs.py",
+          "observations": "results/jepa/cpu_kernels.json.gz",
+          "commits": [
+            "05333432f062e165ea6f41dcda1e351258948798",
+            "b484ea07df27f3cec50b254d53c8488d58df1c73"
+          ],
+          "exact_models": {
+            "native": 45,
+            "avx2": 45,
+            "default": 20
+          },
+          "unchanged_answer_records_per_setting": 2880
         }
       },
       "conclusions": [

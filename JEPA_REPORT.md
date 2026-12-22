@@ -553,6 +553,29 @@ and the 45 plain weight files. Without any training state, future
 references or auxiliary networks, [all 135 panels](results/jepa/plain_inference.json)
 matched their original prediction and current-code digests.
 
+### When the same weights give different prediction digests
+
+This [exploratory check](results/jepa/cpu_kernels.json.gz) applies to
+inference on one Linux x86-64 host. We ran all 45 ordinary exports in
+new processes, changing only PyTorch's requested CPU capability. The
+[comparison](examples/compare_jepa_outputs.py) checks the weight files
+and tensors before forecasting. The archived forecasts are read after
+inference. These are previous model outputs, including their errors.
+
+| Reported CPU capability | Exact models | Largest absolute change in a trajectory coordinate | Changed tree answer records |
+| --- | ---: | ---: | ---: |
+| AVX512, native | 45/45 | 0 | 0/2,880 |
+| AVX2 | 45/45 | 0 | 0/2,880 |
+| DEFAULT | 20/45 | 1.305 × 10⁻¹³ | 0/2,880 |
+
+DEFAULT changed the digests of the rate, Duffing, particle and both
+tree models at every seed. Of 5,093,120 binary64 path coordinates,
+722,794 differed. Tree activations changed by up to 9.54 × 10⁻⁷.
+All decoded tags, fields and expressions agreed. A digest alone
+cannot quantify the discrepancy.
+The original exact criterion still applies. This comparison sets no
+tolerance and tests neither cross-platform training nor native Windows.
+
 ### Full replay and file-level audit
 
 An [isolated wheel run](results/jepa/wheel_replay.json) repeated all
