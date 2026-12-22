@@ -193,3 +193,21 @@ These checks are secondary. A stationary path is an intentional example
 of exact energy balance and incorrect phase. A successful sampled check
 addresses only the declared balance. Never route a verdict into a fit,
 model choice or decoder. The primary endpoints above are unchanged.
+
+### Overhead and latent skill
+
+Report per-seed optimizer CPU ratios to the corresponding A, time per
+presentation, deployed versus trainable parameters and actual CPU-prefix
+imbalance. Also report the mean of the paired log CPU ratios exponentiated
+and its paired seed-only percentile interval using the study bootstrap
+draw count and seed. Treat timing as system-specific. The measured costs
+include the registered diagnostics.
+
+On each primary panel compare B to D within seed at the maximum trained
+horizon. Define latent skill as one minus mean squared chord error divided
+by the mean persistence error. Persistence uses the target encoder at
+the current state. Omit skill when the persistence denominator is ≤10⁻¹⁰.
+Show how often better skill accompanies a better decoded trajectory.
+Report even when both skills are negative. Different encoders, scaling
+and predictor difficulty preclude treating this diagnostic as a controlled
+causal effect or pooling a correlation across systems.
