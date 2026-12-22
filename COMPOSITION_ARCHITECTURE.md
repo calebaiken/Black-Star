@@ -329,3 +329,61 @@ evidence = trial.record()
 This in-process interface is for local, trusted research inputs. Continue
 to use the isolated NEXUS verifier for external requests. No RPC,
 capability or deployment contract has changed.
+
+## E · Disentangling location and context
+
+In [the locality experiment](blackstar/composition/locality_tasks.py)
+the expression contains exactly one power. The parser supplies its
+identity. The global readout concatenates the root embedding with the
+featurewise maximum over the real nodes after message passing. The
+focus readout substitutes the embedding of the power for the root.
+It preserves all edges, their roles and the global maximum. The
+implementation swaps the two node indices, permutes both adjacency
+axes and reverses that permutation on token spans. The encoder has
+no node-index features. In real arithmetic a simultaneous relabeling
+therefore leaves its messages unchanged.
+
+The subtree readout reparses just the power, including its base and
+exponent. This changes both its messages and its pool. Both localized
+variants share their weights with a full-tree pass. Only the binary
+decision at the start of the instruction (is the offset inside the
+power?) comes from the extra pass. All copied fields and the outer
+factor decision use the original pass. These logits agree across
+variants for fixed weights. Their fitted values can differ since the
+two losses update the same encoder. An advantage for either localized
+model depends on the supplied anchor. A difference between the two
+would test the further restriction of its context.
+
+## F · Sign of the central force
+
+[The new heads](blackstar/composition/restoring_tasks.py) share B's
+weighted messages. For an undirected edge of weight w>0, let u be the
+mean of the two scalar readouts before multiplication by w. For no
+edge set c=0. Otherwise the pair force on i is c(qⱼ−qᵢ), with c/w set
+to u, u+0.6, max(u,0), or
+
+    f(u) = 0.01 + log(1 + exp(b + λu))
+    b = log(exp(0.59) − 1),    λ = 1 / (1 − exp(−0.59)).
+
+Then f(0)=0.6 and f′(0)=λ sigmoid(b)=1. Offset and positive therefore
+agree through first order at zero. They do not give identical outputs
+for arbitrary initial logits. Positive supplies a floor, sign and
+nonlinearity. Clipping uses exactly the signed model's fitted tensors
+and directly removes every repulsive component without retraining.
+
+Pair antisymmetry and collinearity cancel total force and torque.
+Combining the two ends of each edge gives the position-force virial
+
+    Σᵢ qᵢ · Fᵢ = − Σᵢ<ⱼ cᵢⱼ ‖qᵢ−qⱼ‖².
+
+It is translation invariant because the net force vanishes. One
+negative coefficient need not make this sum positive. Nonnegative
+coefficients rule out a positive sum in real arithmetic. They do not
+make the field conservative. A coefficient depends on other edges,
+so the force Jacobian can be asymmetric. Also the second derivative of
+half the mass-weighted squared radius in the center-of-mass frame
+adds **twice the internal kinetic energy** to this virial. The sign
+bound alone establishes neither shrinking radius nor confinement.
+It would be a poor assumption for a repulsive core or a
+spring with nonzero rest length in compression. No sign test is
+assigned to MessageGraph, which emits node forces directly.

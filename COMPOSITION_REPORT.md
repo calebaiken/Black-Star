@@ -343,3 +343,125 @@ tests cover wrong identities, false rule attribution and inconclusive
 edges. A verified intermediate step alone does not satisfy the terminal
 condition. The policy selected an ordering over a supplied rule library.
 This is a finite imitation and search experiment.
+
+## Study E · Does the reader need a local view?
+
+[Protocol](COMPOSITION_PROTOCOL.md) ·
+[Pilot](results/composition/locality/pilot/evaluation/analysis.json) ·
+[Confirmation](results/composition/locality/confirm/evaluation/analysis.json) ·
+[Individual seeds](results/composition/locality/confirm/evaluation/per_seed.csv)
+
+We registered E after observing A. We excluded 10,532 historical keys
+and reserved 2,976 new distinct input and derivative keys for 1,488
+problems across stages. E tests recognition of the two operations and
+copying of all four fields. All arms receive a parsed tree. E1 and E4
+measure shift detection. E2 and E3 require all six decisions. E1–E3 use
+the previously absent combination of inner shift and outer product.
+E4 uses a new cubic base with equal numbers of shifted and unshifted
+expressions. Higher is better.
+
+| ID | First − second | Pilot Δ | First | Second | Δ | 95% interval for Δ | Direction met |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| E1 | subtree − global | 1 | 1 | 0 | 1 | [1, 1] | yes |
+| E2 | subtree − global | 1 | 0.9 | 0 | 0.9 | [0.7, 1] | yes |
+| E3 | subtree − focus | 0 | 0.9 | 0.9 | 0 | [0, 0] | no |
+| E4 | subtree − global | 0.5 | 1 | 0.5 | 0.5 | [0.5, 0.5] | yes |
+
+
+
+The global reader missed all 320 shift decisions on the combination
+panel. It never predicted a shift on the balanced cubic panel either.
+Both localized readers got **all 640 shift decisions** right per arm
+across those panels. All models achieved perfect joint accuracy on
+familiar combinations in new layouts. On the two harder panels the
+localized readers reached 288/320 and 304/320 joint accuracy. All
+their errors came from the outer product flag in seed 711, with joint
+rates 0.50 and 0.75. Seeds 712–715 were perfect. Every test panel has
+only 64 underlying problems and four fixed templates.
+
+Giving the readout the power's location sufficed here. Isolating its
+subtree added no measured gain. All three methods used 8,303 parameters
+and 163,190 supervised tags per confirmation fit. Mean CPU time for
+300 updates was 1.12 s for global, 2.07 s for focus and 1.77 s for
+subtree. A learned locator, a compute-matched control, multiple powers
+and end-to-end derivative generation remain open tests. The data do
+not distinguish a local algorithm from a shortcut on these templates.
+
+## Study F · Does learned repulsion explain large graph errors?
+
+[Protocol](COMPOSITION_PROTOCOL.md) ·
+[Pilot](results/composition/restoring/pilot/evaluation/analysis.json) ·
+[Confirmation](results/composition/restoring/confirm/evaluation/analysis.json) ·
+[Group means](results/composition/restoring/confirm/evaluation/means.csv) ·
+[Costs](results/composition/restoring/confirm/evaluation/budgets.csv)
+
+F follows B on 1,108 new shapes disjoint from 2,452 prior ones even
+after uniform rescaling. Lower rollout state NRMSE is better. F1, F2
+and F4 use the scale panel. F3 uses still larger separations. F5 uses
+the unseen parameter α=1.5 at ordinary distances. Each confirmation
+panel has 48 configurations spanning three to six particles. The
+uncertainty calculation keeps each trajectory together and pairs
+methods by seed and configuration.
+
+| ID | First − second | Pilot Δ | First | Second | Δ | 95% interval for Δ | Direction met |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| F1 | graph positive − graph offset | -4.6634 | 0.3089 | 6.3581 | -6.0492 | [-10.121, -2.6515] | yes |
+| F2 | graph clipped − graph signed | -12.533 | 0.77789 | 10.594 | -9.8156 | [-18.201, -4.144] | yes |
+| F3 | graph positive − graph signed | -61.928 | 0.70549 | 42.074 | -41.368 | [-74.277, -19.021] | yes |
+| F4 | graph positive − graph message | 0.082114 | 0.3089 | 0.20652 | 0.10239 | [0.057563, 0.15256] | no |
+| F5 | graph positive − graph signed | -0.026115 | 0.15956 | 0.18986 | -0.0303 | [-0.036718, -0.024371] | yes |
+
+
+
+| Head or supplied solver | ID | Unseen α | Scale | Far |
+| --- | ---: | ---: | ---: | ---: |
+| Signed | 0.0551 | 0.1899 | 10.594 | 42.074 |
+| Same weights, clipped | 0.0551 | 0.1899 | 0.778 | 1.175 |
+| Signed plus offset | 0.0550 | 0.1896 | 6.358 | 26.806 |
+| Positive | 0.0559 | **0.1596** | 0.309 | 0.705 |
+| MessageGraph | 0.1405 | 0.3611 | **0.207** | **0.241** |
+| True law, Verlet | 0.000405 | 0.000303 | 0.000265 | 0.000177 |
+| True law, half step | 0.000101 | 0.000076 | 0.000066 | 0.000044 |
+
+At scale, 74.2% of signed trajectories contained a negative pair
+coefficient. On 57.1% the total force virial was positive at least
+once. At far distances both fractions reached 100%. The mean maximum
+centered radius relative to its start was 19.2 at scale and 67.7
+on far. Clipping those same weights removed outward virials and
+reduced these ratios to 1.046 and 1.041. It left ID and unseen-α
+scores unchanged. The same-weight intervention directly implicates
+repulsive predictions for this strictly attractive law. The changes
+compound along each trajectory. This comparison cannot identify an
+individual edge as the sole cause of an error.
+
+The trained positive head beat the locally matched offset. It still
+lost to MessageGraph at large distances. On scale it had mean linear
+and angular momentum drift below 8×10⁻¹⁶, while MessageGraph reached
+0.281 and 0.181. Yet its mean true energy drift was 0.481 versus 0.306
+and its mean symplectic defect was 5.71×10⁻⁵. The largest normalized
+equivariance defect among guaranteed maps in confirmation was
+5.62×10⁻¹⁶ or less. The sign intervention respects central symmetry.
+It gives no general energy, symplecticity or confinement guarantee.
+
+Each trained arm had 1,010 parameters, 4,800 force examples and 300
+updates. The approximate CPU comparison used 300 updates for
+MessageGraph, 236 for signed and clipped, 226 for offset and 224 for
+positive. The five differences in order were −6.532, −7.204, −32.701,
++0.106 and −0.0213. Every direction persisted. Each learned rollout
+used 160 force calls. The clipped arm incurred extra evaluation costs
+and no new training cost.
+
+### Numerical reference checks for B and F
+
+Across smoke, pilot and confirmation, [B](results/composition/physics/design/index.json)
+records 117 blocks of adaptive reference solves with 89,685 tight and
+53,739 comparison right-hand-side calls. The largest difference on
+refinement was 5.94×10⁻⁹ or less. On 42 blocks with an analytic check
+the maximum discrepancy was below 3.39×10⁻¹¹. The graph force check
+agreed to 8.89×10⁻¹⁶ or better on 63 blocks.
+[F](results/composition/restoring/design/index.json) used a further 48
+blocks and 30,891 plus 19,341 calls. Its maximum refinement change was
+9.99×10⁻⁹ or less and the force discrepancy below 8.89×10⁻¹⁶. Calls
+operate on batches. A tighter integration is a convergence check.
+Analytic and independently implemented force comparisons give separate
+evidence. None of these checks constitutes external replication.
