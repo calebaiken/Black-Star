@@ -25,7 +25,8 @@
     "S": "Academy II matched minibatch order, syntax, arithmetic composition and trace supervision across three paired CPU seeds",
     "T": "Five-seed Academy II order and rate comparisons, token-role probes and exact-rational arithmetic diagnostics on two fresh panels",
     "U": "Typed geometry, local metric verification, two geometric force graphs and paired phase-space experiments with 280 CPU fits",
-    "V": "Six preregistered composition and geometry studies with 34 primary contrasts, including new follow-ups on power location and attraction"
+    "V": "Six preregistered composition and geometry studies with 34 primary contrasts, including new follow-ups on power location and attraction",
+    "W": "Optional latent prediction on nine paired settings with 558 fits, independent regrading and head-free deployment checks"
   },
   "active_research_questions": [
     "Can operand extraction generalize when all anonymized input patterns and expression families are new?",
@@ -37,7 +38,11 @@
     "Can learned confining potentials and frequency supervision improve extrapolation on fresh amplitude groups?",
     "Can a learned locator preserve the benefit of a supplied power node with several powers in scope?",
     "When does an observation prefix suffice to identify an interaction law with a hidden switch?",
-    "Can a learned ordering improve on the compact teacher at identical verification and node limits?"
+    "Can a learned ordering improve on the compact teacher at identical verification and node limits?",
+    "Can a predictive target preserve phase information at a fixed gradient budget and beat observation and shuffled controls?",
+    "How much of latent flow error comes from decoding the initial state versus integrating a latent trajectory?",
+    "When do local edge predictions outperform persistence if neighboring particles vary independently?",
+    "Does tree prediction help on several competing powers at intermediate levels of joint supervision?"
   ],
   "runtime": {
     "python": "3.12.14",
@@ -1264,6 +1269,225 @@
       "tests_at_scope_checks": 823,
       "history_check": "examples/audit_composition_commits.py",
       "viewer": "examples/explore_composition.py"
+    },
+    "jepa-1": {
+      "base": "7aefd982e76810c376974347f34254e2fd495bd7",
+      "status": "Evaluated on CPU. No setting met the joint benefit criterion. Experimental opt-in only.",
+      "default_weight": 0,
+      "module": "blackstar/jepa/auxiliary.py",
+      "report": "JEPA_REPORT.md",
+      "architecture": "JEPA_ARCHITECTURE.md",
+      "reproduction": "JEPA_REPRODUCTION.md",
+      "baseline": {
+        "inspection": "results/jepa/baseline/inspection.json",
+        "compatibility": "results/jepa/baseline/compatibility.json",
+        "recount": "results/jepa/baseline/recount.json",
+        "strict_replay": "results/jepa/baseline/strict_replay.json"
+      },
+      "historical_counts": {
+        "pre_tests": 823,
+        "pr6_fits": 408,
+        "pr6_updates": 139200,
+        "pr6_matching_weight_digests": 1061,
+        "checked_checkpoint_restorations": 2321,
+        "unchanged_configs_and_results": 370
+      },
+      "paired_results": "results/jepa/CONFIRMATION.md",
+      "summary": "results/jepa/overview/summary.json",
+      "groups": "results/jepa/groups.json",
+      "contrasts": "results/jepa/overview/contrasts.csv",
+      "gradient_records": "results/jepa/overview/gradient_trace.csv",
+      "per_seed_costs": "results/jepa/overview/cost.csv",
+      "interrupted_replay": "examples/replay_jepa.py",
+      "read_only_audit": "examples/review_jepa.py",
+      "history_check": "examples/audit_jepa_commits.py",
+      "viewer": "examples/jepa_atlas.py",
+      "studies": {
+        "harmonic": {
+          "protocol": "JEPA_PROTOCOL.md",
+          "config": "configs/jepa_harmonic.json",
+          "design": "results/jepa/harmonic/design/index.json",
+          "commits": {
+            "protocol": "392cbb19545b4a04d31d660a308066b1dccc3819",
+            "design": "8ea14d7f7531c7c5db704ce7033b9f1fb932d502",
+            "scoring": "3e64a0c4cb4896186c9aafdc1230f0fa00fc87e0",
+            "pilot_lock": "72190d0599859763b6f10cb4aec0822638360148",
+            "pilot_scores": "2d3fa08e3ba3eb9426b1c766545727304e051f1c",
+            "selection": "b4a98f99fffebba22b83147a4b010a1b749b2140",
+            "confirm_lock": "494f62dc8f4d3973c1fe05ed00379cbfb7a37357",
+            "confirm_scores": "506300e10e545b4d48ef575662c700f19c872f36"
+          },
+          "selection": "results/jepa/harmonic/selection.json",
+          "selected_weights": {
+            "flow": 0.05,
+            "harmonic": 0.05,
+            "rate": 0.001
+          },
+          "pilot": {
+            "seeds": [
+              1001,
+              1002,
+              1003
+            ],
+            "training": "results/jepa/harmonic/pilot/training.json.gz",
+            "lock": "results/jepa/harmonic/pilot/lock.json",
+            "inference": "results/jepa/harmonic/pilot/evaluation/inference.json",
+            "analysis": "results/jepa/harmonic/pilot/evaluation/analysis.json",
+            "observations": "results/jepa/harmonic/pilot/evaluation/observations.json.gz",
+            "per_seed": "results/jepa/harmonic/pilot/evaluation/per_seed.csv"
+          },
+          "confirm": {
+            "seeds": [
+              1011,
+              1012,
+              1013,
+              1014,
+              1015
+            ],
+            "training": "results/jepa/harmonic/confirm/training.json.gz",
+            "lock": "results/jepa/harmonic/confirm/lock.json",
+            "inference": "results/jepa/harmonic/confirm/evaluation/inference.json",
+            "analysis": "results/jepa/harmonic/confirm/evaluation/analysis.json",
+            "observations": "results/jepa/harmonic/confirm/evaluation/observations.json.gz",
+            "per_seed": "results/jepa/harmonic/confirm/evaluation/per_seed.csv"
+          }
+        },
+        "transfer": {
+          "protocol": "JEPA_TRANSFER_PROTOCOL.md",
+          "config": "configs/jepa_transfer.json",
+          "design": "results/jepa/transfer/design/index.json",
+          "commits": {
+            "protocol": "b88bd15a3eac64781dafdff1d89c3811b6c96b92",
+            "design": "366c595651d26c49cac0d04ef34e529323f2d302",
+            "scoring": "6720c8562460ea9e604a2a9344077f52ea7fa00b",
+            "pilot_lock": "b4a6fd9ec390efc3ac9a0cc2ed0fe68cc2964bcb",
+            "pilot_scores": "90442285e446f2ea9909e6b1bb3c83b2b1e8e9a2",
+            "selection": "a112a93f8c5629087301957734ed350759034c6f",
+            "confirm_lock": "7ff6a9afb0e5906027da2d0170ae55af7fd8d410",
+            "confirm_scores": "618d8877f6279a44c5084662df3fd2c4fa1e7854",
+            "frozen_probe_transfer": "8fa5839fb8ae820e684723ccb786b132230552db"
+          },
+          "selection": "results/jepa/transfer/selection.json",
+          "selected_weights": {
+            "damped": 0.01,
+            "driven": 0.001,
+            "duffing": 0.001,
+            "graph": 0.05
+          },
+          "pilot": {
+            "seeds": [
+              1101,
+              1102,
+              1103
+            ],
+            "training": "results/jepa/transfer/pilot/training.json.gz",
+            "lock": "results/jepa/transfer/pilot/lock.json",
+            "inference": "results/jepa/transfer/pilot/evaluation/inference.json",
+            "analysis": "results/jepa/transfer/pilot/evaluation/analysis.json",
+            "observations": "results/jepa/transfer/pilot/evaluation/observations.json.gz",
+            "per_seed": "results/jepa/transfer/pilot/evaluation/per_seed.csv"
+          },
+          "confirm": {
+            "seeds": [
+              1111,
+              1112,
+              1113,
+              1114,
+              1115
+            ],
+            "training": "results/jepa/transfer/confirm/training.json.gz",
+            "lock": "results/jepa/transfer/confirm/lock.json",
+            "inference": "results/jepa/transfer/confirm/evaluation/inference.json",
+            "analysis": "results/jepa/transfer/confirm/evaluation/analysis.json",
+            "observations": "results/jepa/transfer/confirm/evaluation/observations.json.gz",
+            "per_seed": "results/jepa/transfer/confirm/evaluation/per_seed.csv"
+          },
+          "frozen_probe_transfer": "results/jepa/transfer/zero_update.json"
+        },
+        "trees": {
+          "protocol": "JEPA_COMPOSITION_PROTOCOL.md",
+          "config": "configs/jepa_trees.json",
+          "design": "results/jepa/trees/design/index.json",
+          "commits": {
+            "protocol": "6273de9b5dba72996dc46a6c4567c750fd871868",
+            "design": "30126729100a0925d8207d94c8fd505f1524b97c",
+            "scoring": "e746e378f3271a1c3836b5f05bc65e7844d9cd16",
+            "pilot_lock": "02cc9201ccf22cdfcce34b26752ad527678a0a97",
+            "pilot_scores": "8af6d2600d1d745ea9d0c7a156ce427b402e317c",
+            "selection": "7b33ee2bbe471ff1b9f70420ab36116f24621bf6",
+            "confirm_lock": "70793b00183a7d36a4fff924e9e44868c0b014d5",
+            "confirm_scores": "018e890358dd3567219371d6dbcc5a57230f86ed",
+            "pilot_templates": "3c8b356bd8d95143ad6ba221b0fc04d8ddef1ab5",
+            "confirm_templates": "43fbca0e582c7f9d04a5b7affada7958add9f2bf"
+          },
+          "selection": "results/jepa/trees/selection.json",
+          "selected_weights": {
+            "bridge": 0.001,
+            "strict": 0.001
+          },
+          "pilot": {
+            "seeds": [
+              1201,
+              1202,
+              1203
+            ],
+            "training": "results/jepa/trees/pilot/training.json.gz",
+            "lock": "results/jepa/trees/pilot/lock.json",
+            "inference": "results/jepa/trees/pilot/evaluation/inference.json",
+            "analysis": "results/jepa/trees/pilot/evaluation/analysis.json",
+            "observations": "results/jepa/trees/pilot/evaluation/observations.json.gz",
+            "per_seed": "results/jepa/trees/pilot/evaluation/per_seed.csv",
+            "templates": "results/jepa/trees/pilot_templates.json"
+          },
+          "confirm": {
+            "seeds": [
+              1211,
+              1212,
+              1213,
+              1214,
+              1215
+            ],
+            "training": "results/jepa/trees/confirm/training.json.gz",
+            "lock": "results/jepa/trees/confirm/lock.json",
+            "inference": "results/jepa/trees/confirm/evaluation/inference.json",
+            "analysis": "results/jepa/trees/confirm/evaluation/analysis.json",
+            "observations": "results/jepa/trees/confirm/evaluation/observations.json.gz",
+            "per_seed": "results/jepa/trees/confirm/evaluation/per_seed.csv",
+            "templates": "results/jepa/trees/confirm_templates.json"
+          }
+        }
+      },
+      "updates_per_fit": 300,
+      "batch": 16,
+      "training_threads": 1,
+      "predictor_hidden_width": 16,
+      "ema": 0.99,
+      "fits": 558,
+      "updates": 167400,
+      "presentations": 2678400,
+      "checkpoints": 1386,
+      "comparisons": 151,
+      "max_bytes": 664977408,
+      "update_cpu_s": 958.70325341,
+      "inference_cpu_s": 193.5550049600001,
+      "analysis_cpu_s": 203.015669667,
+      "confirmation_comparisons": 80,
+      "confirmation_missing": {
+        "H2.absolute_drift.base.last": 29
+      },
+      "settings_passing_all_five_intervals": 0,
+      "tested_settings": 9,
+      "checked_deployments": 45,
+      "exploratory": {
+        "after_scoring": "Radius and direction contributions to full trajectory NRMSE",
+        "observations": "results/jepa/polar_exploratory.csv",
+        "method": "examples/jepa_error_budget.py"
+      },
+      "conclusions": [
+        "H1 absolute phase drift increased by 0.352 radians. H2 state NRMSE changed by -0.00032. H3 retained energy and accumulated 18.11 radians of phase drift.",
+        "No T primary update-matched state interval excluded zero against the original fit. Duffing and damped prefix comparisons favored A.",
+        "Original and joint readers both failed on all four withheld structures and solved all four after ten joint examples. Exact parsing and arithmetic were supplied."
+      ]
     }
   },
   "interfaces": {
@@ -1303,9 +1527,15 @@
     "The geometric comparison tests planar springs and prescribed oscillators with fresh initial conditions. It does not test novel laws.",
     "The harmonic action chart is supplied. The sphere is a local chart. The escape proof applies only to the stated continuous one-dimensional Hamiltonian.",
     "The compositional studies supply exact parsing in the tree arms, rule templates, and physical coordinates or laws in selected controls. The learned ranker orders a fixed rule library.",
-    "Several paired intervals cross zero. Repeated views and model seeds do not constitute new held-out structures, laws or independent replication."
+    "Several paired intervals cross zero. Repeated views and model seeds do not constitute new held-out structures, laws or independent replication.",
+    "JEPA comparisons use five paired confirmation seeds and descriptive intervals conditional on fixed panels, with no multiplicity adjustment.",
+    "Latent flow winding was unresolved for 29 paired seed-groups. Both models attenuated the radius on the joint panel.",
+    "The X comparison has four effective trees per panel, floor and ceiling outcomes, and one anonymized derivative shape in the primary group.",
+    "Times for pilot-derived prefixes differ in confirmation. Original and auxiliary supervision differ for force and tree tasks."
   ],
   "next_priorities": [
+    "Keep the optional predictive loss disabled by default. On fresh groups separate reconstruction and dynamics error and match gradient scales.",
+    "Test coverage of new joint compositions at intermediate exposure and with several ambiguous operation locations.",
     "Compare learned and supplied power locations with a compute-matched second pass and multiple competing powers",
     "Probe signed arithmetic nuisance terms and half-integer targets beyond integer rounding",
     "Hold out a restoring potential outside the supplied basis, and test amplitude-dependent frequency",
@@ -1319,20 +1549,22 @@
     "main_at_audit": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
-    "development": "research/geometric-compositional-intelligence",
-    "review_base": "research/geometric-reasoning",
+    "development": "research/jepa-auxiliary",
+    "review_base": "research/geometric-compositional-intelligence",
     "integration": "Development branches submitted for review. No release tag or deployment.",
     "pull_requests": {
       "verification": "https://github.com/calebaiken/Black-Star/pull/1",
       "mathematical_transfer": "https://github.com/calebaiken/Black-Star/pull/2",
       "academy_ii": "https://github.com/calebaiken/Black-Star/pull/3",
       "academy_ii_followup": "https://github.com/calebaiken/Black-Star/pull/4",
-      "geometric_reasoning": "https://github.com/calebaiken/Black-Star/pull/5"
+      "geometric_reasoning": "https://github.com/calebaiken/Black-Star/pull/5",
+      "geometric_compositional_intelligence": "https://github.com/calebaiken/Black-Star/pull/6"
     },
     "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
     "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
     "research/academy-ii-followup": "50891cd6e19b987e50920cf1b3456f8da75c6381",
-    "research/geometric-reasoning": "096953f7919a5e28cdff254b69debf24798eb3a1"
+    "research/geometric-reasoning": "096953f7919a5e28cdff254b69debf24798eb3a1",
+    "research/geometric-compositional-intelligence": "7aefd982e76810c376974347f34254e2fd495bd7"
   },
   "repeat_audit": {
     "record": "results/v05/complete_audit.json",
@@ -1392,6 +1624,14 @@
     "COMPOSITION_ARCHITECTURE.md",
     "COMPOSITION_REPORT.md",
     "COMPOSITION_REPRODUCTION.md",
-    "results/composition/README.md"
+    "results/composition/README.md",
+    "JEPA_REPORT.md",
+    "JEPA_ARCHITECTURE.md",
+    "JEPA_PROTOCOL.md",
+    "JEPA_TRANSFER_PROTOCOL.md",
+    "JEPA_COMPOSITION_PROTOCOL.md",
+    "JEPA_REPRODUCTION.md",
+    "results/jepa/README.md",
+    "results/jepa/CONFIRMATION.md"
   ]
 }
