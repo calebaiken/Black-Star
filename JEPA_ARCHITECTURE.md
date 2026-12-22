@@ -146,3 +146,76 @@ that share the parent's parameters and never mix time or batch positions.
 A custom encoder remains the caller's responsibility. The wrapper rejects
 unshared weights, registered running state, standard dropout and batch
 normalization. It cannot prove causality for arbitrary Python code.
+
+## Transfer to other mechanisms
+
+[Registration T](JEPA_TRANSFER_PROTOCOL.md) uses two shared activation
+sites in addition to the ordinary balance transition.
+
+* The hybrid Duffing network has a positive quadratic and quartic
+  potential plus a bounded correction. The learned embedding is the
+  last tanh of that correction at q. Only the predictor also observes
+  p. The potential gradients, positive coefficients and kick–drift–kick
+  step remain exactly those in PR #6. There is no reason to expect the
+  context embedding by itself to distinguish opposite momenta.
+* The attractive central graph exposes its existing edge MLP before the
+  final readout. The two features are squared separation divided by four
+  and the observed exponent α. The predictor adds the dot product of
+  relative displacement and relative velocity, squared relative speed,
+  the sum of inverse endpoint masses and the edge weight. A Euclidean
+  isometry transforms both relative vectors by the same orthogonal
+  matrix, preserving both scalars. Interchanging endpoints negates
+  both vectors and again preserves both scalars. No learned equivariant
+  operation is needed in this head. The physical model still sees the
+  graph. A local predictor does not see distant neighbors or the global
+  trajectory. Predict one row per active unordered edge and average
+  within the graph for estimation. Shuffle entire sequences of graphs,
+  retaining edge order within each.
+
+For open systems the drive features come from the original transition's
+input function. At time t+k h, the target representation may use the
+corresponding clock phase. The context only sees the starting phase. For
+unit mass let P denote the external force times velocity. The work screen
+uses the supplied trapezoidal approximation to the integral of P. The
+cumulative residual is the net change in true mechanical energy less this
+work. Report this quantity even for exact trajectories, since approximate
+quadrature can leave a nonzero residual. The learned network still uses
+the original mean squared local balance penalty.
+
+A useful trajectory exclusion for damping −0.2v follows by setting
+u=(v+0.1q)/ω with ω=√0.99. The complex variable q−iu evolves by
+multiplication by exp[(-0.1+iω)t]. Thus arg(q−iu)+10ω log|q−iu| is
+invariant. Compare modulo π to exclude a common sign flip too. For
+driving 0.3 cos(2t), remove the particular solution −0.1 cos(2t) and
+its derivative before comparing oscillator radii. For hardening
+Duffing, the supplied monotone energy as a function of turning
+amplitude suffices. These screens complement the separate group keys
+and frozen initial states.
+
+## Predicting expressions
+
+[Registration X](JEPA_COMPOSITION_PROTOCOL.md) uses the exact AXIOM
+syntax tree, with number and variable types but no literal or name
+identities. The LOGOS reader transmits messages for six rounds and
+computes token tags from individual nodes. Its existing operation
+classifier sees [root, componentwise max over nonpadding nodes]. The
+auxiliary head reuses this 64-dimensional tensor. The online head and
+EMA target share neither the route classifier nor the token tagger.
+The observable reader retains its original parameter names.
+
+The predictor receives one operation code. D requests an embedding of
+the supplied factored derivative, M an embedding after multiplication
+by the variable. These are separate operations from the same source.
+Neither operation index denotes a duration. The labels are parsed and
+padded independently of the source, then sent to the target branch only.
+C counts six node types and six oriented edge roles in each target
+tree. The same target shape can occur for many different derivatives.
+A small latent error therefore cannot establish operand accuracy.
+
+The reader's signed numeric tags and two binary decisions populate a
+finite, supplied derivative rule. Exact rendering, the structural parser
+control and the final SENTINEL check are separate from representation
+learning. The check sees the original polynomial and attempted answer,
+never an intermediate hint to the network. A second rational coefficient
+comparison is required for a verified success. An offline audit uses
+independent forward duals to recheck the calculation.
