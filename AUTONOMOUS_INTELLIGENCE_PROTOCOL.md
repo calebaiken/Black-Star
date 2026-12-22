@@ -275,3 +275,58 @@ the basis/hybrid heads, projected coefficients for implicit fields and
 direct estimates for sparse fits. DOP853 labels use relative tolerance
 2×10⁻¹² and absolute 2×10⁻¹⁴, with a 100× looser run and absolute
 difference gate 2×10⁻⁶. No tuning follows confirmation.
+## D · Phase readability and the COSMOS propagation gap
+
+The PR #7 H2 phase audit used already scored examples. Test its mechanism
+on a fresh population. Preserve the original LatentFlow (3→8→3, width 16)
+and eight RK4 advances of 0.1 with observable MSE over times 0 through 8
+including the observed stiffness channel. The base needs no auxiliary.
+Use the original 300 × 16 FP64 budget. Compare the following.
+
+* Extra reconstruction of all eight future training states through D∘E
+  (weight 1). The original forecast loss remains active.
+* Original H2 predictor (EMA 0.99, weight 0.05 at steps 1,4,8), its
+  detached counterpart and joint training with extra reconstruction.
+* Match auxiliary encoder gradient norm to 10% of primary encoder norm
+  before clipping with a detached scalar, capped at 100. Compare authentic,
+  different-orbit shuffled and explicit observable targets, with identical
+  head size. Include matched near (1) and far (8,16,32) horizons.
+  For multi-horizon prediction divide each lag by the largest trained lag.
+* Match the actual RK4-propagated codes to stopped online encodings at
+  1,4,8 at the same encoder gradient ratio. This tests supervision on the
+  deployed path. Also extend observable training to 32 steps as an explicit
+  larger-compute comparator. Include a supplied invariant rotation with
+  learned frequency from κ, exact rotation with known rate and persistence.
+
+Primary population has larger radii and unseen κ jointly. Compare the
+reconstruction arm with base for re-encoding error at 192 (lower).
+Compare norm-matched predictive learning with base, detached, norm-matched
+shuffled and norm-matched observable on free NRMSE and mean circular
+squared chord through step 192 (lower). Require **all eight** favorable
+intervals for a benefit beyond these controls. No post hoc choice among
+weights, horizons or modes. Prespecify joint minus reconstruction, direct
+propagation supervision minus matched prediction, near/far minus matched,
+extended observable training and structured rotation as diagnostic
+contrasts. Keep JEPA off by default.
+
+Record encoder gradient norms and cosines at step 1 and multiples of
+ten. Diagnose the entire free forecast before offline teacher re-encoding.
+For true coordinates y, re-encoding r=D(E(y,κ)) and free forecast f,
+normalize each of ‖r−y‖², ‖f−r‖² and 2(r−y)·(f−r) summed over time by
+Σ‖y‖², at prefixes 1, 8 and 192. Require closure to numerical precision.
+The signed term prevents a causal attribution from squared errors.
+Measure phase and amplitude, frequency error when resolved, latent spectrum,
+phase variation, energy, prediction skill against persistence and decoder
+singular values. Compare trained decoding with a ridge probe from training
+contexts and an offline local inverse of the frozen encoder from a fixed
+initial guess. Successful inversion on sampled codes is evidence of
+readability only. An unsuccessful local solve cannot establish information
+loss. Do not infer phase from invariants alone.
+
+For a disjoint forced stress panel compare raw deployment and removal
+and restoration of a **supplied** off-resonance particular solution.
+The latter knows forcing and the response formula. Treat them as views of
+the same base orbits. Record work balance on the observed coordinates.
+The structured rate model has privileged factorization, including a
+separate observable phase carrier. No auxiliary, inverse or verification
+routine runs in the default product path.
