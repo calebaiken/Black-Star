@@ -1,0 +1,15 @@
+{
+  "effects": 30,
+  "effects_sha256": "285ad6743bfabf1d2adc8df9a518260dc875f7a3f1d6ae62fc666e250262abca",
+  "gate": {
+    "pilot_training_sha256": "8920598cb6bc68797b87075ee8e9ce502eefb231f3d7830e28f5dbc785783390",
+    "pilot_validation": {
+      "1301": 1.0,
+      "1302": 1.0,
+      "1303": 1.0
+    },
+    "proceed": true
+  },
+  "observations_sha256": "7fbeadc199a8ff69ad6b419da4886bff9166bcc6f6f9cb26e2ab26b7b01651ec",
+  "training_values_sha256": "fa6bfae3ce9ae4a74439774eb61afd53dfc0c6434b3ad33537ba79f0b083832b"
+}

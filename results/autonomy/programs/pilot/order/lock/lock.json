@@ -1,0 +1,24 @@
+{
+  "audit_peak_bytes": 357527552,
+  "checkpoints": 27,
+  "completion": {
+    "last_invocation_s": 18.562089226999888,
+    "resumed": false,
+    "run_sha256": "2b1184a7dadd4bb7c53c1d6aae513eebbe07c9daa2dbaf3d20cfa8a4efe8fa51"
+  },
+  "controls_sha256": "c459ce0dc0deeb5d0039e5b2274561d48cad48776d07130a6196fa9f10444249",
+  "fit_elapsed_s": 15.750013483001567,
+  "fits": 9,
+  "peak_training_bytes": 349130752,
+  "run_sha256": "2b1184a7dadd4bb7c53c1d6aae513eebbe07c9daa2dbaf3d20cfa8a4efe8fa51",
+  "runtime": {
+    "device": "cpu",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.16.0+cpu"
+  },
+  "stage": "pilot",
+  "training_sha256": "ae57604120e27f5051708a8819a487c052e5d4e6e57dfcb282b249ca319262dc",
+  "update_cpu_s": 13.997428129000001,
+  "updates": 2700
+}
