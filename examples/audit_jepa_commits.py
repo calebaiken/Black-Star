@@ -16,7 +16,7 @@ def audit(name, info, positions, tip):
     ordered([c[k] for k in ("protocol", "design", "scoring", *phase_keys)], positions)
     require(len({c[k] for k in phase_keys}) == len(phase_keys), "stage boundaries")
     require(positions[c["scoring"]] < positions[c["pilot_lock"]], "late scorer")
-    protocol = "JEPA_PROTOCOL.md"
+    protocol = info["protocol"]
     for key in ("protocol", "scoring"):
         at_registration = git("show", c[key] + ":" + protocol).rstrip()
         require(git("show", "HEAD:" + protocol).startswith(at_registration), "protocol altered")
@@ -24,6 +24,12 @@ def audit(name, info, positions, tip):
     count = first(c["design"], f"{folder}/design", tip)
     scorer = tree(c["scoring"])
     sources = [p for p in scorer if p.startswith("blackstar/") and p.endswith(".py")]
+    extra = {
+        "harmonic": [],
+        "transfer": ["examples/transfer_jepa_probes.py"],
+        "trees": ["examples/jepa_tree_effects.py"],
+    }[name]
+    sources.extend(extra)
     for stage in ("pilot", "confirm"):
         lock = c[stage + "_lock"]
         scores = c[stage + "_scores"]
