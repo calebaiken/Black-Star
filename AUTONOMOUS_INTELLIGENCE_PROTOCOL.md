@@ -398,3 +398,29 @@ its unforced connection unchanged. A single scale observation can fix
 only this one ambiguity. Additional speed supervision is a separate
 experimental condition and does not count as trajectory-only learning.
 No Lorentzian interpretation.
+### E locked design
+
+Use the [fixed CPU grid](configs/autonomy_metrics.json) with 320 training
+initial conditions, 32 validation examples, 300 updates, batch 16 and
+lr 0.003. Use ambient acceleration MSE divided by R². Calibration adds
+the squared difference between `uᵀgθu` and measured ambient speed
+squared, normalized by R⁴. The factor network uses width 24 and
+softplus diagonal (a scalar function of coordinate norm squared for
+the radial arm). Evaluate absolute Frobenius relative error, also
+rescaling g by `(2R)²/(tr g(0)/2)`. The latter uses one supplied pole
+calibration. Recompute curvature scaling analytically. Both overlap
+views have the same parameters and use no new fit.
+
+Coordinate norm is uniform in [0.45,0.90] on the first patch. Angular
+speed is uniform on [0.4,1.1] or [1.25,1.70] for transfer. Draw azimuth
+and tangent direction uniformly. Use ten pilot and 24 confirmation
+geodesics per speed range. Integrate 16 RK4 steps through 0.8 time units.
+Keep each chart fixed during integration. A coordinate norm above 8,
+condition number above 10⁶ on a learned field, nonfinite result or
+state component above 100 stops the affected path, scoring 5. Otherwise
+use the same state NRMSE convention as C capped at 5. Report when
+the reference itself leaves the chart budget. Do not credit projection
+for successful dynamics solely because the sphere constraint holds.
+Independent references and refinement use the PR #6 ambient DOP853
+and complex-exponential solvers, agreement ≤10⁻⁹.
+See [new groups and checks](results/autonomy/metrics/design/index.json).
