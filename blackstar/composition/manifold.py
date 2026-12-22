@@ -33,10 +33,39 @@ def _draw(rng, dim, plan):
 
 
 def reference(source, length, duration, tolerance, *, rtols=(1e-13, 1e-12)):
+    """FP64 control for the registered domain, up to 64 radians of free motion."""
     from scipy.integrate import solve_ivp
 
+    if (
+        type(length) is not int
+        or not 1 <= length <= 256
+        or not 0 < duration <= 4
+        or not 0 < tolerance < 1
+        or not isinstance(rtols, (tuple, list))
+        or len(rtols) != 2
+        or not 0 < rtols[0] < rtols[1] < 1
+    ):
+        raise ValueError("invalid reference horizon or tolerances")
+    # Check the assumptions independently of the chart implementation. Otherwise
+    # even two matching solvers could start on the wrong sphere (e.g. at rest).
+    dim, radius = source["dimension"], source["radius"]
+    x, v = (np.asarray(source[k], dtype=np.float64) for k in ("x", "v"))
+    if (
+        type(dim) is not int
+        or dim not in (1, 2)
+        or x.shape != (dim + 1,)
+        or v.shape != x.shape
+        or type(radius) not in (int, float)
+        or not 1e-6 <= radius <= 1e6
+        or not np.isfinite(x).all()
+        or not np.isfinite(v).all()
+        or not math.isfinite(np.linalg.norm(v))
+        or np.linalg.norm(v) / radius * duration > 64
+        or not math.isclose(np.linalg.norm(x), radius, rel_tol=1e-12)
+        or abs(np.dot(x, v)) > 1e-12 * radius * np.linalg.norm(v)
+    ):
+        raise ValueError("expected a tangent initial condition on the stated sphere")
     t = np.linspace(0, duration, length + 1)
-    x, v = (np.asarray(source[k]) for k in ("x", "v"))
     rate = np.linalg.norm(v) / source["radius"]
     # Solve each Cartesian component as an independent complex oscillator.
     z = np.exp(-1j * rate * t[:, None]) * (x + 1j * v / (rate or 1.0))
@@ -155,6 +184,18 @@ def roll(source, steps, duration, method):
 
 
 def metrics(y, reference, radius, method):
+    if (
+        method not in METHODS
+        or not math.isfinite(radius)
+        or radius <= 0
+        or y.shape != reference.shape
+        or y.ndim != 2
+        or y.size(0) < 2
+        or y.size(1) not in (4, 6)
+        or not torch.isfinite(reference).all()
+        or not reference[1:].norm() > 0
+    ):
+        raise ValueError("invalid path or reference")
     x, v = y.chunk(2, dim=1)
     target = reference[:, : len(x[0])]
     if not torch.isfinite(y).all() or not torch.equal(y[0], reference[0]):
@@ -167,7 +208,7 @@ def metrics(y, reference, radius, method):
         "radial_max": float((x.norm(dim=1) / radius - 1).abs().max()),
         "tangency_max": float((x * v).sum(1).abs().max() / radius**2),
         "energy_drift": float((energy[1:] - energy[0]).abs().mean()),
-        "speed_ratio": float(v[-1].norm() / v[0].norm()),
+        "speed_ratio": float(v[-1].norm() / v[0].norm()) if v[0].norm() > 0 else None,
         "final_distance": None,
     }
     if method != "ambient":

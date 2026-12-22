@@ -57,3 +57,26 @@ def test_geodesic_methods_and_supplied_speed(d, horizon):
             assert pos[0].item() == pytest.approx(math.cos(a), abs=2e-11)
             if horizon > math.pi and method == "atlas_rk4":
                 assert switches >= 1
+
+
+def test_stationary_metric_has_no_speed_ratio_and_requires_the_right_sphere():
+    from blackstar.composition.manifold import metrics
+
+    stationary = {"x": [0, 1], "v": [0, 0], "dimension": 1, "radius": 1}
+    state, _ = roll(stationary, 4, 1.0, "intrinsic")
+    result = metrics(state, state, 1, "intrinsic")
+    assert result["speed_ratio"] is None
+    assert result["nrmse"] == result["energy_drift"] == 0
+    for change in ({"radius": 2}, {"v": [0, 0.5]}, {"x": [0, math.nan]}, {"dimension": 2}):
+        with pytest.raises(ValueError, match="tangent"):
+            reference({**stationary, **change}, 4, 1.0, 1e-9)
+    with pytest.raises(ValueError, match="horizon"):
+        reference(stationary, 0, 1.0, 1e-9)
+    with pytest.raises(ValueError, match="tolerances"):
+        reference(stationary, 4, 1.0, 1e-9, rtols=(1e-11,))
+    with pytest.raises(ValueError, match="tangent"):
+        reference({**stationary, "v": [1e6, 0]}, 4, 1.0, 1e-9)
+    with pytest.raises(ValueError, match="path"):
+        metrics(state, state[1:], 1, "intrinsic")
+    with pytest.raises(ValueError, match="path"):
+        metrics(state, state * math.nan, 1, "intrinsic")
