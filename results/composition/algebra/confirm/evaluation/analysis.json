@@ -1,0 +1,269 @@
+{
+  "analysis_cpu_s": 6.476034416,
+  "derivative_outputs": 193536,
+  "groups": 336,
+  "inference_cpu_s": 210.488956159,
+  "lock_sha256": "59aeeeccfc556cfbc0e2af634c8535a67c1bfd6ce9af9c16931355bfab59d96b",
+  "off_task_outputs": 2304,
+  "outputs_sha256": "6b77464373a7cc70870b355f64ca334a814d75c711f7b6133a8b118d5dc5168d",
+  "peak_analysis_bytes": 371564544,
+  "peak_inference_bytes": 484634624,
+  "primary": {
+    "A1": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "masked_shuffle",
+      "first_mean": 0.0,
+      "interval": [
+        -0.018749999999999996,
+        0.0
+      ],
+      "mean": -0.004166666666666667,
+      "population": "layout",
+      "sd": 0.009316949906249124,
+      "second": "raw_shuffle",
+      "second_mean": 0.004166666666666667,
+      "seed_differences": {
+        "311": 0.0,
+        "312": -0.020833333333333332,
+        "313": 0.0,
+        "314": 0.0,
+        "315": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "supported": false
+    },
+    "A2": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "grammar_shuffle",
+      "first_mean": 0.19375,
+      "interval": [
+        0.13541666666666669,
+        0.2563020833333336
+      ],
+      "mean": 0.19374999999999998,
+      "population": "layout",
+      "sd": 0.05291010458000123,
+      "second": "masked_shuffle",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "311": 0.13541666666666666,
+        "312": 0.25,
+        "313": 0.16666666666666666,
+        "314": 0.16666666666666666,
+        "315": 0.25
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "supported": true
+    },
+    "A3": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "tree_shuffle",
+      "first_mean": 0.0,
+      "interval": [
+        -0.0875,
+        0.0
+      ],
+      "mean": -0.025,
+      "population": "compose",
+      "sd": 0.055901699437494755,
+      "second": "grammar_shuffle",
+      "second_mean": 0.025,
+      "seed_differences": {
+        "311": 0.0,
+        "312": 0.0,
+        "313": -0.125,
+        "314": 0.0,
+        "315": 0.0
+      },
+      "shape": [
+        5,
+        48
+      ],
+      "supported": false
+    },
+    "A4": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "tree_shuffle",
+      "first_mean": 1.0,
+      "interval": [
+        0.7436979166666666,
+        0.8645833333333333
+      ],
+      "mean": 0.80625,
+      "population": "layout",
+      "sd": 0.05291010458000124,
+      "second": "grammar_shuffle",
+      "second_mean": 0.19375,
+      "seed_differences": {
+        "311": 0.8645833333333334,
+        "312": 0.75,
+        "313": 0.8333333333333334,
+        "314": 0.8333333333333334,
+        "315": 0.75
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "supported": true
+    },
+    "A5": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "masked_strict",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "layout",
+      "sd": 0.0,
+      "second": "masked_shuffle",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "311": 0.0,
+        "312": 0.0,
+        "313": 0.0,
+        "314": 0.0,
+        "315": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "supported": false
+    },
+    "A6": {
+      "direction": "higher",
+      "endpoint": "equivalent",
+      "first": "small_strict",
+      "first_mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "layout",
+      "sd": 0.0,
+      "second": "small_shuffle",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "311": 0.0,
+        "312": 0.0,
+        "313": 0.0,
+        "314": 0.0,
+        "315": 0.0
+      },
+      "shape": [
+        5,
+        96
+      ],
+      "supported": false
+    },
+    "A7": {
+      "direction": "lower",
+      "endpoint": "absolute",
+      "first": "multiply_crossed",
+      "first_mean": 0.0,
+      "interval": [
+        -22200929.27347005,
+        0.0
+      ],
+      "mean": -10774266.202083334,
+      "population": "scale",
+      "sd": 14756336.76691725,
+      "second": "multiply_aligned",
+      "second_mean": 10774266.202083332,
+      "seed_differences": {
+        "311": -26510337.59375,
+        "312": 0.0,
+        "313": 0.0,
+        "314": -27360993.416666668,
+        "315": 0.0
+      },
+      "shape": [
+        5,
+        12,
+        4
+      ],
+      "supported": true
+    },
+    "A8": {
+      "direction": "lower",
+      "endpoint": "absolute",
+      "first": "decrement_crossed",
+      "first_mean": 5.68571661002934,
+      "interval": [
+        -0.07462036177515982,
+        7.898792697309205
+      ],
+      "mean": 3.7439278231312825,
+      "population": "scale",
+      "sd": 5.194922292299341,
+      "second": "decrement_aligned",
+      "second_mean": 1.9417887868980566,
+      "seed_differences": {
+        "311": 0.3024872560054064,
+        "312": 8.492801446467638,
+        "313": 0.17509391034642854,
+        "314": 10.271850417057673,
+        "315": -0.5225939142207304
+      },
+      "shape": [
+        5,
+        12,
+        4
+      ],
+      "supported": false
+    },
+    "A9": {
+      "direction": "lower",
+      "endpoint": "absolute",
+      "first": "decrement_degree",
+      "first_mean": 0.0,
+      "interval": [
+        -12.30694754347826,
+        -0.7603176551839957
+      ],
+      "mean": -5.685716610029339,
+      "population": "scale",
+      "sd": 7.379442290787419,
+      "second": "decrement_crossed",
+      "second_mean": 5.68571661002934,
+      "seed_differences": {
+        "311": -0.7585121113806963,
+        "312": -8.816256283471981,
+        "313": -0.7397977113723755,
+        "314": -17.319989770650864,
+        "315": -0.7940271732707819
+      },
+      "shape": [
+        5,
+        12,
+        4
+      ],
+      "supported": true
+    }
+  },
+  "primitive_outputs": 62976,
+  "seeds": [
+    311,
+    312,
+    313,
+    314,
+    315
+  ],
+  "test_sha256": "cfc3dff627bc063241d4c64b6a8a435313f48a9a816e08af5b9b9c33bb911829",
+  "views": 1008
+}
