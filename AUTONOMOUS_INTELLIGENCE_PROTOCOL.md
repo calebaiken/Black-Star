@@ -465,3 +465,28 @@ on composite identities favor learned ranking and cost-to-go over
 greedy goal distance and their beams over the goal-distance beam, on
 verified success. Preserve all ties, negative results and comparisons
 with the fastest deterministic methods.
+### F locked design
+
+Use [the registered grid](configs/autonomy_search.json) and
+[committed problems, witnesses and training banks](results/autonomy/search/design/index.json).
+There are 790 new canonical identities across the three stages. Exclude
+the earlier polynomial keys and those used in A–B. Reject reuse of either
+masked endpoint shape by another identity. Check all 1,679 witness steps
+during generation. The main panel has 12 pilot and 32 confirmation
+problems. The latter have nine different first witness rules and require
+two to five steps along the constructed paths. The separate deep panel
+uses six to eight steps. A quotient panel checks retention of a nonzero
+assumption. Witness length is an upper bound on shortest path length.
+Any policy may reach the ordered target by a different checked route.
+
+Use 320 training instances, 24 validation instances, two width-24 networks,
+300 updates, batch 16 and learning rate 0.003. Give the value network
+only successor and target features. Give the ranker current-state and
+local-action features as well. Supervise with mean squared residual
+against truncated syntactic distance or cross-entropy against the uniform
+distribution on minimum-cost moves, respectively. Equal verification
+budgets are ceilings. Record candidates and actual calls separately.
+The early-success diagnostic asks whether the full-budget run reached
+the target within both smaller counts. It does not rerank with less
+budget. Rebuild every archived proof independently of the policy and
+check rule, site, domain, SENTINEL report and polynomial map.

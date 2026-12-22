@@ -1,0 +1,14 @@
+{
+  "study": "search",
+  "version": "autonomy-search-1",
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "lr": 0.003, "validate_every": 30, "schedule": "constant", "device": "cpu", "precision": "float32"},
+  "width": 24,
+  "budget": {"nodes": 12, "calls": 16},
+  "early": {"nodes": 5, "calls": 6},
+  "bootstrap": {"draws": 4000, "seed": 5047231},
+  "stages": {
+    "smoke": {"seeds": [1700], "draw": 475521, "train": 16, "validation": 4, "groups": [2,1,1], "steps": 4},
+    "pilot": {"seeds": [1701,1702,1703], "draw": 972448, "train": 320, "validation": 24, "groups": [12,5,5]},
+    "confirm": {"seeds": [1711,1712,1713,1714,1715], "draw": 122395, "train": 320, "validation": 24, "groups": [32,12,12]}
+  }
+}
