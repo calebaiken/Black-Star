@@ -5,6 +5,7 @@ import pytest
 from blackstar.geometry.records import read
 from blackstar.jepa.design import STUDIES, Study
 from blackstar.jepa.score import Scoring
+from examples.export_jepa import export
 from examples.replay_jepa import replay
 
 
@@ -44,6 +45,12 @@ def test_smoke_recovery_and_prediction_barrier(tmp_path, monkeypatch, study):
     assert record["interrupted_or_resumed"] == record["fits"]
     assert path.read_bytes() == previous
     assert read(output / "complete.json") == receipt
+    deployment = tmp_path / "stripped"
+    result = export(output, deployment, study, "smoke")
+    assert len(result) == len(Study(study).plan()["systems"])
+    assert result == read(deployment / "manifest.json")
+    with pytest.raises(FileExistsError):
+        export(output, deployment, study, "smoke")
     with pytest.raises(ValueError, match="already complete"):
         replay(output, study=study, exercise=True, resume=True)
     with pytest.raises(FileExistsError):
