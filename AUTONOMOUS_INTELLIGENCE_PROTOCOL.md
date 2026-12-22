@@ -330,3 +330,37 @@ the same base orbits. Record work balance on the observed coordinates.
 The structured rate model has privileged factorization, including a
 separate observable phase carrier. No auxiliary, inverse or verification
 routine runs in the default product path.
+### D locked design
+
+The [thirteen-model grid](configs/autonomy_signals.json) uses three pilot
+and five confirmation seeds. Each seed gets 320 training views (80 orbits)
+presented 15 times, lr 0.004, fixed clipping separately on predictor and
+backbone, width-16 H2 MLPs, 8 latent channels and a width-16 auxiliary
+predictor where applicable. Record the achieved gradient ratio every ten
+steps and at step 1. Use zero weight at zero auxiliary norm in matched
+arms. Count repeated reconstruction terms separately. The direct
+propagation intervention uses normalized squared chord and stopped online
+targets. The rotation comparator uses only observed κ to predict rate
+and the same eight-step observable supervision. No variance penalty.
+
+Use four quarter-turn views per orbit, 32 orbits per confirmation panel,
+stratified within four stiffnesses. The training radius range is 0.4–1,
+the scale range 1.6–2.1. Stiffness levels 0.64, 0.81, 1.21, 1.44 shift
+to 1.69, 1.96, 2.25, 2.56. Exclude earlier radii. Track C uses off-grid
+coefficients. The joint panel combines both shifts. The forced panel
+uses the training range with fresh radii. Drive the normalized momentum
+with A cos(2.3t) − B sin(2.3t), amplitude 0.20–0.40 and random phase.
+Check all analytic references against tightened DOP853 and enforce
+10⁻⁷ maximum discrepancy. Keep the unmodified forced view and the
+supplied-correction view separate in tables. Never pool those views.
+
+Use the inherited ridge parameter 0.001. Initialize the local inverse at
+the training mean and take twelve damped Gauss–Newton steps with 10⁻⁸I
+added to the normal matrix and increment norm capped at 1. Report maximum
+input error <10⁻⁷, code residual and singular values separately. Assess
+flow-code skill against the starting online code and predictor skill
+against the starting target code at each head's own lags. Skill is
+1 − error/persistence error using squared chord. Abstain where the
+denominator ≤10⁻¹². Average within orbits before inference on effects.
+The [design index](results/autonomy/signals/design/index.json) binds
+generated observations, labels, negative-control permutations and banks.
