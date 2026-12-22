@@ -13,6 +13,7 @@ from statistics import median
 import numpy as np
 
 from .composition_checks import close, identical, recount, table
+from .regrade_jepa_trees import check as check_trees
 from .regrade_physics import decode, drift, graph, states
 from .repeat_composition import digest, load, read, require
 
@@ -104,7 +105,7 @@ def verify_fit(plan, phase, records, banks, archive):
                         identical(hash_file(path), saved["file_sha256"], str(path))
 
 
-def recount_metrics(plan, phase, inputs, report, entries):
+def recount_metrics(plan, phase, inputs, reference, report, entries):
     seeds = plan["stages"][phase]["seeds"]
     data = {}
     for r in entries:
@@ -118,7 +119,10 @@ def recount_metrics(plan, phase, inputs, report, entries):
         panel = spec["primary"]
         identical(panel, effect["panel"], "registered primary panel")
         rows = inputs[spec["input"]][panel]
-        groups = [str(r["alpha2" if system == "graph" else "k"]) for r in rows]
+        if plan["study"] == "trees":
+            groups = [tuple(r["template"]) for r in reference[spec["input"]][panel]]
+        else:
+            groups = [str(r["alpha2" if system == "graph" else "k"]) for r in rows]
         values = {}
         for arm in (effect["first"], effect["second"]):
             items = [
@@ -152,13 +156,15 @@ def check_pilot(plan, ledger, records, report):
     means = table(ledger / "evaluation/means.csv")
     for system, spec in plan["systems"].items():
         eligible = dict(zip(("light", "joint", "heavy"), plan["head"]["weights"], strict=True))
-        key = "state_nrmse"
+        key = spec.get("endpoint", "state_nrmse")
         scores = {
             r["arm"]: float(r[key])
             for r in means
             if r["system"] == system and r["panel"] == spec["primary"] and r["arm"] in eligible
         }
-        pick = min(eligible, key=lambda k: (scores[k], eligible[k]))
+        pick = min(
+            eligible, key=lambda k: (-scores[k] if key == "joint" else scores[k], eligible[k])
+        )
         identical(eligible[pick], chosen["weights"][system], "selected weight")
         cpu = {
             arm: median(
@@ -232,12 +238,17 @@ def verify_raw(plan, phase, archive, ledger, inputs, reference, entries):
             for split, raw in blocks.items():
                 sample = selected.pop((system, arm, seed, step, split))
                 rows = inputs[source][split]
-                pred, truth = decode(raw["path"]), decode(reference[source][split])
-                values = (
-                    graph(pred, truth, rows)
-                    if system == "graph"
-                    else verify_clock(pred, truth, rows, system, plan["clock"]["dt"])
-                )
+                if plan["study"] == "trees":
+                    values = check_trees(
+                        raw["answers"], rows, reference[source][split], sample["metrics"]
+                    )
+                else:
+                    pred, truth = decode(raw["path"]), decode(reference[source][split])
+                    values = (
+                        graph(pred, truth, rows)
+                        if system == "graph"
+                        else verify_clock(pred, truth, rows, system, plan["clock"]["dt"])
+                    )
                 for metric, computed in values.items():
                     target = np.asarray(sample["metrics"][metric], float)
                     mask = np.isfinite(target)
@@ -274,7 +285,7 @@ def verify(name, phase, archive=None):
     identical(digest(entries), report["observation_sha256"], "first observations")
     identical(digest(data["inputs"]), report["inputs_sha256"], "inputs")
     identical(digest(data["reference"]), report["reference_sha256"], "reference")
-    recount_metrics(plan, phase, data["inputs"], report, entries)
+    recount_metrics(plan, phase, data["inputs"], data["reference"], report, entries)
     if phase == "pilot":
         check_pilot(plan, ledger, records, report)
     total = (
