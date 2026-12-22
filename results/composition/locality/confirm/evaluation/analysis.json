@@ -1,0 +1,128 @@
+{
+  "analysis_cpu_s": 0.12146290800000004,
+  "attempts": 2880,
+  "groups": 192,
+  "inference_cpu_s": 1.0512396490000009,
+  "lock_sha256": "95848939c24c5654a0d5c0f8fd8ff8725da1d89d0622b0d327fbef83338c0e35",
+  "outputs_sha256": "0e7afc87bb1e6fa84e6aeb0a6681a8d2d327105e65551713257566c96195cb45",
+  "peak_analysis_bytes": 273596416,
+  "peak_inference_bytes": 286900224,
+  "primary": {
+    "E1": {
+      "direction": "higher",
+      "endpoint": "shift",
+      "first": "subtree",
+      "first_mean": 1.0,
+      "interval": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "population": "combo",
+      "sd": 0.0,
+      "second": "global",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "711": 1.0,
+        "712": 1.0,
+        "713": 1.0,
+        "714": 1.0,
+        "715": 1.0
+      },
+      "shape": [
+        5,
+        64
+      ],
+      "supported": true
+    },
+    "E2": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "subtree",
+      "first_mean": 0.9,
+      "interval": [
+        0.7,
+        1.0
+      ],
+      "mean": 0.9,
+      "population": "combo",
+      "sd": 0.22360679774997902,
+      "second": "global",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "711": 0.5,
+        "712": 1.0,
+        "713": 1.0,
+        "714": 1.0,
+        "715": 1.0
+      },
+      "shape": [
+        5,
+        64
+      ],
+      "supported": true
+    },
+    "E3": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "subtree",
+      "first_mean": 0.9,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "combo",
+      "sd": 0.0,
+      "second": "focus",
+      "second_mean": 0.9,
+      "seed_differences": {
+        "711": 0.0,
+        "712": 0.0,
+        "713": 0.0,
+        "714": 0.0,
+        "715": 0.0
+      },
+      "shape": [
+        5,
+        64
+      ],
+      "supported": false
+    },
+    "E4": {
+      "direction": "higher",
+      "endpoint": "shift",
+      "first": "subtree",
+      "first_mean": 1.0,
+      "interval": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "population": "novel",
+      "sd": 0.0,
+      "second": "global",
+      "second_mean": 0.5,
+      "seed_differences": {
+        "711": 0.5,
+        "712": 0.5,
+        "713": 0.5,
+        "714": 0.5,
+        "715": 0.5
+      },
+      "shape": [
+        5,
+        64
+      ],
+      "supported": true
+    }
+  },
+  "seeds": [
+    711,
+    712,
+    713,
+    714,
+    715
+  ],
+  "test_sha256": "165e38eab314f3ec81efb319d98a0fb487a36b288bdcff33181f60d5474abdc4"
+}
