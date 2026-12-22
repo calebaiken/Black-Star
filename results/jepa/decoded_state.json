@@ -1,0 +1,72 @@
+{
+  "excluded_from_last_log": [
+    "seconds",
+    "tokens_per_second",
+    "update_ns"
+  ],
+  "studies": {
+    "harmonic/confirm": {
+      "checked": 300,
+      "identical_bytes": 183,
+      "same_decoded_values_different_bytes": 12,
+      "time_fields": {
+        "seconds": 105,
+        "tokens_per_second": 105,
+        "update_ns": 105
+      },
+      "timers_differ": 105
+    },
+    "harmonic/pilot": {
+      "checked": 162,
+      "identical_bytes": 81,
+      "time_fields": {
+        "seconds": 81,
+        "tokens_per_second": 81,
+        "update_ns": 81
+      },
+      "timers_differ": 81
+    },
+    "transfer/confirm": {
+      "checked": 400,
+      "identical_bytes": 248,
+      "same_decoded_values_different_bytes": 12,
+      "time_fields": {
+        "seconds": 140,
+        "tokens_per_second": 140,
+        "update_ns": 140
+      },
+      "timers_differ": 140
+    },
+    "transfer/pilot": {
+      "checked": 216,
+      "identical_bytes": 108,
+      "time_fields": {
+        "seconds": 108,
+        "tokens_per_second": 108,
+        "update_ns": 108
+      },
+      "timers_differ": 108
+    },
+    "trees/confirm": {
+      "checked": 200,
+      "identical_bytes": 129,
+      "same_decoded_values_different_bytes": 1,
+      "time_fields": {
+        "seconds": 70,
+        "tokens_per_second": 70,
+        "update_ns": 70
+      },
+      "timers_differ": 70
+    },
+    "trees/pilot": {
+      "checked": 108,
+      "identical_bytes": 54,
+      "time_fields": {
+        "seconds": 54,
+        "tokens_per_second": 54,
+        "update_ns": 54
+      },
+      "timers_differ": 54
+    }
+  }
+}
