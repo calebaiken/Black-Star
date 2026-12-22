@@ -23,6 +23,10 @@ class Request:
     divide: bool
 
 
+class Undefined(ValueError):
+    """A literal zero divisor makes the input undefined everywhere."""
+
+
 class Obligation(ValueError):
     """The caller must restrict the original domain before any cancellation."""
 
@@ -40,6 +44,15 @@ def request(text, domain="real"):
         root = ast.parse(text, mode="eval").body
     except (SyntaxError, ValueError, RecursionError) as exc:
         raise Invalid("invalid syntax") from exc
+    if any(
+        isinstance(n, ast.BinOp)
+        and isinstance(n.op, ast.Div)
+        and isinstance(n.right, ast.Constant)
+        and type(n.right.value) is int
+        and n.right.value == 0
+        for n in ast.walk(root)
+    ):
+        raise Undefined("zero divisor")
     divide = (
         isinstance(root, ast.BinOp)
         and isinstance(root.op, ast.Div)
@@ -201,6 +214,8 @@ def propose(text, domain, program):
     result = {"program": program, "answer": None, "status": "malformed"}
     try:
         query = request(text, domain)
+    except Undefined:
+        return {**result, "status": "domain_violation"}
     except Obligation as exc:
         return {**result, "status": "obligation", "requires": str(exc)}
     except Unsupported:
