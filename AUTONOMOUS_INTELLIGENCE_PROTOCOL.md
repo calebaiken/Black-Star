@@ -155,3 +155,65 @@ Interleaving shuffles all 240 tier labels. Apply the same interleaved last
 at 240 and 300, losses and recoveries of previously correct or wrong
 examples and net change on each tier. These are diagnostic estimates
 conditional on the gate. No order is selected for confirmation.
+## C · Identifying a field from a short history
+
+### Hypotheses and endpoints
+
+Use synthetic, dimensionless episodes. At the first observation multiple
+laws share **exactly** the same state and net force. Ask for a force
+function on new common probe states, then advance the observed system
+from the last measured state. A single snapshot cannot identify the law
+for these twins. The primary sample unit is the entire set of twins.
+Do not use forces, parameters or states from after the observation window
+for inference. Keep the final integration start identical across methods.
+Report the irreducible first-frame probe MSE from the within-twin
+variance on the common probes, irrespective of each algorithm.
+
+On new in-family episodes of each system, compare history versus
+initial-only context for the learned basis, history versus initial-only
+sparse identification, learned basis versus unconstrained history model,
+and sparse history versus learned basis. Primary outcomes are normalized
+probe-force RMSE and 12-unit (oscillator) or 4-unit (graph) clipped
+rollout NRMSE, both lower. For graphs additionally compare the equivariant
+and gradient models with unconstrained history. Directional hypotheses
+favor history, structure and the small sparse library here. Unknown laws,
+larger scales, topology changes, force noise, short prefixes, law recovery
+and stability are diagnostics. Predict a negative control outcome of no
+defensible identification from the shared initial snapshot. No inference
+about discovery of the supplied library or uniqueness outside it.
+
+### Systems and interventions
+
+* Unit mass oscillator with conservative restoring force `−kq − bq³`,
+  optional `−γv` or `d cos(1.75t)`. Include harmonic, hardening,
+  metastable softening, damped and forced twins. Withhold a quintic
+  term and a saturating attractive interaction. A negative quartic has
+  no global lower bound. Check its initial energy against the barrier.
+* Planar point masses with undirected weighted edges and time-independent
+  central forces `wᵢⱼ g(s)(qⱼ−qᵢ)`, `s=‖qⱼ−qᵢ‖²`. Equal initial link
+  lengths give the same force for attraction and a law with a repulsive
+  core. Separate a second pair by making a weakly repulsive linear
+  radial coefficient and a softened repulsion agree at that length.
+  Vary graph shape, masses, topology and coupling. Withhold a Gaussian
+  radial coefficient. Freeze context throughout each rollout.
+* Supply states and measured forces at nine equally spaced times, including
+  the shared start. Supervise neural fits **only** on forces at independent
+  query states from training laws. No parameter or class labels. Compare
+  neural history encoders with unconstrained readout, equivariant central
+  readout (graphs), potential gradient, learned coefficients in a supplied
+  library and bounded potential correction. Pair the basis head with a
+  control repeating only the initial observation. Use the same pressure
+  on force prediction, updates and case presentations throughout.
+* Include classical regression on the supplied basis with explicit
+  identifiability checks, 1/2/4/9 observation sensitivity and an oracle
+  numerical integrator. Distinguish a conditional coefficient recovery
+  from a predictive field fit. Score law-class projections separately
+  from any scientific identification verdict. Require independent
+  probe and trajectory agreement to support identification. Retain
+  rejections, rank failures and attractive but incorrect conserved models.
+* Freeze an independent adaptive IVP reference and verify tightening,
+  a harmonic limit, force signs and symmetry. Report true energy drift
+  or work balance, applicable momentum, phase and conditional symplectic
+  defects, extrapolation and escape flags. Do not call a surviving finite
+  integration a confinement proof. A separate commitment fixes parameter
+  ranges, tolerances, steps, stencils and analysis before fitting.
