@@ -140,7 +140,9 @@ def compare(archive, result):
 def execute(study, stage="smoke", action="run", *, resume=False, exercise=False, strict=False):
     if action == "register":
         return study.generate(registering=True)
-    if not (study.root / "design/index.json").exists():
+    if (stage != "smoke" or action == "decide") and not (
+        study.root / "design/index.json"
+    ).exists():
         study.generate()
     if action == "decide":
         spec = decision(study)

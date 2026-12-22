@@ -90,6 +90,8 @@ class Study:
         if stage not in STAGES or role not in ROLES:
             raise ValueError("unknown stage or role")
         folder = self.root / "design"
+        if stage == "smoke" and not folder.exists():
+            folder = self.archive / "design"
         require_hash(read(folder / "index.json"), sha(self.index), "study design")
         return locked(f"{stage}_{role}", folder)
 
