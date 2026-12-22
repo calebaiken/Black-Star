@@ -131,7 +131,11 @@ class Run(TrainingRun):
 
     def task(self, root, name, seed):
         check_disk(self.study.root)
-        return super().task(root, name, seed)
+        base = super().task(root, name, seed)
+        adapter = getattr(self.adapter, "instrument", None)
+        if adapter is None:
+            return base
+        return adapter(base.path, self, name, seed, base.work)
 
 
 def settings(plan, stage, seed, **changes):
