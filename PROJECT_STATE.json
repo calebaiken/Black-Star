@@ -24,7 +24,8 @@
     "R": "Fresh same-runtime rerun of all 640 neural fits with weight, prediction and restart checks",
     "S": "Academy II matched minibatch order, syntax, arithmetic composition and trace supervision across three paired CPU seeds",
     "T": "Five-seed Academy II order and rate comparisons, token-role probes and exact-rational arithmetic diagnostics on two fresh panels",
-    "U": "Typed geometry, local metric verification, two geometric force graphs and paired phase-space experiments with 280 CPU fits"
+    "U": "Typed geometry, local metric verification, two geometric force graphs and paired phase-space experiments with 280 CPU fits",
+    "V": "Six preregistered composition and geometry studies with 34 primary contrasts, including new follow-ups on power location and attraction"
   },
   "active_research_questions": [
     "Can operand extraction generalize when all anonymized input patterns and expression families are new?",
@@ -33,7 +34,10 @@
     "Which verification failures persist on independently authored claims and what coverage is safe under shift?",
     "Does the order effect persist when the time since each family's last practice is matched?",
     "Does the force-learning advantage transfer to unseen interaction laws and variable graph topology?",
-    "Can learned confining potentials and frequency supervision improve extrapolation on fresh amplitude groups?"
+    "Can learned confining potentials and frequency supervision improve extrapolation on fresh amplitude groups?",
+    "Can a learned locator preserve the benefit of a supplied power node with several powers in scope?",
+    "When does an observation prefix suffice to identify an interaction law with a hidden switch?",
+    "Can a learned ordering improve on the compact teacher at identical verification and node limits?"
   ],
   "runtime": {
     "python": "3.12.14",
@@ -107,6 +111,25 @@
         "potential": 1759,
         "action": 673,
         "separable": 672
+      }
+    },
+    "composition": {
+      "status": "Trained and evaluated on CPU, excluding the deterministic controls",
+      "architecture": "COMPOSITION_ARCHITECTURE.md",
+      "cards": "MODEL_CARDS.md",
+      "parameters": {
+        "small_decoder": 126336,
+        "tagger": 89925,
+        "tree": 8303,
+        "arithmetic_head": 4,
+        "potentials": [
+          2,
+          672,
+          674
+        ],
+        "rate_or_energy": 697,
+        "conditional_graph": 1010,
+        "policy": 1320
       }
     }
   },
@@ -241,6 +264,20 @@
       },
       "between_orbit_collisions": 0,
       "status": "released regression groups. Use fresh groups to test new claims."
+    },
+    "composition": {
+      "scope": "Synthetic real polynomials, signed integer grids, isolated dynamics, round geodesics and algebraic derivations",
+      "cards": "DATASET_CARDS.md",
+      "indices": {
+        "algebra": "results/composition/algebra/design/index.json",
+        "physics": "results/composition/physics/design/index.json",
+        "manifold": "results/composition/manifold/design/index.json",
+        "proof": "results/composition/proof/design/index.json",
+        "locality": "results/composition/locality/design/index.json",
+        "restoring": "results/composition/restoring/design/index.json"
+      },
+      "prior_keys": "results/composition/algebra/prior.json.gz",
+      "future_use": "Public regression fixtures. Reserve fresh groups before new transfer claims."
     }
   },
   "experiments": {
@@ -880,6 +917,348 @@
       },
       "validation": "results/geometry/validation.json",
       "tests_at_scope_checks": 629
+    },
+    "composition-1": {
+      "status": "Preregistered, evaluated and replayed with interruption tests on one Linux CPU stack",
+      "base": "096953f7919a5e28cdff254b69debf24798eb3a1",
+      "baseline": "results/composition/baseline.json",
+      "baseline_tests": 629,
+      "protocol": "COMPOSITION_PROTOCOL.md",
+      "architecture": "COMPOSITION_ARCHITECTURE.md",
+      "report": "COMPOSITION_REPORT.md",
+      "commands": "COMPOSITION_REPRODUCTION.md",
+      "guide": "results/composition/README.md",
+      "review": "examples/review_composition.py",
+      "runner": "examples/replay_composition.py",
+      "totals": "results/composition/overview/summary.json",
+      "paired_differences": "results/composition/overview/contrasts.csv",
+      "resources": "results/composition/overview/resources.csv",
+      "thread_count": 1,
+      "batch": 16,
+      "primary_comparisons": 34,
+      "fits": 408,
+      "updates": 139200,
+      "presentations": 2227200,
+      "checkpoints": 1061,
+      "restarted_fits": 102,
+      "identical_weight_digests": 1061,
+      "identical_checkpoint_files": 635,
+      "identical_paths": 960,
+      "peak_bytes": 484634624,
+      "studies": {
+        "algebra": {
+          "version": "composition-algebra-1",
+          "config": "configs/composition_algebra.json",
+          "design_sha256": "4eb4b2786900076e6f2f8afd1f49b0a308e8c0a1132145b3bda6c56784ead9a4",
+          "commits": {
+            "design": "0e2e7137075abc7d3af5543236473c083223f842",
+            "protocol": "06ac9faefe22ad54e9cefd59c18087b680217c11",
+            "scoring": "fabad4b7bc204429974fa9926c1f4ab3409b0736",
+            "pilot_lock": "eb04bb5b70384cd88bbc4aeb7efd188ffc3645e4",
+            "confirm_lock": "0d762a11fd8f598834945ae67d220cf73a2c7898",
+            "pilot_first_scores": "bf796931cb766794927c6683bd7c6b86798d9d37",
+            "confirm_first_scores": "22a430bbfef4a5f36ed357281dd5230bdfe08815",
+            "repeat": "700f6614f72fcf12ac8fb83fc918ee4f899a5661"
+          },
+          "stages": {
+            "pilot": {
+              "seeds": [
+                301,
+                302,
+                303
+              ],
+              "scores": "results/composition/algebra/pilot/evaluation/analysis.json",
+              "lock": "results/composition/algebra/pilot/lock.json",
+              "fits": 51,
+              "updates": 21600,
+              "checkpoints": 132
+            },
+            "confirm": {
+              "seeds": [
+                311,
+                312,
+                313,
+                314,
+                315
+              ],
+              "scores": "results/composition/algebra/confirm/evaluation/analysis.json",
+              "lock": "results/composition/algebra/confirm/lock.json",
+              "fits": 85,
+              "updates": 36000,
+              "checkpoints": 220
+            }
+          },
+          "replay": "results/composition/algebra/repeat.json",
+          "primary": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9"
+          ]
+        },
+        "physics": {
+          "version": "composition-mechanics-1",
+          "config": "configs/composition_physics.json",
+          "design_sha256": "d73dd23d86bf33da6a4e57ab41f30a105ed40a034ef116ac5840ff462329e50f",
+          "commits": {
+            "design": "a74a97972cf7978e9382d456156409af1fa9475e",
+            "protocol": "47103781751de0e10c05970b297c7239bcca2d26",
+            "scoring": "a6a0ab2c482d6dd09d4e553009a876c1758885de",
+            "pilot_lock": "d7f29261ed5180bb4ed6d4b404032238bd79691f",
+            "confirm_lock": "6a28bc1e8474bb9b5c6cc52e7904c126b5c91aad",
+            "pilot_first_scores": "c3cd41b9cb9d98887700e638f2b8c1b8fc14b68f",
+            "confirm_first_scores": "d8ea24325df508a31858c728cb65946c1b6ea206",
+            "repeat": "700f6614f72fcf12ac8fb83fc918ee4f899a5661"
+          },
+          "stages": {
+            "pilot": {
+              "seeds": [
+                401,
+                402,
+                403
+              ],
+              "scores": "results/composition/physics/pilot/evaluation/analysis.json",
+              "lock": "results/composition/physics/pilot/lock.json",
+              "fits": 78,
+              "updates": 23400,
+              "checkpoints": 171
+            },
+            "confirm": {
+              "seeds": [
+                411,
+                412,
+                413,
+                414,
+                415
+              ],
+              "scores": "results/composition/physics/confirm/evaluation/analysis.json",
+              "lock": "results/composition/physics/confirm/lock.json",
+              "fits": 130,
+              "updates": 39000,
+              "checkpoints": 395
+            }
+          },
+          "replay": "results/composition/physics/repeat.json",
+          "primary": [
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "B11"
+          ]
+        },
+        "manifold": {
+          "version": "composition-manifold-1",
+          "config": "configs/composition_manifold.json",
+          "design_sha256": "ad88dcaeb24a4b04d79f947c1de095911189f4ea282e9b8c085402e47278d5e8",
+          "commits": {
+            "design": "76d0dcb3f9d8020b3b748eabf8188da5748f1f45",
+            "protocol": "76d0dcb3f9d8020b3b748eabf8188da5748f1f45",
+            "scoring": "76d0dcb3f9d8020b3b748eabf8188da5748f1f45",
+            "pilot_first_scores": "beee103d489922cb1b323e060d051fa008f9d6e7",
+            "confirm_first_scores": "beee103d489922cb1b323e060d051fa008f9d6e7",
+            "repeat": "ccaca4c215f091a85e79118081efc594a6c8e825"
+          },
+          "stages": {
+            "pilot": {
+              "seeds": [
+                501,
+                502,
+                503
+              ],
+              "scores": "results/composition/manifold/pilot/analysis.json",
+              "fits": 0,
+              "paths": 360
+            },
+            "confirm": {
+              "seeds": [
+                511,
+                512,
+                513,
+                514,
+                515
+              ],
+              "scores": "results/composition/manifold/confirm/analysis.json",
+              "fits": 0,
+              "paths": 600
+            }
+          },
+          "replay": "results/composition/manifold/repeat.json",
+          "primary": [
+            "C1",
+            "C2"
+          ]
+        },
+        "proof": {
+          "version": "composition-derivation-1",
+          "config": "configs/composition_proof.json",
+          "design_sha256": "12a3d4b79fe3df7995c459d4d77700dea4bc5cde68fc0263bca7b7c3d25d1afe",
+          "commits": {
+            "design": "d015286e01429a6c8da3a11f75ba68a47c77b049",
+            "protocol": "86ae3c66185ccc9b7e89815a8e44c0bb8a10abb6",
+            "scoring": "86ae3c66185ccc9b7e89815a8e44c0bb8a10abb6",
+            "pilot_lock": "1b56046a63d4993f270fade1830969e5b1447661",
+            "confirm_lock": "2e5ff05a81a0f5b471f5fa19a16aaeb82ccdf845",
+            "pilot_first_scores": "be96fb06469592e917f3153edd500cfe922655c4",
+            "confirm_first_scores": "02e65526cf7f62fcc2e7635e571813fc37483723",
+            "repeat": "ccaca4c215f091a85e79118081efc594a6c8e825"
+          },
+          "stages": {
+            "pilot": {
+              "seeds": [
+                601,
+                602,
+                603
+              ],
+              "scores": "results/composition/proof/pilot/evaluation/analysis.json",
+              "lock": "results/composition/proof/pilot/lock.json",
+              "fits": 3,
+              "updates": 900,
+              "checkpoints": 6
+            },
+            "confirm": {
+              "seeds": [
+                611,
+                612,
+                613,
+                614,
+                615
+              ],
+              "scores": "results/composition/proof/confirm/evaluation/analysis.json",
+              "lock": "results/composition/proof/confirm/lock.json",
+              "fits": 5,
+              "updates": 1500,
+              "checkpoints": 10
+            }
+          },
+          "replay": "results/composition/proof/repeat.json",
+          "primary": [
+            "D1",
+            "D2",
+            "D3"
+          ]
+        },
+        "locality": {
+          "version": "composition-locality-1",
+          "config": "configs/composition_locality.json",
+          "design_sha256": "cb58c03353a2e86668ce5cd8345beb6639b19f2425db6a13307937cb9545ddce",
+          "commits": {
+            "design": "20f3abf0e20a087a1d15b7e8c723304cc62f9f43",
+            "protocol": "20f3abf0e20a087a1d15b7e8c723304cc62f9f43",
+            "scoring": "20f3abf0e20a087a1d15b7e8c723304cc62f9f43",
+            "pilot_lock": "09a1ac5f7549ab857f3c66544522bf3d83d750e8",
+            "confirm_lock": "3fbca055bfd0b4b58abed86f4f225baddf2cadaf",
+            "pilot_first_scores": "ff7d0de9be9fdb81cec009002a02ff7fa9fbe149",
+            "confirm_first_scores": "59cc3b44a73e097692a2c1a94e45b4d2d85040a4",
+            "repeat": "d789a9c5e3f845b130c3a35ef16c758842de134e"
+          },
+          "stages": {
+            "pilot": {
+              "seeds": [
+                701,
+                702,
+                703
+              ],
+              "scores": "results/composition/locality/pilot/evaluation/analysis.json",
+              "lock": "results/composition/locality/pilot/lock.json",
+              "fits": 9,
+              "updates": 2700,
+              "checkpoints": 18
+            },
+            "confirm": {
+              "seeds": [
+                711,
+                712,
+                713,
+                714,
+                715
+              ],
+              "scores": "results/composition/locality/confirm/evaluation/analysis.json",
+              "lock": "results/composition/locality/confirm/lock.json",
+              "fits": 15,
+              "updates": 4500,
+              "checkpoints": 30
+            }
+          },
+          "replay": "results/composition/locality/repeat.json",
+          "primary": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        "restoring": {
+          "version": "composition-restoring-1",
+          "config": "configs/composition_restoring.json",
+          "design_sha256": "994fd94ef53d65f9edf8579a40ecd230e6e4cc88bfd58fdc85997fc9a917bb91",
+          "commits": {
+            "design": "f0d243e31b6d9357c786d84c753b1ee67b3f2ffc",
+            "protocol": "f0d243e31b6d9357c786d84c753b1ee67b3f2ffc",
+            "scoring": "f0d243e31b6d9357c786d84c753b1ee67b3f2ffc",
+            "pilot_lock": "c39764c951c264764c2f30aeee57bd405020e223",
+            "confirm_lock": "d09891ee62089ae5a5a374d3c67a40c5202e29e0",
+            "pilot_first_scores": "a2083c31b66ff399d23349be8d4ee70174effa77",
+            "confirm_first_scores": "d57ab59aaa16fddd90c88b618c002d38f404ecb6",
+            "repeat": "d789a9c5e3f845b130c3a35ef16c758842de134e"
+          },
+          "stages": {
+            "pilot": {
+              "seeds": [
+                801,
+                802,
+                803
+              ],
+              "scores": "results/composition/restoring/pilot/evaluation/analysis.json",
+              "lock": "results/composition/restoring/pilot/lock.json",
+              "fits": 12,
+              "updates": 3600,
+              "checkpoints": 24
+            },
+            "confirm": {
+              "seeds": [
+                811,
+                812,
+                813,
+                814,
+                815
+              ],
+              "scores": "results/composition/restoring/confirm/evaluation/analysis.json",
+              "lock": "results/composition/restoring/confirm/lock.json",
+              "fits": 20,
+              "updates": 6000,
+              "checkpoints": 55
+            }
+          },
+          "replay": "results/composition/restoring/repeat.json",
+          "primary": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ]
+        }
+      },
+      "confirmation_interpretation": [
+        "The tree recovered all operands but missed the inner shift on every held-out composition. A separate fresh comparison reached 90 percent joint with a supplied power location.",
+        "The correct two-term polynomial basis had the smallest learned force-fit state error at large Duffing amplitudes. Continuous confinement alone does not determine phase.",
+        "Attraction reduced scale errors of symmetric graphs. MessageGraph still had smaller state error on that shift.",
+        "The proof policy tied two deterministic controls under fixed budgets. Only supplied transformations can enter a derivation."
+      ],
+      "evidence_scope": "Shared data within each learned stage, three pilot and five confirmation seeds. Manifold comparisons use seed blocks of physical starts. Follow-ups E and F were registered on fresh groups after A and B. No external replication or Windows measurements.",
+      "raw_archive": "runs/composition"
     }
   },
   "interfaces": {
@@ -917,13 +1296,16 @@
     "Academy II uses three fits per learned condition and procedural blinding within known task families. The modular path supplies operation types and rendering.",
     "The two Academy II follow-up panels share the fitted seeds and 63 scalar targets. Masking collapses all 48 central inputs to one familiar token layout.",
     "The geometric comparison tests planar springs and prescribed oscillators with fresh initial conditions. It does not test novel laws.",
-    "The harmonic action chart is supplied. The sphere is a local chart. The escape proof applies only to the stated continuous one-dimensional Hamiltonian."
+    "The harmonic action chart is supplied. The sphere is a local chart. The escape proof applies only to the stated continuous one-dimensional Hamiltonian.",
+    "The compositional studies supply exact parsing in the tree arms, rule templates, and physical coordinates or laws in selected controls. The learned ranker orders a fixed rule library.",
+    "Several paired intervals cross zero. Repeated views and model seeds do not constitute new held-out structures, laws or independent replication."
   ],
   "next_priorities": [
-    "Compare blocked orders at equal final exposure lags and test learned arithmetic on signed, independently scaled operands",
-    "Hold out all anonymized forms and new expression trees",
-    "Independent external derivation and corruption sets",
-    "Test coercive learned potentials, variable frequencies and disjoint interaction laws with matched evaluation counts",
+    "Compare learned and supplied power locations with a compute-matched second pass and multiple competing powers",
+    "Probe signed arithmetic nuisance terms and half-integer targets beyond integer rounding",
+    "Hold out a restoring potential outside the supplied basis, and test amplitude-dependent frequency",
+    "Separate law identification from sign constraints using observed prefixes and a repulsive core",
+    "Evaluate proof ranking on independently authored goals that diverge from the teacher heuristic",
     "Test uncertainty bands across prespecified shifts"
   ],
   "reproduction": "REPRODUCIBILITY.md",
@@ -932,18 +1314,20 @@
     "main_at_audit": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
-    "development": "research/geometric-reasoning",
-    "review_base": "research/academy-ii-followup",
+    "development": "research/geometric-compositional-intelligence",
+    "review_base": "research/geometric-reasoning",
     "integration": "Development branches submitted for review. No release tag or deployment.",
     "pull_requests": {
       "verification": "https://github.com/calebaiken/Black-Star/pull/1",
       "mathematical_transfer": "https://github.com/calebaiken/Black-Star/pull/2",
       "academy_ii": "https://github.com/calebaiken/Black-Star/pull/3",
-      "academy_ii_followup": "https://github.com/calebaiken/Black-Star/pull/4"
+      "academy_ii_followup": "https://github.com/calebaiken/Black-Star/pull/4",
+      "geometric_reasoning": "https://github.com/calebaiken/Black-Star/pull/5"
     },
     "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
     "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
-    "research/academy-ii-followup": "50891cd6e19b987e50920cf1b3456f8da75c6381"
+    "research/academy-ii-followup": "50891cd6e19b987e50920cf1b3456f8da75c6381",
+    "research/geometric-reasoning": "096953f7919a5e28cdff254b69debf24798eb3a1"
   },
   "repeat_audit": {
     "record": "results/v05/complete_audit.json",
@@ -998,6 +1382,11 @@
     "GEOMETRIC_REASONING_PROTOCOL.md",
     "GEOMETRIC_DYNAMICS_REPORT.md",
     "GEOMETRY_REPRODUCIBILITY.md",
-    "results/geometry/README.md"
+    "results/geometry/README.md",
+    "COMPOSITION_PROTOCOL.md",
+    "COMPOSITION_ARCHITECTURE.md",
+    "COMPOSITION_REPORT.md",
+    "COMPOSITION_REPRODUCTION.md",
+    "results/composition/README.md"
   ]
 }

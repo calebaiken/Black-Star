@@ -85,3 +85,45 @@ def test_published_index_covers_all_replays_and_seed_contrasts(tmp_path):
     assert costs["identical_paths"] == 960
     with pytest.raises(FileExistsError):
         write(new)
+
+
+def test_study_index_matches_seals_and_project_state():
+    from pathlib import Path
+
+    from examples.repeat_composition import digest
+
+    state = read(Path("PROJECT_STATE.json"))
+    entry = state["experiments"]["composition-1"]
+    summary = read(Path(entry["totals"]))
+    baseline = read(Path(entry["baseline"]))
+    assert entry["base"] == baseline["baseline_sha"]
+    assert baseline["base"] == "research/geometric-reasoning"
+    assert (
+        baseline["heads"].items()
+        <= {
+            **state["branches"],
+            "main": state["branches"]["main_at_audit"],
+        }.items()
+    )
+    for key, value in summary["totals"].items():
+        if key in entry:
+            assert entry[key] == value
+    comparisons = []
+    for study, info in entry["studies"].items():
+        design = read(RESULTS / study / "design/index.json")
+        assert info["design_sha256"] == digest(design)
+        config = read(Path(info["config"]))
+        assert digest(config) == design["config_sha256"]
+        for stage, records in info["stages"].items():
+            assert records["seeds"] == config["stages"][stage]["seeds"]
+            scores = read(Path(records["scores"]))
+            assert set(info["primary"]) == scores["primary"].keys()
+            assert scores["seeds"] == records["seeds"]
+            if study == "manifold":
+                assert records["paths"] == scores["paths"]
+            else:
+                lock = read(Path(records["lock"]))
+                assert all(records[k] == lock[k] for k in ("fits", "updates", "checkpoints"))
+        comparisons.extend(info["primary"])
+    assert comparisons == summary["primary_ids"]
+    assert entry["primary_comparisons"] == len(comparisons)
