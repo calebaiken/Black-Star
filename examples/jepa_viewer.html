@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Black Star • Auxiliary prediction study</title>
+<style>
+:root{--bg:#f5f6f3;--paper:#fff;--ink:#152e42;--sub:#425e70;--rule:#d5dede;--blue:#33629f;--teal:#007770;--rust:#b5482a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);border-bottom:4px solid #24a89a;color:#fff}
+header>div,main,footer{max-width:1320px;margin:auto;padding:0 32px}
+header>div{display:flex;align-items:center;gap:16px;min-height:62px;letter-spacing:2px;font-weight:750;font-size:15px}
+header span{margin-left:auto;letter-spacing:1px;font-size:12px;color:#d2e2ed}
+main{padding-top:27px}
+h1,h2,h3,p{margin:0 0 9px}
+h1{font:600 clamp(30px,3.4vw,45px)/1.16 Georgia,serif;letter-spacing:-1px}
+h2{font-size:21px;letter-spacing:-.35px}
+h3{font-size:17px}
+p{color:var(--sub)}
+.kicker, label,.stat>span,.tiny{color:var(--teal);font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:1.2px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0}
+button,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid #b0c2c8;border-radius:6px;cursor:pointer}
+button{padding:10px 14px;font-size:14px;font-weight:650}
+button:hover{background:#e4f1f0}
+button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+select{padding:7px 25px 7px 9px;font-size:14px;min-height:40px;max-width:100%}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bf741f;outline-offset:3px}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:21px 24px;margin:0 0 16px;min-width:0}
+.overview{display:grid;grid-template-columns:1.15fr 1fr 1.2fr 1fr;gap:0;margin:12px 0 22px;background:var(--paper);border:1px solid var(--rule);border-radius:12px}
+.stat{display:flex;flex-direction:column;padding:17px 21px;border-right:1px solid var(--rule)}
+.stat:last-child{border:0}
+.stat b{font-size:29px;line-height:1.45;font-weight:640;letter-spacing:-.5px}
+.stat small,.dim, .help{color:var(--sub);font-size:14px}
+#selection{color:var(--ink);font-size:17px;font-weight:650;margin:4px 0}
+#scope{margin:0}
+.inputs{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:20px 0 15px}
+.inputs>div{display:flex;flex-direction:column;gap:5px}
+.inputs>div:first-child{margin-right:auto}
+.inputs h2{margin:0}
+.charts,.pair{display:grid;gap:16px}
+.charts{grid-template-columns:minmax(0,1.58fr) minmax(0,1fr)}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:15px;font-size:14px;margin:6px 0}
+.key span:before{content:"";display:inline-block;width:21px;border-top:3px solid currentColor;margin:0 7px 4px 0}
+.key .base{color:var(--blue)}
+.key .base:before{border-top-style:dashed}
+.key .train{color:var(--rust)}
+#legend{min-height:28px}
+#scatter svg{max-height:270px}
+#curve svg{max-height:310px}
+.projection{margin:0 0 6px;font-size:14px}
+.math{display:grid;gap:10px;margin:12px 0 16px}
+.expr{display:block;overflow-wrap:anywhere;font-size:16px;line-height:1.55;padding:9px 12px;border-left:3px solid var(--teal);background:#f5f8f8;font-family:ui-monospace,Consolas,monospace}
+.pass{color:var(--teal)}.fail{color:var(--rust)}
+strong{color:var(--ink)}
+table{font-size:14px;border-collapse:collapse;width:100%;text-align:right}
+th,td{padding:8px 10px;border-bottom:1px solid #e0e8e8;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.4px;font-weight:700;color:var(--sub)}
+.scroll{overflow:auto;margin:7px 0 3px}
+.help{margin-top:11px;margin-bottom:0}
+.chip{display:inline-block;font-size:13px;padding:2px 9px;background:#e7f2f1;color:#09675e;border-radius:5px}
+.swatches{margin:7px 0;font-size:14px;color:var(--sub)}
+.swatches i{display:inline-block;height:11px;width:11px;border-radius:50%;margin:0 2px;}
+details summary{font-size:18px;cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:12px}
+footer{padding-top:10px;padding-bottom:38px;font-size:13px;color:var(--sub)}
+small{line-height:1.5}
+.hash{font:12px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:960px){.charts,.pair{grid-template-columns:1fr}.overview{grid-template-columns:1fr 1fr}.stat:nth-child(even){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--rule)}.inputs>div:first-child{width:100%}}
+@media(max-width:600px){main,footer,header>div{padding-left:14px;padding-right:14px}.panel{padding:14px}.stat{padding:13px}.stat>span,label{font-size:11px}.stat b{font-size:23px}header>div{gap:8px}header span{font-size:10px;letter-spacing:.2px}button{padding:7px 10px}.inputs{gap:9px}.inputs>div{max-width:100%}td,th{font-size:13px;padding:8px 6px}.expr{font-size:14px}.help,.dim{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div><svg style="width:27px" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0L19 12L32 16L19 19L16 32L13 19L0 16L13 12Z" fill="#7de3ce"/><circle cx="16" cy="16" r="4" fill="white"/></svg> BLACK STAR <span>RESEARCH &nbsp; / &nbsp; CPU &nbsp; / &nbsp; 0.5.0</span></div></header>
+<main>
+<p class="kicker">Five paired seeds &nbsp; / &nbsp; Confirmation</p>
+<h1>Does predicting a hidden state help?</h1>
+<p>Explore the measured trajectories, reader decisions and representation diagnostics. All controls and intervals are available below.</p>
+<nav aria-label="Study" id="systems"></nav>
+<div aria-live="polite"><div id="selection"></div><p class="dim" id="scope"></p><div class="overview" id="summary"></div></div>
+<section class="inputs">
+<div><h2>Inspect one fit</h2><p class="dim" style="margin:0">300 updates · primary panel</p></div>
+<div><label for="seed">Seed</label><select id="seed"></select></div>
+<div><label for="arm">Training arm</label><select id="arm"></select></div>
+<div><label for="view" id="vlabel">Initial view</label><select id="view"></select></div>
+<div id="modebox"><label for="mode">Trace</label><select id="mode"></select></div>
+</section>
+<div class="charts">
+<section class="panel">
+<h2 id="trajhead">Free rollout</h2><div id="legend" class="key"></div>
+<div id="curve"></div><p class="help" id="caption"></p>
+</section>
+<section class="panel">
+<h2>Current representation</h2>
+<p class="projection" id="rank"></p><div id="scatter"></div>
+<div class="swatches" id="colors"></div><p class="help" id="scatterNote"></p>
+</section></div>
+<div class="pair">
+<section class="panel"><h2 id="evalTitle"></h2><div class="scroll" id="eval"></div><p class="help" id="evalNote"></p></section>
+<section class="panel"><h2>Latent targets and cost</h2><div class="scroll" id="target"></div><p class="help" id="cost"></p></section>
+</div>
+<section class="panel"><h2>Paired differences across seeds</h2><p class="dim" id="rule"></p>
+<div class="scroll" id="contrasts"></div><p class="help">Intervals use 4,000 paired draws of seeds and underlying groups. Related views stay together. Fixed levels and templates keep their counts. Intervals are descriptive, with no adjustment for multiple endpoints. A missing winding is never assigned zero error.</p></section>
+<details class="panel"><summary>Data and interpretation</summary>
+<p id="why"></p>
+<p>A is the existing reader or dynamics model. B adds an EMA prediction loss. C trains the same number of parameters on a fixed code of future observations or tree counts. D blocks auxiliary gradients at the encoder. E permutes targets within a batch. Stop uses the current encoder with no target gradient. Short trains the first horizon or first operation alone.</p>
+<p>The PCA panels show centered hidden states. Each plot fits its own axes to current inputs for display only. Positions and orientations across fits are incomparable. A high effective rank does not guarantee phase information.</p>
+<p>A numerical or symbolic reference supplies physical laws or transformation rules. Its performance cannot establish learning. All inputs are synthetic. Choosing an arm, seed or initial view changes the displayed example only.</p>
+<p class="hash" id="provenance"></p></details>
+</main><footer>Black Star · JEPA auxiliary study · Offline view of first measurements · Read the protocols for assumptions, budgets and eligibility rules.</footer>
+<script type="application/json" id="payload">%%DATA%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("payload").textContent);
+const names={base:"A · Original",joint:"B · Joint JEPA",observable:"C · Observable",detached:"D · Detached",shuffled:"E · Shuffled",stop:"No EMA",short:"Short"};
+const colors=["#125387","#1784b2","#008b80","#508341","#ad7d22","#c95334","#a74977","#73599d"];
+const explanations={
+harmonic:"H1 uses the existing energy-balance transition at unit stiffness. A stationary trajectory can have perfect energy balance and entirely incorrect phase.",
+flow:"H2 learns a latent ODE and decodes the observed stiffness along with the position and momentum. The rollout starts once. It receives no later state or parameter update.",
+rate:"H3 has an invariant encoder by construction. Its learned rate depends on action and observed stiffness. A separate supplied rotation carries phase to the decoder.",
+duffing:"T1 fits forces using a coercive polynomial backbone with a bounded correction. The auxiliary has additional trajectory supervision. C controls for access to these observations.",
+damped:"T2 evaluates cumulative work residuals for friction −0.2v. A decrease in true energy is expected. Winding follows the instantaneous polar direction.",
+driven:"T3 includes the known drive phase. The work calculation includes the prescribed forcing 0.3 cos(2t). Mechanical energy can increase or decrease.",
+graph:"T4 learns central attractions. Its architecture supplies balanced forces and torques. The edge encoder sees squared separation and α. C also has access to the extra training trajectories.",
+strict:"X1 trains without joint compositions. Parsing, tag copying, arithmetic, the derivative renderer and SENTINEL verification are supplied. A successful prediction requires both switches and all four fields.",
+bridge:"X2 includes ten examples of the composition on a different covered base. It has the same marginal switch counts as X1. The reader receives no power-location hint."
+};
+let key="harmonic";
+const selected=()=>data.systems[key], math=()=>selected().study==="trees", graph=()=>key==="graph";
+function text(id,t){$(id).textContent=t}
+function element(parent,tag,value,cls=""){let el=document.createElement(tag);if(value!==null)el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el}
+function options(id,pairs,previous){const el=$(id);el.replaceChildren();for(const [value,name] of pairs){const o=element(el,"option",name);o.value=value}if([...el.options].some(o=>o.value===previous))el.value=previous}
+function fmt(n,d=4){if(n===undefined||n===null||!Number.isFinite(+n))return "—";n=+n;return Math.abs(n)>0&&Math.abs(n)<.0001?n.toExponential(2):n.toFixed(d)}
+const pct=x=>x==null?"—":(100*x).toFixed(1)+"%";
+const signed=x=>(x>0?"+":"")+fmt(x);
+const nice=x=>x.replaceAll("_"," ");
+function table(id,head,body){
+ const p=$(id);p.replaceChildren();const t=element(p,"table",null),tr=element(element(t,"thead",null),"tr",null);
+ for(let label of head)element(tr,"th",label);
+ const b=element(t,"tbody",null);
+ for(const row of body){const r=element(b,"tr",null);row.forEach(item=>element(r,"td",item))}
+}
+function configure(){
+ const c=selected(),oldSeed=$("seed").value, same=String(c.seeds[0]).slice(0,-1)===oldSeed.slice(0,-1);
+ for(const b of $("systems").children)b.setAttribute("aria-pressed",String(b.dataset.key===key));
+ options("seed",c.seeds.map(n=>[n,n]),same?oldSeed:"");
+ options("arm",Object.entries(names),$("arm").value||"joint");
+ const views=math()?c.cases.map((r,i)=>[i,"Case "+(i+1)+" · "+r.template.join("/")]):graph()?Array.from({length:4},(_,i)=>[i,"Particle "+(i+1)]):c.truth.map((_,i)=>[i,"View "+(i+1)]);
+ options("view",views);
+ text("vlabel",math()?"Prompt · H/J/s":graph()?"Particle":"Initial phase");
+ $("modebox").hidden=math();
+ options("mode",[[0,graph()?"x coordinate":"Position"],[1,graph()?"y coordinate":"Momentum"],[2,graph()?"Position error":"State error"]]);
+ const what=math()?"Joint recognition · higher is better":"State NRMSE · lower is better";
+ text("selection",c.code+"   /   "+c.name+"    ·    "+what);
+ const count=math()?c.groups+" problems · 4 masked trees":graph()?"32 graphs · 96 edges":"32 groups · 128 related starts";
+ text("scope",c.panel.toUpperCase()+"   /   "+count+"   /   λ "+c.weight+"   /   Five-seed means below");
+ const effect=c.effects[c.code+"."+c.endpoint+".base.last"],over=data.overhead.find(r=>r.system===key&&r.arm==="joint"&&r.budget==="last");
+ const measure=math()?pct:fmt;
+ const container=$("summary");container.replaceChildren();
+ for(const [name,value,sub] of [
+  ["A · Original",measure(effect.second_mean),"300 updates"],
+  ["B · Joint JEPA",measure(effect.first_mean),"300 updates"],
+  ["Paired B − A",signed(effect.mean),"95% ["+effect.interval.map(n=>signed(n)).join(", ")+"]"],
+  ["CPU cost B / A",fmt(over.ratio,2)+"×","95% ["+fmt(over.lower,2)+", "+fmt(over.upper,2)+"]"]
+ ]){
+   const section=element(container,"div",null,"stat");
+   element(section,"span",name);element(section,"b",value);element(section,"small",sub);
+ }
+ const all=Object.values(c.effects),passed=all.filter(d=>d.endpoint===c.endpoint&&d.favorable_interval).length;
+ text("rule","B meets "+passed+" of 5 required "+(math()?"accuracy":"NRMSE")+" comparisons. A benefit requires all four update comparisons and the CPU comparison. The other rows test secondary quantities.");
+ table("contrasts",["Endpoint","Comparison","Budget","Mean Δ","95% interval","Favors B"],all.map(r=>[
+  nice(r.endpoint),"B − "+names[r.second].split(" ")[0],r.budget==="cpu"?"CPU prefix":"300",
+  r.interval?signed(r.mean):"Incomplete",r.interval?"["+r.interval.map(x=>signed(x)).join(", ")+"]":"Missing "+r.unavailable_pairs,r.favorable_interval?"Yes":"No"
+ ]));
+ text("why",explanations[key]);display();
+}
+function svg(id,width,height,body,title){
+ $(id).innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img"><title>'+title+'</title>'+body.join("")+'</svg>'
+}
+const stroke=(x,y,a,b,c="#d9e2e5")=>'<line x1="'+x+'" x2="'+a+'" y1="'+y+'" y2="'+b+'" stroke="'+c+'"/>';
+const label=(x,y,msg,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="15" fill="#425e70">'+msg+'</text>';
+function curve(c,a,b,arm,index){
+ const mode=+$("mode").value,k=graph()?0:index,col=graph()?2*index:0;
+ const sequences=[c.truth[k],a.path[k],b.path[k]];
+ const arrays=sequences.map(seq=>seq.map((z,i)=>mode===2?Math.hypot(z[col]-sequences[0][i][col],z[col+1]-sequences[0][i][col+1]):z[col+mode]));
+ const end=arrays[0].length-1,extent=Math.max(0.01,...arrays.flat().map(Math.abs))*1.04;
+ const min=mode===2?0:-extent;
+ const x=i=>54+600*i/end, y=n=>238-219*(n-min)/(extent-min);
+ const out=[];
+ for(let i=0;i<=4;i++){
+   const tx=x(end*i/4),val=min+(extent-min)*i/4;
+   out.push(stroke(tx,19,tx,238),stroke(54,y(val),654,y(val),Math.abs(val)<1e-12?"#859eb1":"#d9e2e5"),label(tx,261,+(c.dt*end*i/4).toFixed(2)),label(46,y(val)+5,val.toFixed(2),"end"));
+ }
+ out.push(label(354,286,"Dimensionless time"));
+ for(let i of (arm==="base"?[0,1]:[0,2,1])){
+   const line=arrays[i].map((v,j)=>x(j).toFixed(2)+","+y(v).toFixed(2)).join(" ");
+   out.push('<polyline points="'+line+'" fill="none" stroke-linejoin="round" stroke="'+["#152e42","#33629f","#bc4c2e"][i]+'" stroke-width="2.7" '+(i===1?'stroke-dasharray="7 5"':"")+'/>');
+ }
+ svg("curve",686,300,out,"Reference and observed predictions over time");
+ const legend=$("legend");legend.replaceChildren();
+ element(legend,"span",mode===2?"Zero":"Reference");element(legend,"span",names.base,"base");if(arm!=="base")element(legend,"span",names[arm],"train");
+ text("trajhead",$("mode").selectedOptions[0].text+" · free rollout");
+ const description=graph()?"First four-particle graph. Both coordinates use the chosen particle.":("First orbit group · start amplitude "+(c.initial.radius/1e4).toFixed(4)+(c.initial.k===100?"":" · stiffness "+(c.initial.k/100)));
+ text("caption",description+" · "+end+" steps. The dashed baseline can overlap the selected fit. See the panel averages below.");
+}
+function mathCase(c,a,d,arm,i){
+ const problem=c.cases[i],answer=d.answers[i],zone=$("curve");
+ text("trajhead","Differentiate with respect to "+problem.fields.variable);
+ $("legend").replaceChildren();
+ element($("legend"),"span",answer.joint?"Complete reading":"Incomplete or incorrect reading",answer.joint?"pass":"fail");
+ const decision=answer.verified?"Verified":answer.sentinel_contradicted?"Contradicted":!answer.text?nice(answer.status):"Unresolved";
+ element($("legend"),"span",decision,answer.verified?"pass":"fail");
+ zone.replaceChildren();const body=element(zone,"div",null,"math");
+ for(let [name,item] of [["Source",problem.source],["Known derivative",problem.answer],["A · Original",a.answers[i].text],...(arm==="base"?[]:[[names[arm],answer.text]])]){
+    element(body,"div",name,"tiny");element(body,"code",item||"No output","expr")
+ }
+ const v=answer.fields,tag=x=>x===null?"?":x;
+ text("caption","Predicted a = "+tag(v.coefficient)+", n = "+tag(v.degree)+", b = "+tag(v.offset)+", v = "+tag(v.variable)+". Inner shift "+tag(answer.shift)+" · outer product "+tag(answer.product)+". Both should be 1. Exact rules render the attempted derivative.");
+}
+function scatter(c,d){
+ const x=d.xy.map(v=>v[0]),y=d.xy.map(v=>v[1]);
+ const sx=Math.min(...x),ex=Math.max(...x),sy=Math.min(...y),ey=Math.max(...y);
+ const scale=Math.min(337/Math.max(1e-8,ex-sx),194/Math.max(1e-8,ey-sy));
+ const out=[stroke(37,222,416,222),stroke(37,12,37,222),label(220,246,"PC1"),label(21,21,"PC2")];
+ const xp=i=>224+(x[i]-(sx+ex)/2)*scale,yp=i=>119-(y[i]-(sy+ey)/2)*scale;
+ const rainbow=c.colors.map(v=>colors[graph()?4*v:math()?2*v:v]);
+ for(let i=0;i<x.length;i++){
+    let u=xp(i),v=yp(i);
+    if(key==="rate"){
+       let arc=k=>[u+6*Math.cos(k*Math.PI/2),v+6*Math.sin(k*Math.PI/2)].join(" ");
+       out.push('<path d="M'+u+" "+v+" L"+arc(i)+" A6 6 0 0 1 "+arc(i+1)+' Z" fill="'+rainbow[i]+'"/>');
+    }else{
+       out.push('<circle cx="'+u+'" cy="'+v+'" r="'+(math()?7:4.1)+'" fill="'+rainbow[i]+'" stroke="white" stroke-width="0.5"/>')
+    }
+ }
+ svg("scatter",435,254,out,"Unsupervised projection of the observed current codes");
+ const sw=$("colors");sw.replaceChildren();
+ const labels=math()?["First","Second","Third","Fourth"]:graph()?["α 0.5","α 1.0"]:["0","","","","","","","2π"];
+ labels.forEach((t,i)=>{const m=element(sw,"i",null);m.style.background=colors[graph()?4*i:math()?2*i:i];if(t)sw.append(" "+t+" ")});
+ const st=d.metrics;
+ text("rank","Effective rank "+fmt(st.codes_raw_effective_rank,2)+" · PC1 + PC2 explain "+pct(d.explained[0]+d.explained[1]));
+ text("scatterNote",math()?"Colors mark the four input templates. Overlapping examples share unmarked structure.":graph()?"Colors show the physical parameter for each active edge. The 96 edges belong to 32 graphs.":key==="rate"?"Four overlapping phases appear as sectors. Phase reaches the decoder through an external rotation.":"Color marks the initial phase. Variation across the four views accounts for "+pct(st.codes_raw_within_orbit_fraction)+" of total variance.");
+}
+function diagnostics(c,a,b,arm,seed){
+ const fields=math()?["operands","shift","product","joint","verified","abstain","decode_failure","sentinel_contradicted","disagreement","probe_shift_mae"]:["one_step_nrmse","through_32_nrmse","state_nrmse","amplitude_mae","circular_mse","absolute_drift","winding_resolved","frequency_error","true_energy_drift","work_balance_mae","reference_work_balance_mae","learned_energy_drift","momentum_drift","angular_momentum_drift","symplectic_defect","probe_phase_chord","probe_energy_mae","probe_frequency_mae","sentinel_energy_verified","sentinel_momentum_verified","sentinel_angular_momentum_verified"];
+ const showRow=k=>k in a.metrics||k in b.metrics;
+ const format=(s,k)=>k==="absolute_drift"&&s.absolute_drift_missing?"Partial":fmt(s[k]);
+ table("eval",["Metric","A",names[arm].split(" · ")[0]],fields.filter(showRow).map(k=>[nice(k),format(a.metrics,k),format(b.metrics,k)]));
+ text("evalTitle","Panel means · seed "+seed);
+ text("evalNote",math()?"Rates are proportions over all 96 examples. Verified requires both SENTINEL and the independent coefficient comparison.":"Windings with missing cases are marked partial. Frequency uses resolved polar winding only. SENTINEL checks the stated exchanges on the sampled grid.");
+ const m=b.metrics;
+ let rows=c.lags.map((l,i)=>{
+   const e=m["prediction_"+l],p=m["persistence_"+l];
+   return [math()?["Derivative","Multiply by v"][i]:l+" steps",fmt(e),fmt(p),e===undefined||p<=1e-10?"—":fmt(1-e/p,2)]
+ });
+ table("target",["Task","Prediction","Persistence","Skill"],rows);
+ const lookup=r=>r.system===key&&r.seed===seed&&r.arm===arm;
+ const fit=data.fits.find(lookup), elapsed=data.budgets.find(r=>lookup(r)&&r.budget==="last"),cpu=data.budgets.find(r=>lookup(r)&&r.budget==="cpu");
+ const box=$("cost");box.replaceChildren();
+ function note(s){element(box,"p",s)}
+ note("Errors are squared distances of normalized codes. Skill is 1 minus prediction error relative to persistence. Near-zero persistence makes skill undefined.");
+ if(arm==="short")note("Only the first task was trained. Other predictions are extrapolations.");
+ if(arm==="observable")note("C uses a fixed observation code. Its latent error scale differs from B.");
+ if(arm==="base")note("A has no auxiliary predictor.");
+ if(arm==="shuffled")note("E was trained on permuted targets. This readout uses aligned targets.");
+ note(fit.trainable+" trainable parameters · "+fit.deployed+" deployed · "+fmt(elapsed.train_cpu_s,2)+" CPU s. Pilot prefix "+cpu.updates+" updates, actual CPU ratio "+fmt(cpu.ratio_to_base,2)+"×.");
+ if(fit.conflict_fraction!=="")note("Mean shared-gradient cosine "+fmt(fit.mean_cosine,3)+" · conflict on "+pct(fit.conflict_fraction)+" of defined samples.");
+ note("Mean channel variance "+fmt(m.codes_raw_mean_variance)+" · off-diagonal correlation RMS "+fmt(m.codes_raw_offdiag_corr_rms)+" · normalized effective rank "+fmt(m.codes_normalized_effective_rank,2)+".");
+ text("provenance","PR #6 base "+data.source+" · Selected prediction payload SHA-256 "+b.digest);
+}
+function display(){
+ const c=selected(),seed=$("seed").value,arm=$("arm").value,a=c.data[seed].base,b=c.data[seed][arm];
+ const plot=math()?mathCase:curve;plot(c,a,b,arm,+$("view").value);scatter(c,b);diagnostics(c,a,b,arm,seed);
+}
+for(const [id,c] of Object.entries(data.systems)){
+ const b=element($("systems"),"button",c.code+" · "+c.name);b.dataset.key=id;b.addEventListener("click",()=>{key=id;configure()});
+}
+for(const id of ["view","seed","arm","mode"])$(id).addEventListener("change",display);
+configure();
+</script>
+</body></html>

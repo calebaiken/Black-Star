@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="938" viewBox="0 0 1240 938" role="img" aria-labelledby="title desc">
+<title id="title">Does the joint loss beat the original model?</title><desc id="desc">Paired B minus A comparisons at equal updates and approximate matched CPU, by system.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<path d="M43.00 30.00L84.00 30.00" stroke="#007770" stroke-width="6" fill="none" />
+<text x="98" y="35" fill="#007770" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.4">BLACK STAR     /     AUXILIARY PREDICTION</text>
+<text x="1197" y="35" fill="#425e70" font-size="15" text-anchor="end" font-weight="700" letter-spacing="1">H   /   T   /   X</text>
+<text x="43" y="82" fill="#152e42" font-size="34" text-anchor="start" font-weight="700" letter-spacing="0">Does the joint loss beat the original model?</text>
+<text x="43" y="114" fill="#425e70" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Each line is a descriptive 95% paired interval across five seeds and held-out groups. Each cell has its own symmetric scale.</text>
+<text x="43" y="166" fill="#007770" font-size="16" text-anchor="start" font-weight="700" letter-spacing="0.8">PRIMARY PANEL</text>
+<text x="331" y="166" fill="#007770" font-size="16" text-anchor="start" font-weight="700" letter-spacing="0.8">300 UPDATES</text>
+<text x="777" y="166" fill="#007770" font-size="16" text-anchor="start" font-weight="700" letter-spacing="0.8">PILOT CPU PREFIX</text>
+<path d="M43.00 185.00L1197.00 185.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="219" fill="#425e70" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">H1</text>
+<text x="88" y="219" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Fixed harmonic</text>
+<path d="M335.00 213.00L463.00 213.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M399.00 199.00L399.00 227.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M401.89 213.00L458.00 213.00" stroke="#bc4c2e" stroke-width="3" fill="none" />
+<circle cx="429.29" cy="213.00" r="5.2" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="484" y="211" fill="#bc4c2e" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">+0.0196</text>
+<text x="484" y="233" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ +0.0019 ,  +0.0382 ]</text>
+<path d="M781.00 213.00L909.00 213.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M845.00 199.00L845.00 227.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M828.91 213.00L904.00 213.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="866.60" cy="213.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="930" y="211" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">+0.0146</text>
+<text x="930" y="233" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0109 ,  +0.0400 ]</text>
+<path d="M43.00 258.00L1197.00 258.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="292" fill="#425e70" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">H2</text>
+<text x="88" y="292" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Variable latent flow</text>
+<path d="M335.00 286.00L463.00 286.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M399.00 272.00L399.00 300.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M340.00 286.00L452.98 286.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="398.09" cy="286.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="484" y="284" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">-0.0003</text>
+<text x="484" y="306" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0206 ,  +0.0189 ]</text>
+<path d="M781.00 286.00L909.00 286.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M845.00 272.00L845.00 300.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M786.00 286.00L874.87 286.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="838.19" cy="286.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="930" y="284" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">-0.0053</text>
+<text x="930" y="306" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0458 ,  +0.0232 ]</text>
+<path d="M43.00 331.00L1197.00 331.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="365" fill="#425e70" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">H3</text>
+<text x="88" y="365" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Action and frequency</text>
+<path d="M335.00 359.00L463.00 359.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M399.00 345.00L399.00 373.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M385.84 359.00L458.00 359.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="412.74" cy="359.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="484" y="357" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">+4.1e-05</text>
+<text x="484" y="379" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -3.9e-05 ,  +0.0002 ]</text>
+<path d="M781.00 359.00L909.00 359.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M845.00 345.00L845.00 373.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M786.00 359.00L840.23 359.00" stroke="#007770" stroke-width="3" fill="none" />
+<circle cx="816.31" cy="359.00" r="5.2" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="930" y="357" fill="#007770" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">-0.0073</text>
+<text x="930" y="379" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0150 ,  -0.0012 ]</text>
+<path d="M43.00 404.00L1197.00 404.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="438" fill="#425e70" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">T1</text>
+<text x="88" y="438" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Duffing potential</text>
+<path d="M335.00 432.00L463.00 432.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M399.00 418.00L399.00 446.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M340.00 432.00L435.37 432.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="389.14" cy="432.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="484" y="430" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">-0.0006</text>
+<text x="484" y="452" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0037 ,  +0.0023 ]</text>
+<path d="M781.00 432.00L909.00 432.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M845.00 418.00L845.00 446.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M894.41 432.00L904.00 432.00" stroke="#bc4c2e" stroke-width="3" fill="none" />
+<circle cx="899.61" cy="432.00" r="5.2" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="930" y="430" fill="#bc4c2e" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">+0.4213</text>
+<text x="930" y="452" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ +0.3813 ,  +0.4552 ]</text>
+<path d="M43.00 477.00L1197.00 477.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="511" fill="#425e70" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">T2</text>
+<text x="88" y="511" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Damped oscillator</text>
+<path d="M335.00 505.00L463.00 505.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M399.00 491.00L399.00 519.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M395.71 505.00L458.00 505.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="427.92" cy="505.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="484" y="503" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">+0.0151</text>
+<text x="484" y="525" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0017 ,  +0.0308 ]</text>
+<path d="M781.00 505.00L909.00 505.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M845.00 491.00L845.00 519.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M849.96 505.00L904.00 505.00" stroke="#bc4c2e" stroke-width="3" fill="none" />
+<circle cx="877.46" cy="505.00" r="5.2" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="930" y="503" fill="#bc4c2e" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">+0.0597</text>
+<text x="930" y="525" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ +0.0091 ,  +0.1086 ]</text>
+<path d="M43.00 550.00L1197.00 550.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="584" fill="#425e70" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">T3</text>
+<text x="88" y="584" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Driven oscillator</text>
+<path d="M335.00 578.00L463.00 578.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M399.00 564.00L399.00 592.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M373.26 578.00L458.00 578.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="413.95" cy="578.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="484" y="576" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">+0.0010</text>
+<text x="484" y="598" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0018 ,  +0.0040 ]</text>
+<path d="M781.00 578.00L909.00 578.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M845.00 564.00L845.00 592.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M786.00 578.00L896.78 578.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="838.12" cy="578.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="930" y="576" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">-0.0043</text>
+<text x="930" y="598" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0372 ,  +0.0327 ]</text>
+<path d="M43.00 623.00L1197.00 623.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="657" fill="#425e70" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">T4</text>
+<text x="88" y="657" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Interacting particles</text>
+<path d="M335.00 651.00L463.00 651.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M399.00 637.00L399.00 665.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M340.00 651.00L419.68 651.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="384.64" cy="651.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="484" y="649" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">-0.0024</text>
+<text x="484" y="671" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0098 ,  +0.0034 ]</text>
+<path d="M781.00 651.00L909.00 651.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M845.00 637.00L845.00 665.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M786.00 651.00L876.36 651.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="835.03" cy="651.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="930" y="649" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">-0.0034</text>
+<text x="930" y="671" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ -0.0200 ,  +0.0106 ]</text>
+<path d="M43.00 696.00L1197.00 696.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="730" fill="#425e70" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">X1</text>
+<text x="88" y="730" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Withheld composition</text>
+<path d="M335.00 724.00L463.00 724.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M399.00 710.00L399.00 738.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M399.00 724.00L399.00 724.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="399.00" cy="724.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="484" y="722" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">0</text>
+<text x="484" y="744" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ 0 ,  0 ]</text>
+<path d="M781.00 724.00L909.00 724.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M845.00 710.00L845.00 738.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M845.00 724.00L845.00 724.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="845.00" cy="724.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="930" y="722" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">0</text>
+<text x="930" y="744" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ 0 ,  0 ]</text>
+<path d="M43.00 769.00L1197.00 769.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="803" fill="#425e70" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">X2</text>
+<text x="88" y="803" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Ten joint examples</text>
+<path d="M335.00 797.00L463.00 797.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M399.00 783.00L399.00 811.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M399.00 797.00L399.00 797.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="399.00" cy="797.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="484" y="795" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">0</text>
+<text x="484" y="817" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ 0 ,  0 ]</text>
+<path d="M781.00 797.00L909.00 797.00" stroke="#e0e7eb" stroke-width="1" fill="none" />
+<path d="M845.00 783.00L845.00 811.00" stroke="#8da4ad" stroke-width="1.1" fill="none" />
+<path d="M845.00 797.00L845.00 797.00" stroke="#425e70" stroke-width="3" fill="none" />
+<circle cx="845.00" cy="797.00" r="5.2" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="930" y="795" fill="#425e70" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">0</text>
+<text x="930" y="817" fill="#425e70" font-size="15" text-anchor="start" font-weight="400" letter-spacing="0">[ 0 ,  0 ]</text>
+<path d="M43.00 844.00L1197.00 844.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="43" y="875" fill="#152e42" font-size="16" text-anchor="start" font-weight="400" letter-spacing="0">H and T show state NRMSE (lower is better). X shows joint accuracy as a proportion (higher is better). The vertical tick marks zero.</text>
+<text x="43" y="904" fill="#425e70" font-size="16" text-anchor="start" font-weight="400" letter-spacing="0">Teal favors the auxiliary, rust favors the baseline. Gray intervals include zero. Other controls also enter the decision rule.</text>
+</g></svg>
