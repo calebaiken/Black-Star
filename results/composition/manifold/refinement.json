@@ -1,0 +1,26 @@
+{
+  "final": {
+    "calls": 317,
+    "change": 1.5827561483661157e-11,
+    "gap": 1.638689184346731e-12,
+    "loose_calls": 242
+  },
+  "final_rtols": [
+    1e-13,
+    1e-12
+  ],
+  "first_rtols": [
+    1e-12,
+    1e-10
+  ],
+  "issue": "Reference generation stopped on change, before model comparisons. Values reconstructed at original tolerances on the unchanged input.",
+  "key": "501/1/0",
+  "original": {
+    "calls": 242,
+    "change": 1.2442393781952887e-09,
+    "gap": 1.5234702388511323e-11,
+    "loose_calls": 152
+  },
+  "stage": "pilot",
+  "target_max": 1e-09
+}

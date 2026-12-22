@@ -402,3 +402,62 @@ confirmation fit. Compare primary endpoints at these prefixes and report
 actual training CPU, steps, force or rate calls, exposure and parameter
 counts. These estimates do not match CPU exactly, especially when a
 two-parameter model sets the budget. Other metrics and splits are secondary.
+
+
+## C · Round-manifold integration
+
+[Configuration](configs/composition_manifold.json) ·
+[Design](results/composition/manifold/design/index.json) ·
+[Scorer](blackstar/composition/manifold.py)
+
+This deterministic control study has no training, weights, architecture
+selection or update budgets. Register the starts, references and comparisons
+before the first pilot score. Use dimensionless embedded state (x,v) for a
+free unit-mass particle, in two ambient dimensions on S¹ and three on S².
+Draw R uniformly from [0.6,2.4] and |ω| from [0.65,1.4], with either
+direction, on a random orthonormal pair. The orbit key excludes repeated
+radii even across dimensions and stages to ten decimal places. No oriented
+copy of an orbit is an additional observation. Use independent draws
+501–503 for pilot, 511–515 for confirmation. Each draw gives four starts
+per dimension. Smoke seed 599 has one each and a shorter horizon.
+
+Freeze a complex analytic solution for x and v at all 65 times, using
+the initial speed divided by R. Compare to DOP853 applied to the
+ambient geodesic equation with two tolerances. The maximum change and
+the discrepancy from the analytic reference must each be ≤10⁻⁹. During
+reference generation, before any comparison, [the first pilot case](results/composition/manifold/refinement.json)
+exceeded this limit on refinement (1.24424×10⁻⁹). We tightened the
+relative tolerances from 10⁻¹² and 10⁻¹⁰ to 10⁻¹³ and 10⁻¹² with absolute
+tolerances 1/100 as large. The case, group key and limit stayed fixed.
+
+Propagate to T=3 with 16, 32 and 64 equal steps. All arms receive
+identical (R,x,v), no future states. No integration of a learned force
+is involved. Compare five supplied algorithms.
+
+* Ambient linear drift, holding v fixed, no manifold information.
+* Normalize x+h v onto the sphere, then project the old velocity into
+  the new tangent space.
+* As above, then rescale to the initial speed. This supplies the
+  conservation law in addition to the manifold.
+* Intrinsic constant-speed exponential and velocity transport.
+* RK4 applied to the local metric equations. Before each step, choose
+  a regular patch away from the seam. Pull back velocity through the
+  embedding Jacobian, integrate locally, then lift the result. Retain
+  failures instead of projecting an invalid chart state.
+
+The two primary contrasts use 32 steps and state NRMSE, the ratio of
+concatenated future (x,v) error norm to reference norm, per path.
+C1 predicts lower error for intrinsic than project. C2 predicts lower
+error for speed than project. A strict decrease with full coverage meets
+the direction. Average paired differences within each seed over both
+dimensions, then across seeds. Unlike trained models, the seed indexes
+a complete block of initial conditions. Enumerate all ordered bootstrap
+draws of the independent seed blocks for the 2.5% and 97.5% percentiles.
+Keep methods and resolutions paired. The blocks describe numerical
+variation across starts, with no training variation. Other comparisons
+are diagnostic. Require maximum intrinsic path NRMSE ≤10⁻¹⁰. Record
+first-step and rollout RMSE, maximum fractional radius error, maximum
+|x·v|/R², mean absolute kinetic energy drift, speed retention, final
+great-circle distance on valid manifold outputs only, chart changes,
+CPU time and peak memory. No geodesic distance is assigned to an
+off-manifold point.

@@ -1,0 +1,9 @@
+{
+  "config_sha256": "4b839aa6985532256454095e0db2d1b91c19d9ae5f645836bc08890440dfcbd2",
+  "distinct_radii": 66,
+  "records": {
+    "confirm": "61b06e6e806f39734b5fad9833cba6a6b75151d4663fefa96ee10b9e6996d45b",
+    "pilot": "de1971b74386be929adb200375f25fcb22832107f4c21d9114990f09f3700e87",
+    "smoke": "f89be69e2f05de2530a5fc0a24c13082d5278ad7f84c1086e4d78410af138c58"
+  }
+}
