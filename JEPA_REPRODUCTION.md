@@ -282,7 +282,8 @@ On PowerShell replace `python` with `Invoke-BlackStarPython`.
 This example runs from the repository root with either a local export
 or an extracted backbone archive. For the latter, set `root` to
 `Path("runs/jepa/deployed/harmonic")`. Check the archive digest
-separately before using any supplied weights.
+separately before using any supplied weights. Use the project's trusted
+manifest for the example below. It requires the original export bytes.
 
 ```python
 from pathlib import Path
@@ -298,7 +299,7 @@ from blackstar.training import load
 torch.set_num_threads(1)
 root = Path("runs/jepa-export/harmonic")
 name = "flow-joint-1011"
-record = read(root / "manifest.json")[name]
+record = read(Path("results/jepa/deployment.json"))["harmonic"][name]
 weights = root / (name + ".pt")
 assert file_sha(weights) == record["deployment_file_sha256"]
 spec = read(Path("configs/jepa_harmonic.json"))["systems"]["flow"]
@@ -355,3 +356,49 @@ of a specific runtime. A different serializer may produce a different
 number of byte-identical files even when the same values are recovered.
 See the [deployment manifest](results/jepa/deployment.json) for
 the original stripped weight and forecast digests.
+
+### Check the installed library against a source ZIP
+
+An editable checkout can mask an installation problem. To isolate the
+library, extract a **fresh** full project ZIP elsewhere and use its root
+as the working directory. Keep the pinned dependencies from the environment
+above. Use a fresh shell or subshell, a new wheel directory and a new
+sibling installation directory. These commands exercise the archive
+boundary with the wheel first on the import path and the ZIP second.
+The archive tests use temporary dummy files. The installed package
+must refuse blind inputs and outputs under an exported Black Star study
+even when the source tree has no Git metadata.
+
+```bash
+(
+    set -eu
+    test ! -e ../blackstar-installed
+    python -m pip wheel --no-deps . -w runs/zip-wheel
+    python -m pip install --no-deps --no-index --target ../blackstar-installed runs/zip-wheel/*.whl
+    export PYTHONSAFEPATH=1
+    export PYTHONPATH="$(cd ../blackstar-installed && pwd):$PWD"
+    python -c "import blackstar, pathlib; assert pathlib.Path(blackstar.__file__).resolve().is_relative_to(pathlib.Path('../blackstar-installed').resolve())"
+    python -m pytest -q --import-mode=importlib
+)
+```
+
+For PowerShell keep the `Invoke-BlackStarPython` function and
+`$python` pointing to the pinned environment. Use a fresh destination.
+
+```powershell
+if (Test-Path ../blackstar-installed) { throw "Choose a fresh installation directory" }
+Invoke-BlackStarPython -m pip wheel --no-deps . -w runs/zip-wheel
+$wheel = (Get-Item runs/zip-wheel/*.whl).FullName
+Invoke-BlackStarPython -m pip install --no-deps --no-index --target ../blackstar-installed $wheel
+$oldSearch = $env:PYTHONPATH
+$oldSafe = $env:PYTHONSAFEPATH
+try {
+    $env:PYTHONSAFEPATH = "1"
+    $env:PYTHONPATH = (Resolve-Path ../blackstar-installed).Path + [IO.Path]::PathSeparator + (Get-Location).Path
+    Invoke-BlackStarPython -c "import blackstar, pathlib; assert pathlib.Path(blackstar.__file__).resolve().is_relative_to(pathlib.Path('../blackstar-installed').resolve())"
+    Invoke-BlackStarPython -m pytest -q --import-mode=importlib
+} finally {
+    $env:PYTHONPATH = $oldSearch
+    $env:PYTHONSAFEPATH = $oldSafe
+}
+```
