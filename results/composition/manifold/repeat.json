@@ -1,0 +1,16 @@
+{
+  "pilot": {
+    "identical_paths": 360,
+    "paths_sha256": "8236fdad2ab21c71a08922d2de7868b93c5d581e6a8e32302002e8ea4ac8634d",
+    "score_sha256": "fe52b1686615b6b50dd9410b1ff2ec646c5cc926cecdaac1357a4cc45a00487a",
+    "repeat_cpu_s": 15.692007921999998,
+    "repeat_peak_bytes": 282578944
+  },
+  "confirm": {
+    "identical_paths": 600,
+    "paths_sha256": "814d1ea09d58b8415a424b49b385cb7414a2c0edc5848c5d8a08ab192371d805",
+    "score_sha256": "e866168e77dbe786addbee94048bd917349f3d024db5ae97fe44fc57e13a64d3",
+    "repeat_cpu_s": 25.575042158,
+    "repeat_peak_bytes": 284844032
+  }
+}

@@ -8,8 +8,8 @@ import base64
 
 import numpy as np
 
+from .composition_checks import close, identical
 from .repeat_composition import read, require
-from .review_composition import close, identical
 
 
 def decode(record):

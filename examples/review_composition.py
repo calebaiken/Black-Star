@@ -5,68 +5,14 @@ this audit. With --archive include deep regrading without deserializing PyTorch 
 """
 
 import argparse
-import csv
 import hashlib
 import math
 from pathlib import Path
 
 import numpy as np
 
+from .composition_checks import close, identical, recount, table
 from .repeat_composition import RESULTS, digest, load, read, require
-
-
-def identical(left, right, what):
-    if left != right:
-        raise ValueError(f"mismatch in {what}")
-
-
-def close(a, b, what="reported values", *, tol=2e-12):
-    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
-    if a.shape != b.shape or not (np.isfinite(a).all() and np.isfinite(b).all()):
-        raise ValueError(f"invalid {what}")
-    if not np.allclose(a, b, rtol=tol, atol=tol):
-        raise ValueError(f"mismatch in {what}, max gap {abs(a - b).max()}")
-
-
-def table(path):
-    with path.open(encoding="utf-8", newline="") as stream:
-        return list(csv.DictReader(stream))
-
-
-def recount(question, report, seeds, plan, arms, strata=None):
-    """Use integer multiplicities until the final normalization, including crossed levels."""
-    u, v = [np.asarray(arms[name], dtype=float) for name in (report["first"], report["second"])]
-    difference = u - v
-    identical(list(difference.shape), report["shape"], "group shape")
-    identical(len(u), len(seeds), "seed count")
-    close([u.mean(), v.mean()], [report["first_mean"], report["second_mean"]], question)
-    totals = difference.reshape(len(seeds), -1).sum(axis=1)
-    means = totals / (difference.size // len(seeds))
-    close(means, [report["seed_differences"][str(i)] for i in seeds], question)
-    close([means.mean(), means.std(ddof=1)], [report["mean"], report["sd"]], question)
-    higher = report["direction"] == "higher"
-    identical(
-        report["supported"], bool(means.mean() > 0 if higher else means.mean() < 0), question
-    )
-    rng = np.random.default_rng(plan["seed"])
-
-    def mult(n):
-        return rng.multinomial(n, [1 / n] * n, size=plan["draws"])
-
-    # First sum across sampled seeds. Use the same drawn groups for every sampled seed.
-    pooled = np.tensordot(mult(len(seeds)), difference, axes=1)
-    if difference.ndim == 3:
-        a, n = mult(difference.shape[1]), mult(difference.shape[2])
-        values = ((pooled * n[:, None, :]).sum(2) * a).sum(1)
-    else:
-        identical(len(strata), difference.shape[1], question)
-        counts = np.empty_like(pooled)
-        for key in dict.fromkeys(strata):
-            mask = [s == key for s in strata]
-            counts[:, mask] = mult(sum(mask))
-        values = (pooled * counts).sum(axis=1)
-    ci = np.percentile(values / difference.size, [2.5, 97.5])
-    close(ci, report["interval"], f"{question} interval")
 
 
 def mechanical_arms(report, test, samples, seeds):
@@ -210,6 +156,11 @@ def archive_jobs(base, stage, root, lock, fits, labels):
 
 
 def verify(study, stage, archive=None):
+    from .review_structures import manifold_checks, proof_checks
+
+    if study == "manifold":
+        manifold_checks(stage, archive)
+        return
     base = RESULTS / study
     root = base / stage / "evaluation"
     config = read(Path("configs") / f"composition_{study}.json")
@@ -237,7 +188,7 @@ def verify(study, stage, archive=None):
         identical(
             f["presentations"], f["settings"]["batch"] * f["settings"]["steps"], "exposure"
         )
-    checks = {"algebra": algebra_checks, "physics": physics_checks}
+    checks = {"algebra": algebra_checks, "physics": physics_checks, "proof": proof_checks}
     checks[study](root, analysis, data, config["bootstrap"], seeds)
     print(
         f"{study} {stage} · {len(fits)} fits, {lock['updates']} updates, "
@@ -247,6 +198,8 @@ def verify(study, stage, archive=None):
         jobs = archive_jobs(archive / study, stage, root, lock, fits, data)
         if study == "algebra":
             from .regrade_algebra import regrade
+        elif study == "proof":
+            from .review_structures import raw_proof as regrade
         else:
             from .regrade_physics import regrade
         print(regrade(data, jobs, root, analysis, config))
@@ -255,10 +208,10 @@ def verify(study, stage, archive=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="also check original untracked run files")
-    parser.add_argument("--study", choices=("algebra", "physics"))
+    parser.add_argument("--study", choices=("algebra", "physics", "manifold", "proof"))
     parser.add_argument("--stage", choices=("pilot", "confirm"))
     args = parser.parse_args()
-    for study in [args.study] if args.study else ["algebra", "physics"]:
+    for study in [args.study] if args.study else ["algebra", "physics", "manifold", "proof"]:
         for stage in [args.stage] if args.stage else ["pilot", "confirm"]:
             verify(study, stage, args.archive)
 

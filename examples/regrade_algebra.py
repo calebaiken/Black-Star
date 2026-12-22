@@ -12,8 +12,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from .composition_checks import close, identical, table
 from .repeat_composition import read, require
-from .review_composition import close, identical, table
 
 
 def _dual(node, name, x, depth=0):

@@ -5,13 +5,14 @@ import copy
 import numpy as np
 import pytest
 
+from examples.composition_checks import recount
 from examples.regrade_algebra import correct
 from examples.regrade_physics import graph
 from examples.repeat_composition import RESULTS, compare, read
-from examples.review_composition import recount, verify
+from examples.review_composition import verify
 
 
-@pytest.mark.parametrize("study", ("algebra", "physics"))
+@pytest.mark.parametrize("study", ("algebra", "physics", "manifold", "proof"))
 @pytest.mark.parametrize("stage", ("pilot", "confirm"))
 def test_paired_scientific_records(study, stage):
     verify(study, stage)
