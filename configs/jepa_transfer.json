@@ -1,0 +1,22 @@
+{
+  "version":"jepa-transfer-1",
+  "study":"transfer",
+  "threads":1,
+  "systems":{
+    "duffing":{"code":"T1","dimension":24,"observed":1,"context":1,"primary":"scale","horizons":[1,2,4],"input":"duffing","labels":1},
+    "damped":{"code":"T2","dimension":24,"observed":2,"primary":"scale","horizons":[1,2,4],"input":"damped","labels":8},
+    "driven":{"code":"T3","dimension":24,"observed":2,"primary":"scale","horizons":[1,2,4],"input":"driven","labels":8},
+    "graph":{"code":"T4","dimension":19,"observed":2,"context":4,"primary":"scale","horizons":[1,4,8],"input":"graph","labels":8,"views":1,"slots":3}
+  },
+  "clock":{"dt":0.1,"horizon":192,"views":4,"targets":[1,2,3,4],"excursion":3.0},
+  "network":{"dt":0.04,"horizon":80},
+  "training":{"steps":300,"batch":16,"clip":1.0,"lr":0.004,"validate_every":30,"schedule":"constant","precision":"float64","device":"cpu"},
+  "head":{"width":16,"decay":0.99,"weights":[0.001,0.01,0.05]},
+  "reference":{"rtol":1e-12,"atol":1e-14,"looser_factor":100,"max":1e-7},
+  "bootstrap":{"seed":392871,"draws":4000},
+  "stages":{
+    "smoke":{"seeds":[1199],"draw":11970212,"steps":4,"train":32,"validation":4,"clock":4,"graph_validation":4,"horizon":10},
+    "pilot":{"seeds":[1101,1102,1103],"draw":11804672,"train":320,"validation":8,"clock":16,"graph_validation":16},
+    "confirm":{"seeds":[1111,1112,1113,1114,1115],"draw":11793512,"train":320,"validation":8,"clock":32,"graph_validation":16}
+  }
+}
