@@ -168,3 +168,15 @@ def test_selection_tie_goes_to_smallest_weight_and_budget_uses_pilot_only(run):
     assert set(chosen["weights"].values()) == {0.001}
     assert chosen["prefixes"]["flow-base"] == 300
     assert chosen["prefixes"]["flow-joint"] == 150
+
+
+def test_stationary_wrong_motion_passes_energy_check(run):
+    rows = run.study.data("smoke", "inputs")["unit"]["scale"]
+    raw = harmonic_score.infer(run.plan, "smoke", "harmonic", rows, None, "stationary")
+    truth = run.study.data("smoke", "reference")["unit"]["scale"]
+    metrics, _ = harmonic_score.Grader(run, "harmonic", None, "stationary").grade(
+        rows, truth, raw
+    )
+    assert metrics["sentinel_energy_verified"].min() == 1
+    assert metrics["through_32_nrmse"].min() > 1
+    assert metrics["frequency_error"].min() > 0.99

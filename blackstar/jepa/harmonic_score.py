@@ -2,6 +2,7 @@
 
 import torch
 
+from ..composition.frequency import action
 from ..composition.physics_data import clock_input, decode_array, encode_array
 from ..composition.physics_infer import clock_map, clock_metrics
 from ..geometry.maps import map_diagnostics
@@ -10,6 +11,7 @@ from . import codes
 from .diagnostics import LinearProbes, labels
 from .harmonic import context, features, targets, view
 from .training import backbone
+from .verification import balances, prefixes
 
 
 def sections(plan, system, rows):
@@ -101,6 +103,10 @@ class Grader:
             metrics = geometry_metrics("harmonic", torch.zeros_like(k), rollout, truth, self.h)
             metrics["true_energy_drift"] *= k[:, 0].sqrt()
         metrics.update(map_diagnostics(step, z, autonomous_reversible_system=True))
+        metrics.update(prefixes(rollout, truth))
+        metrics.update(
+            balances("energy", action(rollout).squeeze(-1) * k.sqrt(), "conservative")
+        )
         amp = rollout.norm(dim=-1)
         metrics["amplitude_mae"] = (amp[:, 1:] - truth[:, 1:].norm(dim=-1)).abs().mean(1)
         metrics["peak_radius"] = amp.amax(1)
