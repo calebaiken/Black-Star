@@ -95,7 +95,13 @@ def render():
                     q["second"],
                 ),
             ):
-                label = d["endpoint"].replace("_", " ")
+                label = (
+                    d["endpoint"]
+                    .replace("_", " ")
+                    .replace("nrmse", "NRMSE")
+                    .replace("mse", "MSE")
+                    .replace("mae", "MAE")
+                )
                 arm = ARMS[d["second"]]
                 budget = "prefix" if d["budget"] == "cpu" else "300"
                 if d["status"] == "complete":
@@ -113,7 +119,9 @@ def render():
             lines.extend(
                 [
                     "",
-                    f"**{primary.replace('_', ' ').capitalize()} by seed**",
+                    "**State NRMSE by seed**"
+                    if primary == "state_nrmse"
+                    else "**Joint recognition by seed**",
                     "",
                     "| Seed | A | B | C | D | E | Stop | Short | B − A |",
                     "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -161,7 +169,7 @@ def render():
                     for k in ("joint_skill", "detached_skill")
                 )
                 lines.append(
-                    f"* At the last registered target mean skill over persistence was {b:.4g} for B and {d:.4g} for D. B improved this skill on {len(better)} of {len(selected)} seeds. Both skill and the primary outcome improved on {wins} seeds."
+                    f"* At the last registered target, mean skill over persistence was {b:.4g} for B and {d:.4g} for D. B improved this skill on {len(better)} of {len(selected)} seeds. Both skill and the primary outcome improved on {wins} of {len(selected)} seeds."
                 )
             else:
                 lines.append(
