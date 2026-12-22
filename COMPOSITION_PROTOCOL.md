@@ -461,3 +461,78 @@ first-step and rollout RMSE, maximum fractional radius error, maximum
 great-circle distance on valid manifold outputs only, chart changes,
 CPU time and peak memory. No geodesic distance is assigned to an
 off-manifold point.
+
+
+## D · Can a small ranker order supplied proof rules?
+
+[Configuration](configs/composition_proof.json) · [Generator](blackstar/composition/proof_data.py)
+· [Commitments](results/composition/proof/design/index.json) ·
+[Deterministic search](blackstar/composition/derivations.py) ·
+[Scoring](blackstar/composition/proof_score.py)
+
+The goal is to expand products of sums and simplify literal subexpressions
+of a dimensionless real polynomial. Repeated like terms can remain.
+The answer is not unique. Only the original input goes to search.
+A syntactic predicate checks the goal, and the independent rational
+grader checks the completed result against the frozen source coefficients
+**after** search. There is no equation solving, hidden answer input,
+general theorem proving or claim of discovering an algebraic law.
+
+Use an ordered, bounded depth-first traversal. At each node enumerate
+the legal local actions in preorder. These are literal arithmetic,
+neutral and absorbing identities, subtraction of identical expressions,
+unfolding a square, and left or right distribution across a sum or
+difference. An action includes its address. A candidate is a structural
+option. Only an unvisited state proposed for admission incurs a
+verification call. Each attempted edge must both match the rule at the
+named address and receive a VERIFIED identity report with no outstanding
+obligation from SENTINEL. Do not use the reference to guide the search.
+Retain failed calls. Cap every search at **9 expanded nodes and 12 calls**.
+The root counts when expanded, a solved leaf needs no expansion.
+Exhaustion is inconclusive. Report calls and nodes actually consumed,
+candidates enumerated, success and successful proof length. As secondary
+outcomes report success within 4, 6 and 8 verification calls on the
+same traversal. The public traces include the whole attempt log.
+
+Compare four orderings. Break ties by first enumeration.
+
+* Outer uses the original preorder.
+* Inner tries greatest depth first.
+* Compact chooses the smallest resulting tree and then greatest depth.
+* Learned ranks the options with a shared 28→24→24→1 tanh network.
+  It sees rule type, parent operator or root, the two child types, depth
+  and two subtree sizes. No digits, variable names, path labels, output
+  size, remaining distance, compact scores or target expressions enter
+  the policy. This is imitation of the compact heuristic. The model
+  cannot invent a rewrite.
+
+Use eight training and two validation shapes shared across stages.
+The initial decision alone is supervised. Use 320 training and 32
+validation sources for each full stage. Every one has at least two
+possible moves. Verify each development label with SENTINEL before
+training. Keep only the frozen recommendation as the supervised class.
+Use 300 FP32 updates of 16 choices, 15 passes, constant rate 0.004,
+validation every 30 steps. Smoke uses 4 updates. Use paired searches
+per learned seed (pilot 601–603, confirmation 611–615). Deterministic
+baselines run once per source. The same baseline result is paired with
+each seed without counting repeated baseline evaluations.
+
+Exclude canonical polynomial matches across stages and roles, including
+the 9,687 prior keys from A and its predecessors. Exclude shared
+anonymized layouts and associative-commutative input shapes between
+training, validation and the three separate evaluation catalogues.
+No test layout matches the imported historical layouts. Draw coefficients
+from 3–33 in development. Alternate this range with 38–68 in evaluation,
+sample without replacement within a problem and randomly commute
+sums and products. Change x to t in pilot and w in confirmation.
+Each full stage has five fixed new structural families, 8 pilot or
+12 confirmation cases per family. Subtrees and individual rules recur
+by design. The numeric cases cannot establish coverage of new families.
+
+D1, D2, D3 predict greater final verified success for learned versus
+outer, inner and compact, respectively. Use the common strict direction
+rule, counting every unsolved case as zero. Bootstrap training seeds and
+complete sources within fixed families using seed 732615. Comparisons
+are conditional on those five shapes. Keep the pilot and confirmation
+separate. Test the policy on previously unvisited intermediate states
+without additional supervision or adaptation.
