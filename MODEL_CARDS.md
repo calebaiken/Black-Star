@@ -224,3 +224,25 @@ scores. Auxiliary snapshots measure exposure and CPU sensitivity.
 Use the study restoration function with trusted local weights. Never
 interpret repeated seeds on the same finite panel as independent
 measurements of a population of physical systems.
+
+## Optional auxiliary prediction
+
+[Implementation](blackstar/jepa/auxiliary.py) · [Derivation](JEPA_ARCHITECTURE.md)
+· [Protocol](JEPA_PROTOCOL.md)
+
+The training wrapper is off by default. Every fitted joint arm adds a
+16-hidden-unit predictor at training time. The EMA target is a frozen
+copy of the encoder only. Ordinary inference needs just the observable
+weights under `model.backbone`. No pretrained weights are bundled.
+Trained here means trained on a finite synthetic task only.
+
+| Arm family | Visible data | Observable loss and supplied structure | Learned code |
+| --- | --- | --- | --- |
+| H1 | Q,P | Four-step residual rollout plus the existing true energy-balance penalty | Second tanh, 24 channels |
+| H2 | Q,P,κ | LatentFlow RK4 and decoder, MSE on start plus eight successors including κ | Latent state, 8 channels |
+| H3 | I,κ and a Cartesian rotation using Q,P | Hamiltonian action derivative and unit-chord losses at four lags | Second tanh, 24 channels |
+
+The phase label for a probe comes from the observable training state.
+It does not enter H1 or H2 fitting. H3 has a supplied phase objective
+and rotation. Its invariant code cannot determine the initial phase.
+Probe fitting uses frozen training encoders and no held-out labels.

@@ -278,3 +278,28 @@ keys. Existing historical studies have different generators. The new study
 makes no claim of changing the physical law between training and test.
 These public configurations become regression inputs after release. New
 transfer claims require fresh commitments and a new protocol.
+
+## JEPA · harmonic motion
+
+[Settings](configs/jepa_harmonic.json) ·
+[Committed populations](results/jepa/harmonic/design/index.json) ·
+[Source](blackstar/jepa/harmonic_data.py)
+
+All data are synthetic dimensionless trajectories. Radius, start-phase
+fraction and stiffness use fixed integer units of 1/10000, 1/1000000
+of a turn and 1/100 respectively. The complete catalogue has 688 radius
+groups across smoke, pilot and confirmation after excluding 1,296 prior
+radii. The generator produces four related phases per radius. One
+training window per start prevents reuse of trajectory segments.
+Training groups and minibatch positions are shared across methods
+within each system. H2 and H3 use the same variable-stiffness groups.
+A repeated observation through a second method or different random
+seed adds no physical group.
+
+A stage supplies separate files for banks, development, evaluation
+inputs and evaluation reference arrays. Each ordered JSON document
+has a canonical SHA-256 digest. Binary64 arrays use the existing
+little-endian encoding. The input reader reconstructs the initial
+state from integer descriptors, never from an evaluation target path.
+Withheld κ and radius ranges test extrapolation within the harmonic
+law. They supply no evidence of transfer to arbitrary force fields.
