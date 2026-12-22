@@ -8,7 +8,7 @@ from ..generalization.partition import sha
 from ..geometry.records import locked, publish, read, require_hash
 
 STAGES = ("smoke", "pilot", "confirm")
-STUDIES = ("algebra", "physics")
+STUDIES = ("algebra", "physics", "proof")
 
 
 @dataclass(frozen=True)
@@ -54,6 +54,10 @@ class Study:
             records, audit = design(plan, read(self.root / "prior.json.gz"))
         elif self.name == "physics":
             from .physics_reference import design
+
+            records, audit = design(plan)
+        elif self.name == "proof":
+            from .proof_data import design
 
             records, audit = design(plan)
         else:

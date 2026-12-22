@@ -1,0 +1,15 @@
+{
+  "study": "proof",
+  "version": "composition-derivation-1",
+  "threads": 1,
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "lr": 0.004, "validate_every": 30, "schedule": "constant", "device": "cpu", "precision": "float32"},
+  "limits": {"nodes": 9, "calls": 12},
+  "controls": ["outer", "inner", "compact"],
+  "policy_width": 24,
+  "bootstrap": {"draws": 4000, "seed": 732615},
+  "stages": {
+    "smoke": {"seeds": [699], "draw": 3177003, "steps": 4, "train": 32, "validation": 4, "per_family": 1},
+    "pilot": {"seeds": [601,602,603], "draw": 630134, "train": 320, "validation": 32, "per_family": 8},
+    "confirm": {"seeds": [611,612,613,614,615], "draw": 241377, "train": 320, "validation": 32, "per_family": 12}
+  }
+}

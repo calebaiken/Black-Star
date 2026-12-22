@@ -1,0 +1,51 @@
+{
+  "audit": {
+    "anonymized_layouts": {
+      "confirm": 23,
+      "pilot": 23,
+      "smoke": 5,
+      "train": 34,
+      "validation": 10
+    },
+    "counts": {
+      "confirm": {
+        "test": 60,
+        "train": 320,
+        "validation": 32
+      },
+      "pilot": {
+        "test": 40,
+        "train": 320,
+        "validation": 32
+      },
+      "smoke": {
+        "test": 5,
+        "train": 32,
+        "validation": 4
+      }
+    },
+    "historical_overlap": 0,
+    "new_canonical_groups": 845,
+    "prior_keys": 9687,
+    "teacher_calls": 740,
+    "templates": {
+      "confirm": 5,
+      "pilot": 5,
+      "smoke": 5,
+      "train": 8,
+      "validation": 2
+    }
+  },
+  "config_sha256": "b51967ae4567b91f798e11118f4180f78111c3c6829acb15bc7521e175d3258e",
+  "records": {
+    "confirm_banks": "6cb3b24258c9923cce38235a96f063ef1776551591871b79451bd0662c8f3516",
+    "confirm_development": "11bf67ad7171fa13f5d3dcb7d46b94d8c413ab250656d2998561b82c464832e4",
+    "confirm_test": "7f082db28d30a777940084f6526d4b5b1855cd2f7b4326450ee5ef0bf59e4e16",
+    "pilot_banks": "47534a9f5f7f9412428790d21c3c3e0530aca479b13760ee6ff655b5d2c17ff6",
+    "pilot_development": "d1a466ed447a23f7388ac073a5eb9a8b8273a8ed223f30109030a1ebf64a9a74",
+    "pilot_test": "faa4995f09583838d48409b7da7683d7e588d1683f890a0d07a2493270cf8240",
+    "smoke_banks": "03079d27c381a3728020ced1732c276aebacb9884c861e05a8520f6a7afd79cf",
+    "smoke_development": "55e950286d636cbb85b34dfdf988cad5ee66e21e761939e574cf8d2a4078da47",
+    "smoke_test": "6c8a752ee131aabac565d4eae43d5683a445c386a6d09aeb5e475f9986b5cfc7"
+  }
+}
