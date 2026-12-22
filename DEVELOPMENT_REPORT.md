@@ -1,5 +1,159 @@
 # Black Star development report
 
+## Geometric and compositional intelligence · research branch
+
+**A supplied structure made learning easier on some shifts. Its
+limitations were visible on others.** A parsed tree gave 100% joint
+accuracy on new layouts of familiar derivative rules and 0% when two
+learned choices had to be combined. For large Duffing orbits, two
+learned coefficients in the correct physical basis outperformed all
+larger learned potentials. On the new graph law a symmetry-preserving
+model still predicted repulsion where the true law was attractive.
+
+[All results and negative findings](COMPOSITION_REPORT.md) ·
+[Preregistration](COMPOSITION_PROTOCOL.md) ·
+[Architecture and derivations](COMPOSITION_ARCHITECTURE.md) ·
+[Model cards](MODEL_CARDS.md) · [Dataset cards](DATASET_CARDS.md) ·
+[Reproduce on CPU](COMPOSITION_REPRODUCTION.md) ·
+[Evidence and checksums](results/composition/README.md) ·
+[Next tests](ROADMAP.md)
+
+### Branch history and review order
+
+`research/geometric-compositional-intelligence` starts at
+`096953f7919a5e28cdff254b69debf24798eb3a1`, the audited
+[geometric research tip](https://github.com/calebaiken/Black-Star/pull/5).
+It inherits [SENTINEL v3](https://github.com/calebaiken/Black-Star/pull/1),
+[transfer](https://github.com/calebaiken/Black-Star/pull/2),
+[Academy II](https://github.com/calebaiken/Black-Star/pull/3) and
+[the operand follow-up](https://github.com/calebaiken/Black-Star/pull/4).
+The [baseline record](results/composition/baseline.json) lists the
+original seven heads, five PRs, runtime and checks. The 629 baseline
+tests passed. Existing results and configurations retained their
+checksums, including 179 tracked files. Version 0.5.0, historical
+checkpoints, NEXUS routes and the external integration boundary remain
+unchanged. This branch carries no release or deployment instruction.
+
+Start with the paired differences in
+[the overview](results/composition/overview/contrasts.csv). Then read
+the protocol alongside the design and scoring code. The commit links
+below identify what was fixed before the first fits or deterministic
+comparisons, and where the results first appeared. The complete hashes
+are under `experiments.composition-1.studies` in
+[project state](PROJECT_STATE.json). The original training stages
+were both locked before inference for their study. C froze starts and
+reference arrays before comparing deterministic methods.
+
+Run `python -S -m examples.audit_composition_commits` in a full Git
+checkout to check the publication sequence. It verified the original
+179 files, all 54 design files, and all 84 first score files across the
+six studies. This checks published history. It cannot prove blinding
+or the time of private local computations.
+
+| Study | Design | Protocol | Scoring | Pilot lock | Confirmation lock | Pilot data | Confirmation data |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A · algebra | [0e2e713](https://github.com/calebaiken/Black-Star/commit/0e2e7137075abc7d3af5543236473c083223f842) | [06ac9fa](https://github.com/calebaiken/Black-Star/commit/06ac9faefe22ad54e9cefd59c18087b680217c11) | [fabad4b](https://github.com/calebaiken/Black-Star/commit/fabad4b7bc204429974fa9926c1f4ab3409b0736) | [eb04bb5](https://github.com/calebaiken/Black-Star/commit/eb04bb5b70384cd88bbc4aeb7efd188ffc3645e4) | [0d762a1](https://github.com/calebaiken/Black-Star/commit/0d762a11fd8f598834945ae67d220cf73a2c7898) | [bf79693](https://github.com/calebaiken/Black-Star/commit/bf796931cb766794927c6683bd7c6b86798d9d37) | [22a430b](https://github.com/calebaiken/Black-Star/commit/22a430bbfef4a5f36ed357281dd5230bdfe08815) |
+| B · physics | [a74a979](https://github.com/calebaiken/Black-Star/commit/a74a97972cf7978e9382d456156409af1fa9475e) | [4710378](https://github.com/calebaiken/Black-Star/commit/47103781751de0e10c05970b297c7239bcca2d26) | [a6a0ab2](https://github.com/calebaiken/Black-Star/commit/a6a0ab2c482d6dd09d4e553009a876c1758885de) | [d7f2926](https://github.com/calebaiken/Black-Star/commit/d7f29261ed5180bb4ed6d4b404032238bd79691f) | [6a28bc1](https://github.com/calebaiken/Black-Star/commit/6a28bc1e8474bb9b5c6cc52e7904c126b5c91aad) | [c3cd41b](https://github.com/calebaiken/Black-Star/commit/c3cd41b9cb9d98887700e638f2b8c1b8fc14b68f) | [d8ea243](https://github.com/calebaiken/Black-Star/commit/d8ea24325df508a31858c728cb65946c1b6ea206) |
+| C · manifold | [76d0dcb](https://github.com/calebaiken/Black-Star/commit/76d0dcb3f9d8020b3b748eabf8188da5748f1f45) | [76d0dcb](https://github.com/calebaiken/Black-Star/commit/76d0dcb3f9d8020b3b748eabf8188da5748f1f45) | [76d0dcb](https://github.com/calebaiken/Black-Star/commit/76d0dcb3f9d8020b3b748eabf8188da5748f1f45) | — | — | [beee103](https://github.com/calebaiken/Black-Star/commit/beee103d489922cb1b323e060d051fa008f9d6e7) | [beee103](https://github.com/calebaiken/Black-Star/commit/beee103d489922cb1b323e060d051fa008f9d6e7) |
+| D · proof | [d015286](https://github.com/calebaiken/Black-Star/commit/d015286e01429a6c8da3a11f75ba68a47c77b049) | [86ae3c6](https://github.com/calebaiken/Black-Star/commit/86ae3c66185ccc9b7e89815a8e44c0bb8a10abb6) | [86ae3c6](https://github.com/calebaiken/Black-Star/commit/86ae3c66185ccc9b7e89815a8e44c0bb8a10abb6) | [1b56046](https://github.com/calebaiken/Black-Star/commit/1b56046a63d4993f270fade1830969e5b1447661) | [2e5ff05](https://github.com/calebaiken/Black-Star/commit/2e5ff05a81a0f5b471f5fa19a16aaeb82ccdf845) | [be96fb0](https://github.com/calebaiken/Black-Star/commit/be96fb06469592e917f3153edd500cfe922655c4) | [02e6552](https://github.com/calebaiken/Black-Star/commit/02e65526cf7f62fcc2e7635e571813fc37483723) |
+| E · locality | [20f3abf](https://github.com/calebaiken/Black-Star/commit/20f3abf0e20a087a1d15b7e8c723304cc62f9f43) | [20f3abf](https://github.com/calebaiken/Black-Star/commit/20f3abf0e20a087a1d15b7e8c723304cc62f9f43) | [20f3abf](https://github.com/calebaiken/Black-Star/commit/20f3abf0e20a087a1d15b7e8c723304cc62f9f43) | [09a1ac5](https://github.com/calebaiken/Black-Star/commit/09a1ac5f7549ab857f3c66544522bf3d83d750e8) | [3fbca05](https://github.com/calebaiken/Black-Star/commit/3fbca055bfd0b4b58abed86f4f225baddf2cadaf) | [ff7d0de](https://github.com/calebaiken/Black-Star/commit/ff7d0de9be9fdb81cec009002a02ff7fa9fbe149) | [59cc3b4](https://github.com/calebaiken/Black-Star/commit/59cc3b44a73e097692a2c1a94e45b4d2d85040a4) |
+| F · restoring | [f0d243e](https://github.com/calebaiken/Black-Star/commit/f0d243e31b6d9357c786d84c753b1ee67b3f2ffc) | [f0d243e](https://github.com/calebaiken/Black-Star/commit/f0d243e31b6d9357c786d84c753b1ee67b3f2ffc) | [f0d243e](https://github.com/calebaiken/Black-Star/commit/f0d243e31b6d9357c786d84c753b1ee67b3f2ffc) | [c39764c](https://github.com/calebaiken/Black-Star/commit/c39764c951c264764c2f30aeee57bd405020e223) | [d09891e](https://github.com/calebaiken/Black-Star/commit/d09891ee62089ae5a5a374d3c67a40c5202e29e0) | [a2083c3](https://github.com/calebaiken/Black-Star/commit/a2083c31b66ff399d23349be8d4ee70174effa77) | [d57ab59](https://github.com/calebaiken/Black-Star/commit/d57ab59aaa16fddd90c88b618c002d38f404ecb6) |
+
+### Results by scientific question
+
+1. **Can operand binding and rule choice transfer separately?** Yes on
+   this grammar. The tree found every operand but missed the inner
+   shift on 240/240 new combinations. Constraining the masked logits
+   lifted joint accuracy on familiar structures in new layouts from
+   0% to 19.38%. On the smaller reader and decoder, strict order and
+   shuffle both reached a floor after the matched practice block.
+   Signed factorial training fixed the observed product failures but
+   increased mean decrement error. Restricting the decrement inputs to
+   degree and an intercept gave zero raw error on the held grid.
+2. **Which dynamical biases helped?** Coercive tails preclude continuous
+   escape under the stated autonomous assumptions. Force-fit state
+   NRMSE on the large Duffing shift was 0.0274 for the supplied
+   two-term basis, 0.5298 for the hybrid and 4.777 for the bounded
+   network. Ten selected confirmation starts of bounded models have
+   independent continuous escape certificates. The advantage of rollout
+   over force fitting changed sign under equal force calls. A harmonic
+   energy fit retained nearly exact energy with 5.81 radians of mean
+   absolute cumulative phase drift. Potential gradients beat MessageGraph
+   on held interaction exponent but lost badly on larger separations.
+3. **What does projection discard?** At 32 steps, the projected sphere
+   path had 0.1266 state NRMSE. Restoring the original speed reduced
+   this to 0.00702. Exact free geodesic motion was at roundoff.
+   This validates supplied geometry and local mechanics. Metric
+   learning, general curvature, Lorentzian dynamics and GR remain open.
+4. **Did learning improve proof search?** The policy and two deterministic
+   heuristics each achieved 80% on the same 60 goals. All learned
+   seeds exhausted the node budget on the same 12 chain problems.
+   Every attempted step required rule provenance and a SENTINEL report.
+   The policy ranks supplied legal edits.
+5. **What explains the failed shift?** A separately registered test on
+   fresh expressions raised joint recognition to 90% from 0% by
+   supplying the power address. Removing surrounding context added
+   no benefit. Both localized arms use an extra encoder pass. This
+   experiment does not establish learned parsing or calculus.
+6. **What explains the large graph errors?** On a second fresh population,
+   clipping signed coefficients at inference reduced NRMSE from 10.59
+   to 0.778 on identical weights. Training with a positive transform
+   reached 0.309, behind MessageGraph at 0.207. The law is strictly
+   attractive. The sign constraint would exclude a repulsive core.
+
+### Execution, scope and checks
+
+The five fitted studies ran sequentially on one CPU thread. Each used
+three pilot and five paired confirmation seeds, disjoint stage data,
+batch size 16, constant-rate AdamW and 300 updates per fit except 600
+on primitive arithmetic. The deterministic geodesic comparison uses
+three and five independent start blocks. Across the first experiments
+there were 408 fits, 139,200 optimizer updates and 2,227,200 training
+presentations. Peak recorded process memory was 462.2 MiB.
+[Measured resources](results/composition/overview/resources.csv)
+include stage-specific update, inference and analysis costs. The
+[reproduction guide](COMPOSITION_REPRODUCTION.md) explains the timers.
+
+A second pass from archived revisions matched all 1,061 weight
+digests across 408 fits, including 102 deliberate restarts. The full
+optimizer, RNG, validation history and raw output digests agreed.
+635 checkpoint files were identical as bytes. Timing and interruption
+metadata can differ. All 960 geodesic paths and their scientific
+scores matched. These are same-stack repeatability checks.
+
+The separate review code uses exact arithmetic on mathematical
+answers, independently assembles physical observables and checks
+reduced scores, group counts, seed differences and intervals. The
+raw audit covered 281,232 derivative responses including failures,
+104,448 primitive predictions, 96,820 learned and control trajectories
+excluding budget aliases, 960 manifold paths, 4,980 proof checks and
+4,176 localized reader attempts. These are accounting totals across
+methods and views. They are not independent sample sizes.
+
+The initial manifold reference check failed before scoring. Both adaptive
+tolerances were tightened with the same case and acceptance limit.
+[The original values](results/composition/manifold/refinement.json)
+are retained. Subsequent engineering checks added an explicit reference
+domain and an undefined speed ratio at rest. No registered start has
+zero speed. The committed reference data remain identical. The
+comparison viewer and reporting tables were added after scoring and
+do not select examples for a primary comparison.
+
+The designs are synthetic and publicly committed. Model selection by
+the released holdouts would invalidate fresh transfer claims. Whole
+problem groups, related paths and shared physical systems limit
+inference. Five seeds support only modest precision. These experiments
+have no external replication, human benchmark, Windows runtime
+measurement or deployed scientific client. The
+[roadmap](ROADMAP.md) identifies next tests that distinguish locating
+a subtree from using a supplied address, identifying a new force law
+from extrapolating a given one, and improving search from imitating
+the ranking heuristic.
+
+---
+
+## Earlier development report · Verification and Mathematical Transfer
+
 **The strongest positive result is narrow.** A learned tagger and separately
 supervised arithmetic module solved 166 of 180 trials at unseen polynomial
 degrees. The same pipeline solved zero trials on the renamed-variable shift.

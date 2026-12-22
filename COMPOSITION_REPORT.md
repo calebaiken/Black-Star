@@ -1,5 +1,23 @@
 # What transferred in Black Star?
 
+The largest improvements came from a supplied parse location and a
+physical basis that matched the target law. Both have narrow scopes.
+The plain tree reader missed an entire class of shifts. An
+equivariant graph learned repulsion on an attractive system. A
+policy that ranked legal derivations tied the best fixed search
+orders. These findings concern bounded synthetic tasks.
+
+[Development report and study commits](DEVELOPMENT_REPORT.md) ·
+[Mathematical assumptions](COMPOSITION_ARCHITECTURE.md) ·
+[Every paired estimate](results/composition/overview/contrasts.csv) ·
+[Reproduction and offline viewer](COMPOSITION_REPRODUCTION.md)
+
+A and B are the primary investigations. C and D test mechanical
+foundations and finite proof search. E and F were designed after
+A and B and preregistered separately on fresh data to investigate
+two failures. All tables preserve the first results. The six studies
+now serve as public regression cases.
+
 ## Study A · Structure, operand binding and arithmetic
 
 A supplied parse tree made a large difference on unfamiliar layouts of
