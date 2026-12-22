@@ -1,0 +1,110 @@
+{
+  "analysis_cpu_s": 0.741950544,
+  "call_exhausted": 0,
+  "failed_calls": 0,
+  "groups": 60,
+  "inference_cpu_s": 2.3319348950000003,
+  "limits": {
+    "calls": 12,
+    "nodes": 9
+  },
+  "lock_sha256": "dd86d223d675bea916012e8b0be45294c39bf97a4b25e969b47e9e11a783ae5e",
+  "node_exhausted": 144,
+  "outputs_sha256": "f6ca67bfcc0e0f28c0717aa60113d247eccf1fa154c54113d5059910d3bf6b04",
+  "peak_analysis_bytes": 282075136,
+  "peak_inference_bytes": 282615808,
+  "primary": {
+    "D1": {
+      "direction": "higher",
+      "endpoint": "success",
+      "first": "learned",
+      "first_mean": 0.8,
+      "interval": [
+        0.7999999999999999,
+        0.8
+      ],
+      "mean": 0.8,
+      "population": "all",
+      "sd": 0.0,
+      "second": "outer",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "611": 0.8,
+        "612": 0.8,
+        "613": 0.8,
+        "614": 0.8,
+        "615": 0.8
+      },
+      "shape": [
+        5,
+        60
+      ],
+      "supported": true
+    },
+    "D2": {
+      "direction": "higher",
+      "endpoint": "success",
+      "first": "learned",
+      "first_mean": 0.8,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "all",
+      "sd": 0.0,
+      "second": "inner",
+      "second_mean": 0.8,
+      "seed_differences": {
+        "611": 0.0,
+        "612": 0.0,
+        "613": 0.0,
+        "614": 0.0,
+        "615": 0.0
+      },
+      "shape": [
+        5,
+        60
+      ],
+      "supported": false
+    },
+    "D3": {
+      "direction": "higher",
+      "endpoint": "success",
+      "first": "learned",
+      "first_mean": 0.8,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "all",
+      "sd": 0.0,
+      "second": "compact",
+      "second_mean": 0.8,
+      "seed_differences": {
+        "611": 0.0,
+        "612": 0.0,
+        "613": 0.0,
+        "614": 0.0,
+        "615": 0.0
+      },
+      "shape": [
+        5,
+        60
+      ],
+      "supported": false
+    }
+  },
+  "searches": 480,
+  "seeds": [
+    611,
+    612,
+    613,
+    614,
+    615
+  ],
+  "sentinel_calls": 3312,
+  "test_sha256": "7f082db28d30a777940084f6526d4b5b1855cd2f7b4326450ee5ef0bf59e4e16",
+  "verified": 336
+}
