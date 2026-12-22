@@ -121,6 +121,19 @@ optimizer, RNG, validation history and raw output digests agreed.
 metadata can differ. All 960 geodesic paths and their scientific
 scores matched. These are same-stack repeatability checks.
 
+The [local validation receipt](results/composition/validation.json)
+records 823 passing tests in 125.67 seconds, Ruff lint and formatting
+on 339 files, pip check, the frozen operator audit and the historical
+CLI checks. The wheel was built with `SOURCE_DATE_EPOCH=1704067200`.
+A rebuild from the reviewed source produced the same SHA-256 digest.
+An install outside both the checkout and wheel source reproduced the
+quick training evaluation, historical Small checkpoint response
+and NEXUS verification output. An additional [strict wheel replay](results/composition/wheel_replay.json)
+matched all six studies in one process in 22 minutes 25 seconds,
+including deliberate restarts. Its measured peak of 623 MiB includes
+earlier allocations in that process. Both timings and memory are
+specific to this Linux CPU environment.
+
 The separate review code uses exact arithmetic on mathematical
 answers, independently assembles physical observables and checks
 reduced scores, group counts, seed differences and intervals. The

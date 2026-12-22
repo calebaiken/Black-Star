@@ -256,3 +256,34 @@ harmonic models. For F it takes the first case of every combination
 of size, topology and α at scale, giving 16 shapes. All five seeds
 are available. The selected paths illustrate individual cases.
 The paired comparisons use all registered observations.
+
+### Installed-wheel check
+
+The [validation receipt](results/composition/validation.json) records
+the wheel hash, runtime and additional [strict replay](results/composition/wheel_replay.json).
+The command used `--stage both --strict --exercise-restart`. This run
+included checkpoint audits, output writes and comparisons. Total elapsed
+time was 22 min 25 s, with a 623 MiB process peak. No hardware speed is
+assumed for a different laptop.
+
+For a separate Linux packaging check use a fresh Git checkout with
+the environment above. The example stages the scripts, settings and
+records outside the source tree. It verifies the actual import location
+before executing smoke cases. This block assumes the prior Bash setup.
+
+```bash
+export SOURCE_DATE_EPOCH=1704067200
+scratch=$(mktemp -d)
+git archive HEAD | tar -x -C "$scratch"
+python -m pip wheel --no-deps "$scratch" -w "$scratch/dist"
+python -m pip install --no-index --no-deps --target "$scratch/installed" "$scratch"/dist/*.whl
+mkdir "$scratch/review"
+cp -r "$scratch/examples" "$scratch/configs" "$scratch/results" "$scratch/review/"
+(
+  cd "$scratch/review"
+  export PYTHONPATH="$scratch/installed"
+  python -c 'import blackstar, pathlib, os; assert pathlib.Path(blackstar.__file__).resolve().is_relative_to(pathlib.Path(os.environ["PYTHONPATH"]).resolve())'
+  python -m blackstar request configs/verify_v3.json
+  python -m examples.replay_composition runs/smoke --exercise-restart
+)
+```

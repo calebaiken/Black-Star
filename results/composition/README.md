@@ -12,6 +12,13 @@ For interpretation see the [full report](../../COMPOSITION_REPORT.md),
 [Per-stage compute and recovery](overview/resources.csv) ·
 [Commands](../../COMPOSITION_REPRODUCTION.md)
 
+[Local validation](validation.json) covers the baseline comparison,
+the installed-wheel check and the full suite. The [wheel replay](wheel_replay.json)
+is an additional same-stack run of `examples.replay_composition`
+with `--stage both --exercise-restart --strict`. Its peak memory and
+timing reflect one continuous process. Study-specific `repeat.json`
+files describe the first same-code reruns from archived revisions.
+
 | Study | Frozen data and banks | Pilot | Confirmation | Repeat |
 | --- | --- | --- | --- | --- |
 | A · expressions, order and arithmetic | [Design](algebra/design/index.json) | [9 contrasts](algebra/pilot/evaluation/analysis.json) | [9 contrasts](algebra/confirm/evaluation/analysis.json) | [136 fits](algebra/repeat.json) |

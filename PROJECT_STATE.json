@@ -1258,7 +1258,12 @@
         "The proof policy tied two deterministic controls under fixed budgets. Only supplied transformations can enter a derivation."
       ],
       "evidence_scope": "Shared data within each learned stage, three pilot and five confirmation seeds. Manifold comparisons use seed blocks of physical starts. Follow-ups E and F were registered on fresh groups after A and B. No external replication or Windows measurements.",
-      "raw_archive": "runs/composition"
+      "raw_archive": "runs/composition",
+      "validation": "results/composition/validation.json",
+      "wheel_replay": "results/composition/wheel_replay.json",
+      "tests_at_scope_checks": 823,
+      "history_check": "examples/audit_composition_commits.py",
+      "viewer": "examples/explore_composition.py"
     }
   },
   "interfaces": {
