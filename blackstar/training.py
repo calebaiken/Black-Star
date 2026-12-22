@@ -160,9 +160,13 @@ def fit(factory, task, cfg, directory, *, resume=False, stop_at=None):
             (loss / cfg.accumulate).backward()
             mean += loss.detach().item() / cfg.accumulate
             log["tokens"] += tokens
-        norm = torch.nn.utils.clip_grad_norm_(
-            model.parameters(), cfg.clip, error_if_nonfinite=True
-        )
+        # Independently optimized auxiliary heads may need separate clipping.
+        if hasattr(model, "clip_gradients"):
+            norm = model.clip_gradients(cfg.clip)
+        else:
+            norm = torch.nn.utils.clip_grad_norm_(
+                model.parameters(), cfg.clip, error_if_nonfinite=True
+            )
         rate = opt.param_groups[0]["lr"]
         opt.step()
         if hasattr(task, "after_update"):
