@@ -1,0 +1,58 @@
+{
+  "cpu_s": 14.877139984,
+  "design_sha256": "ad88dcaeb24a4b04d79f947c1de095911189f4ea282e9b8c085402e47278d5e8",
+  "inputs": 24,
+  "intrinsic_max": 4.7270176665607e-15,
+  "paths": 360,
+  "paths_sha256": "8236fdad2ab21c71a08922d2de7868b93c5d581e6a8e32302002e8ea4ac8634d",
+  "peak_bytes": 282976256,
+  "primary": {
+    "C1": {
+      "first": "intrinsic",
+      "first_mean": 1.1862322580713015e-15,
+      "interval": [
+        -0.11422504535858692,
+        -0.10655073400990958
+      ],
+      "mean": -0.10994078066653314,
+      "sd": 0.005375029091892512,
+      "second": "project",
+      "second_mean": 0.10994078066653433,
+      "seed_differences": {
+        "501": -0.10738587199387536,
+        "502": -0.1063197383973233,
+        "503": -0.11611673160840075
+      },
+      "supported": true
+    },
+    "C2": {
+      "first": "speed",
+      "first_mean": 0.005967444870184201,
+      "interval": [
+        -0.10797769425321918,
+        -0.10081195385262347
+      ],
+      "mean": -0.10397333579635011,
+      "sd": 0.005027028869875528,
+      "second": "project",
+      "second_mean": 0.10994078066653433,
+      "seed_differences": {
+        "501": -0.1015648314730861,
+        "502": -0.10060371110653805,
+        "503": -0.1097514648094262
+      },
+      "supported": true
+    }
+  },
+  "reference_calls": 15591,
+  "reference_max": 2.5774937739697634e-12,
+  "score_sha256": "fe52b1686615b6b50dd9410b1ff2ec646c5cc926cecdaac1357a4cc45a00487a",
+  "seeds": [
+    501,
+    502,
+    503
+  ],
+  "stage": "pilot",
+  "tightening_max": 2.5516033730355048e-11,
+  "within_limit": true
+}
