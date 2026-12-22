@@ -61,6 +61,7 @@ The offline viewer can be regenerated after a strict refit.
 | [Frozen transfer](transfer/zero_update.json) | H encoders and probes applied to T with no refitting |
 | [Pilot](trees/pilot_templates.json), [confirmation](trees/confirm_templates.json) | Changes across training distributions and an alternate whole-template bootstrap |
 | [Polar decomposition](polar_exploratory.csv) | **Exploratory**, after scoring. Radius and direction contributions to 210 full-budget primary-panel means |
+| [Frozen encoders](phase_exploratory.json.gz) | **Exploratory** [phase audit](../../JEPA_PHASE_AUDIT.md). Exact layer checks and inverse accuracy in H1 and H3, reconstruction and propagation terms in H2, all 105 final fits |
 
 The [baseline inspection](baseline/inspection.json),
 [PR #6 recount](baseline/recount.json),

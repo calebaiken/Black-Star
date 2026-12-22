@@ -1481,7 +1481,21 @@
       "exploratory": {
         "after_scoring": "Radius and direction contributions to full trajectory NRMSE",
         "observations": "results/jepa/polar_exploratory.csv",
-        "method": "examples/jepa_error_budget.py"
+        "method": "examples/jepa_error_budget.py",
+        "frozen_encoders": {
+          "scope": "Post-hoc use of all 105 final harmonic models on released panels, with no updates",
+          "plan": "JEPA_PHASE_AUDIT.md",
+          "method": "examples/jepa_phase_audit.py",
+          "observations": "results/jepa/phase_exploratory.json.gz",
+          "commits": [
+            "ca71110ded054364464f7ed2c6dc326cd9f65a8c",
+            "cd81e1c710c8dc063a4ec940edca0ec24f96dfc8",
+            "6daa41b8073d14589420b8927545a3908f32e373"
+          ],
+          "h1_quadrants_recovered_by_supplied_inverse": 8960,
+          "h3_identical_antipodal_codes": 17920,
+          "h2_reconstruction_nrmse_delta": 0.00662703
+        }
       },
       "conclusions": [
         "H1 absolute phase drift increased by 0.352 radians. H2 state NRMSE changed by -0.00032. H3 retained energy and accumulated 18.11 radians of phase drift.",
@@ -1644,6 +1658,7 @@
     "results/composition/README.md",
     "JEPA_REPORT.md",
     "JEPA_ARCHITECTURE.md",
+    "JEPA_PHASE_AUDIT.md",
     "JEPA_PROTOCOL.md",
     "JEPA_TRANSFER_PROTOCOL.md",
     "JEPA_COMPOSITION_PROTOCOL.md",

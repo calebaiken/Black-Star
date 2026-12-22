@@ -96,3 +96,52 @@ def test_reconstruction_diagnostic_cannot_update_either_forecast():
     assert all(torch.equal(a, b) for a, b in zip(before, paths, strict=True))
     with pytest.raises(ValueError, match="trajectory"):
         forecast_pair(net, x, 0.1, 192, archived + 1)
+
+
+def test_exploratory_records_preserve_the_original_trajectories():
+    from blackstar.generalization.partition import sha
+    from blackstar.geometry.records import read
+    from blackstar.jepa.design import Study
+    from examples.composition_checks import table
+
+    root = Study("harmonic").root
+    image = read(root.parent / "phase_exploratory.json.gz")
+    assert sha(image) == "727df2a49c7e383a04f2c08eb3101e0d2f828d3faeda7ec2a2f87a4121ec6b9d"
+    fits = read(root / "confirm/training.json.gz")
+    public = root / "confirm/evaluation"
+    predictions = read(public / "inference.json")
+    effects = read(public / "analysis.json")["effects"]
+    by_seed = {
+        (item["arm"], int(item["seed"]), item["panel"]): float(item["state_nrmse"])
+        for item in table(public / "per_seed.csv")
+        if item["system"] == "flow" and item["budget"] == "last"
+    }
+    assert len(image["records"]) == len(fits) == 105
+    for row, first in zip(image["records"], fits, strict=True):
+        name, seed = first["name"], first["seed"]
+        assert row["weights"] == first["backbone_final"]
+        assert row["outputs"] == predictions[f"{name}-{seed}"]["outputs_sha256"]
+        assert row["seed"] == seed and name.endswith("-" + row["arm"])
+        code = row["code"]
+        assert len(row["panels"]) == (2 if code == "H1" else 4)
+        if code != "H2":
+            assert len(row["affine"]) == 2 and all(c["full_column_rank"] for c in row["affine"])
+        for panel, values in row["panels"].items():
+            if code == "H2":
+                assert values["total_nrmse_192"] == pytest.approx(
+                    by_seed[row["arm"], seed, panel], abs=1e-12
+                )
+                for h in (1, 8, 192):
+                    total = sum(
+                        values[f"{k}_{h}"]
+                        for k in ("reconstruction_nmse", "decoded_gap_nmse", "cross")
+                    )
+                    assert total == pytest.approx(values[f"total_nmse_{h}"], abs=1e-12)
+            else:
+                assert values["unresolved"] == 0 and values["max_coordinate_error"] < 1e-10
+                key = "quadrant_hits" if code == "H1" else "antipodes_equal"
+                assert values[key] == values["count"] == 128
+    total = image["h2_joint_minus_base"]["total_nrmse_192"]
+    registered = effects["H2.state_nrmse.base.last"]
+    assert total["interval"] == pytest.approx(registered["interval"], abs=1e-12)
+    assert total["seed_differences"] == pytest.approx(registered["seed_differences"], abs=1e-12)

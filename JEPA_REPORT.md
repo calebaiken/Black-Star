@@ -15,6 +15,11 @@ trained predictor and target can be removed entirely for deployment.
 The evidence concerns these small models, losses and shifts. It gives
 no estimate of the value of predictive pretraining in general.
 
+A [post-hoc test of the frozen encoders](JEPA_PHASE_AUDIT.md) helps
+interpret the phase result. Every fixed-harmonic encoder retained enough
+information to recover the initial phase. The trained readout and
+transition still performed worse on average with the auxiliary loss.
+
 [80 comparisons with individual seeds](results/jepa/CONFIRMATION.md) ·
 [Evidence index](results/jepa/README.md) ·
 [Equations and implementation](JEPA_ARCHITECTURE.md) ·
@@ -237,6 +242,7 @@ unwrapped phase error rose from 3.925 to 4.277 rad, a difference of
 +0.352 [0.230, 0.548]. Circular error rose from 2.387 to 2.431 with
 an interval on the change spanning zero. Loss of linear readability
 alone cannot establish that the nonlinear code lacks the information.
+The [inverse check below](#what-the-encoders-retain) directly tests this.
 
 **H2 retained useful start directions while losing trajectory fidelity.**
 The frequency probe error change was −0.00264 [−0.01173, 0.00684].
@@ -606,6 +612,56 @@ errors than B, so attenuation alone does not explain those differences.
 The decomposition is descriptive. Its two terms are coupled through
 the predicted radius.
 
+## What the encoders retain
+
+This [exploratory audit](JEPA_PHASE_AUDIT.md) followed the first results.
+It uses all 105 final harmonic models and the same released panels.
+Each [record](results/jepa/phase_exploratory.json.gz) includes the
+backbone and original output digests. No models changed.
+
+**H1 retained its inputs.** Using the stored FP64 coefficients as exact
+rationals, both affine matrices in each of the 35 raw context encoders
+had full column rank. Each intervening tanh is strictly increasing on
+the reals, so the composite map is injective. Applying the algebraic
+inverse to the saved codes recovered the correct quadrant on all 8,960
+model–input pairs across both panels. The largest coordinate error was
+below 1.12×10⁻¹³. The 57.7% B probe result describes transfer of a
+particular affine readout. The supplied inverse was never available to
+a fitted model. The proof does not cover a normalized code or arbitrary
+floating-point inputs.
+
+**H3 retained different inputs.** The analogous 35 maps from action and
+stiffness were injective too. Numerical inversion recovered those two
+values to within 2.39×10⁻¹². Each of 17,920 comparisons against the
+opposite point on the orbit gave identical codes. Direction was already
+absent at the encoder input. These are repeated applications of a known
+symmetry. They do not increase the number of independent groups.
+
+**H2 had both reconstruction and propagation error.** The encoder has
+a final dimension-reducing layer, so the rank argument does not apply.
+Compare the archived free rollout f with r, the frozen autoencoder's
+reconstruction of each true state y. This second path uses reference
+states only for diagnosis. It cannot serve as a forecast. Each table
+entry averages trajectory-level root errors on the joint panel.
+
+| Steps included | Reconstruction r vs y, A → B | Decoded gap f vs r, A → B | Original f vs y, A → B |
+| --- | ---: | ---: | ---: |
+| 1 | .4378 → .4444 | .0292 → .0289 | .4366 → .4436 |
+| 1–8 | .4382 → .4447 | .1484 → .1477 | .4682 → .4753 |
+| 1–192 | .4385 → .4452 | .7457 → .7445 | 1.1135 → 1.1131 |
+
+All three NRMSEs use the same reference norm. The first two columns
+cannot be added. For B over 192 steps the mean **squared** normalized
+error was 1.2400, comprising .1999 from reconstruction, .5586 from the
+decoded gap and a signed cross term of +.4815. The paired reconstruction
+change in root error was +.00663 [.00144, .01275]. The gap change was
+−.00118 [−.03005, .03015]. These estimates use the original orbit and
+seed grouping after looking at the outcomes. Neither isolates a causal
+mechanism. Halving the RK4 step altered free predictions by only
+8.22×10⁻⁷ for A and 5.66×10⁻⁷ for B in mean normalized RMS distance.
+The discrepancy at those two resolutions was small compared with both
+model errors. It gives no global guarantee of numerical accuracy.
+
 ## Decision and next tests
 
 The extension is usable as a research option. The decision is to spend
@@ -617,11 +673,11 @@ architectural conclusions from a single best score.
    compare a fixed-weight head with a predeclared gradient-norm-matched
    observable control. Hold update count and final practice constant.
    Score phase direction, energy and drift together. Retain shuffling.
-2. **Is the H2 failure mainly reconstruction or evolution?** Before
-   fitting, specify a reconstruction-only control and a comparison with
-   identical decoder updates. Measure the error of re-encoding true
-   states separately from iterating the latent ODE. Track radius ratios
-   and reject phase gains that rely on unresolved winding.
+2. **Would better reconstruction fix H2 forecasts?** Specify a
+   reconstruction-only control and a comparison with identical decoder
+   updates. Test the decoded gaps on new amplitudes and stiffnesses.
+   Track radius ratios and reject phase gains that rely on unresolved
+   winding.
 3. **Are the target horizons informative?** On development-only groups
    estimate the predictive gain over persistence before choosing a lag.
    Test fresh groups at a fixed fraction of an orbital period and count

@@ -88,6 +88,13 @@ def main():
     scorer = tree(x["scoring"])
     package = [p for p in scorer if p.startswith("blackstar/") or p == "pyproject.toml"]
     print("Scoring and wheel source files", unchanged(package, scorer, tree(wheel)))
+    followup = info["exploratory"]["frozen_encoders"]
+    ordered([replay["commit"], *followup["commits"]], positions)
+    for key, commit in zip(
+        ("plan", "method", "observations"), followup["commits"], strict=True
+    ):
+        unchanged([followup[key]], tree(commit), tip)
+    print("Exploratory phase plan, method and first record checked after scoring")
 
 
 if __name__ == "__main__":

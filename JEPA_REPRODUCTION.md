@@ -221,14 +221,21 @@ these commands. The raw output payloads must match the first forecasts.
 Alternatively replace `runs/jepa-repeat` with `runs/jepa/first` after
 extracting the original archive. The prediction reader for the atlas
 never loads a checkpoint. The export command reads trusted training
-state and verifies every panel after stripping. The polar calculation
-is an exploratory decomposition introduced after the first analysis.
+state and verifies every panel after stripping. The polar and
+[frozen-encoder](JEPA_PHASE_AUDIT.md) calculations are exploratory.
+The latter reads all 105 final harmonic checkpoints. Its digest of the
+decoded record on the original CPU stack was
+`727df2a49c7e383a04f2c08eb3101e0d2f828d3faeda7ec2a2f87a4121ec6b9d`.
+The exact rank tests use the stored weights. Last-bit differences in
+the inverse, condition estimates and trajectories can change this
+digest with another linear algebra library.
 
 ```bash
 python -m examples.export_jepa runs/jepa-repeat runs/jepa-export
 python -m examples.jepa_atlas runs/jepa-repeat runs/jepa-gallery
 python -m examples.jepa_error_budget runs/jepa-repeat runs/jepa-polar.csv
 cmp results/jepa/polar_exploratory.csv runs/jepa-polar.csv
+python -m examples.jepa_phase_audit runs/jepa-repeat runs/jepa-phase.json.gz
 ```
 
 ```powershell
@@ -236,6 +243,7 @@ Invoke-BlackStarPython -m examples.export_jepa runs/jepa-repeat runs/jepa-export
 Invoke-BlackStarPython -m examples.jepa_atlas runs/jepa-repeat runs/jepa-gallery
 Invoke-BlackStarPython -m examples.jepa_error_budget runs/jepa-repeat runs/jepa-polar.csv
 Assert-BlackStarMatch results/jepa/polar_exploratory.csv runs/jepa-polar.csv
+Invoke-BlackStarPython -m examples.jepa_phase_audit runs/jepa-repeat runs/jepa-phase.json.gz
 ```
 
 Open `runs/jepa-gallery/index.html` locally. The self-contained viewer

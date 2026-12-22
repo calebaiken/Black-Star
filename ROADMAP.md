@@ -132,9 +132,10 @@ expanding this line of work.
 
 1. Compare amplitude retention and phase readability at matched encoder
    gradient norms. Include shuffling and the original work or energy loss.
-2. Separate COSMOS reconstruction error from evolution by decoding
-   re-encoded reference states and autonomous latent rollouts at the same
-   times. Record radius attenuation and missing winding.
+2. Use the [frozen-encoder diagnostics](JEPA_PHASE_AUDIT.md) on new
+   groups. Test whether reducing COSMOS reconstruction error under
+   matched decoder updates also reduces the free trajectory gap.
+   Record radius attenuation and missing winding.
 3. Evaluate predictor horizons against persistence on development orbits.
    Vary neighboring particles while fixing local edge features.
 4. Change the number of joint examples on new, balanced expression
