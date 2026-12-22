@@ -1,0 +1,13 @@
+{
+  "study": "locality",
+  "version": "composition-locality-1",
+  "threads": 1,
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "lr": 0.002, "validate_every": 30, "schedule": "constant", "device": "cpu", "precision": "float32"},
+  "bootstrap": {"draws": 4000, "seed": 704293},
+  "methods": ["global", "focus", "subtree"],
+  "stages": {
+    "smoke": {"seeds": [799], "draw": 7213001, "steps": 4, "per_train": 8, "per_validation": 1, "per_test": 2},
+    "pilot": {"seeds": [701,702,703], "draw": 31245197, "per_train": 60, "per_validation": 6, "per_test": 12},
+    "confirm": {"seeds": [711,712,713,714,715], "draw": 71613058, "per_train": 60, "per_validation": 6, "per_test": 16}
+  }
+}

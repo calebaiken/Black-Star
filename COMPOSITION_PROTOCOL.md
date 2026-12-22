@@ -536,3 +536,60 @@ complete sources within fixed families using seed 732615. Comparisons
 are conditional on those five shapes. Keep the pilot and confirmation
 separate. Test the policy on previously unvisited intermediate states
 without additional supervision or adaptation.
+
+
+## E · Follow-up on the failed shift decision
+
+This study was designed **after** seeing A. Freeze the new comparison
+separately before any pilot fitting. Its endpoint is role and operation
+recognition, with no derivative rendering or solver. See [the new
+generator](blackstar/composition/locality_data.py), [configuration](configs/composition_locality.json)
+and [design](results/composition/locality/design/index.json).
+
+Use real univariate inputs with exactly one power. If s=0 the expression
+is `a h(v)^n + b`. If s=1 use `a (h(v)+b)^n`. When m=1 multiply the whole
+result by j(v). For h and j choose v·v or v+v independently. Draw signed
+four-digit a and b of distinct absolute magnitude from 1100–4499 and n
+from 2–5. Train on (s,m) in {(0,0),(1,0),(0,1)}, giving 8 templates
+including the inner and outer choices. Do not use (1,1) in development.
+Train on 60 examples per template. Use 6 per template for validation.
+Use x in development, z in evaluation. Tie the binary order of
+coefficient and offset in training and reverse one in test. Additional
+outer parentheses mark validation. Exclude every prior canonical input
+or derivative key including D and every earlier test layout available
+from the historical catalogues. Keep new keys unique across stages.
+Hold designs fixed across seeds.
+
+* The seen panel takes (0,1), and the combination panel takes (1,1)
+  with the training choices of h,j. Each has four templates.
+* Novel uses both (0,1) and (1,1), with h=v·v·v and both outer choices.
+  This changes the very subtree that the localized classifier sees.
+* Pilot has 12 examples per test template and confirmation 16. There
+  are 48 or 64 per panel. No aliases or paired extra views.
+* Use pilot seeds 701–703 and confirmation 711–715. Use 300 constant
+  0.002 FP32 updates of 16 prompts with cross-entropy on all tags.
+  Ten complete passes with shared shuffled batches, paired initial weights
+  and the same 8,303 parameters and supervised tokens. Validation every
+  30 steps. Smoke is separate with 4 updates.
+
+Compare the A tree reader as-is (global), a readout centered on the
+unique power with full messages and pool (focus), and a second readout
+using only the unique power subtree (subtree). All receive exact parsed
+trees. Focus relabels nodes and adjacency without changing edges. Subtree
+supplies a hard structural restriction. The latter two reuse the same
+weights for an additional pass dedicated to the shift decision. The
+other logits always come from the full unmodified tree. During training
+the shift gradients affect the shared weights. Compare matched labels,
+parameters and updates. Report the extra pass and measured CPU cost.
+The designs give different compute and information to the shift readout.
+
+E1 and E2 predict higher shift and joint accuracy respectively for
+subtree than global on combination. E3 predicts higher joint accuracy
+for subtree than focus there. E4 predicts higher shift accuracy for
+subtree than global on novel. Joint requires copied a,n,b,v and both
+switches. Missing predictions count as errors for the missing fields
+and for joint. The paired analysis uses seed 704293 and resamples
+groups within each of the four fixed templates. A one-class combination
+panel cannot identify an always-positive classifier. Inspect the seen
+and balanced novel panels together with it. No claim extends to learning
+how to locate the power or how to apply the calculus rule.
