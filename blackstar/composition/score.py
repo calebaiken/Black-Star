@@ -61,9 +61,10 @@ class Locked:
         return self.run.study.data(self.stage, "test")
 
 
-def score(locked, directory: Path, *, resume=False):
+def score(locked, directory: Path, *, resume=False, module=None):
     """Only trusted local runs. Atomic per-unit records permit restart between units."""
-    module = import_module(f".{locked.run.study.name}_score", __package__)
+    if module is None:
+        module = import_module(f".{locked.run.study.name}_score", __package__)
     jobs = module.jobs(locked)
     data = locked.test_data()
     plan = {"lock_sha256": locked.digest, "test_sha256": sha(data), "jobs": jobs}
