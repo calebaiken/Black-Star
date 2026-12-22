@@ -45,6 +45,7 @@ def graph(path, truth, rows):
     q, p = [x.reshape(len(x), len(x[0]), n, 2) for x in (q, p)]
     close(q[:, 0], np.array([r["q"] for r in rows]) / 10000, "graph initial q")
     close(p[:, 0], np.array([r["p"] for r in rows]) / 10000, "graph initial p")
+    # The spread diagnostic for the restoring intervention is checked separately.
     total = p.sum(2)
     result["momentum_drift"] = np.linalg.norm(total[:, 1:] - total[:, :1], axis=2).mean(1)
     result["angular_momentum_drift"] = drift(
@@ -113,9 +114,12 @@ def regrade(data, jobs, root, analysis, config):
     samples = read(root / "trajectories.json.gz")
     n = 0
     for name, raw in jobs:
+        followup = config["study"] == "restoring"
+        if followup:
+            raw = {"system": "graph", "variants": raw}
         system = raw["system"]
         for variant, output in raw["variants"].items():
-            sample = samples.pop(name + "/" + variant)
+            sample = samples.pop(variant if followup else name + "/" + variant)
             for split, panel in output["panels"].items():
                 identical(
                     {k: v for k, v in panel.items() if k not in ("paths", "witness")},
@@ -142,6 +146,10 @@ def regrade(data, jobs, root, analysis, config):
                     else:
                         y = decode(section["targets"]["states"])
                         values = clock(system, variant, x, y, section, config["clock"])
+                    if "spread_ratio" in panel["metrics"]:
+                        q = x[:, :, : x.shape[2] // 2].reshape(len(x), x.shape[1], -1, 2)
+                        spread = np.linalg.norm(q - q.mean(axis=2, keepdims=True), axis=(2, 3))
+                        values["spread_ratio"] = spread.max(1) / spread[:, 0]
                     for metric, nums in values.items():
                         target = panel["metrics"][metric][offset : offset + len(x)]
                         finite = np.isfinite(nums)

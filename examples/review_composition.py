@@ -156,7 +156,7 @@ def archive_jobs(base, stage, root, lock, fits, labels):
 
 
 def verify(study, stage, archive=None):
-    from .review_structures import manifold_checks, proof_checks
+    from .review_structures import locality_checks, manifold_checks, proof_checks
 
     if study == "manifold":
         manifold_checks(stage, archive)
@@ -188,7 +188,13 @@ def verify(study, stage, archive=None):
         identical(
             f["presentations"], f["settings"]["batch"] * f["settings"]["steps"], "exposure"
         )
-    checks = {"algebra": algebra_checks, "physics": physics_checks, "proof": proof_checks}
+    checks = {
+        "algebra": algebra_checks,
+        "physics": physics_checks,
+        "proof": proof_checks,
+        "restoring": physics_checks,
+        "locality": locality_checks,
+    }
     checks[study](root, analysis, data, config["bootstrap"], seeds)
     print(
         f"{study} {stage} · {len(fits)} fits, {lock['updates']} updates, "
@@ -198,6 +204,8 @@ def verify(study, stage, archive=None):
         jobs = archive_jobs(archive / study, stage, root, lock, fits, data)
         if study == "algebra":
             from .regrade_algebra import regrade
+        elif study == "locality":
+            from .review_structures import raw_locality as regrade
         elif study == "proof":
             from .review_structures import raw_proof as regrade
         else:
@@ -208,10 +216,16 @@ def verify(study, stage, archive=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="also check original untracked run files")
-    parser.add_argument("--study", choices=("algebra", "physics", "manifold", "proof"))
+    parser.add_argument(
+        "--study", choices=("algebra", "physics", "manifold", "proof", "locality", "restoring")
+    )
     parser.add_argument("--stage", choices=("pilot", "confirm"))
     args = parser.parse_args()
-    for study in [args.study] if args.study else ["algebra", "physics", "manifold", "proof"]:
+    for study in (
+        [args.study]
+        if args.study
+        else ["algebra", "physics", "manifold", "proof", "locality", "restoring"]
+    ):
         for stage in [args.stage] if args.stage else ["pilot", "confirm"]:
             verify(study, stage, args.archive)
 

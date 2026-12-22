@@ -216,3 +216,49 @@ def manifold_checks(stage, archive=None):
                         close(speed / speed[0], 1 / np.sqrt(1 + t), "projection speed loss")
         require(not paths, "untracked raw path")
     print(f"manifold {stage} · {len(rows)} paths across {analysis['inputs']} orbits")
+
+
+def locality_checks(root, analysis, test, plan, seeds):
+    rows = read(root / "trials.json.gz")
+    groups = sum(map(len, test.values()))
+    identical(len(rows), analysis["attempts"], "reading count")
+    identical(groups, analysis["groups"], "reading groups")
+    results = {(r["method"], r["seed"], r["group"]): r for r in rows}
+    identical(len(results), len(rows), "unique readings")
+    for q, stat in analysis["primary"].items():
+        panel = test[stat["population"]]
+        arms = {
+            k: [
+                [results[k, seed, r["group"]][stat["endpoint"]] for r in panel]
+                for seed in seeds
+            ]
+            for k in (stat["first"], stat["second"])
+        }
+        recount(q, stat, seeds, plan, arms, [tuple(r["template"]) for r in panel])
+
+
+def raw_locality(data, jobs, root, analysis, config):
+    rows = read(root / "trials.json.gz")
+    remaining = {(r["method"], r["seed"], r["group"]): r for r in rows}
+    for job, values in jobs:
+        name, seed = job.split("-")
+        for split, items in data.items():
+            for label, prediction in zip(items, values[split], strict=True):
+                row = remaining.pop((name, int(seed), label["group"]))
+                parsed = ast.parse(label["prompt"][5:], mode="eval").body
+                (power,) = (
+                    x
+                    for x in ast.walk(parsed)
+                    if isinstance(x, ast.BinOp) and isinstance(x.op, ast.Pow)
+                )
+                # In this grammar only the shift introduces a numeric leaf inside the base.
+                s = int(any(isinstance(x, ast.Constant) for x in ast.walk(power.left)))
+                identical(s, label["shift"], "inner offset")
+                ops = prediction["fields"] == label["fields"]
+                route = prediction["shift"] == s and prediction["product"] == label["product"]
+                identical(row["operands"], int(ops), "fields")
+                identical(row["route"], int(route), "route")
+                identical(row["joint"], int(ops and route), "joint")
+                identical(row["shift"], int(prediction["shift"] == s), "shift recognition")
+    require(not remaining, "missing raw readings")
+    return f"Checked {len(rows)} readings against supplied sources"

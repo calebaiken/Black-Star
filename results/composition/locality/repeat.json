@@ -1,0 +1,42 @@
+{
+  "confirm": {
+    "first_lock_sha256": "95848939c24c5654a0d5c0f8fd8ff8725da1d89d0622b0d327fbef83338c0e35",
+    "identical_checkpoint_files": 15,
+    "identical_fits_excluding_resources_resume_and_file_encoding": 15,
+    "identical_output_sha256": "0e7afc87bb1e6fa84e6aeb0a6681a8d2d327105e65551713257566c96195cb45",
+    "identical_tables": {
+      "means.csv": "0bfa71c55135c88988172dca0f9f132ab377a6068763a8914075db57c2305320",
+      "per_seed.csv": "995e49a2b449fedca6456247f150050571233aea38406172b36c206fb68be19f",
+      "trials.json.gz": "14100ece19318e47a87f207e859c5d20cc811185eb691bd8ee5ea4757387049d"
+    },
+    "identical_weight_digests": 30,
+    "repeat_inference_cpu_s": 1.2295123050000007,
+    "repeat_lock_sha256": "89bb6c2148fc26503d0be1b379a16a0b5e9c051c6b90109ca8cbb0cfd26ce7b5",
+    "repeat_peak_bytes": 350842880,
+    "repeat_training_sha256": "51cf2659a1af115902cb553f4a1671f3c8de0eca08fe348c2bb9f9f298d29380",
+    "repeat_update_cpu_s": 25.494775596000004,
+    "restarted_fits": 3,
+    "run_sha256": "05356aadee42f6a897806a16a507032e53be1165fa5602881f04ddbbebcbf48c",
+    "updates": 4500
+  },
+  "pilot": {
+    "first_lock_sha256": "a17a8fbf09d6d39d2c17bab1a8ae9ce55fde86c7c726a4bccf790aee5509563e",
+    "identical_checkpoint_files": 9,
+    "identical_fits_excluding_resources_resume_and_file_encoding": 9,
+    "identical_output_sha256": "8bda38e9f867a5263bb8e94c59fc6e211863c509e0767073398bcb97797b1ac6",
+    "identical_tables": {
+      "means.csv": "f2c547eaccae2a6bc6ead264496cfdce289597bc5007f76482b5ada85e177ad2",
+      "per_seed.csv": "403e40c2304fbdee7ec998dec72b052b1425a72730aa3e63779705d37c56f631",
+      "trials.json.gz": "2678117b905583093682e85151267096188c4c5500c6876437b0e01fc1cfc12d"
+    },
+    "identical_weight_digests": 18,
+    "repeat_inference_cpu_s": 0.5344758730000001,
+    "repeat_lock_sha256": "778755880893c8aa9b21f20921810316a494f0937f8a430b2093a81d66e73aa3",
+    "repeat_peak_bytes": 346136576,
+    "repeat_training_sha256": "e5c17be3c3e69ae7a65873262ed79f56c3cbaf5404e89a24b3eba5ec100adf85",
+    "repeat_update_cpu_s": 15.937005556,
+    "restarted_fits": 3,
+    "run_sha256": "fc569e1d2d2e0a1e944f819a8abd44692b53e2e81e22822fcfcc20545e5463dc",
+    "updates": 2700
+  }
+}

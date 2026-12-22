@@ -108,7 +108,9 @@ def compare(original, repeat):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", choices=("algebra", "physics", "proof"))
+    parser.add_argument(
+        "study", choices=("algebra", "physics", "proof", "locality", "restoring")
+    )
     parser.add_argument("sealed", type=Path, help="directory containing replay stage locks")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()

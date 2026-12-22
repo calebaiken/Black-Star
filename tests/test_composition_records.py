@@ -12,7 +12,9 @@ from examples.repeat_composition import RESULTS, compare, read
 from examples.review_composition import verify
 
 
-@pytest.mark.parametrize("study", ("algebra", "physics", "manifold", "proof"))
+@pytest.mark.parametrize(
+    "study", ("algebra", "physics", "manifold", "proof", "locality", "restoring")
+)
 @pytest.mark.parametrize("stage", ("pilot", "confirm"))
 def test_paired_scientific_records(study, stage):
     verify(study, stage)

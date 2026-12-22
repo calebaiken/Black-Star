@@ -1,0 +1,44 @@
+{
+  "confirm": {
+    "first_lock_sha256": "f8afda7ed546e27949549c26e35f1849c80a677b0979d687ff8f641ba7108cba",
+    "identical_checkpoint_files": 32,
+    "identical_fits_excluding_resources_resume_and_file_encoding": 20,
+    "identical_output_sha256": "15fedb16a5f66f70663d3c65f5a24639b1dba7df7e55aff5a92395e6b86fd491",
+    "identical_tables": {
+      "means.csv": "51b6b4f1501d259f2d22911ff5ffdf19833577574df9f015eaeca7de3d59e62e",
+      "per_seed.csv": "56f43ff25df4bc2884d3c27fc7979d96197560f1bc7aacf0d2996e12a4f060ba",
+      "symmetry.csv": "60eece595bb9f885ad08fa1a593d4a3b51218ac5efe20858813b9d5e1dc19623",
+      "trajectories.json.gz": "52108299e3af7fd1cd98a3c91d658e29c1cc0707833af8870d10406ea6be34c6"
+    },
+    "identical_weight_digests": 55,
+    "repeat_inference_cpu_s": 74.62686217500001,
+    "repeat_lock_sha256": "756369ee46021ce18fa8067827d086e4a7190b24fd44e4c3da8d7b570709c179",
+    "repeat_peak_bytes": 381923328,
+    "repeat_training_sha256": "53cbd054dfd67b0fc49c9994eb4ee8d81a16e3f882fefe29d4399a8d3b1ea553",
+    "repeat_update_cpu_s": 8.730233772,
+    "restarted_fits": 4,
+    "run_sha256": "b14f99426bc062495af908a772b2614afebb1a5c6da39df5191a0c8fec7eb777",
+    "updates": 6000
+  },
+  "pilot": {
+    "first_lock_sha256": "6c8fec8f79ff7652503d4294a022f110d920d561b1c0f00b7efa5da96d8ace2f",
+    "identical_checkpoint_files": 12,
+    "identical_fits_excluding_resources_resume_and_file_encoding": 12,
+    "identical_output_sha256": "3e2d677c12ce95b5f6afa04aff5648570a1660ca62231b4d173ed8850f9a9fa5",
+    "identical_tables": {
+      "means.csv": "09f7b20e73afe72d5badcdc72eb2b427bf5979dac1f864809be15ec1e9c5ef35",
+      "per_seed.csv": "fa1d02af2a73ab7d8b0ecfaa7c036e824d0f6c82738ab9fc2c4060d65ed7cd35",
+      "symmetry.csv": "709d64bc287fa3d42ff620d511222f0a0004f5b5a35abfc7e20f5ebac739fb17",
+      "trajectories.json.gz": "af82ba07d1af8b4057f0379c616aac5159c090165172b141799080c81bb53c57"
+    },
+    "identical_weight_digests": 24,
+    "repeat_inference_cpu_s": 21.028518855999998,
+    "repeat_lock_sha256": "35dd340102d756f9e9df9c5a6fbeed89b4454caa66051326bda4a0121333e545",
+    "repeat_peak_bytes": 346472448,
+    "repeat_training_sha256": "12a3241ff02b60d53ac0caf5110fca15491c05d54b3796976f2688eece6f57c3",
+    "repeat_update_cpu_s": 5.3917507460000005,
+    "restarted_fits": 4,
+    "run_sha256": "cdae253f0923e1f9d4571e40efb86b0060690588fd7d2b450523739d4dfff054",
+    "updates": 3600
+  }
+}
