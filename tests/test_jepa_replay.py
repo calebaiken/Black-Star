@@ -6,6 +6,7 @@ from blackstar.geometry.records import read
 from blackstar.jepa.design import STUDIES, Study
 from blackstar.jepa.score import Scoring
 from examples.check_jepa_backbones import verify
+from examples.compare_jepa_outputs import compare
 from examples.export_jepa import export
 from examples.replay_jepa import replay
 
@@ -61,6 +62,9 @@ def test_smoke_recovery_and_prediction_barrier(tmp_path, monkeypatch, study):
         (deployment / "manifest.json").write_text("not trusted", encoding="ascii")
         receipt = verify(deployment, Study(study), "smoke", result)
         assert receipt["matched_panels"] == sum(item["panels"] for item in result.values())
+        diagnostic = compare(deployment, Study(study), "smoke", result, path.parent)
+        assert diagnostic.keys() == result.keys()
+        assert all(row["exact"] for row in diagnostic.values())
         first = next(deployment.glob("*.pt"))
         first.write_bytes(b"changed")
         with pytest.raises(ValueError, match="unrecognized weight file"):

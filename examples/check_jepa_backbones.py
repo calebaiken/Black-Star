@@ -15,11 +15,10 @@ from blackstar.jepa.design import STUDIES, Study
 from blackstar.training import load
 
 
-def verify(directory, study, stage, trusted):
-    """Use the trusted study commitment, never a manifest shipped alongside a weight file."""
+def forecasts(directory, study, stage, trusted, inputs):
+    """Check weights against the public commitment, then yield ungraded predictions."""
     plan = study.plan()
     torch.set_num_threads(plan["threads"])
-    inputs = study.data(stage, "inputs")
     models = import_module(f"blackstar.jepa.{study.name}")
     scoring = import_module(f"blackstar.jepa.{study.name}_score")
     names = {
@@ -29,7 +28,6 @@ def verify(directory, study, stage, trusted):
     }
     if set(names) != set(trusted) or {p.stem for p in directory.glob("*.pt")} != set(names):
         raise ValueError("expected the complete plain model grid")
-    panels = 0
     for name, system in names.items():
         info = trusted[name]
         raw = (directory / f"{name}.pt").read_bytes()
@@ -52,10 +50,18 @@ def verify(directory, study, stage, trusted):
             "predicted" in out["codes"] for out in outputs.values()
         ):
             raise ValueError(f"unexpected inference path for {name}")
-        require_hash(outputs, info["predictions_without_head_sha256"], name)
+        yield name, outputs
+
+
+def verify(directory, study, stage, trusted):
+    """An exact check on every complete model output including its latent activations."""
+    inputs = study.data(stage, "inputs")
+    panels = 0
+    for name, outputs in forecasts(directory, study, stage, trusted, inputs):
+        require_hash(outputs, trusted[name]["predictions_without_head_sha256"], name)
         panels += len(outputs)
     return {
-        "models": len(names),
+        "models": len(trusted),
         "matched_panels": panels,
         "confirmed_inputs_sha256": sha(inputs),
         "trusted_manifest_sha256": sha(trusted),

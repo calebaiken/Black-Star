@@ -357,6 +357,34 @@ number of byte-identical files even when the same values are recovered.
 See the [deployment manifest](results/jepa/deployment.json) for
 the original stripped weight and forecast digests.
 
+### Diagnose differences across CPU kernels
+
+This is an exploratory deployment check after scoring. The exact checker
+above remains authoritative for a same-stack repeat. A separate
+[diagnostic](examples/compare_jepa_outputs.py) measures differences
+when the weight bytes agree but the prediction digest might differ.
+It requires ordinary exported weights and the original prediction
+archive or an exact replay. Only the final joint predictions are read,
+after the corresponding model has run. Independent checks of the
+weights and archived forecasts against the public digests are mandatory.
+
+From the project root, use `python -m examples.compare_jepa_outputs runs/jepa/deployed runs/jepa/first runs/comparison.json`.
+Substitute `Invoke-BlackStarPython` in PowerShell. A successful exit
+means the measurements completed. Check each model's `exact` field.
+There is no numerical acceptance threshold. If the digests disagree,
+inspect the unequal scalar counts and largest absolute differences in
+the raw codes, trajectories and diagnostics. For expressions, inspect
+how many complete decoded records changed, including tags and text.
+
+For the Linux experiment, run the comparison in three new processes
+on one x86-64 host. Leave `ATEN_CPU_CAPABILITY` unset first. Then request
+`avx2` and `default`, each with a new output name. Request only settings
+supported by the machine. Record the reported PyTorch capability too.
+All 45 joint models and every panel enter each comparison. This tests
+PyTorch operator dispatch within one installation. Other libraries can
+still choose different instructions independently. It cannot substitute
+for running Windows or a different physical CPU.
+
 ### Check the installed library against a source ZIP
 
 An editable checkout can mask an installation problem. To isolate the
