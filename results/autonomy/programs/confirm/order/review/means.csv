@@ -1,0 +1,10 @@
+panel,arm,runs,before,gain,groups,last,lost,recovered
+chain,pointer,5,1.0,0.0,16.0,1.0,0.0,0.0
+chain,replay,5,1.0,0.0,16.0,1.0,0.0,0.0
+chain,strict,5,1.0,0.0,16.0,1.0,0.0,0.0
+local,pointer,5,1.0,0.0,16.0,1.0,0.0,0.0
+local,replay,5,1.0,0.0,16.0,1.0,0.0,0.0
+local,strict,5,0.9875,0.0125,16.0,1.0,0.0,0.0125
+product,pointer,5,1.0,0.0,16.0,1.0,0.0,0.0
+product,replay,5,1.0,0.0,16.0,1.0,0.0,0.0
+product,strict,5,0.8,0.2,16.0,1.0,0.0,0.2
