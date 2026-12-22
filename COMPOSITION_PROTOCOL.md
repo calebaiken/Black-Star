@@ -207,3 +207,198 @@ Retain all signs and both fixed nuisance magnitudes within each cell.
 Draw paired seeds independently of the groups. Use NumPy's default RNG
 with seed 430781. A single withheld tree family and four unsigned degree
 levels limit the interpretation of these intervals.
+
+
+## B · What does physical structure buy at matched budgets?
+
+[Design](https://github.com/calebaiken/Black-Star/commit/a74a97972cf7978e9382d456156409af1fa9475e)
+· [Configuration](configs/composition_physics.json)
+· [Catalogues, target hashes and verification](results/composition/physics/design/index.json)
+· [Control integrators](blackstar/composition/physics_reference.py)
+
+### Population and common exposure
+
+Use fresh dimensionless canonical states, no sources or boundary forces.
+For smoke use seed 499, four updates and six output steps. Pilot seeds
+401–403 and confirmation seeds 411–415 train on disjoint stage catalogues.
+Each full fit uses FP64 after default PyTorch initialization, 300 updates
+at 0.004, validation every 30, 4,800 presentations and 15 full passes.
+Clocks have 80 training amplitudes, four quarter-turn views each, and
+eight validation amplitudes. Graphs have 320 training and 16 validation
+configurations. All methods within a system share the same frozen batches.
+There are 26 fits per seed.
+
+Across roles and stages exclude the previous 386 clock amplitudes,
+multiples of 0.05 and every repeated amplitude. Separately exclude all
+1,448 historical particle shapes and every repeated sorted multiset of
+integer squared distances, ignoring labels, velocities, masses and edges.
+Congruent or relabeled configurations collide under this key. Unrelated
+shapes may also be excluded. The test covers the selected initial
+conditions. It cannot preclude later intersections of trajectories.
+
+Freeze all inputs, labels and solution arrays before training. Check
+DOP853 at (rtol,atol) of (10⁻¹²,10⁻¹⁴) and (10⁻¹⁰,10⁻¹²). Limit maximum
+coordinate changes to 10⁻⁷. Use independent Jacobi elliptic and complex
+rotation solutions for the clocks, checked to the same limit. For graphs
+assemble an incidence matrix over unordered pairs and integrate with the
+tighter tolerance. Check initial forces against the directed vectorized law.
+Group independent trajectories on one adaptive mesh per block. Record
+vectorized field calls and paths per call. Use known-law step and half-step
+controls, plus direct exact rotation for the harmonic cases. No predictor
+receives a reference path, test label, test split or accuracy.
+
+### Confinement and waveform error
+
+The target is `H=p²/2+q²/2+q⁴/4`. Training and ID amplitudes are in
+[0.4,1], larger amplitudes in [1.6,2.1]. There are 16 independent
+amplitudes per test panel in the pilot and 24 in confirmation, each with
+four dependent phases. Use 192 steps of h=0.1. Use the same
+`SymplecticStep` interface and unit mass for all [potential maps](blackstar/composition/potentials.py).
+
+| Family | V(q) | Trainable parameters |
+| --- | --- | ---: |
+| bounded | Previous two-layer tanh scalar R, width 24, no output bias | 672 |
+| augmented | R plus learned multiples of tanh(q) and tanh²(q) | 674 |
+| tail | R plus supplied true asymptotic term q⁴/4 | 672 |
+| polynomial | a q²/2 + b q⁴/4 | 2 |
+| hybrid | R plus the same learned polynomial | 674 |
+
+For each learned coefficient use softplus of a trainable scalar plus
+0.02. The two scalar inputs start at zero. R starts identically in the
+four arms using it. These choices supply a polynomial basis and a positive
+quartic lower bound where applicable. Continuous confinement follows
+from compact sublevels, with the assumptions and derivation in the
+architecture notes. A discrete step can violate the bound. Finite
+rollouts alone cannot certify confinement.
+
+Cross each family with MSE on the initial force or on all four state
+coordinates over two autoregressive steps. Compare at 300 updates and
+at **4,800 training force evaluations summed over examples**, counting one call per start for force loss and four for
+two steps (300 versus 75 updates). This count excludes validation and
+reference generation. It does not equate supervision or backward cost.
+Both fits see the same initial weights. All learned test maps use two
+force calls per trajectory per step.
+
+Record mean true and learned energy drift, peak absolute position,
+finite excursion rate (any |q| > 3), and departure from the estimated
+continuous envelope where available. Report the upper tail of true
+energy drift. Separately, for each bounded force and rollout fit, attempt
+one [existing sufficient escape test](blackstar/geometry/confinement.py)
+on the larger-scale path having greatest peak |q| at final weights.
+Break ties by first catalogue position. Include all failures to certify.
+Cross-check these selected learned fields independently by integration
+and refinement. These are selected witnesses and cannot estimate the
+prevalence of **continuous** escape.
+
+### Harmonic frequency
+
+Use supplied normalized canonical coordinates (Q,P), action
+`I=(Q²+P²)/2`, and true `H=√k I`. The visible context k is positive.
+The unit clock fixes k=1. The variable clock trains at k in
+{0.64,0.81,1.21,1.44}. Its frequency panel holds out k in
+{1.69,1.96,2.25,2.56} at training amplitudes. The joint panel combines
+new k and larger amplitudes. ID and scale panels, phase views and
+horizons are as for Duffing, using different groups. No model sees
+√k as a predictor feature.
+
+All six [models](blackstar/composition/frequency.py) start with the same
+two-input width-24 tanh scalar f. Each receives one network evaluation
+per start per update. The energy arm regresses H=I f(I,k) on true energy.
+The derivative arm regresses ∂H/∂I on true frequency. Both use the
+derivative as angular speed. The frequency arm regresses f directly
+on frequency. The context control zeros the I feature before direct
+regression, supplying independence of amplitude. The short and multi
+arms use ∂H/∂I and mean squared unit chord at steps {1} and {1,4,16,32}.
+These use supplied rotations at the predicted rate and different numbers
+of target states. A one-coefficient least-squares H=cI fit supplies the
+linear form. Direct frequency models report no explicit learned energy.
+
+Rotate each step by the model speed times h. Measure absolute initial
+rate error in radians per time **directly**, separate from frequency
+estimated by trajectory winding. Also measure signed bias, true and
+available learned energy drift, circular and unwrapped phase errors.
+An exactly stationary predictor is a negative control for the inference
+that energy preservation establishes frequency accuracy.
+
+### Weighted graph interactions
+
+All four [models](blackstar/composition/interactions.py) have exactly
+1,010 parameters. MessageGraph sees Cartesian positions and the scalar
+α. The other models share scalar networks over distance squared divided
+by four, α and two neighborhood summaries. Use directed coefficients,
+symmetrized coefficients, or the negative gradient of the complete
+invariant potential. Share the same initial tensors for these three heads.
+All models receive fixed edge weights and initial force supervision.
+The supplied canonical kick–drift–kick integrator uses the measured
+unequal masses through p/m. Use 80 steps of 0.04. Count one vector-valued
+force per configuration in training and two per step during rollout.
+Differentiating the energy includes derivatives through the summaries.
+
+For s=|qⱼ−qᵢ|² and edge weight wᵢⱼ, the new training family is
+`Fᵢ=Σⱼ wᵢⱼ (0.2+0.8(1+s)^(−α))(qⱼ−qᵢ)`. Train on α=0.5 and 1, three
+to six particles, paths and cycles. Weights range from 0.5 to 1.4,
+masses from 0.65 to 1.5 and initial momentum components from −0.3 to 0.3.
+ID RMS pair separations lie in [0.55,1], scale in [1.7,2.4].
+
+* Use ID, scale, new sizes (7 and 8), new topology (stars with 4–6 nodes)
+  and a held-out law parameter α=1.5. Use eight configurations per n
+  in pilot and twelve in confirmation, doubled per n for new sizes.
+* For the separate **shape** challenge replace the algebraic factor by
+  exp(−α s) at the usual α values. Also integrate the algebraic law from
+  the identical observable state. This pair is one observation. There is
+  no input identifying which of the two kernels generated the labels.
+  Report both errors and half their reference-to-reference RMS separation
+  as a lower bound on the average RMSE of any single prediction.
+* Use separate symmetry groups, three or four per size for pilot or
+  confirmation. Change both edge endpoints, momenta, masses and positions
+  under the existing translation, reflection, rotation, permutation and
+  combined fixtures. Evaluate normalized and absolute force and map defects.
+  Include all nodes and all trials. Only symmetric central forces and
+  invariant potential gradients carry the isolated momentum guarantees.
+  Symmetry of the force Jacobian requires an additional check.
+
+### Endpoints, timing and contrasts
+
+Use the [existing per-path metrics](blackstar/geometry/measure.py). State
+RMSE averages over coordinates and all future times. State NRMSE divides
+each path's RMSE by the corresponding reference RMS floored at 10⁻¹².
+Record first-step and full-horizon errors. Record mean absolute change
+from initial true and available learned energy, and, for graphs, total
+momentum (Euclidean norm) and planar angular momentum. Apply the canonical
+symplectic Jacobian and momentum reversal screens to the first step.
+Use the FP64 10⁻¹⁰ fixture limit on guaranteed, well-conditioned maps.
+Use the earlier geometric phase convention arg(q−ip), squared unit chord,
+cumulative principal increments, radius cutoff 10⁻⁶ and π/2 increment
+screen. Use null and coverage for unresolved winding. Duffing winding
+is a finite-time geometric diagnostic. Do not infer a global frequency
+from it. Any unresolved primary trajectory precludes support.
+
+The following confirmation differences use the first method minus the
+second. Smaller is better. Except B4 use all 300 updates. The metric
+is state NRMSE unless specified. Unit and variable refer to the two
+different harmonic panels.
+
+| ID | Difference | Holdout and endpoint |
+| --- | --- | --- |
+| B1 | force tail − force bounded | Duffing scale |
+| B2 | force hybrid − force augmented | Duffing scale |
+| B3 | force polynomial − force hybrid | Duffing scale |
+| B4 | rollout hybrid − force hybrid | Duffing scale at equal force calls |
+| B5 | derivative − energy | unit scale, absolute direct rate error |
+| B6 | multi − short | unit scale, circular MSE |
+| B7 | frequency − derivative | variable frequency, absolute direct rate error |
+| B8 | context − frequency | variable joint, absolute direct rate error |
+| B9 | potential − message | held-out interaction exponent |
+| B10 | symmetric − directed | graph scale |
+| B11 | potential − symmetric | stars |
+
+Use the common paired analysis with seed 581643. Average four views per
+amplitude. Stratify clocks by k and particle groups by n, topology and α.
+Treat these systems as fixed. No seed or law pooling across experiments.
+As a secondary sensitivity, estimate a CPU prefix for every model.
+Within a physical system let B be the least median pilot update CPU time
+over 300 steps. Save `round(300 B / median)` clamped to [1,300] on each
+confirmation fit. Compare primary endpoints at these prefixes and report
+actual training CPU, steps, force or rate calls, exposure and parameter
+counts. These estimates do not match CPU exactly, especially when a
+two-parameter model sets the budget. Other metrics and splits are secondary.
