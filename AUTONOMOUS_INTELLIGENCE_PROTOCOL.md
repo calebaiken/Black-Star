@@ -99,3 +99,59 @@ replace a supplied location?
   before and after practice by difficulty. No test-based schedule choices.
 * A separate design record will fix numerical bounds, banks, seeds,
   objective weights, contrast table and endpoint definitions before fitting.
+### A–B locked design
+
+See [configuration](configs/autonomy_programs.json) and
+[ordered commitments](results/autonomy/programs/design/index.json).
+The anchors are unique Laurent maps. The denominator of the rational panel
+is the variable itself, under a nonzero real assumption. All other panels
+are real polynomials. Include separate renamings and full commutations as
+sibling views. Aggregate all three views and every literal redraw of the
+same masked associative/commutative tree before resampling. Use 32 such
+trees in confirmation for the main comparison, 24 for individual
+constituents, 20 for harder nesting and 16 for the quotient stress test.
+These are generator-defined panels. A single "combo" problem may itself
+have additional structure. Report eight fixed syntax/domain probes separately.
+
+Every binary occurrence predicts an expansion bit, a rule (constant stop,
+addition, subtraction, multiplication or power), and two bits binding
+child derivatives. Expand products, sums and differences with two syntactically
+dependent operands and powers with a non-leaf dependent base. Score exact
+sets over **all** occurrences. The joint endpoint requires every decision
+to agree. The verified endpoint requires both independent rational
+coefficient equality and an affirmative SENTINEL derivative check.
+Abstention, decoding failure and inconclusive checks earn zero. Gold
+interventions replace selected axes only **after** the predictor returns.
+The separate oracle model receives exact expansion markers in training
+and inference. It uses the supplied addresses in its final plan.
+
+Use the PR #6 tree width (32) and six shared rounds. Compare global
+pooling with candidate kind, a shared local head, global attention after
+the rounds, and feedback of tentative decisions and the pooled summary
+after three rounds. Average sitewise selection BCE, rule cross-entropy
+and mean child BCE equally. Use lr 0.002. Use answer-token cross-entropy
+including EOS for the 2-layer width-64 Small comparator at its inherited
+rate 0.0005515 and 64 generated tokens. Its supervision, parameter count
+and compute differ from the graph fits. It has no supplied operation
+library. No address, operand or rule is passed to an unprivileged encoder.
+
+Use 300 updates of 16 examples and a shared bank with ten presentations
+of each of 480 examples. Within the last ten rows of the chain block,
+swap a powered compound term with a simple power between a product
+and a sum for the first k rows. This preserves literal multiset, operator
+inventory, label count and row frequency. It changes functions, answers,
+local contexts and placement. The optimization seed varies, the chosen
+k examples are fixed within stage. The 10-shot condition therefore
+includes 100 presentations of the motif.
+
+If triggered by final pilot validation, compare orders on **development**
+in both stages (no held-out inference). Refit the interleaved pointer and
+require matching weights. Preserve within-tier batch order and multiplicity.
+Use local mixtures, products and chains as the three tiers. Strict uses
+80 updates per block. Replay starts with 40 local updates, shuffles
+20 local with 60 product, then shuffles 20 local, 20 product and 80 chain.
+Interleaving shuffles all 240 tier labels. Apply the same interleaved last
+60 batches. Inspect the validation curves and report whole-plan success
+at 240 and 300, losses and recoveries of previously correct or wrong
+examples and net change on each tier. These are diagnostic estimates
+conditional on the gate. No order is selected for confirmation.
