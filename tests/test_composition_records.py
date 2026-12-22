@@ -62,3 +62,26 @@ def test_reference_pair_energy_sign_mass_and_coordinate_order():
     assert row["angular_momentum_drift"][0] == 4
     assert row["momentum_drift"][0] == 2
     assert row["true_energy_drift"][0] == pytest.approx(1 + 0.5 * (0.3 + 0.4 * np.log(5 / 2)))
+
+
+def test_published_index_covers_all_replays_and_seed_contrasts(tmp_path):
+    from examples.summarize_composition import write
+
+    new = tmp_path / "summary"
+    write(new)
+    old = RESULTS / "overview"
+    for name in ("summary.json", "contrasts.csv", "resources.csv"):
+        assert (new / name).read_text(encoding="utf-8") == (old / name).read_text(
+            encoding="utf-8"
+        )
+    index = read(old / "summary.json")
+    assert len(index["primary_ids"]) == 34
+    costs = index["totals"]
+    assert costs["fits"] == 408
+    assert costs["updates"] == 139_200
+    assert costs["presentations"] == 139_200 * 16
+    assert costs["restarted_fits"] == 102
+    assert costs["identical_weight_digests"] == costs["checkpoints"] == 1061
+    assert costs["identical_paths"] == 960
+    with pytest.raises(FileExistsError):
+        write(new)
