@@ -40,7 +40,18 @@ def audit(name, info, positions, tip):
     chosen = f"{folder}/selection.json"
     require(chosen not in tree(c["pilot_scores"]), "preexisting selection")
     unchanged([chosen], tree(c["selection"]), tip)
-    print(name, count + 1, "unchanged design, fit and evaluation files")
+    count += 1
+    if name == "transfer":
+        ordered([c["confirm_scores"], c["frozen_probe_transfer"]], positions)
+        count += unchanged(
+            [info["frozen_probe_transfer"]], tree(c["frozen_probe_transfer"]), tip
+        )
+    if name == "trees":
+        for phase in ("pilot", "confirm"):
+            commit = c[phase + "_templates"]
+            ordered([c[phase + "_scores"], commit], positions)
+            count += unchanged([info[phase]["templates"]], tree(commit), tip)
+    print(name, count, "unchanged design, fit and evaluation files")
 
 
 def main():
@@ -54,6 +65,29 @@ def main():
     print("Archived PR #6 files", unchanged(previous, parent, tip))
     for name, value in info["studies"].items():
         audit(name, value, positions, tip)
+    replay = info["repeat"]
+    paths = [replay[k] for k in ("record", "wheel_replay", "decoded_state", "deployment")]
+    print("Replay records", unchanged(paths, tree(replay["commit"]), tip))
+    wheel = json.loads(git("show", "HEAD:" + replay["record"]))["source_commit"]
+    h, t, x = [info["studies"][n]["commits"] for n in ("harmonic", "transfer", "trees")]
+    ordered(
+        [
+            info["base"],
+            h["protocol"],
+            h["pilot_scores"],
+            t["protocol"],
+            h["confirm_scores"],
+            x["protocol"],
+            x["confirm_scores"],
+            wheel,
+            replay["commit"],
+        ],
+        positions,
+    )
+    # Bound the code identity check to the registered work so future research can evolve.
+    scorer = tree(x["scoring"])
+    package = [p for p in scorer if p.startswith("blackstar/") or p == "pyproject.toml"]
+    print("Scoring and wheel source files", unchanged(package, scorer, tree(wheel)))
 
 
 if __name__ == "__main__":

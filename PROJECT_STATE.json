@@ -1487,7 +1487,24 @@
         "H1 absolute phase drift increased by 0.352 radians. H2 state NRMSE changed by -0.00032. H3 retained energy and accumulated 18.11 radians of phase drift.",
         "No T primary update-matched state interval excluded zero against the original fit. Duffing and damped prefix comparisons favored A.",
         "Original and joint readers both failed on all four withheld structures and solved all four after ten joint examples. Exact parsing and arithmetic were supplied."
-      ]
+      ],
+      "repeat": {
+        "commit": "293b2aea19ddeba1d718b16993242f405747948f",
+        "protocol": "First software stack with original fixed CPU prefixes and planned interruptions",
+        "record": "results/jepa/validation.json",
+        "command": "python -m examples.replay_jepa runs/jepa-repeat --stage both --exercise-restart --strict",
+        "wheel_replay": "results/jepa/wheel_replay.json",
+        "decoded_state": "results/jepa/decoded_state.json",
+        "audit": "examples/audit_jepa_replay.py",
+        "deployment": "results/jepa/deployment.json",
+        "number_of_restarts": 144,
+        "matched_weight_digests": 1386,
+        "identical_checkpoint_files": 803,
+        "matched_prediction_jobs": 602,
+        "matched_comparisons": 151,
+        "matching_deployment_panels": 135
+      },
+      "runtime_validation": "Linux x86_64 CPU, isolated wheel, source regression and PowerShell 7.4.19 command checks on Linux. Native Windows remains untested."
     }
   },
   "interfaces": {

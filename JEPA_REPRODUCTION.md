@@ -301,3 +301,31 @@ process measurements, independent of system RAM and disk overhead.
 The [stage table](results/jepa/overview/stages.csv) reports CPU seconds
 and fit elapsed time separately. This study keeps the full grid outside
 the CI job.
+
+### Compare both archives
+
+The [first wheel replay](results/jepa/wheel_replay.json) used an
+isolated installation of the library, with the configs, examples and
+results copied to a working directory outside the source tree.
+[Validation metadata](results/jepa/validation.json) lists its source
+commit and package digest. To audit both trusted archives on your CPU,
+use the original at `runs/jepa/first` and a completed strict replay at
+`runs/jepa-repeat`. The replay must contain both stages of every study.
+
+```bash
+python -m examples.audit_jepa_replay runs/jepa/first runs/jepa-repeat runs/jepa-state.json
+```
+
+```powershell
+Invoke-BlackStarPython -m examples.audit_jepa_replay runs/jepa/first runs/jepa-repeat runs/jepa-state.json
+```
+
+The check reads one pair of saved states at a time, verifies their
+file hashes against their own locked ledgers and compares tensor
+bytes and all decoded fields except the three clock readings in the
+last training log. It uses the repository's CPU weights-only loader.
+The [first comparison](results/jepa/decoded_state.json) is a record
+of a specific runtime. A different serializer may produce a different
+number of byte-identical files even when the same values are recovered.
+See the [deployment manifest](results/jepa/deployment.json) for
+the original stripped weight and forecast digests.

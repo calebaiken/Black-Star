@@ -539,6 +539,36 @@ Removing the predictor and EMA left the recorded observable outputs and
 current codes unchanged on **every** panel. No new NEXUS method or
 inference-time head is required.
 
+### Full replay and file-level audit
+
+An [isolated wheel run](results/jepa/wheel_replay.json) repeated all
+558 fits in a separate Linux environment, with 144 intentional partial
+fits and restarts. The installed package used the original CPU dependency
+versions and published CPU prefixes. The wheel digest and comparisons
+are in the [validation record](results/jepa/validation.json).
+Wall time was 1,674 s. Process high-water memory was 694 MiB.
+This is same-code evidence. The baselines, reference equations and
+registered measurements come from the original study.
+
+* All 1,386 weight digests, 602 prediction payloads including controls,
+  151 effects, observation hashes and per-seed tables matched. The three
+  plots, standalone viewer and polar decomposition also matched byte
+  for byte.
+* [Decoded checkpoint comparison](results/jepa/decoded_state.json)
+  found 803 byte-identical files. In 558 restart checkpoints the timing
+  fields differed. A further 25 prefix files stored the same values
+  with a different encoding. The only excluded log fields were seconds,
+  tokens per second and per-update nanoseconds. Model, optimizer,
+  scheduler, history and RNG values matched. Measurement timings inside
+  the prediction containers also changed, so no entire compressed
+  prediction file matched.
+* [All 45 head-free state dictionaries](results/jepa/deployment.json)
+  were byte-identical across runs. Rechecking their 135 model–panel
+  combinations required no future states or predictor. The CLI, both
+  NEXUS versions and a legacy evaluation matched the baseline examples.
+  Another compatibility check restored the original 2,321 geometric
+  and compositional checkpoints and verified file and tensor hashes.
+
 ## Exploratory error decomposition
 
 This analysis was added **after** the first scores. It changes no

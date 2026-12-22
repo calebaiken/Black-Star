@@ -72,3 +72,14 @@ containing timing or restart information. The
 [read-only auditor](../../examples/review_jepa.py) can check the public
 records with NumPy and the standard library. Its raw mode does not
 execute models or load checkpoint objects.
+
+## Repetition and ordinary inference
+
+The [installed-wheel record](validation.json) distinguishes 602 matched
+prediction jobs from the 1,386 matching checkpoint weight digests.
+Its [completion file](wheel_replay.json) gives coverage by stage. The
+[decoded comparisons](decoded_state.json) account for the remaining
+byte differences. The [export manifest](deployment.json) ties each
+of 45 plain state dictionaries to its training checkpoint, ordinary
+model digest and head-free inference across every panel. The primary
+comparisons do not use any timing from the replay.
