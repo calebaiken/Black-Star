@@ -1,0 +1,741 @@
+{
+  "designs": {
+    "laws": "7bcf0cc7305b2e663dafc23dc6658041188a8a6379b8e66bdaebc96c3600d01d",
+    "metrics": "e6e86f9c3da5215ae5c3900c30ff0b3f373f3f15c0bbce2873d00f48b70cf4da",
+    "programs": "c53af447eee0348ae62af23f69144aa8b05d51fd59d16ee9f70245bf2a7412fb",
+    "reach": "9439f0fbe5d321e0d2078be14195f91368de9b4dbec7705b08224f343f5d9071",
+    "response": "7c598d814138e31989353e140b1fe71bb9cf6385153965e1641a691e9d0c0543",
+    "routes": "f7aa5985abfa1c5890bc97a00417f8a2a7082e467ee512a0d02f3d2b3a012a78",
+    "search": "edbbde97f384e7c5a5bd61d52c441871af5b06cb0033764648ae3c419f8c5a18",
+    "signals": "08dd5f43650fd673f0c991671a718470cce0a0a371357a66bfa6ff097d0f650a"
+  },
+  "results": {
+    "laws/confirm": {
+      "analysis_cpu_s": 18.462567229,
+      "effects": 263,
+      "file_matches": 55,
+      "first_restarts": 11,
+      "fits": 55,
+      "inference_cpu_s": 140.37092836400026,
+      "observations_sha256": "c58bed21663e7b1e553d15c43e3eb9e58867ffdb1abb33eed142ba5d1b47715e",
+      "outputs_sha256": "7957be2c6d3c82848a88b2a678270eade4118842bec868d005a815e2987e11a4",
+      "peak_bytes": 633118720,
+      "prediction_matches": 65,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "ad0cae04f2351ba6a5fb9dbb756450af74b0b3265f16193300f4ed87f054a5c9",
+      "reports": {
+        "class_counts.json.gz": "be638c87f9b0de02b3a75dca8ad7042dbe3a70a4e6c9bf9a28985c82e44c725b",
+        "effects.json.gz": "904defbef841121391422b266f97ca8a34a218554ac7dfd56c6827ef2de455b1",
+        "estimates.json.gz": "9b3d59ee9d05282e8b0870427ec3d786d49629916a1e0cf53001e0f5e196399e",
+        "means.csv": "2bc90760196c21717dcc4a77fc13dc7204590bea70db9f12cc2bda261d0f9a34",
+        "paired.csv": "aaa65a043828b6d04e5d4659283a534747f96dc3a99dc1439790c2f464ab9e73",
+        "per_seed.csv": "b7d4d019ff76e2ac1b786ab776b20bfdc2344da7673caad77aa244f9a00b3779"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "6dbc54275372b17186870f5c70806befbe41d7d4164cebb06add3e7909a4c8a0",
+        "first_analysis_sha256": "e421335a1f0cae1a99e74c4508aff8e08fb2b3f0eafb79e0bea46d73cf6e8935",
+        "fits": 55,
+        "predictions": 65,
+        "restarted": 0,
+        "steps": 16500,
+        "training_values_sha256": "c2d83d4ddd7e1aea05628cc8ff30872ffe62d755034686d4ae16ed4c5169b145",
+        "weights": 110
+      },
+      "tensor_matches": 110,
+      "training_values_sha256": "c2d83d4ddd7e1aea05628cc8ff30872ffe62d755034686d4ae16ed4c5169b145",
+      "update_cpu_s": 83.02584846200001,
+      "updates": 16500
+    },
+    "laws/pilot": {
+      "analysis_cpu_s": 5.95602249800001,
+      "effects": 263,
+      "file_matches": 33,
+      "first_restarts": 11,
+      "fits": 33,
+      "inference_cpu_s": 39.78456765700004,
+      "observations_sha256": "50998bbc79335c7d09dfc6b0a016f5954c8d07bd4f21e75b26592e2c69ab156d",
+      "outputs_sha256": "bb0a26fc85b652f658ae7bd293f41613b29e3c376146d0bfe8a622a5f31d3ab3",
+      "peak_bytes": 507797504,
+      "prediction_matches": 43,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "b26d3f971ccd3a848151964429374d3e6d6bc19c2dcffea45aec816369596688",
+      "reports": {
+        "class_counts.json.gz": "57b97977640706ba5d976a4c69138e49cc20c50896aac632917956a56d801a78",
+        "effects.json.gz": "35cc8ba26620f66654a184c438248d61ef96bfcfbc6e7c26d2f443fa9a134e25",
+        "estimates.json.gz": "6126f2122ebeff1d48cfed2b83cc94584f3192f31e13fe7e636d3d3b7803cfe6",
+        "means.csv": "3fb51cf00d429470807eada21b4eba9f8a660c7f74a4f04cea70980e073d9e63",
+        "paired.csv": "9892e207640c06b0cc95f48f909150104719035236f8353a70810337cbe626ac",
+        "per_seed.csv": "ff6bf25f399c5f69079600ab6699dd89717dd67d266756561c9390728fc217a0"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "cd365964d31b4a261b4c2b46525e5be434526e40b1976bf670c8c5ac4a8699e6",
+        "first_analysis_sha256": "a3f5b258c8ba04ca03ed573d04ad36deaae73a07ef8d85dc62b94afa2bc451c0",
+        "fits": 33,
+        "predictions": 43,
+        "restarted": 0,
+        "steps": 9900,
+        "training_values_sha256": "76ee6ea75e923a9b56ab87cb8e9a58ce9e16e90e6a9918c6f7eeefa1025af641",
+        "weights": 66
+      },
+      "tensor_matches": 66,
+      "training_values_sha256": "76ee6ea75e923a9b56ab87cb8e9a58ce9e16e90e6a9918c6f7eeefa1025af641",
+      "update_cpu_s": 44.580032120000006,
+      "updates": 9900
+    },
+    "metrics/confirm": {
+      "analysis_cpu_s": 0.6906218569999965,
+      "effects": 52,
+      "file_matches": 25,
+      "first_restarts": 5,
+      "fits": 25,
+      "inference_cpu_s": 25.304132314,
+      "observations_sha256": "98c41d20ac3688cae16b79ef0f66b067377635dd3b6f75730ce36f9c15532fe8",
+      "outputs_sha256": "f7d58d6fde93f78eea819e438c0d2b2665f22114ad8fcb2648e3d42cf6996d05",
+      "peak_bytes": 400961536,
+      "prediction_matches": 27,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "4c12eff7a88a64d13428d213a8bceda9f7a17a2453508b40e41af0828d696a08",
+      "reports": {
+        "effects.json.gz": "d7c067ca09c55ea1018d895cdd96df591fb7dfbff5965463634f676d6de26a91",
+        "means.csv": "5fbf375bda2887861046a3b06c732de77810897b4e8bbf28324534b3c6174406",
+        "paired.csv": "14801b5377832d82e682ac78bb32de87e4c7b56df8e1bf1ede3124a36855946f",
+        "per_seed.csv": "25e68fbd700a11bf327ffc74915cdf5419ca4fa7f2e7acf3093959abe12d3a9d"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "18c8a17aad3526fe5275af48163d3d39bfe34d684beae6ff4d08486d1233ac90",
+        "first_analysis_sha256": "f5fcf2797f050684f059f42525c82b5d712b6ee863c9725b4e66b8282d1ea961",
+        "fits": 25,
+        "predictions": 27,
+        "restarted": 0,
+        "steps": 7500,
+        "training_values_sha256": "a2a62ad51f1ddb8fbb0df7ba1af4380b664ae3ed28f350c302a86a4080bdf018",
+        "weights": 50
+      },
+      "tensor_matches": 50,
+      "training_values_sha256": "a2a62ad51f1ddb8fbb0df7ba1af4380b664ae3ed28f350c302a86a4080bdf018",
+      "update_cpu_s": 15.406641043,
+      "updates": 7500
+    },
+    "metrics/pilot": {
+      "analysis_cpu_s": 0.266840301000002,
+      "effects": 52,
+      "file_matches": 15,
+      "first_restarts": 5,
+      "fits": 15,
+      "inference_cpu_s": 7.832621006000009,
+      "observations_sha256": "bddfecd940f6d737c934d41db2c9731f53ad2fa44a4f119ec79aefa95b758819",
+      "outputs_sha256": "038fede53a623c633728bcd990f9e17d09ea7024e9d36177ecb68d6f6ebc1484",
+      "peak_bytes": 391393280,
+      "prediction_matches": 17,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "2b1914c52dcaa1afcf8a288e90a7af197adc50522f350b9501ff5ddb530f15b6",
+      "reports": {
+        "effects.json.gz": "6b429e15d73c542254f1ade4a01e93793f69268e4c3fbe322138d4e15958f063",
+        "means.csv": "1c78b561a476f20d8f71bde46223625ba0e1803605ee43f5815874d7eaabdaad",
+        "paired.csv": "b0ac64ba1dad04def1e631f529af402c79a4b1caa80f2592f66dc95d2a3d434a",
+        "per_seed.csv": "77bf274f75478abba4065915081b0eb7dabc0391e0bf9a86af34d790ede8f0e5"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "c8dfee31b468ee45c86ace148dccaa13224d2da3e05638e1ab09c6a2593e18d5",
+        "first_analysis_sha256": "00003fe5bf9260ae1434b5fac11dff45c3a63241179480f67872a29113e9b67d",
+        "fits": 15,
+        "predictions": 17,
+        "restarted": 0,
+        "steps": 4500,
+        "training_values_sha256": "a414a1d199b57d19260b14981207b1f7d5ecdb70202408370a24dd5cc39987d5",
+        "weights": 30
+      },
+      "tensor_matches": 30,
+      "training_values_sha256": "a414a1d199b57d19260b14981207b1f7d5ecdb70202408370a24dd5cc39987d5",
+      "update_cpu_s": 9.628042107,
+      "updates": 4500
+    },
+    "order/confirm": {
+      "effects": 30,
+      "file_matches": 30,
+      "first_restarts": 3,
+      "fits": 15,
+      "peak_bytes": 362782720,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "d56295552c756b8f1baf6cceefdf2c5131df920945f47e897eddf4908d2da0e5",
+      "reports": {
+        "effects.json.gz": "a75a018279399881a93e270fb49df68a00b74d33e9ecd7b53b218a7333a3a856",
+        "means.csv": "6347e4aea5d309927278fc6e761d559b682f7627aa21293c816883ae79718fd3",
+        "paired.csv": "ebd218a9164900f599a566cef65fbd6a4b7dfa0ed5c1fe70cc09d6a9f56c3d57",
+        "per_seed.csv": "860a4499bd08a600e4dffc9067e4e5b5020aaf55b4efc07febb092c6f1778d54",
+        "summary.json": "cf5322c0ee0253f359de8f4b3b3da6a8d7b262b314401fc027a09839b0849464",
+        "validation.json.gz": "fab40a52112688b8ee738ff2f1bc9e11e03cd5686fa358857c71856f0697b230"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "tensor_matches": 45,
+      "training_values_sha256": "b3f7c12d99585e272c9ce9c3b84fc2e2121c9a594a02cf55436f15261a181499",
+      "update_cpu_s": 21.856808233000002,
+      "updates": 4500
+    },
+    "order/pilot": {
+      "effects": 30,
+      "file_matches": 18,
+      "first_restarts": 3,
+      "fits": 9,
+      "peak_bytes": 361672704,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "36eb8d230ecc4cdd78a5dbbfd2d83287c4a6c6690b1ec6f316c8a242a3f5d170",
+      "reports": {
+        "effects.json.gz": "285ad6743bfabf1d2adc8df9a518260dc875f7a3f1d6ae62fc666e250262abca",
+        "means.csv": "9027c26ea98d39785b6411ac40b451419f7823f50bf2a85bb1dda6be5aa1b83c",
+        "paired.csv": "acaf4c4e57291db1640fe2f886fa4dc436ea9fdf92c2c67f0d4f62c825412ded",
+        "per_seed.csv": "8cc6935fcf189abde61ee57448871d07d24da7472c7c4901f0c844eaf9c02815",
+        "summary.json": "0f3bceafe422a49c7f3908ed637381ee903462331c3e2603adfa5f554dd5b3f9",
+        "validation.json.gz": "7fbeadc199a8ff69ad6b419da4886bff9166bcc6f6f9cb26e2ab26b7b01651ec"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "tensor_matches": 27,
+      "training_values_sha256": "fa6bfae3ce9ae4a74439774eb61afd53dfc0c6434b3ad33537ba79f0b083832b",
+      "update_cpu_s": 14.270924779000001,
+      "updates": 2700
+    },
+    "programs/confirm": {
+      "analysis_cpu_s": 22.403175449000003,
+      "effects": 304,
+      "file_matches": 100,
+      "first_restarts": 10,
+      "fits": 50,
+      "inference_cpu_s": 86.17461691200029,
+      "observations_sha256": "eb8a1a3fdbca4ac3019892ac2073cba0c4200f527b9eab7ec17abd5bae6f999f",
+      "outputs_sha256": "df4978db1bac7064ac3d18833a20c440d5f581d4449a6de3e94790383a7ae6d8",
+      "peak_bytes": 688996352,
+      "prediction_matches": 51,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "d42a3efdfd9531015540d220ad2591c19232439ac75e91d6fe46b6fa14a69917",
+      "reports": {
+        "effects.json.gz": "a9c644903791fdfa272eff3c16912e4e30e75babeac8c8493766c90366b2148d",
+        "means.csv": "bf4db7408eb2d4dd8c5483e36920bb88d6432053fcb9c6fc7acca6c9fbfc1300",
+        "paired.csv": "a7c4ae9222be5a6addd812601166be2e26a3bc34d45a50142125ee797f5041f6",
+        "per_seed.csv": "84abc8f43885cd103043eb9c0e3047a1afb31f6e18859ba6333939601eb71c67",
+        "status.json.gz": "a0826eea0458e455eb6814faf5073787cbf0b9c695db1b710dd2ff964f0ad18d"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "e1b5a5168dad961eb5980e26e9aa24746545ee368ff2b27fde9b60b4f17b6add",
+        "first_analysis_sha256": "9482b4770506b5259ae83bcb94bfc84e1871a3f8d8173703f6923eb8bdaa029f",
+        "fits": 50,
+        "predictions": 51,
+        "restarted": 0,
+        "steps": 15000,
+        "training_values_sha256": "f899ee0eecf8184acd7eec0e958d0dfdc43e1acf111de58dc7305e3986a8aa86",
+        "weights": 150
+      },
+      "tensor_matches": 150,
+      "training_values_sha256": "f899ee0eecf8184acd7eec0e958d0dfdc43e1acf111de58dc7305e3986a8aa86",
+      "update_cpu_s": 114.80829849300001,
+      "updates": 15000
+    },
+    "programs/pilot": {
+      "analysis_cpu_s": 5.4402584719999965,
+      "effects": 304,
+      "file_matches": 60,
+      "first_restarts": 10,
+      "fits": 30,
+      "inference_cpu_s": 10.883895365000058,
+      "observations_sha256": "08810444c47fefdef07107ca91ef210bc9a0884de15a9697763aa15fa07101a5",
+      "outputs_sha256": "16597ac7da565dd5c33eba2e34a74bcdcbd77d63a97e36c98bc213558c051f29",
+      "peak_bytes": 461692928,
+      "prediction_matches": 31,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "db61a29cad7824492b519e1f724c80fc27d6d941778a5c22b8f016ebc14d7dba",
+      "reports": {
+        "effects.json.gz": "109badefde92df67f54e9df6f061fb64c3bcf3b6794bbdf88924ea11e1503181",
+        "means.csv": "82b69cd8659cd306996fc20d1325c525bf45d479b1a25094cab62b36aca0612a",
+        "paired.csv": "45c3e90f0c37533a1d2127ddceab9e9ad2b192a4f89ad595e37f247f206d89e0",
+        "per_seed.csv": "d0165bab48c5ebc78aef4513624a4d44489d3e532577c5d26ba5d1c3b78852a9",
+        "status.json.gz": "a2c66a3f5b5f4b9137fd0c74475fd58c6fb8a786d5496db3d483734b05e0f33a"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "b2110330a8716318764e61c55af41b5c784c369d29d94543e8ceb884f779933c",
+        "first_analysis_sha256": "82b69052e53859a5f608a25654f00bd4c8fe193145203fb7841f87c6d750f2df",
+        "fits": 30,
+        "predictions": 31,
+        "restarted": 0,
+        "steps": 9000,
+        "training_values_sha256": "385731af47da82b999e4a2e80af8a2fe56b43f2a09faea29b19e3851eda268d6",
+        "weights": 90
+      },
+      "tensor_matches": 90,
+      "training_values_sha256": "385731af47da82b999e4a2e80af8a2fe56b43f2a09faea29b19e3851eda268d6",
+      "update_cpu_s": 68.037596006,
+      "updates": 9000
+    },
+    "reach/confirm": {
+      "analysis_cpu_s": 11.043568532999984,
+      "effects": 180,
+      "file_matches": 40,
+      "first_restarts": 4,
+      "fits": 20,
+      "inference_cpu_s": 11.872391980999993,
+      "observations_sha256": "16c8b8e8419126197f69c3fdb1d687f164f24fb99f073e05ae18478ba17e91e0",
+      "outputs_sha256": "66b47cdbdfe5d2b13878552de1ed82b05add89a1bbf222bbd5016447a9a648ba",
+      "peak_bytes": 528338944,
+      "prediction_matches": 21,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "69448e88a09649bd320b4cd79056d442badc85aa958a7fc0e166c5db80b92851",
+      "reports": {
+        "effects.json.gz": "91e73d67dd5b2d4afc4c56ab0c3b7ade7a586e968f99a1c46f5a63d33ba42474",
+        "means.csv": "02be392563b1abb52eb01f01ac5fd92a5b43cc9cf8ba70def2c8978803934553",
+        "paired.csv": "037406b596070debad07e9b463933cd676800558ec4961d12ae556df9a71139e",
+        "per_seed.csv": "224f3559a5ab63439b46158fac04101dc7493e21f86be00ed262905f9f27fdf3"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "8086eacbdd2105059fc77f6b5e4fece739749e717750152af0862cdfedec047e",
+        "first_analysis_sha256": "06cdc77b443d564338134043f93c39c602235ebcc294ae354490baa585c2bccc",
+        "fits": 20,
+        "predictions": 21,
+        "restarted": 0,
+        "steps": 6000,
+        "training_values_sha256": "41db646dd6d35d68191063048a376d97399c8244b47dfb5b77ad08fbef24f480",
+        "weights": 60
+      },
+      "tensor_matches": 60,
+      "training_values_sha256": "41db646dd6d35d68191063048a376d97399c8244b47dfb5b77ad08fbef24f480",
+      "update_cpu_s": 43.687847187,
+      "updates": 6000
+    },
+    "reach/pilot": {
+      "analysis_cpu_s": 2.9166905779999936,
+      "effects": 180,
+      "file_matches": 24,
+      "first_restarts": 4,
+      "fits": 12,
+      "inference_cpu_s": 2.3205762970000023,
+      "observations_sha256": "ac5e50d7d1af8934a0fc1b0902d871f4f48e967c062005c1f18c70ab0805a634",
+      "outputs_sha256": "2dc31125743618ee5480d5e1dcfcfb9eecd5e563979a7445ff5f2197c8c8aa29",
+      "peak_bytes": 437776384,
+      "prediction_matches": 13,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "8bf6f70adff14d72e4779cf4441f5e506e9979eebdcf02effd7d36c815bfbbda",
+      "reports": {
+        "effects.json.gz": "ed9bd2b1a452f9023946cb7fb8ae0402bea1650bdc2806b4673def096916e466",
+        "means.csv": "231ee1575b881991005dd4360b26846149c8d269db729d16edf4b062a82d72a6",
+        "paired.csv": "2458f4c7345cbcaa3a982aaa82f42813b3c892d62d406d11f599bed8790321e0",
+        "per_seed.csv": "a5b99009a362b60dccd95f9a7212672d3110e76dbbbec0beb899805ef3e3c550"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "6edd74b45ed336d244b3b7aa2b50c59e9ee9e4ab8735a65122a393cccad865a0",
+        "first_analysis_sha256": "c8fa1117308b30fed663a2b1d98bc1cd4960e522ad10e0253378a4784c90bae3",
+        "fits": 12,
+        "predictions": 13,
+        "restarted": 0,
+        "steps": 3600,
+        "training_values_sha256": "35f6af8d74561cbcb1f2fa5823680dc1a2ca5aabccc8d65cb587238c10bfe0ec",
+        "weights": 36
+      },
+      "tensor_matches": 36,
+      "training_values_sha256": "35f6af8d74561cbcb1f2fa5823680dc1a2ca5aabccc8d65cb587238c10bfe0ec",
+      "update_cpu_s": 24.46124873,
+      "updates": 3600
+    },
+    "response/confirm": {
+      "analysis_cpu_s": 31.11220234700002,
+      "effects": 600,
+      "file_matches": 35,
+      "first_restarts": 7,
+      "fits": 35,
+      "inference_cpu_s": 40.37744687700007,
+      "observations_sha256": "783f1b88688552c236a4efd23810e7f8353a44f987a7070dfd5b0d77fde70980",
+      "outputs_sha256": "29453b67de4fa8b78c77fa56d2869f6850beadcea97da005c2afdb2a27f35bc3",
+      "peak_bytes": 695721984,
+      "prediction_matches": 38,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "03949f00be8d4e5188bd0f627dd0ec993224e9d6ae800488206d402addb222ee",
+      "reports": {
+        "class_counts.json.gz": "9851a939c0c3ccb07562ae8fc64e5a3a11722f92ab2775b6edf5f63fa8ef979a",
+        "effects.json.gz": "882284e6c3cf9a4a8d8f1641052a1923bb6b5a56d3317a40d6d8f6bb5133d464",
+        "estimates.json.gz": "a6b3964a904455f55b8f39df3ffd0dfc3267ddde69f8b437799e4ba296d688a4",
+        "means.csv": "be28bd5ab6f42dc3de609c868edcae6b5f074d282fcf18e5bdbb68522d2b0f46",
+        "paired.csv": "4824df26a408f845a4c09687f2037af2393b83fedaead0f867cf4af2f8c2d903",
+        "per_seed.csv": "ad7933641291e79753ccb4f85d609174921bff1c27ced5ef0522190d2b479f66"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "19a08f064b818cade05d6401388c70887f743f6c3c0c5106f2978cad0ffbcad8",
+        "first_analysis_sha256": "214fb011cb651af3d6e15eee9647a3e2e2769e89a4ae538ab8ecfca9ccee46ec",
+        "fits": 35,
+        "predictions": 38,
+        "restarted": 0,
+        "steps": 10500,
+        "training_values_sha256": "7389ed56c3842fa37da016c96fdeedde507f50f0634e863d87439122f408704f",
+        "weights": 70
+      },
+      "tensor_matches": 70,
+      "training_values_sha256": "7389ed56c3842fa37da016c96fdeedde507f50f0634e863d87439122f408704f",
+      "update_cpu_s": 21.825648525000002,
+      "updates": 10500
+    },
+    "response/pilot": {
+      "analysis_cpu_s": 8.289070885999998,
+      "effects": 600,
+      "file_matches": 21,
+      "first_restarts": 7,
+      "fits": 21,
+      "inference_cpu_s": 12.860093135,
+      "observations_sha256": "25f45d427ae66e7173ddc486d05f3aeb48e5988757e07097edf9bcc7895452a5",
+      "outputs_sha256": "37bde3b86ed944099a0cc76cfe4556271292bdd9a01cf14a0f18818c530f948a",
+      "peak_bytes": 473616384,
+      "prediction_matches": 24,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "169344d22c675ab3e6a2903b8ac407067c6710f3cd49fd03d4b303905c74c3f5",
+      "reports": {
+        "class_counts.json.gz": "09a2be067b6d2b0ce9a3dd49ac588a60e79590e481d86d3123ffaefc057ab4e3",
+        "effects.json.gz": "f2a41f2c8ca084d7dd9bec5ccdef931bc9bb4ea651b0bd90085ae1dd45befdce",
+        "estimates.json.gz": "d75e4dbddb737903f0ee38bef3cdc6cfc03fb4683190a7f49f237b8d6fb5e0bf",
+        "means.csv": "bc8c32cf7962a78c31ef9175156504dea23ee9efdb2efcb64e3fb4791c3ab654",
+        "paired.csv": "684d56eb45b51b7c87d89fee37ac73c6387f48468f0eb0552f8d9ed8eb71dfb8",
+        "per_seed.csv": "c20d40d2dbbac08d51176a082ac60d0a656e31bb75751ecada8438c306ed0847"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "9af9d4ff8fefb1f9a3f927dfcbfd505acd51eafe8e29e521e732551010a41f67",
+        "first_analysis_sha256": "500f3dab33c8280eb94f6c90645bee4b8b20af039c3061b8d4893feb6f166326",
+        "fits": 21,
+        "predictions": 24,
+        "restarted": 0,
+        "steps": 6300,
+        "training_values_sha256": "10bd45621a493add528bd94d72d0215f1395f117e4e9e60d065a6469762020be",
+        "weights": 42
+      },
+      "tensor_matches": 42,
+      "training_values_sha256": "10bd45621a493add528bd94d72d0215f1395f117e4e9e60d065a6469762020be",
+      "update_cpu_s": 14.73279566,
+      "updates": 6300
+    },
+    "routes/confirm": {
+      "analysis_cpu_s": 4.382768861000017,
+      "effects": 96,
+      "file_matches": 10,
+      "first_restarts": 2,
+      "fits": 10,
+      "inference_cpu_s": 74.90512945300001,
+      "observations_sha256": "6110a11d55fa18b9221ec9203a2b47b2efbe9e0583ecea5e3849a9fda3b3e0aa",
+      "outputs_sha256": "c2d5f11049a4bcd0acf5e62850fcfe8a6d5faaab83268071cbb922b6700ef350",
+      "peak_bytes": 417112064,
+      "prediction_matches": 18,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "9aaf6a67e7adcd5a54ee2cbdedf47444d696ead028d9a5d634e23405aba4663e",
+      "reports": {
+        "effects.json.gz": "688e0f1efbbfc20cd6fffbd3e5264960d31c178cc59b78ca94e8949ed599793a",
+        "means.csv": "0cceaf1c095d5acccd9c2292ef3c1e8ad4831c10e01af19b39f3103a19262028",
+        "motifs.csv": "6067c586331d5db163224bbc20e5c067fcddfd33feeabc002ac81b591a76a5ce",
+        "paired.csv": "ad41c5546842f18c517bd16ec03ae50ca8d6a0b5261be2971b6381e24e829e07",
+        "per_seed.csv": "a0a907f47974026d1bbd8441d86fb38cfe5371cb2fd1db0d4249433d698ca659",
+        "proofs.json.gz": "f4b12680a57a166fcb16318396c1b9705e6585cde6046fb7c4f3666c823b5c46"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "7355685a8787e45823673ab6d04973937ffdfd7f8e58303738f8bd94267cb519",
+        "first_analysis_sha256": "bb81a076a52e70bcb7d25ed5573996c7fed2c570030b136e0d6031007f5a8b9c",
+        "fits": 10,
+        "predictions": 18,
+        "restarted": 0,
+        "steps": 3000,
+        "training_values_sha256": "8f564caa73b99807b34ca795596c5d9f709383fb8c09e4e6ea9650bdab3d2c37",
+        "weights": 20
+      },
+      "tensor_matches": 20,
+      "training_values_sha256": "8f564caa73b99807b34ca795596c5d9f709383fb8c09e4e6ea9650bdab3d2c37",
+      "update_cpu_s": 3.3180393080000004,
+      "updates": 3000
+    },
+    "routes/pilot": {
+      "analysis_cpu_s": 1.4358222319999925,
+      "effects": 96,
+      "file_matches": 6,
+      "first_restarts": 2,
+      "fits": 6,
+      "inference_cpu_s": 11.951172280000002,
+      "observations_sha256": "8aa626e66beb5a34c72768b14cd9ec1547137799cc322b1c7d595368bd0cfa84",
+      "outputs_sha256": "1d7cc8eb1b5aa6ed554bc70b633340b205b4d24e552aa60cdfb9d2541e16f283",
+      "peak_bytes": 404197376,
+      "prediction_matches": 14,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "02b3243595c59596c2fb9f82bf1200e4c9d2b5d6d04a49f98e25fcda82b0a99a",
+      "reports": {
+        "effects.json.gz": "7fe920079d27bafbf6603539065144481125e88ddadde456ed36e08b3cc89152",
+        "means.csv": "1a555b19dad4490c32f2b8c47aae677782bcf5e7fdea7049d8e46763cda9dfaa",
+        "motifs.csv": "73e1ed51110505e2c3b6d0d142855b81448007e3ad65474e446ec4122522f2d9",
+        "paired.csv": "d30c3b3b1b0c006f52b6e44421e667f10ac8d076119fbbd12a1ce89113b9f97f",
+        "per_seed.csv": "2521c119c8a7c2483d74910389bb5043609001fba747cc3bdfeb1cca69ebc5fe",
+        "proofs.json.gz": "e699238ad6ff4214a8320a74011ad966e39eae039cccf0ee1b7606a6c31a482d"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "3e017d084af9b73456290e91db036157249c851d00d84c4b59dadf9f56c6a2a5",
+        "first_analysis_sha256": "b979672e781777f09813478637bfe186421a286a8dcbbdfb03be8828087b5420",
+        "fits": 6,
+        "predictions": 14,
+        "restarted": 0,
+        "steps": 1800,
+        "training_values_sha256": "fea1974c0fe361026c1b6e3496cf5391b94e164178fa61f576d2d0f4a6a54e68",
+        "weights": 12
+      },
+      "tensor_matches": 12,
+      "training_values_sha256": "fea1974c0fe361026c1b6e3496cf5391b94e164178fa61f576d2d0f4a6a54e68",
+      "update_cpu_s": 1.7937429120000001,
+      "updates": 1800
+    },
+    "search/confirm": {
+      "analysis_cpu_s": 2.8243762660000016,
+      "effects": 168,
+      "file_matches": 10,
+      "first_restarts": 2,
+      "fits": 10,
+      "inference_cpu_s": 18.483348518999982,
+      "observations_sha256": "c9273fbc2085d926a2ac09506b9a7f5eee1129ac165897b36a7a8ad377bdd5bf",
+      "outputs_sha256": "eaf15aea244bc894f470e95cef8767a48f56feb54b6573b723bd53cd2815d441",
+      "peak_bytes": 405471232,
+      "prediction_matches": 16,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "bbb0861ec8da1c178c18f2ad989dfa8f0e32ec86129d46439f1d69f5c88a7f8b",
+      "reports": {
+        "effects.json.gz": "bf6008b09c32de80260f0940b5cab97cdf49a7aec96243187e269eb9b2e1fee5",
+        "means.csv": "d7142c14772140c214658bb428014e647d9edb91874d91b0e89aba18d7c19a57",
+        "paired.csv": "b4945ad573413cf26447b930fbce3df5b9f81c69d091a3276d54de4e496f37ab",
+        "per_seed.csv": "2c2a44c022fabaa729c73a21081f5a5a4828381b738447f5b8b6cf72240270a5",
+        "proofs.json.gz": "9dbe8530265fdaf0fc462496e7d4e9125404f7f7236472452d49d7a7cf0ce0a7"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "531639fdec8f617f2f615345f0c867e2268939ec5ab3130e527b8863dfbdf2e4",
+        "first_analysis_sha256": "69f1e6aab624b1c6108c2736b638d297267628eb01f84f4c216326dffd69ba36",
+        "fits": 10,
+        "predictions": 16,
+        "restarted": 0,
+        "steps": 3000,
+        "training_values_sha256": "2302133818693846f83331ce0fdcc2dde0555fc1f6f5997180f060dcccc4a820",
+        "weights": 20
+      },
+      "tensor_matches": 20,
+      "training_values_sha256": "2302133818693846f83331ce0fdcc2dde0555fc1f6f5997180f060dcccc4a820",
+      "update_cpu_s": 2.859120674,
+      "updates": 3000
+    },
+    "search/pilot": {
+      "analysis_cpu_s": 0.6872568920000006,
+      "effects": 168,
+      "file_matches": 6,
+      "first_restarts": 2,
+      "fits": 6,
+      "inference_cpu_s": 4.332911208000002,
+      "observations_sha256": "3503e9ea5a66ecb4bb4b4951acddc2f06dadc81ffc8da37612809ef5d5ca269f",
+      "outputs_sha256": "8ce9512afaa843d50e9038c3f53aefe0abfe6f58e34c00a112e00ed9465edcd4",
+      "peak_bytes": 390529024,
+      "prediction_matches": 12,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "d7db9918d9f47d75231ead5c1b9ff62d410569fa67659dddd3c0b9a4657cc53a",
+      "reports": {
+        "effects.json.gz": "fe9e200416502dc70807a72f48b356b4067a41b873554d1f761173b351165b5c",
+        "means.csv": "d491e6601d1f2d5fc8e9780e5f357d87b3001219cad74dae1cd81663523619d7",
+        "paired.csv": "50fecb7c3c2bdce343e34802757b0bb002220a6e0f258b44d078631ece677a92",
+        "per_seed.csv": "a0934040a126d98cf0a3c4c1b01f241f899e526c25c57cbebf8e8b29bb7c7e31",
+        "proofs.json.gz": "b19deceb41b2ffc43612a8b18b9286dedf576122d57f43f47c6476d25acfc112"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "77312c53662e9fb9105abf7695fa0e510d3a175efa881f51858889d2e646d434",
+        "first_analysis_sha256": "d17343e7916a897e5b952a3b6d571278cd17cca17ccc5a6b296db88daa45b443",
+        "fits": 6,
+        "predictions": 12,
+        "restarted": 0,
+        "steps": 1800,
+        "training_values_sha256": "0fb17756492b2686752abe3d05033ac9fb65251ed6be348d83d9aaabbb271c21",
+        "weights": 12
+      },
+      "tensor_matches": 12,
+      "training_values_sha256": "0fb17756492b2686752abe3d05033ac9fb65251ed6be348d83d9aaabbb271c21",
+      "update_cpu_s": 1.67971449,
+      "updates": 1800
+    },
+    "signals/confirm": {
+      "analysis_cpu_s": 44.037372706999975,
+      "effects": 630,
+      "file_matches": 65,
+      "first_restarts": 13,
+      "fits": 65,
+      "inference_cpu_s": 32.76578122399968,
+      "observations_sha256": "04379df1c43a86a20bee91830829d0cdbf9cdca6dc3cd34a5b8220f82b7147bc",
+      "outputs_sha256": "be1a66b4b80ed0e0915ad526dbf4efcdec820169eedd83e8b7780736295016a3",
+      "peak_bytes": 947306496,
+      "prediction_matches": 67,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "4f2484066b5b218fbf90b76cd2fb28156a77aeb6cf4fcf9f9bb2cbccf33dbecd",
+      "reports": {
+        "effects.json.gz": "2b429560f03267734ab3c10fe073373ce07a28548d86ebec6d32fc62d7e936f2",
+        "means.csv": "85c52f069c82588bd6b9ffa280acefdbd009c40bfbbbe825093ac0c0e8eab85e",
+        "paired.csv": "08fd468badf36b97d4e5962430b377d050f961d23355fe4c3e2de5e1cbd57d73",
+        "per_seed.csv": "a9122c8374b51ad87ca2ea3fc990dd7066517f2eefa3ad796f564d33794c8c0a",
+        "spectra.json.gz": "a54a4ecdff44d5e5105e82be350618f083ad8d305e46ee5fc1042a7fddf0e694"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "be9454f06075c5dbb53fdb76d78584bc96af0f010375cb3b789c9e7f6d48286c",
+        "first_analysis_sha256": "59b32650f1c14dc0fa7457f56ff6d762f6da2e5ceb6399a54ea5df17b7a53303",
+        "fits": 65,
+        "predictions": 67,
+        "restarted": 0,
+        "steps": 19500,
+        "training_values_sha256": "21358f88ee068a093106c44349816b622647d651ab5cad83726a17c10d2eeaee",
+        "weights": 130
+      },
+      "tensor_matches": 130,
+      "training_values_sha256": "21358f88ee068a093106c44349816b622647d651ab5cad83726a17c10d2eeaee",
+      "update_cpu_s": 164.137734391,
+      "updates": 19500
+    },
+    "signals/pilot": {
+      "analysis_cpu_s": 13.15548049200001,
+      "effects": 630,
+      "file_matches": 39,
+      "first_restarts": 13,
+      "fits": 39,
+      "inference_cpu_s": 10.926659572999952,
+      "observations_sha256": "4e310d2237681ce532348e44253c6b2544e6f5ec8072366a568034b532c10fc7",
+      "outputs_sha256": "a271e8e5b3a3adfa56b9e9b77b0dbff8713abdcf0f56a8a49f2c7adf1920c73d",
+      "peak_bytes": 578707456,
+      "prediction_matches": 41,
+      "repeat_restarts": 0,
+      "replay_files_sha256": "60e33759c158b909ee40b454599be218fe0462afb8bb26764d0d964251b51fd2",
+      "reports": {
+        "effects.json.gz": "d75b32e2149d6a2aef48c2f6d921c4ae8c31ddeca3b952ad037a3f2595ac7fa9",
+        "means.csv": "f892d795db15202d17e8deefb9a6d77cc18a30a78dbaffda1615783124f2a049",
+        "paired.csv": "71e2f226397b1cc6439167a909e8a68c3cd7a18b8ce1f63f53fb0c7beb95efec",
+        "per_seed.csv": "a68b65a020add93e08d8fe9e05a42cf649831260cff89d34c5aa614c04e93588",
+        "spectra.json.gz": "f3cb87d4585ef1f559a701cf3fb8febccba954b07eeaae9b1e80b3dd69114968"
+      },
+      "runtime": {
+        "device": "cpu",
+        "python": "3.12.14",
+        "threads": 1,
+        "torch": "2.16.0+cpu"
+      },
+      "strict": {
+        "analysis_sha256": "464b0708cbce879067b19eeda0768ac34dc3ca262cced7bc54be53b6942bd8d4",
+        "first_analysis_sha256": "fa0f2b258461793f82aa6db706c3829acc9169eeec7cdb3322bfb14a33e88d4d",
+        "fits": 39,
+        "predictions": 41,
+        "restarted": 0,
+        "steps": 11700,
+        "training_values_sha256": "b1a9bf6a347afee4d6e0b0fc812cb30a1c0c1f848a9ad66ab7a87c5e34a37d75",
+        "weights": 78
+      },
+      "tensor_matches": 78,
+      "training_values_sha256": "b1a9bf6a347afee4d6e0b0fc812cb30a1c0c1f848a9ad66ab7a87c5e34a37d75",
+      "update_cpu_s": 93.395095264,
+      "updates": 11700
+    }
+  },
+  "summary": {
+    "analysis_cpu_s": 173.1040956,
+    "effects": 4646,
+    "file_matches": 592,
+    "first_restarts": 114,
+    "fits": 456,
+    "inference_cpu_s": 531.1462721650004,
+    "peak_bytes": 947306496,
+    "prediction_matches": 498,
+    "repeat_restarts": 0,
+    "tables": 56,
+    "tensor_matches": 1048,
+    "update_cpu_s": 743.505178384,
+    "updates": 136800
+  }
+}

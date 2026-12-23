@@ -1,0 +1,14 @@
+{
+  "clocks_changed": {
+    "seconds": 456,
+    "tokens_per_second": 456,
+    "update_ns": 456
+  },
+  "files": {
+    "best_identical": 456,
+    "last_different": 456,
+    "step_240_identical": 136
+  },
+  "matched_restart_content_sha256": "ddb2dc5d0166d92cce53ce6aefad3ff30343267b41533a1f4dcacabb02641712",
+  "restarts": 456
+}
