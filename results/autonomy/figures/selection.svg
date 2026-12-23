@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="683" viewBox="0 0 1240 683" role="img" aria-labelledby="title desc">
+<title id="title">More joint examples left accuracy unchanged</title><desc id="desc">Left, exact plan accuracy on held-out products with a nested power. Right, two stricter tests move a relevant leaf farther away.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<path d="M42.00 30.00L78.00 30.00" stroke="#007770" stroke-width="6" fill="none" />
+<text x="92" y="35" fill="#007770" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.4">BLACK STAR    /    STRUCTURE AND IDENTIFICATION</text>
+<text x="1198" y="35" fill="#425e70" font-size="15" text-anchor="end" font-weight="700" letter-spacing="1">A–B     /    TRANSFER</text>
+<text x="42" y="80" fill="#152e42" font-size="34" text-anchor="start" font-weight="700" letter-spacing="0">More joint examples left accuracy unchanged</text>
+<text x="42" y="111" fill="#425e70" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Left, exact plan accuracy on held-out products with a nested power. Right, two stricter tests move a relevant leaf farther away.</text>
+<path d="M42.00 135.00L1198.00 135.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="178" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Products with a chain rule</text>
+<text x="655" y="178" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Both partners correct  ·  confirmation</text>
+<path d="M608.00 162.00L608.00 608.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<path d="M108.00 455.00L528.00 455.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="94" y="460" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<path d="M108.00 402.50L528.00 402.50" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="94" y="407.5" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">25%</text>
+<path d="M108.00 350.00L528.00 350.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="94" y="355" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">50%</text>
+<path d="M108.00 297.50L528.00 297.50" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="94" y="302.5" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">75%</text>
+<path d="M108.00 245.00L528.00 245.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="94" y="250" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">100%</text>
+<polyline points="108.00,271.25 150.00,271.25 192.00,271.25 318.00,271.25 528.00,271.25" stroke-linejoin="round" stroke-width="3" stroke="#33629f" fill="none" stroke-dasharray="5 5"/>
+<circle cx="108.00" cy="271.25" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<circle cx="150.00" cy="271.25" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<circle cx="192.00" cy="271.25" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<circle cx="318.00" cy="271.25" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<circle cx="528.00" cy="271.25" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="110" y="301.25" fill="#33629f" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">Pilot   87.50%</text>
+<polyline points="108.00,246.31 150.00,246.31 192.00,246.31 318.00,246.31 528.00,246.31" stroke-linejoin="round" stroke-width="3" stroke="#007770" fill="none" />
+<circle cx="108.00" cy="246.31" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="150.00" cy="246.31" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="192.00" cy="246.31" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="318.00" cy="246.31" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="528.00" cy="246.31" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="110" y="230.312" fill="#007770" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">Confirmation   99.38%</text>
+<text x="108" y="480" fill="#152e42" font-size="18" text-anchor="middle" font-weight="400" letter-spacing="0">0</text>
+<text x="150" y="480" fill="#152e42" font-size="18" text-anchor="middle" font-weight="400" letter-spacing="0">1</text>
+<text x="192" y="480" fill="#152e42" font-size="18" text-anchor="middle" font-weight="400" letter-spacing="0">2</text>
+<text x="318" y="480" fill="#152e42" font-size="18" text-anchor="middle" font-weight="400" letter-spacing="0">5</text>
+<text x="528" y="480" fill="#152e42" font-size="18" text-anchor="middle" font-weight="400" letter-spacing="0">10</text>
+<text x="313" y="514" fill="#425e70" font-size="18" text-anchor="middle" font-weight="400" letter-spacing="0">Distinct joint training cases</text>
+<text x="42" y="561" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Pooled reader ceiling for a whole plan    1 / 32</text>
+<text x="42" y="590" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">The pooled head ties all occurrences of one kind.</text>
+<text x="944" y="223" fill="#425e70" font-size="16" text-anchor="end" font-weight="700" letter-spacing="0">Roots</text>
+<text x="1055" y="223" fill="#425e70" font-size="16" text-anchor="end" font-weight="700" letter-spacing="0">Plans</text>
+<text x="1170" y="223" fill="#425e70" font-size="16" text-anchor="end" font-weight="700" letter-spacing="0">Verified</text>
+<path d="M654.00 237.00L1198.00 237.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="655" y="264" fill="#33629f" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">Depth 7   /   48 pairs</text>
+<text x="655" y="308" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Local, 10 rounds</text>
+<text x="944" y="308" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="1055" y="308" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="1170" y="308" fill="#152e42" font-size="19" text-anchor="end" font-weight="700" letter-spacing="0">37.1%</text>
+<text x="655" y="348" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Upward, 6 rounds</text>
+<text x="944" y="348" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="1055" y="348" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="1170" y="348" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="655" y="388" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Upward, 10 rounds</text>
+<text x="944" y="388" fill="#007770" font-size="19" text-anchor="end" font-weight="700" letter-spacing="0">100%</text>
+<text x="1055" y="388" fill="#152e42" font-size="19" text-anchor="end" font-weight="700" letter-spacing="0">87.1%</text>
+<text x="1170" y="388" fill="#007770" font-size="19" text-anchor="end" font-weight="700" letter-spacing="0">100%</text>
+<path d="M654.00 430.00L1198.00 430.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="655" y="457" fill="#33629f" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">Depths 11–13   /   90 new pairs</text>
+<text x="655" y="501" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Local, 14 rounds</text>
+<text x="944" y="501" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="1055" y="501" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="1170" y="501" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="655" y="541" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Upward, 10 rounds</text>
+<text x="944" y="541" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="1055" y="541" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="1170" y="541" fill="#152e42" font-size="19" text-anchor="end" font-weight="400" letter-spacing="0">0%</text>
+<text x="655" y="581" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Upward, one sweep</text>
+<text x="944" y="581" fill="#007770" font-size="19" text-anchor="end" font-weight="700" letter-spacing="0">100%</text>
+<text x="1055" y="581" fill="#152e42" font-size="19" text-anchor="end" font-weight="700" letter-spacing="0">84.4%</text>
+<text x="1170" y="581" fill="#007770" font-size="19" text-anchor="end" font-weight="700" letter-spacing="0">100%</text>
+<path d="M42.00 627.00L1198.00 627.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="654" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">Pilot and confirmation use different groups and seeds. Each joint case appears ten times. Deep tests reuse the same fitted weights.</text>
+</g></svg>

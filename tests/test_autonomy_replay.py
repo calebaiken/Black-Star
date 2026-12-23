@@ -77,3 +77,21 @@ def test_frozen_public_records_and_all_registered_effects(tmp_path):
         assert (directory / name).read_text(encoding="utf8") == (
             ARCHIVE / "overview" / name
         ).read_text(encoding="utf8")
+
+
+def test_figures_are_derived_from_the_bundled_evidence(tmp_path):
+    import xml.etree.ElementTree as ET
+
+    from blackstar.autonomy.design import ARCHIVE
+    from examples.autonomy_figures import FIGURES, build
+
+    destination = tmp_path / "figures"
+    build(destination)
+    for name in FIGURES:
+        path = destination / f"{name}.svg"
+        assert path.read_text(encoding="utf8") == (ARCHIVE / "figures" / path.name).read_text(
+            encoding="utf8"
+        )
+        svg = ET.parse(path).getroot()
+        assert svg.attrib["role"] == "img" and svg.findtext("{*}desc")
+        assert not svg.findall(".//{*}script")

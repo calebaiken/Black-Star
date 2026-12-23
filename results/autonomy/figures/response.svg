@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="677" viewBox="0 0 1240 677" role="img" aria-labelledby="title desc">
+<title id="title">Clean force histories distinguish weak repulsion</title><desc id="desc">Two laws start with the same observed forces. Positive skill means the predicted difference beats treating the two as identical.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<path d="M42.00 30.00L78.00 30.00" stroke="#007770" stroke-width="6" fill="none" />
+<text x="92" y="35" fill="#007770" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.4">BLACK STAR    /    STRUCTURE AND IDENTIFICATION</text>
+<text x="1198" y="35" fill="#425e70" font-size="15" text-anchor="end" font-weight="700" letter-spacing="1">C     /    GRAPH RESPONSE</text>
+<text x="42" y="80" fill="#152e42" font-size="34" text-anchor="start" font-weight="700" letter-spacing="0">Clean force histories distinguish weak repulsion</text>
+<text x="42" y="111" fill="#425e70" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Two laws start with the same observed forces. Positive skill means the predicted difference beats treating the two as identical.</text>
+<path d="M42.00 135.00L1198.00 135.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="180" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Method</text>
+<text x="329" y="180" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Force NRMSE   ↓</text>
+<text x="746" y="180" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Within-pair skill   ↑</text>
+<circle cx="938.00" cy="174.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="952" y="180" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">Clean</text>
+<circle cx="1062.00" cy="174.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1076" y="180" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">Noisy</text>
+<path d="M305.00 231.00L305.00 573.00" stroke="#c9d4db" stroke-width="2" fill="none" />
+<text x="305" y="220" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0</text>
+<path d="M411.00 231.00L411.00 573.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="411" y="220" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">1</text>
+<path d="M517.00 231.00L517.00 573.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="517" y="220" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">2</text>
+<path d="M623.00 231.00L623.00 573.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="623" y="220" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">3</text>
+<path d="M749.00 231.00L749.00 573.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="749" y="220" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">−30</text>
+<path d="M852.78 231.00L852.78 573.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="852.782" y="220" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">−5</text>
+<path d="M942.95 231.00L942.95 573.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="942.948" y="220" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">−1</text>
+<path d="M1026.68 231.00L1026.68 573.00" stroke="#c9d4db" stroke-width="2" fill="none" />
+<text x="1026.68" y="220" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0</text>
+<path d="M1110.41 231.00L1110.41 573.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="1110.41" y="220" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">1</text>
+<text x="42" y="262" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Original coefficients</text>
+<path d="M487.48 250.00L591.83 262.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="487.48" cy="250.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="640" y="251" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">1.722</text>
+<circle cx="591.83" cy="262.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="640" y="268" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">2.706</text>
+<path d="M868.87 250.00L749.17 262.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="868.87" cy="250.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="251" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">−3.782</text>
+<circle cx="749.17" cy="262.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="268" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">−29.915</text>
+<text x="42" y="311" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Weighted loss</text>
+<path d="M385.64 299.00L429.36 311.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="385.64" cy="299.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="640" y="300" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.761</text>
+<circle cx="429.36" cy="311.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="640" y="317" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">1.173</text>
+<path d="M894.99 299.00L790.38 311.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="894.99" cy="299.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="300" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">−2.395</text>
+<circle cx="790.38" cy="311.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="317" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">−14.694</text>
+<text x="42" y="360" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Scale + weight</text>
+<path d="M329.85 348.00L367.09 360.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="329.85" cy="348.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="640" y="349" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.234</text>
+<circle cx="367.09" cy="360.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="640" y="366" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.586</text>
+<path d="M1002.98 348.00L872.73 360.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="1002.98" cy="348.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="349" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">−0.210</text>
+<circle cx="872.73" cy="360.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="366" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">−3.536</text>
+<text x="42" y="409" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Initial constraint</text>
+<path d="M327.32 397.00L376.44 409.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="327.32" cy="397.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="640" y="398" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.211</text>
+<circle cx="376.44" cy="409.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="640" y="415" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.674</text>
+<path d="M1020.96 397.00L850.35 409.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="1020.96" cy="397.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="398" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">−0.049</text>
+<circle cx="850.35" cy="409.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="415" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">−5.215</text>
+<text x="42" y="458" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Measured slope</text>
+<path d="M313.40 446.00L359.03 458.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="313.40" cy="446.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="640" y="447" fill="#007770" font-size="15" text-anchor="end" font-weight="700" letter-spacing="0">0.079</text>
+<circle cx="359.03" cy="458.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="640" y="464" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="700" letter-spacing="0">0.510</text>
+<path d="M1106.03 446.00L973.35 458.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="1106.03" cy="446.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="447" fill="#007770" font-size="15" text-anchor="end" font-weight="700" letter-spacing="0">0.918</text>
+<circle cx="973.35" cy="458.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="464" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="700" letter-spacing="0">−0.527</text>
+<path d="M42.00 482.00L1198.00 482.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="523" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">First frame only</text>
+<path d="M328.48 511.00L338.58 523.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="328.48" cy="511.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="640" y="512" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.221</text>
+<circle cx="338.58" cy="523.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="640" y="529" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.317</text>
+<path d="M1026.68 511.00L1026.68 523.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="1026.68" cy="511.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="512" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.000</text>
+<circle cx="1026.68" cy="523.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="529" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.000</text>
+<text x="42" y="572" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Sparse regression</text>
+<path d="M305.00 560.00L357.83 572.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="305.00" cy="560.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="640" y="561" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.000</text>
+<circle cx="357.83" cy="572.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="640" y="578" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">0.498</text>
+<path d="M1110.41 560.00L897.94 572.00" stroke="#8ea5b2" stroke-width="2" fill="none" />
+<circle cx="1110.41" cy="560.00" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="561" fill="#007770" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">1.000</text>
+<circle cx="897.94" cy="572.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1196" y="578" fill="#bc4c2e" font-size="15" text-anchor="end" font-weight="400" letter-spacing="0">−2.274</text>
+<text x="42" y="605" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">The slope is a supplied statistic. The two panels use 32 fresh graph groups each. Noisy forces have σ = 0.01.</text>
+<path d="M42.00 623.00L1198.00 623.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="650" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">Means over five seeds or a deterministic fit. Force uses a linear scale. Skill uses asinh(2s) with ticks in the original units.</text>
+</g></svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="689" viewBox="0 0 1240 689" role="img" aria-labelledby="title desc">
+<title id="title">State error fell while phase error rose</title><desc id="desc">Matched latent prediction minus each control on a joint shift of radius and stiffness. Lower is better on both measures.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<path d="M42.00 30.00L78.00 30.00" stroke="#007770" stroke-width="6" fill="none" />
+<text x="92" y="35" fill="#007770" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.4">BLACK STAR    /    STRUCTURE AND IDENTIFICATION</text>
+<text x="1198" y="35" fill="#425e70" font-size="15" text-anchor="end" font-weight="700" letter-spacing="1">D     /    PREDICTIVE AUXILIARY</text>
+<text x="42" y="80" fill="#152e42" font-size="34" text-anchor="start" font-weight="700" letter-spacing="0">State error fell while phase error rose</text>
+<text x="42" y="111" fill="#425e70" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Matched latent prediction minus each control on a joint shift of radius and stiffness. Lower is better on both measures.</text>
+<path d="M42.00 135.00L1198.00 135.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="243" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Base</text>
+<text x="42" y="282" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Detached</text>
+<text x="42" y="321" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Shuffled</text>
+<text x="42" y="360" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Observable</text>
+<text x="225" y="174" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Change in state NRMSE</text>
+<path d="M225.00 214.00L225.00 375.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="225" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">−0.05</text>
+<path d="M312.50 214.00L312.50 375.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="312.5" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">−0.025</text>
+<path d="M400.00 214.00L400.00 375.00" stroke="#c9d4db" stroke-width="2" fill="none" />
+<text x="400" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0</text>
+<path d="M487.50 214.00L487.50 375.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="487.5" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0.025</text>
+<path d="M575.00 214.00L575.00 375.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="575" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0.05</text>
+<path d="M295.37 237.00L392.54 237.00" stroke="#007770" stroke-width="3" fill="none" />
+<path d="M295.37 232.00L295.37 242.00" stroke="#007770" stroke-width="2" fill="none" />
+<path d="M392.54 232.00L392.54 242.00" stroke="#007770" stroke-width="2" fill="none" />
+<circle cx="345.76" cy="237.00" r="6.5" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="663" y="243" fill="#007770" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">−0.0155</text>
+<path d="M295.37 276.00L392.54 276.00" stroke="#007770" stroke-width="3" fill="none" />
+<path d="M295.37 271.00L295.37 281.00" stroke="#007770" stroke-width="2" fill="none" />
+<path d="M392.54 271.00L392.54 281.00" stroke="#007770" stroke-width="2" fill="none" />
+<circle cx="345.76" cy="276.00" r="6.5" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="663" y="282" fill="#007770" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">−0.0155</text>
+<path d="M339.48 315.00L399.17 315.00" stroke="#007770" stroke-width="3" fill="none" />
+<path d="M339.48 310.00L339.48 320.00" stroke="#007770" stroke-width="2" fill="none" />
+<path d="M399.17 310.00L399.17 320.00" stroke="#007770" stroke-width="2" fill="none" />
+<circle cx="370.86" cy="315.00" r="6.5" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="663" y="321" fill="#007770" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">−0.0083</text>
+<path d="M282.30 354.00L380.73 354.00" stroke="#007770" stroke-width="3" fill="none" />
+<path d="M282.30 349.00L282.30 359.00" stroke="#007770" stroke-width="2" fill="none" />
+<path d="M380.73 349.00L380.73 359.00" stroke="#007770" stroke-width="2" fill="none" />
+<circle cx="332.56" cy="354.00" r="6.5" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="663" y="360" fill="#007770" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">−0.0193</text>
+<text x="757" y="174" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Change in circular phase MSE</text>
+<path d="M757.00 214.00L757.00 375.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="757" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">−0.05</text>
+<path d="M844.50 214.00L844.50 375.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="844.5" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">−0.025</text>
+<path d="M932.00 214.00L932.00 375.00" stroke="#c9d4db" stroke-width="2" fill="none" />
+<text x="932" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0</text>
+<path d="M1019.50 214.00L1019.50 375.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="1019.5" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0.025</text>
+<path d="M1107.00 214.00L1107.00 375.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="1107" y="205" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0.05</text>
+<path d="M951.85 237.00L1041.68 237.00" stroke="#bc4c2e" stroke-width="3" fill="none" />
+<path d="M951.85 232.00L951.85 242.00" stroke="#bc4c2e" stroke-width="2" fill="none" />
+<path d="M1041.68 232.00L1041.68 242.00" stroke="#bc4c2e" stroke-width="2" fill="none" />
+<circle cx="997.44" cy="237.00" r="6.5" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1195" y="243" fill="#bc4c2e" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">+0.0187</text>
+<path d="M951.85 276.00L1041.68 276.00" stroke="#bc4c2e" stroke-width="3" fill="none" />
+<path d="M951.85 271.00L951.85 281.00" stroke="#bc4c2e" stroke-width="2" fill="none" />
+<path d="M1041.68 271.00L1041.68 281.00" stroke="#bc4c2e" stroke-width="2" fill="none" />
+<circle cx="997.44" cy="276.00" r="6.5" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1195" y="282" fill="#bc4c2e" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">+0.0187</text>
+<path d="M951.02 315.00L1067.64 315.00" stroke="#bc4c2e" stroke-width="3" fill="none" />
+<path d="M951.02 310.00L951.02 320.00" stroke="#bc4c2e" stroke-width="2" fill="none" />
+<path d="M1067.64 310.00L1067.64 320.00" stroke="#bc4c2e" stroke-width="2" fill="none" />
+<circle cx="1000.91" cy="315.00" r="6.5" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="1195" y="321" fill="#bc4c2e" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">+0.0197</text>
+<path d="M907.79 354.00L1080.05 354.00" stroke="#425e70" stroke-width="3" fill="none" />
+<path d="M907.79 349.00L907.79 359.00" stroke="#425e70" stroke-width="2" fill="none" />
+<path d="M1080.05 349.00L1080.05 359.00" stroke="#425e70" stroke-width="2" fill="none" />
+<circle cx="991.37" cy="354.00" r="6.5" fill="#425e70" stroke="white" stroke-width="0.4"/>
+<text x="1195" y="360" fill="#425e70" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">+0.0170</text>
+<path d="M42.00 394.00L1198.00 394.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="432" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Why the signs differ</text>
+<text x="42" y="467" fill="#33629f" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Normalized MSE = 1 + power − 2 × alignment</text>
+<text x="42" y="500" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">The matched model lost power. Its alignment</text>
+<text x="42" y="526" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">with the true state also declined. A zero</text>
+<text x="42" y="552" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">forecast has normalized MSE of one.</text>
+<text x="42" y="601" fill="#425e70" font-size="16" text-anchor="start" font-weight="400" letter-spacing="0">Offline analysis on the same 192-step rollouts</text>
+<text x="827" y="432" fill="#425e70" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">Power</text>
+<text x="959" y="432" fill="#425e70" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">Alignment</text>
+<text x="1067" y="432" fill="#425e70" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">MSE</text>
+<text x="1196" y="432" fill="#425e70" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">Restored</text>
+<text x="578" y="476" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Base</text>
+<text x="827" y="476" fill="#152e42" font-size="18" text-anchor="end" font-weight="400" letter-spacing="0">0.2913</text>
+<text x="959" y="476" fill="#152e42" font-size="18" text-anchor="end" font-weight="400" letter-spacing="0">0.0182</text>
+<text x="1067" y="476" fill="#152e42" font-size="18" text-anchor="end" font-weight="400" letter-spacing="0">1.2550</text>
+<text x="1196" y="476" fill="#152e42" font-size="18" text-anchor="end" font-weight="400" letter-spacing="0">1.9457</text>
+<text x="578" y="516" fill="#152e42" font-size="19" text-anchor="start" font-weight="700" letter-spacing="0">Matched</text>
+<text x="827" y="516" fill="#152e42" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">0.2544</text>
+<text x="959" y="516" fill="#152e42" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">0.0168</text>
+<text x="1067" y="516" fill="#152e42" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">1.2209</text>
+<text x="1196" y="516" fill="#152e42" font-size="18" text-anchor="end" font-weight="700" letter-spacing="0">1.9644</text>
+<text x="578" y="556" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Rotation</text>
+<text x="827" y="556" fill="#152e42" font-size="18" text-anchor="end" font-weight="400" letter-spacing="0">1.0000</text>
+<text x="959" y="556" fill="#152e42" font-size="18" text-anchor="end" font-weight="400" letter-spacing="0">0.6723</text>
+<text x="1067" y="556" fill="#152e42" font-size="18" text-anchor="end" font-weight="400" letter-spacing="0">0.6554</text>
+<text x="1196" y="556" fill="#152e42" font-size="18" text-anchor="end" font-weight="400" letter-spacing="0">0.6554</text>
+<text x="578" y="601" fill="#425e70" font-size="16" text-anchor="start" font-weight="400" letter-spacing="0">Restored uses the starting radius. Rotation supplies the orbit form.</text>
+<path d="M42.00 634.00L1198.00 634.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="661" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">Points and 95% intervals use paired differences across five seeds and 32 whole orbits. Views share an orbit. All eight tests were required.</text>
+</g></svg>

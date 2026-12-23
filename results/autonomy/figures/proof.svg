@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="601" viewBox="0 0 1240 601" role="img" aria-labelledby="title desc">
+<title id="title">Extra calls helped deterministic search too</title><desc id="desc">Fraction reaching the exact ordered goal through checked steps. Primary budget at left of each line, exploratory budget at right.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<path d="M42.00 30.00L78.00 30.00" stroke="#007770" stroke-width="6" fill="none" />
+<text x="92" y="35" fill="#007770" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.4">BLACK STAR    /    STRUCTURE AND IDENTIFICATION</text>
+<text x="1198" y="35" fill="#425e70" font-size="15" text-anchor="end" font-weight="700" letter-spacing="1">F     /    VERIFIED SEARCH</text>
+<text x="42" y="80" fill="#152e42" font-size="34" text-anchor="start" font-weight="700" letter-spacing="0">Extra calls helped deterministic search too</text>
+<text x="42" y="111" fill="#425e70" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Fraction reaching the exact ordered goal through checked steps. Primary budget at left of each line, exploratory budget at right.</text>
+<path d="M42.00 135.00L1198.00 135.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="178" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Recurring motifs   /   3 groups</text>
+<path d="M227.00 234.00L227.00 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="227" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0%</text>
+<path d="M305.75 234.00L305.75 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="305.75" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">25%</text>
+<path d="M384.50 234.00L384.50 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="384.5" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">50%</text>
+<path d="M463.25 234.00L463.25 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="463.25" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">75%</text>
+<path d="M542.00 234.00L542.00 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="542" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">100%</text>
+<text x="42" y="258" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Edit</text>
+<path d="M402.00 252.00L402.00 252.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="402.00" cy="252.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="402.00" cy="252.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="587" y="258" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">56%</text>
+<text x="42" y="296" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Overlap</text>
+<path d="M419.50 290.00L419.50 290.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="419.50" cy="290.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="419.50" cy="290.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="587" y="296" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">61%</text>
+<text x="42" y="334" fill="#152e42" font-size="19" text-anchor="start" font-weight="700" letter-spacing="0">Learned rank</text>
+<path d="M358.25 328.00L416.00 328.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="416.00" cy="328.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="358.25" cy="328.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="587" y="334" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">60%</text>
+<text x="42" y="372" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Beam edit</text>
+<path d="M270.75 366.00L402.00 366.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="402.00" cy="366.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="270.75" cy="366.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="587" y="372" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">56%</text>
+<text x="42" y="410" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Beam overlap</text>
+<path d="M375.75 404.00L419.50 404.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="419.50" cy="404.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="375.75" cy="404.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="587" y="410" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">61%</text>
+<text x="42" y="448" fill="#152e42" font-size="19" text-anchor="start" font-weight="700" letter-spacing="0">Beam rank</text>
+<path d="M314.50 442.00L389.75 442.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="389.75" cy="442.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="314.50" cy="442.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="587" y="448" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">52%</text>
+<text x="652" y="178" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Different motifs   /   8 groups</text>
+<path d="M837.00 234.00L837.00 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="837" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0%</text>
+<path d="M915.75 234.00L915.75 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="915.75" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">25%</text>
+<path d="M994.50 234.00L994.50 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="994.5" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">50%</text>
+<path d="M1073.25 234.00L1073.25 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="1073.25" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">75%</text>
+<path d="M1152.00 234.00L1152.00 465.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="1152" y="221" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">100%</text>
+<text x="652" y="258" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Edit</text>
+<path d="M1001.06 252.00L1092.94 252.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="1092.94" cy="252.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="1001.06" cy="252.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="1197" y="258" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">81%</text>
+<text x="652" y="296" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Overlap</text>
+<path d="M968.25 290.00L1040.44 290.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="1040.44" cy="290.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="968.25" cy="290.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="1197" y="296" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">65%</text>
+<text x="652" y="334" fill="#152e42" font-size="19" text-anchor="start" font-weight="700" letter-spacing="0">Learned rank</text>
+<path d="M1001.06 328.00L1043.06 328.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="1043.06" cy="328.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="1001.06" cy="328.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="1197" y="334" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">65%</text>
+<text x="652" y="372" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Beam edit</text>
+<path d="M909.19 366.00L1040.44 366.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="1040.44" cy="366.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="909.19" cy="366.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="1197" y="372" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">65%</text>
+<text x="652" y="410" fill="#152e42" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">Beam overlap</text>
+<path d="M863.25 404.00L1020.75 404.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="1020.75" cy="404.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="863.25" cy="404.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="1197" y="410" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">58%</text>
+<text x="652" y="448" fill="#152e42" font-size="19" text-anchor="start" font-weight="700" letter-spacing="0">Beam rank</text>
+<path d="M840.94 442.00L998.44 442.00" stroke="#c9d4db" stroke-width="4" fill="none" />
+<circle cx="998.44" cy="442.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="840.94" cy="442.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="1197" y="448" fill="#007770" font-size="17" text-anchor="end" font-weight="700" letter-spacing="0">51%</text>
+<path d="M619.00 160.00L619.00 473.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<circle cx="47.00" cy="509.00" r="5" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="66" y="516" fill="#425e70" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">12 expanded states / 16 verification calls</text>
+<circle cx="633.00" cy="509.00" r="9" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="652" y="516" fill="#425e70" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">23 expanded states / 24 calls, percentage at right</text>
+<path d="M42.00 548.00L1198.00 548.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="575" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">Both budgets use the same problems. Each motif contributes equally. The paired tables give intervals for individual contrasts.</text>
+</g></svg>
