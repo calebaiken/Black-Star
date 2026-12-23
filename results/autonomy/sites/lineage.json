@@ -1,0 +1,27 @@
+{
+  "protocol": "e05ac3d3d4b65c40bf0007b9251b36036b1b0158",
+  "design": "926306462f91ede26468c0c2754e48eb18059e50",
+  "audit": "4d6e03fa54d98a7ccf76aa977acabdb3b3598d88",
+  "pilot_lock": "3dc52aeea989808a5fbf7faa30d248bcd5f777fe",
+  "pilot_scores": "41266920451505f97d2e111f4d9b155aba4c8d04",
+  "decision": "84b1232ef541cfc29fa7fa6af9f34d8df1a41ae6",
+  "confirm_lock": "7881cd66f7de97c67c4ecd24c4b70dcaca9b35a5",
+  "confirm_scores": "7a53bf7a507e56fd6f87382369f66a093da9ab93",
+  "tables": "4af85c03c4465310842354334c11614ce03c7249",
+  "explanation_spec": "a92f40fe692d5a006558cbc0b4ead4b01654e728",
+  "explanation_method": "c332e412641f6ba306b22517246dfc8894515b28",
+  "explanation": "32eb59d9c353094d872327a1a8268c6bc6d04c76",
+  "abstentions": "376cb6a81006e6625469f76cc29f5b77de82cee6",
+  "replay": "616900b65e1e022d4d5d8fef2da5cbf6dbe1ebf5",
+  "installation": {
+    "wheel_source": "4d6e03fa54d98a7ccf76aa977acabdb3b3598d88",
+    "archive_source": "4af85c03c4465310842354334c11614ce03c7249",
+    "wheel_sha256": "9b49749fdaf5b49198c5278cfd147c85b5d2b770abac2ed9ce96d1f118410eb4",
+    "scope": "New virtual environment outside the checkout with the same dependency versions listed in ../replay/fresh.json. The uninterrupted run used the CPU wheel for 56 fits. No external replication.",
+    "wall_seconds": 159,
+    "modules_imported": 237,
+    "independent_group_check_repeated": true,
+    "resume_verified": true,
+    "explanation_and_abstention_matches": true
+  }
+}

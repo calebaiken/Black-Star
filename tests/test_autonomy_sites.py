@@ -128,3 +128,25 @@ def test_smoke_pairs_and_recovery(tmp_path, monkeypatch):
     assert report["weights"] == 21 and report["predictions"] == 8
     with pytest.raises(FileExistsError):
         execute(first)
+
+
+def test_occurrence_release_includes_all_primary_results_without_refitting(tmp_path):
+    from examples.review_autonomy_sites import export, first
+
+    archive = Path("results/autonomy/sites")
+    receipt = first()
+    rerun = read(archive / "replay.json")
+    assert set(receipt) == set(rerun) == {"pilot", "confirm"}
+    for stage, n in (("pilot", 3), ("confirm", 5)):
+        current, repeat = receipt[stage], rerun[stage]
+        assert current["primary"] == 8 and current["effects"] == 72
+        assert current["fits"] == repeat["fits"] == 7 * n
+        assert current["predictions"] == repeat["prediction_matches"] == 7 * n + 1
+        assert current["checkpoints"] == repeat["tensor_matches"] == 21 * n
+        assert current["training_values_sha256"] == repeat["training_values_sha256"]
+        for key in ("outputs_sha256", "observations_sha256"):
+            assert repeat[key] == read(archive / stage / "review/analysis.json")[key]
+    out = tmp_path / "tables"
+    export(out, receipt)
+    for name in ("first.json", "compute.csv", "budgets.csv", "primary.csv"):
+        assert (out / name).read_text("utf8") == (archive / "overview" / name).read_text("utf8")
