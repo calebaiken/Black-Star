@@ -137,3 +137,65 @@ available, potential, basis and hybrid models. The privileged solver
 is excluded because its probes are computed only in grading. Verify
 the analytical ambiguity bound and the first-frame negative controls.
 Treat any resulting hypotheses about model changes as new questions.
+## C follow-up · Distinguishing weak repulsion from attraction
+
+**New prospective study, `response`.** The exploratory twin decomposition
+found a mean gain of +0.76 on attractive graph pairs and −0.98 on
+repulsive ones for the learned basis arm. Their respective distinguishing
+MSE scales were 0.268 and 0.0000343. Even a small absolute error can
+overwhelm the latter. These are discovery observations in the sense
+of forming a hypothesis for this experiment. No change to the old scores.
+
+Keep the original nine-frame graph observation, supplied three-column
+dictionary, batch and optimization budget. Use fresh graphs and all
+new, paired seeds. Fit the following seven variants of the **same**
+trainable weights, sharing initialization within seed.
+
+* `basis` and `weighted` use the original context and coefficient head.
+  The first minimizes MSE. The second multiplies squared residuals per
+  episode by (0.1/d)², using d=max(0.01, |g₀|). Here g₀ is the initial
+  virial estimate from observed positions, edge weights and net forces.
+  There is no tuning of weights on future forces or test labels.
+* `scaled` and `relative` divide the virial channels by d and multiply
+  the coefficient output by d. The loss is respectively ordinary and
+  weighted. This 2×2 comparison tests the loss and representation
+  separately. The current generator uses dimensionless quantities.
+* `anchor` also projects the relative output onto the observed constraint
+  a+b s₀+c/(1+s₀)=g₀, where s₀ is initial mean squared link length.
+  This is a Euclidean projection in the specified coefficient coordinates.
+  Valid for equal-length, noiseless initial links in the library. Test
+  separately where the constraint can inject error. `snapshot` applies
+  the same operation after repeating only the first observation.
+* `trend` adds a supplied observable response statistic to `anchor`.
+  Replace the always-zero initial virial-difference channel by
+  s₀⟨Z,F−g₀B₀⟩/[d(⟨Z,Z⟩+10⁻⁸)] over the observation window, with
+  Z=B₁−s₀B₀. B₀ and B₁ are net forces from the unit constant and unit
+  squared-length columns at each observed state. This is a regularized
+  linear slope estimate, exact in the zero-ridge, full-rank affine
+  case. It supplies part of identification. It is neither a class label
+  nor an independent discovery. All models still learn coefficient
+  predictions solely from force labels. Include the one- and nine-frame
+  sparse observers and privileged known-law control unchanged.
+
+Use the previous in-family, large-scale, star, Gaussian and noisy graph
+generators with independent draws. Block shape and coefficient reuse.
+Group both signs together for full-population results and score each sign
+separately within the same independent graph groups. Require the
+first-frame control to have zero distinguishing skill. On the clean
+in-family **repulsive** pairs, test `weighted` against `basis`, `relative`
+against `weighted`, `anchor` against `relative` and `trend` against `anchor`.
+For each expect lower force NRMSE and **higher within-pair skill** as
+defined above. Both intervals must favor the method for a directional
+claim of improved conditional prediction on this subset. Improved
+relative error alone may be correction of a shared offset. A positive
+gain alone need not imply positive skill.
+
+Show the other comparisons, attractive and pooled results, ablations on
+scale, shifted topology, unseen family and noisy observations, trajectory
+errors and mechanical diagnostics even where unfavorable. In particular,
+report tradeoffs on attraction, degradation with noise, coefficient
+estimation and ranking against the sparse control. Do not present a
+within-sign effect as a general improvement. Same fixed 4,000 crossed
+paired resamples of seeds and original graphs as C. Use no held-out
+scores for selection. Freeze the full generator, banks, scoring, seeds
+and panels before fitting.
