@@ -4,7 +4,7 @@
 
 **Base** [`research/jepa-auxiliary` at d01a378](https://github.com/calebaiken/Black-Star/commit/d01a37864dbb06544a4bf2aa1a34216db16a0263) · Black Star 0.5.0 · CPU only
 
-[All 72 primary comparisons](results/autonomy/overview/primary.md) · [Full precision and individual paired differences](results/autonomy/overview/primary.csv) · [Protocol](AUTONOMOUS_INTELLIGENCE_PROTOCOL.md) · [Follow-ups](AUTONOMOUS_IDENTIFICATION_FOLLOWUPS.md) · [Derivations](AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md) · [Reproduction](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)
+[First 72 primary comparisons](results/autonomy/overview/primary.md) · [Full precision and paired differences](results/autonomy/overview/primary.csv) · [Eight later comparisons](AUTONOMOUS_OCCURRENCE_REPORT.md) · [Protocol](AUTONOMOUS_INTELLIGENCE_PROTOCOL.md) · [Follow-ups](AUTONOMOUS_IDENTIFICATION_FOLLOWUPS.md) · [Derivations](AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md) · [Reproduction](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)
 
 **The clearest transfer was local.** A 7,719-parameter reader learned where to
 apply supplied differentiation rules. With no product–chain examples, it
@@ -18,6 +18,10 @@ applied once per node, also succeeded on new pairs at depths 11–13.
 derivatives passed on 100% of pairs but only 84.44% had two canonical plans.
 One seed accounts for the entire gap. A separate analysis of the learned
 weights explains why extra inactive operations could leave answers intact.
+A [later experiment](AUTONOMOUS_OCCURRENCE_REPORT.md) found that
+distinguishing repeated operators by position helped individual decisions.
+Access to the learned state at each operator mattered more for solving a
+pair of related problems.
 
 **Physical identification depended on the evidence and the candidate library.**
 Nine clean observations plus the right sparse library recovered all in-family
@@ -60,6 +64,7 @@ new evaluation groups.
 | [Metrics](configs/autonomy_metrics.json) | 1601–03 | 1611–15 | 40 | 673–843 | .003 | FP64 |
 | [Search](configs/autonomy_search.json) | 1701–03 | 1711–15 | 16 | 1,273 or 2,569 | .003 | FP32 |
 | [Routes](configs/autonomy_routes.json) | 2001–03 | 2011–15 | 16 | 1,273 or 2,569 | .003 | FP32 |
+| [Sites, separate follow-up](configs/autonomy_sites.json) | 2101–03 | 2111–15 | 56 | 7,675–9,799 | .002 | FP32 |
 
 Every fit used 300 single-threaded CPU AdamW updates, batch 16, default
 betas, weight decay .01, constant rate and gradient clipping. Seeds fix
@@ -68,7 +73,9 @@ module initialization and paired banks. Evaluation uses the final step.
 The [budget table](results/autonomy/overview/budgets.csv) separates examples,
 supervised tokens, scalar labels, auxiliary vectors and CPU costs.
 Architecture, supervision and useful information differ in several contrasts.
-An update match does not imply equal computation. No Genesis or Proto fit ran.
+The [sites budget](results/autonomy/sites/overview/budgets.csv) records its
+seven readers separately. Equal updates can involve different computation.
+No Genesis or Proto fit ran.
 
 The [chronology](results/autonomy/chronology.json) and [height lineage](results/autonomy/height/lineage.json)
 locate commitments to the scorer, generator, data, training schedules,
@@ -89,13 +96,16 @@ directional hypothesis gets support only when its interval lies strictly
 in the registered direction. A constant interval of [1, 1] records
 saturation in this finite sample. It says little about unseen generators.
 
-Of 72 primary contrasts, 43 favored the registered direction, 24 included
+Of the first 72 primary contrasts, 43 favored the registered direction, 24 included
 zero and 5 lay wholly in the opposite direction. Many share observations,
 arms or hypotheses. These counts describe the [complete primary table](results/autonomy/overview/primary.md).
 They are neither independent tests nor a multiplicity-adjusted discovery
 rate. Numerical and mechanism checks below use the same first outputs where
 specified. The follow-ups `reach`, `response` and `routes` had separate training
-seeds and new problems. `height` used fresh inputs only.
+seeds and new problems. `height` used fresh inputs only. We then registered
+[eight more contrasts](results/autonomy/sites/overview/primary.csv) on
+`sites` with new pairs and seeds. Three supported the registered direction
+and five included zero. The first table remains unchanged.
 
 ## A–B · Learning decisions over a supplied syntax
 
@@ -266,6 +276,25 @@ These are sufficient conditions on the named weights, typed grammar,
 complete child information and arithmetic model. The proof does not
 bound every actual floating-point kernel, show that an arbitrary input
 will parse, guarantee a verifier will finish or infer a rule from scratch.
+
+### Can the reader distinguish repeated operators?
+
+The [separately registered follow-up](AUTONOMOUS_OCCURRENCE_REPORT.md)
+compared seven readers on 54 new leaf-swap pairs. A pooled reader given
+a distinct input position per site resolved 9.08% of contrasting same-kind
+decisions, up from zero. Encoding positions before pooling still left
+verified-pair success at zero. Adding each site's own learned state raised
+it to 52.84% [difference 40.25 to 64.69 points] with the same parameters,
+initialization and supervision. Only 0.25% of paired plans were canonical.
+
+The original pointer verified 58.15% of pairs. In all 543 of its verified
+but noncanonical expression predictions, every local derivative was
+already correct. It often expanded a constant branch needlessly. These
+counts include dependent views and seeds. The upward reader verified
+both answers in every case. Weighting STOP more heavily increased its
+strict plan score from 79.26% to 90.74%, entirely in one seed. The
+interval included zero. The [signed error audit](AUTONOMOUS_OCCURRENCE_AUDIT.md)
+was specified after observing the aggregate scores.
 
 ## C · Identifying physical laws from matched histories
 
@@ -606,14 +635,27 @@ Repetition here uses the same code and numerical stack. Independent
 calculations check particular claims. There has been no external
 replication or native Windows validation.
 
+A [third pass](results/autonomy/replay/fresh.json) with newly installed
+dependencies included restart tests, core training and height in 35 min
+13 s. All 580 prediction digests matched again. The later [sites study](results/autonomy/sites/overview/compute.csv)
+added 56 fits, 14 deliberate restarts and 58 prediction jobs. Its
+[uninterrupted repeat](results/autonomy/sites/replay.json) took 159 s and
+matched all 168 tensor digests and all predictions.
+
+Together the first runs used **512 fits, 153,600 updates, 2,457,600
+presentations and 128 deliberate restarts**. Their uninterrupted repeats
+matched 1,216 checkpoint tensor digests, 704 complete checkpoint files,
+638 prediction digests and 4,870 pairs of metric estimates across pilot
+and confirmation. These totals count computational work. They do not
+increase the number of independent groups.
+
 ## Next discriminating experiments
 
-1. **Selection.** Compare a global reader with independent occurrence
-   addresses to a local pointer at equal supervision. Include expressions
-   whose identical subterms occur in different contexts. Balance inactive
-   subtrees in training and measure exact STOP decisions separately from
-   derivative correctness. For a semantic test where `x−x` should count
-   as constant, define a separate target and withhold cancellation patterns.
+1. **Selection.** Hold the upward recurrence fixed while varying which
+   node states a decoder may read. Train on independently sampled banks
+   with balanced inactive subtrees. Score STOP separately from derivative
+   correctness. For a semantic test where `x−x` should count as constant,
+   define a separate target and withhold cancellation patterns.
 2. **Identification.** Choose a second probe state to separate the
    surviving conditional law sets. Compare with random probing under
    equal observation budgets, then perturb the measured states as well
