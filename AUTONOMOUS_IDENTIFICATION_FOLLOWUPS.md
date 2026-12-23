@@ -378,3 +378,61 @@ Exercise small analytic trees and the known real task through the
 ordinary FP32 pathway for comparison. No formal guarantee about a
 BLAS kernel, rounding at deployment, the public parser or correctness
 of unrelated functions follows from this test.
+## F · Does the node ceiling restrict width-two depth?
+
+**Exploratory after routes.** A width-two search expanding two parents
+at every level after the root needs 1+2(d−1) expansions to fully
+process the parents of depth d. With 12 nodes it cannot finish the
+seventh layer of transitions at that occupancy. Many planted paths
+have eight to eleven moves. A shorter solution may exist and sparse
+frontiers can go deeper. Check the realized effect without changing
+the original budgets or any policy.
+
+On the closed routes models and the same two panels repeat greedy and
+beam rank, value, edit and subtree overlap with *equal larger ceilings*
+of 23 expansions and 24 verification calls. This allows twelve
+full-width transitions in the absence of rejected edges. Verify
+before traversing, grade only after storing prediction hashes,
+preserve the new proofs and replay them separately. Compare success
+and actual cost for each policy against its own 12/16 result, and
+beam against greedy under the new budget. Group by long motif.
+Report losses as well as recoveries. Completing a partially expanded
+layer can change the preferred branch. A budget sensitivity on these
+groups cannot establish general superiority.
+
+## C · When is a single family defensible?
+
+**Exploratory after response.** Close predictions from the trend head
+rarely had exactly the sparse support of the generating law. The
+first nine-frame sparse estimator withheld exact identification under
+noise. Analyze the distinction between compatibility and uniqueness
+using a conservative set of graph supports. No changes to individual
+estimates. Use only already released graph observations from `laws`
+and `response`. No classifier tuning on the test groups.
+
+Supply the known independent Gaussian force noise level (0.01 on the
+noise panel, zero otherwise) and the same central-force library. Treat
+states and graph as exact covariates. For this check give each family
+only **sign constraints**, allowing its closure. Include positive and
+negative constants, positive affine slope with nonpositive intercept,
+and a negative screened coefficient. Use no amplitude range, true
+law label or coefficient. At 1, 2, 4, 9 frames return every family that
+could fit within a simultaneous confidence region for the unknown
+mean forces. An empty set rejects the library. A multiple-family set
+abstains. Report singleton, wrong singleton, inclusion of the generating
+family, empty and multi-family fractions. An unseen Gaussian law has
+no true class in this library. Report compatibility and misleading
+singletons there separately.
+
+For m scalar measurements project onto the three columns of a reduced
+QR frame of the dictionary (complete to three columns even at rank
+deficiency), and its orthogonal complement. Require squared residuals
+within the separate 97.5% chi-squared thresholds with 3 and m−3
+degrees of freedom under known noise. This gives at least 95% coverage
+**for the true in-library mean per episode and prefix**, conditional
+on the design, by a union bound. It is not a probability assigned
+to any individual law. Report numerical rank separately. In the
+noiseless limit require a force RMS residual ≤10⁻⁸. Use exact-data
+rank deficiency and support overlap as negative controls. The
+averages use whole groups with both signs. These checks do not use
+the timing of later states to estimate the acceleration independently.
