@@ -62,3 +62,27 @@ def test_distinguishing_force_response_ignores_shared_bias():
     assert reversed_law["gain"] == -1 and reversed_law["skill"] == -3
     with pytest.raises(ValueError):
         split(f, f[:, :1])
+
+
+def test_smaller_amplitude_can_lower_mse_with_the_wrong_phase():
+    import numpy as np
+    import pytest
+
+    from examples.contrast_autonomy_amplitude import split
+
+    y = np.array([[[1.0, 0.0], [0.0, 1.0]]])
+    start = y[:, 0]
+    for fraction in (0.25, 1.0):
+        result = split(-fraction * y, y, start)
+        assert result["closure"] == 0
+        assert result["radial"] == (1 - fraction) ** 2
+        assert result["angular"] == 4 * fraction
+        assert result["mse"] == (1 + fraction) ** 2
+        assert result["restored_mse"] == 4.0
+        assert result["zero_beats"] == result["half_beats"] == 1.0
+    lost = split(0 * y, y, start)
+    assert lost["unresolved"] == lost["restored_mse"] == 1
+    correct = split(y, y, start)
+    assert correct["alignment"] == 1 and correct["mse"] == correct["angular"] == 0
+    with pytest.raises(ValueError):
+        split(y, 0 * y, start)
