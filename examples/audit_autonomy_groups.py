@@ -396,6 +396,46 @@ def reach(work, used, layouts, shapes):
     }
 
 
+def routes(work, used, layouts, shapes):
+    counts = Counter()
+    for stage in STAGES:
+        dev = locked(work, "routes", stage, "development")
+        require(dev == locked(work, "search", stage, "development"), "changed search teacher")
+        source = locked(work, "routes", stage, "test")
+        labels = locked(work, "routes", stage, "reference")
+        for panel, questions in source.items():
+            by_motif = Counter()
+            for x, y in zip(questions, labels[panel], strict=True):
+                require(set(x) == {"source", "target", "assumption"}, "privileged proof inputs")
+                p, _, _ = fingerprint(x["source"])
+                require(
+                    p == fingerprint(x["target"])[0] == values(y["coefficient"]),
+                    "false identity",
+                )
+                ends = {x["source"], x["target"]}
+                patterns = {mask(t) for t in ends}
+                trees = {structure(_unwrapped(t)) for t in ends}
+                require(
+                    p not in used and layouts.isdisjoint(patterns) and shapes.isdisjoint(trees),
+                    "routes overlap",
+                )
+                used.add(p)
+                layouts.update(patterns)
+                shapes.update(trees)
+                by_motif[y["motif"]] += 1
+                require(6 <= len(y["witness"]) <= 11, "unexpected witness length")
+                for _, _, text in y["witness"]:
+                    require(fingerprint(text)[0] == p, "nonidentity in long proof")
+                    counts["steps"] += 1
+            require(
+                len(by_motif) == (3 if panel == "recurring" else 8)
+                and len(set(by_motif.values())) == 1,
+                "unbalanced motif exposure",
+            )
+            counts[panel] += len(questions)
+    return dict(counts)
+
+
 def mathematics(work):
     old, layouts, shapes, excluded = prior_math()
     return {
@@ -407,6 +447,7 @@ def mathematics(work):
         "programs": calculus(work, old, layouts, shapes),
         "search": proofs(work, old, shapes, layouts),
         "reach": reach(work, old, layouts, shapes),
+        "routes": routes(work, old, layouts, shapes),
     }
 
 

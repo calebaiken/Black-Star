@@ -328,3 +328,15 @@ separately. Test whether changes of rule on syntactically constant
 subtrees with no active edge can affect the derivative. Keep every
 original score. Never relabel a noncanonical program as a correct
 structural prediction because of the final answer.
+### Routes locked design
+
+[Settings](configs/autonomy_routes.json) and [manifest](results/autonomy/routes/design/index.json)
+bind 28 pilot and 84 confirmation problems. Use four and twelve cases
+per recurring motif respectively, and two and six per different motif.
+There are 123 identities including smoke, with 246 distinct masked
+endpoint shapes and 950 verified witness transformations. Witness
+lengths are six to eleven moves. They are upper bounds. Use seeds
+2001–2003 and 2011–2015. Keep all five scores for each problem.
+The deterministic overlap cost is 128 times the unmatched subtree
+count plus ordered mismatch. This orders counts lexicographically
+since the trees contain at most 31 nodes apiece. No scale fitting.

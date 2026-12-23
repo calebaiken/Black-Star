@@ -226,7 +226,7 @@ def detail(stage, study, plan, work, proofs):
             item["priority"] == "primary" and item["supported"] for item in effects
         ),
     }
-    if proofs and study.name == "search":
+    if proofs and study.name in ("search", "routes"):
         verified = replay_proofs(folder / "proofs.json.gz")
         require(
             verified["verified_unique_proofs"] == summary["diagnostics"]["unique_proofs"],
