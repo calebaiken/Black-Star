@@ -199,3 +199,28 @@ within-sign effect as a general improvement. Same fixed 4,000 crossed
 paired resamples of seeds and original graphs as C. Use no held-out
 scores for selection. Freeze the full generator, banks, scoring, seeds
 and panels before fitting.
+## D · Does state error reward attenuation?
+
+**Pilot-informed mechanism analysis, same trajectories.** The joint
+shift pilot has circular errors close to 2 at long horizon and final
+amplitude ratios far below one. Reconstruction training lowered the
+point estimate of NRMSE while reducing amplitude still further.
+Register this decomposition before inspecting the confirmation
+scores. It cannot change the original benefit criterion.
+
+On unforced trajectories write f for predicted and y for true two-vectors.
+Compute relative squared error as 1 + P − 2C, with
+P=Σ‖f‖²/Σ‖y‖² and C=Σf·y/Σ‖y‖². One is a zero prediction reference.
+Also split into radial error Σ(‖f‖−‖y‖)²/Σ‖y‖² and angular contribution
+2Σ(‖f‖‖y‖−f·y)/Σ‖y‖². Require both identities to close. As an
+**offline intervention** restore each prediction to the radius of the
+observed initial state, preserving direction. Report unresolved cases
+below 10⁻¹⁰ separately and use the zero estimate there. The constant
+radius is a supplied invariant. This cannot fix phase. Repeat with
+uniform attenuation of the original prediction by 0.5. No fitted
+scaling. Use intervals 1–8, 9–32, 33–96, 97–192 and 1–192. Retain
+paired contrasts on the joint shift for matched, shuffled, observable,
+reconstruct, propagate, extended and rotation versus base, and matched
+versus shuffled and observable. Report all arms and unforced panels.
+Use the original four stiffness strata, group and seed bootstrap.
+Do not count this calculation as fresh independent evidence.
