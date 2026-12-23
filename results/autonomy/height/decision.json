@@ -1,0 +1,262 @@
+{
+  "decision": "retain all schedules and seeds",
+  "index_sha256": "cce7bb855f9331b2af64a3f2853db94c33b54326dc342d5f3d349588f894ae45",
+  "jobs": {
+    "exact": [
+      "exact",
+      0,
+      "fixed"
+    ],
+    "pointer10-1811": [
+      "pointer10",
+      1811,
+      "fixed"
+    ],
+    "pointer10-1812": [
+      "pointer10",
+      1812,
+      "fixed"
+    ],
+    "pointer10-1813": [
+      "pointer10",
+      1813,
+      "fixed"
+    ],
+    "pointer10-1814": [
+      "pointer10",
+      1814,
+      "fixed"
+    ],
+    "pointer10-1815": [
+      "pointer10",
+      1815,
+      "fixed"
+    ],
+    "pointer10_extended-1811": [
+      "pointer10_extended",
+      1811,
+      "extended"
+    ],
+    "pointer10_extended-1812": [
+      "pointer10_extended",
+      1812,
+      "extended"
+    ],
+    "pointer10_extended-1813": [
+      "pointer10_extended",
+      1813,
+      "extended"
+    ],
+    "pointer10_extended-1814": [
+      "pointer10_extended",
+      1814,
+      "extended"
+    ],
+    "pointer10_extended-1815": [
+      "pointer10_extended",
+      1815,
+      "extended"
+    ],
+    "pointer6-1811": [
+      "pointer6",
+      1811,
+      "fixed"
+    ],
+    "pointer6-1812": [
+      "pointer6",
+      1812,
+      "fixed"
+    ],
+    "pointer6-1813": [
+      "pointer6",
+      1813,
+      "fixed"
+    ],
+    "pointer6-1814": [
+      "pointer6",
+      1814,
+      "fixed"
+    ],
+    "pointer6-1815": [
+      "pointer6",
+      1815,
+      "fixed"
+    ],
+    "pointer6_extended-1811": [
+      "pointer6_extended",
+      1811,
+      "extended"
+    ],
+    "pointer6_extended-1812": [
+      "pointer6_extended",
+      1812,
+      "extended"
+    ],
+    "pointer6_extended-1813": [
+      "pointer6_extended",
+      1813,
+      "extended"
+    ],
+    "pointer6_extended-1814": [
+      "pointer6_extended",
+      1814,
+      "extended"
+    ],
+    "pointer6_extended-1815": [
+      "pointer6_extended",
+      1815,
+      "extended"
+    ],
+    "upward10-1811": [
+      "upward10",
+      1811,
+      "fixed"
+    ],
+    "upward10-1812": [
+      "upward10",
+      1812,
+      "fixed"
+    ],
+    "upward10-1813": [
+      "upward10",
+      1813,
+      "fixed"
+    ],
+    "upward10-1814": [
+      "upward10",
+      1814,
+      "fixed"
+    ],
+    "upward10-1815": [
+      "upward10",
+      1815,
+      "fixed"
+    ],
+    "upward10_extended-1811": [
+      "upward10_extended",
+      1811,
+      "extended"
+    ],
+    "upward10_extended-1812": [
+      "upward10_extended",
+      1812,
+      "extended"
+    ],
+    "upward10_extended-1813": [
+      "upward10_extended",
+      1813,
+      "extended"
+    ],
+    "upward10_extended-1814": [
+      "upward10_extended",
+      1814,
+      "extended"
+    ],
+    "upward10_extended-1815": [
+      "upward10_extended",
+      1815,
+      "extended"
+    ],
+    "upward10_sweep-1811": [
+      "upward10_sweep",
+      1811,
+      "sweep"
+    ],
+    "upward10_sweep-1812": [
+      "upward10_sweep",
+      1812,
+      "sweep"
+    ],
+    "upward10_sweep-1813": [
+      "upward10_sweep",
+      1813,
+      "sweep"
+    ],
+    "upward10_sweep-1814": [
+      "upward10_sweep",
+      1814,
+      "sweep"
+    ],
+    "upward10_sweep-1815": [
+      "upward10_sweep",
+      1815,
+      "sweep"
+    ],
+    "upward6-1811": [
+      "upward6",
+      1811,
+      "fixed"
+    ],
+    "upward6-1812": [
+      "upward6",
+      1812,
+      "fixed"
+    ],
+    "upward6-1813": [
+      "upward6",
+      1813,
+      "fixed"
+    ],
+    "upward6-1814": [
+      "upward6",
+      1814,
+      "fixed"
+    ],
+    "upward6-1815": [
+      "upward6",
+      1815,
+      "fixed"
+    ],
+    "upward6_extended-1811": [
+      "upward6_extended",
+      1811,
+      "extended"
+    ],
+    "upward6_extended-1812": [
+      "upward6_extended",
+      1812,
+      "extended"
+    ],
+    "upward6_extended-1813": [
+      "upward6_extended",
+      1813,
+      "extended"
+    ],
+    "upward6_extended-1814": [
+      "upward6_extended",
+      1814,
+      "extended"
+    ],
+    "upward6_extended-1815": [
+      "upward6_extended",
+      1815,
+      "extended"
+    ],
+    "upward6_sweep-1811": [
+      "upward6_sweep",
+      1811,
+      "sweep"
+    ],
+    "upward6_sweep-1812": [
+      "upward6_sweep",
+      1812,
+      "sweep"
+    ],
+    "upward6_sweep-1813": [
+      "upward6_sweep",
+      1813,
+      "sweep"
+    ],
+    "upward6_sweep-1814": [
+      "upward6_sweep",
+      1814,
+      "sweep"
+    ],
+    "upward6_sweep-1815": [
+      "upward6_sweep",
+      1815,
+      "sweep"
+    ]
+  },
+  "pilot_sha256": "c3701cc3fe14b6e10777f9bbbef290afcd90cd0fb9a015de5a44299c8fb7f56e"
+}
