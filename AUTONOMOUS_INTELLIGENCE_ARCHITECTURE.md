@@ -46,12 +46,12 @@ the root sum, the product of two active factors, and the two compound
 powers. The remaining sites still require rule and operand decisions.
 The executor uses supplied algebra
 
-\[
+```math
 D(u\pm v)=D u\pm D v,\quad
 D(uv)=v D u+u D v,\quad
 D(u^n)=n u^{n-1}D u,\quad
 D(P/x)=(x DP-P)/x^2 .
-\]
+```
 
 The proposed edges determine which derivatives enter. A missing power
 expansion can treat a compound base like a simple variable. It can
@@ -148,22 +148,22 @@ apart from learned selection.
 
 The [separate occurrence study](AUTONOMOUS_OCCURRENCE_PROTOCOL.md)
 asks how much of the first result follows from tied decisions. For kind
-embedding \(e_i\), final tree state \(h_i\), mask-aware pooled vector
-\(g=W[h_1;\max_i h_i]+b\) and fixed position code \(c_i\), the four
+embedding $e_i$, final tree state $h_i$, mask-aware pooled vector
+$g=W[h_1;\max_i h_i]+b$ and fixed position code $c_i$, the four
 readouts share a trainable map
 
-\[
+```math
   r_i = V\tanh(e_i+g+\alpha c_i+\beta h_i)+a.
-\]
+```
 
-The original pooled head has \(\alpha=\beta=0\). The indexed and
-ordered arms set only \(\alpha=1\), and the context arm sets both
+The original pooled head has $\alpha=\beta=0$. The indexed and
+ordered arms set only $\alpha=1$, and the context arm sets both
 coefficients to one. Only ordered and context add the code to each kind
 embedding **before** the six message rounds. Expansion and rule logits
 come from the parent row. Operand logits come from the two child rows.
 
-For a nonpadding index \(1\le i\le63\) and channel \(1\le j\le32\),
-\(c_{ij}=\tfrac12(-1)^{\mathrm{popcount}(i\,\&\,j)}\). The channels
+For a nonpadding index $1\le i\le63$ and channel $1\le j\le32$,
+$c_{ij}=\tfrac12(-1)^{\mathrm{popcount}(i\,\&\,j)}$. The channels
 1, 2, 4, 8, 16 and 32 read the six individual bits. Thus the code is
 injective on the supported positions. It conveys neither a relevant-site
 tag nor a dependency label. At the original head two equal kinds have
@@ -173,8 +173,8 @@ Preorder can change under commutation. The test keeps those views coupled.
 
 [The weighted upward control](blackstar/autonomy/sites.py) minimizes
 the same mean of address, rule and edge losses with just the rule term
-replaced by \(-\sum_i w_i\log p_i(y_i)/\sum_i w_i\), where
-\(w_i=4\) for STOP and 1 otherwise. The sum runs over valid operator
+replaced by $-\sum_i w_i\log p_i(y_i)/\sum_i w_i$, where
+$w_i=4$ for STOP and 1 otherwise. The sum runs over valid operator
 sites in that minibatch. The predictions do not see labels at inference.
 Multiplying one class weight changes the optimization trajectory and
 relative gradient scale. It does not change the canonical program or
@@ -199,9 +199,9 @@ Fix a query and let Y be its force in a uniformly chosen member of a
 set of observational twins. Any deterministic function of their shared
 measurements gives the same estimate a. Writing μ for their mean force,
 
-\[
+```math
 \mathbb E\|Y-a\|^2=\mathbb E\|Y-\mu\|^2+\|\mu-a\|^2.
-\]
+```
 
 The first term, averaged over probes and components, is an empirical MSE
 floor for single-frame methods. It is not a lower bound on rollout error
@@ -216,12 +216,12 @@ probe queries and base link lengths would otherwise be counted twice.
 At fixed history a two-hidden-layer network produces twelve context
 features. The graph context uses four explicitly invariant summaries
 per snapshot. For weighted adjacency A, define
-\(s_{ij}=\|q_i-q_j\|^2\), \(S=\sum_{ij}A_{ij}s_{ij}\).
-Use \(S/\sum_{ij}A_{ij}\), the virial ratio
-\(u=-2\sum_i(q_i-\bar q)\cdot F_i/S\), \(4(u-u_0)\) and the mean
+$s_{ij}=\|q_i-q_j\|^2$, $S=\sum_{ij}A_{ij}s_{ij}$.
+Use $S/\sum_{ij}A_{ij}$, the virial ratio
+$u=-2\sum_i(q_i-\bar q)\cdot F_i/S$, $4(u-u_0)$ and the mean
 squared velocity component. For central pair forces this ratio is
 the weighted mean radial coefficient with weights proportional to
-\(A_{ij}s_{ij}\). This is a strong supplied statistic. Aggregate
+$A_{ij}s_{ij}$. This is a strong supplied statistic. Aggregate
 features can conceal interaction details. The initial-only control
 repeats the first snapshot before any feature computation.
 
@@ -241,21 +241,21 @@ velocity and forcing channels.
 
 The linear controls and learned coefficient heads share the library
 
-\[
+```math
 F_\text{clock}=-kq-bq^3-\gamma v+d\cos(1.75t),\qquad
-F_i=\sum_j A_{ij}\big[a+b s_{ij}+c/(1+s_{ij})\big](q_j-q_i).
-\]
+F_i=\sum_j A_{ij}\big[a+b s_{ij}+c/(1+s_{ij})\big]\, (q_j-q_i).
+```
 
-The clock's conservative potential is \(kq^2/2+bq^4/4\). The graph
+The clock's conservative potential is $kq^2/2+bq^4/4$. The graph
 potential per unit edge weight is
-\(a s/2+b s^2/4+c\log(1+s)/2\), counted once per edge. Its derivative
+$a s/2+b s^2/4+c\log(1+s)/2$, counted once per edge. Its derivative
 with respect to s is half the radial coefficient. A bounded hybrid
-adds \(0.2\tanh h\) per scalar energy. This preserves any coercive
+adds $0.2\tanh h$ per scalar energy. This preserves any coercive
 growth already present in the fitted backbone for a fixed finite
 graph. No sign constraint in the learned head enforces such growth.
 A translation-invariant potential on all positions cannot confine
 the center of mass. The softening target with k positive and b negative
-has a local barrier at \(|q|=\sqrt{-k/b}\), height \(-k^2/(4b)\).
+has a local barrier at $|q|=\sqrt{-k/b}$, height $-k^2/(4b)$.
 The initial energy is below it. Observing a finite trajectory stay in
 that well does not establish global confinement.
 
@@ -279,7 +279,7 @@ potential gives a symplectic update. Freezing a fitted history code
 matters for that statement. The finite-difference defect tests the
 conditional one-step Jacobian only. For clocks compare the change
 in true mechanical energy with the integral of
-\(v(-\gamma v+d\cos(1.75t))\) along the predicted path. Keep learned
+$v(-\gamma v+d\cos(1.75t))$ along the predicted path. Keep learned
 balance separate. Unseen quintic, saturating and Gaussian terms are
 available to the independent generator and privileged numerical control.
 Model predictions are frozen before the privileged control receives
@@ -291,37 +291,37 @@ explicitly.
 
 [Response](blackstar/autonomy/response.py) holds all trainable tensors
 fixed in shape. For undirected edges, the contribution of one link to
-\(\sum_i (q_i-\bar q)\cdot F_i\) is \(-w_{ij}s_{ij}g(s_{ij})\).
-Thus minus twice this sum divided by the **ordered** sum of \(w_{ij}s_{ij}\)
+$\sum_i (q_i-\bar q)\cdot F_i$ is $-w_{ij}s_{ij}g(s_{ij})$.
+Thus minus twice this sum divided by the **ordered** sum of $w_{ij}s_{ij}$
 extracts a weighted mean radial coefficient. On equal-length links it
-recovers \(g_0\) exactly for a noiseless central field. This statistic
+recovers $g_0$ exactly for a noiseless central field. This statistic
 requires force measurements. It does not infer time evolution from
 positions alone. The scaling ablation divides the virial channels
-by \(d=\max(0.01,|g_0|)\) and multiplies the output by d. Independent
-weighting of squared physical residuals by \((0.1/d)^2\) approximates
+by $d=\max(0.01,|g_0|)$ and multiplies the output by d. Independent
+weighting of squared physical residuals by $(0.1/d)^2$ approximates
 relative emphasis. It never uses the unknown test force norm.
 
-For \(h=(1,s_0,1/(1+s_0))\) project a proposed coefficient vector
-\(b\) to \(b+(g_0-h^\top b)h/(h^\top h)\). Two independent directions
+For $h=(1,s_0,1/(1+s_0))$ project a proposed coefficient vector
+$b$ to $b+(g_0-h^\top b)h/(h^\top h)$. Two independent directions
 remain. The projection anchors a measured value without identifying
 the shape. The trend condition additionally supplies the regularized
 affine regression described in the
 [follow-up registration](AUTONOMOUS_IDENTIFICATION_FOLLOWUPS.md).
-Its response direction \(Z=B_1-s_0 B_0\) vanishes at the initial
+Its response direction $Z=B_1-s_0 B_0$ vanishes at the initial
 configuration. It comes from the net forces for two known basis columns.
-For \(g(s)=a+bs\), measured \(F-g_0 B_0=bZ\), so the zero-ridge ratio
-recovers b whenever \(Z\ne0\). No such inference is guaranteed for a
+For $g(s)=a+bs$, measured $F-g_0 B_0=bZ$, so the zero-ridge ratio
+recovers b whenever $Z\ne0$. No such inference is guaranteed for a
 screened or Gaussian interaction. The fixed finite ridge, noise and
 collinearity all affect the estimate. Both the prior and its potential
 failure modes are explicit.
 
 For first-frame twins, write the target forces on identical queries
-as \(m\pm f\) and the predictions as \(n\pm p\). The average squared
-error is \(\|m-n\|^2+\|f-p\|^2\). Any method returning the same
-prediction for both has \(p=0\) and error at least \(\|f\|^2\).
+as $m\pm f$ and the predictions as $n\pm p$. The average squared
+error is $\|m-n\|^2+\|f-p\|^2$. Any method returning the same
+prediction for both has $p=0$ and error at least $\|f\|^2$.
 With a nonzero difference the within-pair skill is
-\(1-\|f-p\|^2/\|f\|^2\), maximized at one. An opposite difference
-\(p=-f\) gives −3 even at zero common error. This statistic can be
+$1-\|f-p\|^2/\|f\|^2$, maximized at one. An opposite difference
+$p=-f$ gives −3 even at zero common error. This statistic can be
 very negative when the distinguishing signal is weak. Report it
 alongside absolute error and relative error on each episode.
 
@@ -329,9 +329,9 @@ alongside absolute error and relative error on each episode.
 
 [SignalTask](blackstar/autonomy/signals.py) uses the original H2 encoder,
 RK4 latent flow and decoder in causal order. The observation is
-\(x=(Q,P,\kappa)\) with positive known stiffness. In scaled canonical
-coordinates \(\dot Q=\omega P,\ \dot P=-\omega Q+u(t)\) with
-\(\omega=\sqrt\kappa\). The start is measured. A free rollout never
+$x=(Q,P,\kappa)$ with positive known stiffness. In scaled canonical
+coordinates $\dot Q=\omega P,\ \dot P=-\omega Q+u(t)$ with
+$\omega=\sqrt\kappa$. The start is measured. A free rollout never
 re-encodes later observations. The default base continues to minimize
 the mean observable squared error including the initial reconstruction
 and the observed stiffness. The optional predictive head consumes
@@ -340,9 +340,9 @@ either a stopped exponential average of the encoder or the inherited
 fixed observable embedding. A detached control trains the head on
 detached inputs. Its final **backbone** must match base bit for bit.
 
-Let \(g,h\) be the primary and auxiliary gradients on the shared
+Let $g,h$ be the primary and auxiliary gradients on the shared
 encoder. The matched multiplier is zero for a zero auxiliary norm
-and otherwise \(\min(100,0.1\|g\|/\|h\|)\), treated as constant for
+and otherwise $\min(100,0.1\|g\|/\|h\|)$, treated as constant for
 the update. This equalizes the auxiliary pressure on a specific
 parameter block before clipping. It does not match directions,
 AdamW updates, total gradient, training time or label count. The
@@ -352,14 +352,14 @@ reconstruction uses the observed *training* future for a second
 autoencoding term. It is absent at inference. The frequency control
 supplies an exact phase rotation with a learned scalar speed.
 
-For the forced stress test \(u=A\cos(\nu t)-B\sin(\nu t)\),
-\(\nu=2.3\). Since \(\ddot Q+\kappa Q=\omega u\), a particular
+For the forced stress test $u=A\cos(\nu t)-B\sin(\nu t)$,
+$\nu=2.3$. Since $\ddot Q+\kappa Q=\omega u$, a particular
 solution off resonance is
-\(Q_p=\omega u/(\kappa-\nu^2),\ P_p=\dot u/(\kappa-\nu^2)\).
+$Q_p=\omega u/(\kappa-\nu^2),\ P_p=\dot u/(\kappa-\nu^2)$.
 The corrected view subtracts this response at entry and restores
 it at each output. It requires the formula and known exogenous
-inputs. Work rate is \(\omega Pu\) for energy
-\(\omega(Q^2+P^2)/2\). The numerical check integrates work along
+inputs. Work rate is $\omega Pu$ for energy
+$\omega(Q^2+P^2)/2$. The numerical check integrates work along
 predictions, and the analytic reference is checked against DOP853.
 
 [Readability](blackstar/autonomy/readability.py) is an offline check.
@@ -370,14 +370,14 @@ alone is insufficient. The encoder's smallest Jacobian singular value
 and the decoder's physical two-row condition number are local quantities.
 The probe, inverse and decoder never repair a prediction in scoring.
 
-Given truth \(y\), offline reconstruction \(r=D(E(y,\kappa))\) on the
-two physical coordinates, and forecast \(f\), the normalized squared
+Given truth $y$, offline reconstruction $r=D(E(y,\kappa))$ on the
+two physical coordinates, and forecast $f$, the normalized squared
 error splits exactly as
 
-\[
+```math
 \frac{\|f-y\|^2}{\|y\|^2}=
 \frac{\|r-y\|^2+\|f-r\|^2+2\langle r-y,f-r\rangle}{\|y\|^2}.
-\]
+```
 
 Use the same coordinates and times in every term, excluding time
 zero. For a corrected view, reconstruct the free part and restore
@@ -394,83 +394,83 @@ The [new local objects](blackstar/geometry/connection.py) carry a
 regular coordinate chart and a base point. Component operations
 require the same coordinates and chart. For embeddings X and Y
 representing the same point, the change of components is
-\(J=(D Y^\top D Y)^{-1}D Y^\top D X\). It solves \(D Y J=D X\)
-on the common tangent space. The vector transformation \(v'=Jv\)
-and covector transformation \(\alpha'=J^{-T}\alpha\) preserve
-\(\alpha^\top v\). A metric satisfies \(g=J^\top g'J\).
+$J=(D Y^\top D Y)^{-1}D Y^\top D X$. It solves $D Y J=D X$
+on the common tangent space. The vector transformation $v'=Jv$
+and covector transformation $\alpha'=J^{-T}\alpha$ preserve
+$\alpha^\top v$. A metric satisfies $g=J^\top g'J$.
 Changing base points is a different operation requiring a path.
 
-Use \(q^i\) in a coordinate basis, velocities \(v^i\), positive
-definite g, and store its derivative as \([i,j,k]=\partial_k g_{ij}\).
+Use $q^i$ in a coordinate basis, velocities $v^i$, positive
+definite g, and store its derivative as $[i,j,k]=\partial_k g_{ij}$.
 For the [mechanics implementation](blackstar/geometry/riemannian.py),
 
-\[
+```math
 L=\tfrac12 g_{ij}v^iv^j-V,\quad p_i=g_{ij}v^j,\qquad
 \dot p_i=g_{ij}a^j+\partial_k g_{ij}v^kv^j.
-\]
+```
 
 Equate the last expression to
-\(\tfrac12\partial_i g_{jk}v^jv^k-\partial_i V\), symmetrize the
+$\tfrac12\partial_i g_{jk}v^jv^k-\partial_i V$, symmetrize the
 velocity product and solve one metric system. This gives
 
-\[
+```math
 \Gamma^i_{jk}=\tfrac12g^{i\ell}(\partial_jg_{\ell k}+
 \partial_k g_{\ell j}-\partial_\ell g_{jk}),\qquad
 a^i=-\Gamma^i_{jk}v^jv^k-g^{ij}\partial_jV .
-\]
+```
 
-For \(A^i{}_j=\Gamma^i_{jk}X^k\), covariant differentiation adds
-\(AW\) to a vector's directional derivative and subtracts \(A^\top\alpha\)
+For $A^i{}_j=\Gamma^i_{jk}X^k$, covariant differentiation adds
+$AW$ to a vector's directional derivative and subtracts $A^\top\alpha$
 from a covector's. Parallel transport sets this derivative to zero.
 Compare fixed-step RK4 along a **straight coordinate segment** with
 exact transport only for paths that coincide or are path independent.
 The exact short round geodesic transports an embedded tangent w at
-x to \(w-2(w\cdot y)(x+y)/\|x+y\|^2\) at y. Reflection through the
+x to $w-2(w\cdot y)(x+y)/\|x+y\|^2$ at y. Reflection through the
 bisector gives this map. Reject the antipodal cut locus.
 
-The Riemann tensor convention uses \(R(\partial_k,\partial_l)\partial_j\)
-with derivative terms \(\partial_k\Gamma^i_{jl}-\partial_l\Gamma^i_{jk}\)
+The Riemann tensor convention uses $R(\partial_k,\partial_l)\partial_j$
+with derivative terms $\partial_k\Gamma^i_{jl}-\partial_l\Gamma^i_{jk}$
 and product terms
-\(\Gamma^i_{km}\Gamma^m_{jl}-\Gamma^i_{lm}\Gamma^m_{jk}\).
-In two dimensions \(K=g_{1i}R^i{}_{212}/\det g\) (one-based indices).
+$\Gamma^i_{km}\Gamma^m_{jl}-\Gamma^i_{lm}\Gamma^m_{jk}$.
+In two dimensions $K=g_{1i}R^i{}_{212}/\det g$ (one-based indices).
 A separate [bounded SENTINEL check](blackstar/geometry/surface.py)
-uses the Gauss equation \(\det II/\det I\) in three fixed surface
+uses the Gauss equation $\det II/\det I$ in three fixed surface
 embeddings. Cartesian and polar planes have zero second fundamental
-form. For a sphere, \(II=\pm I/R\), hence \(K=1/R^2\). Local tests
+form. For a sphere, $II=\pm I/R$, hence $K=1/R^2$. Local tests
 also check metric compatibility and zero torsion. These are checks of
 specified smooth fields in regular charts, with no general curvature
 solver for arbitrary strings.
 
 On [SO(3)](blackstar/geometry/rotor.py) restrict to a free isotropic
 rotor with the bi-invariant metric. In radians, use body coordinates
-\(\dot R=R\widehat\omega\) with constant angular velocity and
-\(\widehat\omega x=\omega\times x\). The geodesic is
-\(R_0\exp(t\widehat\omega)\). The connection of left-invariant fields
+$\dot R=R\widehat\omega$ with constant angular velocity and
+$\widehat\omega x=\omega\times x$. The geodesic is
+$R_0\exp(t\widehat\omega)$. The connection of left-invariant fields
 is half the bracket, so a parallel field's body components evolve by
-\(\exp(-t\widehat\omega/2)\). Principal logarithms reject the
+$\exp(-t\widehat\omega/2)$. Principal logarithms reject the
 near-π sign ambiguity. The distance can still be π. This is a bounded
 mathematical control with no learned inertia.
 
 ### Chart transfer study
 
 [Stereographic charts](blackstar/autonomy/stereo.py) have signs
-\(\sigma=\pm1\) and \(s=q^\top q\). Their embedding is
-\(X_\sigma=R(2q,\sigma(1-s))/(1+s)\). Direct differentiation gives
-\(g=(2R/(1+s))^2 I\), the transition \(q'=q/s\) and
-\(\ddot q=(4(q\cdot u)u-2\|u\|^2q)/(1+s)\) for \(u=\dot q\).
+$\sigma=\pm1$ and $s=q^\top q$. Their embedding is
+$X_\sigma=R(2q,\sigma(1-s))/(1+s)$. Direct differentiation gives
+$g=(2R/(1+s))^2 I$, the transition $q'=q/s$ and
+$\ddot q=(4(q\cdot u)u-2\|u\|^2q)/(1+s)$ for $u=\dot q$.
 The angular rate is measured in radians per time unit. The generic
 network gives a lower triangular L with softplus diagonal, then
-\(g_\theta=LL^\top+10^{-4}I\). The conformal network gives a single
+$g_\theta=LL^\top+10^{-4}I$. The conformal network gives a single
 positive scale from s. Positivity alone does not fix poor conditioning
 or enforce the transition law. Use differentiable metric solves
 with independent rows, second derivatives for curvature, and RK4
 for the nonseparable coordinate dynamics. Training losses compare
-**ambient** accelerations using \(D X\,\ddot q+D^2 X[u,u]\).
+**ambient** accelerations using $D X\,\ddot q+D^2 X[u,u]$.
 Projection of the ambient prediction enforces position and tangency
 constraints only.
 
-For free geodesics \(g\mapsto c g,\ c>0\) leaves every connection
-coefficient unchanged. Curvature scales by \(1/c\). The reported
+For free geodesics $g\mapsto c g,\ c>0$ leaves every connection
+coefficient unchanged. Curvature scales by $1/c$. The reported
 one-point rescaling supplies the pole metric trace, while the
 calibrated network receives additional training speed information.
 Anisotropy and the behavior away from observed paths need not be
@@ -501,7 +501,7 @@ equal the graph distance. Equal scores preserve enumeration order.
 
 [Training](blackstar/autonomy/search.py) uses development successors.
 For each, enumerate paths of length at most two to get
-\(c=\min(3,\text{syntactic distance to goal})\), with unreachable
+$c=\min(3,\text{syntactic distance to goal})$, with unreachable
 cases assigned 3. No shortest-path assumption is made beyond two.
 Use a value MLP on successor and goal features with candidate-averaged
 squared error, or a rank MLP also given the current state and move
@@ -530,14 +530,14 @@ witness, an upper bound on the shortest path. A scheduled transition
 can alter either subproblem. The [overlap control](blackstar/autonomy/routes_score.py)
 counts unmatched **occurrences** on both sides after subtracting
 common subtrees as a multiset. It uses the candidate–goal features
-available to the value network. Its score is \(128 U+D\) for unmatched
+available to the value network. Its score is $128 U+D$ for unmatched
 count U and ordered mismatch D. The bounded size of both trees keeps D
 below 128. This implements lexicographic priority. Recurring and new
 witness motifs have separate panels. An entire long motif is the
 resampling unit. The secondary `_cases` panels condition on this
 specific set of motifs and resample identities inside each.
 
-A fully occupied width-two search consumes \(1+2(d-1)\) expansions to
+A fully occupied width-two search consumes $1+2(d-1)$ expansions to
 finish the transitions to depth d. Twelve expansions cannot complete
 that schedule through depth seven. Smaller frontiers and shorter
 solutions are possible. The [budget check](examples/contrast_autonomy_depth.py)
@@ -550,15 +550,15 @@ quality at the original budget.
 
 The [traversal](blackstar/autonomy/traversal.py) accepts a typed
 occurrence tree. It discards names and numeric values for selection.
-Write \(e_i\) for its node-kind one-hot vector of length seven,
-\(C_i\) for its two children or the empty set and set \(m_i^0=0\).
+Write $e_i$ for its node-kind one-hot vector of length seven,
+$C_i$ for its two children or the empty set and set $m_i^0=0$.
 The exact forward definitions at the decision step are
 
-\[
+```math
 s_i^r=\sum_{j\in C_i}m_j^r,\qquad
 m_i^{r+1}=\sigma\big(f_\theta(e_i,s_i^r)\big),\qquad
 d_i^r=g_\theta\left(e_i,\sum_{j\in C_i} e_j,s_i^r\right).
-\]
+```
 
 Here f has one scalar output and g has six outputs. Both MLPs have two
 tanh hidden layers of width 54. At a binary occurrence the expansion
@@ -589,11 +589,11 @@ distances 11–13.
 Label each occurrence by its kind and a **proof-only** bit indicating
 variable occurrence. There are ten possible classes. Two leaves have
 fixed bits and four operators each admit both bits. For powers the
-exponent is a positive integer literal. Let \(I_c\) enclose the
+exponent is a positive integer literal. Let $I_c$ enclose the
 stabilized message for class c. Require all of the following locally.
 
 1. Each leaf output lies in its own interval. For every legal parent and
-   pair of child types a,b, the output for every input in \(I_a+I_b\)
+   pair of child types a,b, the output for every input in $I_a+I_b$
    lies in the parent's interval. Induction then gives inclusion at
    every complete subtree.
 2. All binding logits have the correct strict sign. For binary arithmetic
@@ -612,21 +612,21 @@ By structural induction, conditions 1–3 under the relaxed criterion
 give the exact derivative with the **supplied** leaf derivatives and
 rules. The base case is constant or variable. A discarded derivative
 is zero. For a compound power, a required inner derivative propagates
-through the supplied factor \(n u^{n-1}\). For a literal power of the
-variable the implicit inner derivative is one. A wrapper \(P/x\)
-requires \(x\ne0\) and applies the supplied quotient formula.
+through the supplied factor $n u^{n-1}$. For a literal power of the
+variable the implicit inner derivative is one. A wrapper $P/x$
+requires $x\ne0$ and applies the supplied quotient formula.
 Cancellation does not erase that restriction. Syntactic dependence
 can remain true when an algebraic derivative vanishes. The stronger
 canonical criterion still distinguishes stop from redundant work.
 
 [The first calculation](blackstar/autonomy/enclosure.py) propagates
-height-dependent hulls, with endpoints in units of \(2^{-40}\).
-Every finite FP32 coefficient is an integer multiple of \(2^{-149}\).
+height-dependent hulls, with endpoints in units of $2^{-40}$.
+Every finite FP32 coefficient is an integer multiple of $2^{-149}$.
 The affine endpoint sums are integer operations followed by floor
 and ceiling. For the sigmoid, enclose the correctly rounded decimal
 exponential between its immediate decimal neighbors, use monotonicity
 and exact rational endpoint divisions, and express tanh through the
-sigmoid. Handle the remote tails using \(e>2\). Where sufficient
+sigmoid. Handle the remote tails using $e>2$. Where sufficient
 margins remain unresolved, split the scalar sum, up to 16 intervals.
 A negative interval margin alone is inconclusive. The [witness check](examples/check_autonomy_enclosures.py)
 requires concrete inputs and checks the discrete ideal decisions.
@@ -634,20 +634,20 @@ requires concrete inputs and checks the discrete ideal decisions.
 [The second calculation](examples/review_autonomy_regions.py) treats
 the previous message boxes only as candidates. Expand both sides
 by 0.00005. Use directed 72-digit arithmetic and enumerate both
-leaves, \(3\cdot10^2\) ordered binary inputs and ten power bases.
-For \(0\le t<64\), \(N=2^{42}\), the inequalities for
-\(\log(1+u)\le u\) and \(\log(1-u)\le-u\) give
+leaves, $3\cdot10^2$ ordered binary inputs and ten power bases.
+For $0\le t<64$, $N=2^{42}$, the inequalities for
+$\log(1+u)\le u$ and $\log(1-u)\le-u$ give
 
-\[
+```math
 (1-t/N)^N\ \le\ e^{-t}\ \le\ (1+t/N)^{-N}.
-\]
+```
 
-Repeated squaring evaluates the two bounds. For \(t\ge64\) use
-\(e^{-t}<2^{-64}\), and for negative arguments use sigmoid symmetry.
+Repeated squaring evaluates the two bounds. For $t\ge64$ use
+$e^{-t}<2^{-64}$, and for negative arguments use sigmoid symmetry.
 Test the whole parent sum interval first. A sufficient enclosure there
 covers all 16 subintervals. Otherwise check the subintervals separately
 with overlapping outward-rounded boundaries. In addition to the ideal
-test, permit absolute errors up to \(10^{-6}\) on the incoming sum,
+test, permit absolute errors up to $10^{-6}$ on the incoming sum,
 each affine result, each tanh and each sigmoid, with exact kind counts.
 These bounds are hypotheses on arithmetic. They have **not** been
 proved for a particular matrix library. Neither calculation asserts
@@ -659,15 +659,15 @@ or correctness of truncated messages on a taller input.
 The [compatibility check](blackstar/autonomy/compatibility.py) asks a
 different question from sparse selection. Apply it to m net force
 components with a fixed three-column design X and independent
-\(N(0,\sigma^2)\) measurement errors within one episode. For an
+$N(0,\sigma^2)$ measurement errors within one episode. For an
 orthonormal three-frame Q containing the columns of X, project onto Q
 and its orthogonal complement. The test requires
 
-\[
+```math
 \min_{\beta\in C}\|Q^\top(y-X\beta)\|^2
   \le \sigma^2\chi^2_{3,.975},\qquad
 \|(I-QQ^\top)y\|^2\le \sigma^2\chi^2_{m-3,.975}.
-\]
+```
 
 For the true in-family mean the projected residual before minimization
 has the corresponding chi-squared law after division by the variance.
@@ -676,7 +676,7 @@ the stated assumptions in exact arithmetic. It gives no joint coverage
 promise across episode families or repeated time prefixes. QR supplies
 the full frame even for rank-deficient data. Numerical rank is reported
 separately. In the noiseless calculation use whole-vector RMS tolerance
-\(10^{-8}\). The simple rays admit a clipped projection. For the
+$10^{-8}$. The simple rays admit a clipped projection. For the
 two-generator core cone compare both faces with a feasible least-squares
 interior solution. Nearly collinear designs deserve particular caution.
 
