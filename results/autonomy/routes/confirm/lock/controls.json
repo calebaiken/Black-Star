@@ -1,0 +1,18 @@
+{
+  "bag": "unmatched ordered subtrees (with multiplicity), then ordered distance",
+  "grammar": "axiom-goal-1",
+  "methods": [
+    "compact",
+    "inner",
+    "outer",
+    "breadth",
+    "edit",
+    "beam_edit",
+    "rank",
+    "value",
+    "beam_rank",
+    "beam_value",
+    "bag",
+    "beam_bag"
+  ]
+}
