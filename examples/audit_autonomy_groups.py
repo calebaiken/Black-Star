@@ -262,7 +262,7 @@ def calculus(work, used, layouts, shapes):
     }
 
 
-def proofs(work, used, shapes):
+def proofs(work, used, shapes, layouts):
     signatures = len(used)
     before = len(shapes)
     checked = 0
@@ -288,6 +288,7 @@ def proofs(work, used, shapes):
             ends = {structure(_unwrapped(q[k])) for k in ("source", "target")}
             require(shapes.isdisjoint(ends), "masked proof endpoint reuse")
             shapes.update(ends)
+            layouts.update(mask(q[k]) for k in ("source", "target"))
             for _, _, text in r["witness"]:
                 require(p == fingerprint(text)[0], "invalid planted identity")
                 checked += 1
@@ -295,6 +296,103 @@ def proofs(work, used, shapes):
         "identities": len(used) - signatures,
         "witness_steps": checked,
         "endpoint_shapes": len(shapes) - before,
+    }
+
+
+def swapped(a, b, depth=0):
+    """Compare two uncanonicalized parse trees, including literal values."""
+    if isinstance(a, ast.BinOp):
+        require(isinstance(b, ast.BinOp) and type(a.op) is type(b.op), "different operation")
+        return swapped(a.left, b.left, depth + 1) + swapped(a.right, b.right, depth + 1)
+    if ast.dump(a) == ast.dump(b):
+        return []
+    require({type(a), type(b)} == {ast.Name, ast.Constant}, "exchange must preserve types")
+    return [(depth, ast.dump(a), ast.dump(b))]
+
+
+def reach(work, used, layouts, shapes):
+    keys, shape_count, mask_count = len(used), len(shapes), len(layouts)
+    counts = Counter()
+    paired = {}
+    for stage in STAGES:
+        source = locked(work, "programs", stage, "development")
+        data = locked(work, "reach", stage, "development")
+        require(
+            data == source | {"replacements": {}},
+            "reach training outside original strict source",
+        )
+        require(
+            all(not motif(_unwrapped(r["views"][0]["text"])) for r in data["train"]),
+            "seen motif",
+        )
+        n = len(data["train"])
+        for bank in locked(work, "reach", stage, "banks").values():
+            cnt = Counter(i for b in bank["mixed"] for i in b)
+            require(
+                set(cnt) == set(range(n)) and len(set(cnt.values())) == 1, "incomplete exposure"
+            )
+            counts["matched_banks"] += 1
+        prev = {}
+        panels = locked(work, "reach", stage, "test")
+        refs = locked(work, "reach", stage, "reference")
+        for items, record in zip(panels, refs, strict=True):
+            group = record["group"]
+            alias = record["view"]
+            require({r["partner"] for r in record["answers"]} == {0, 1}, "partner order")
+            trees = []
+            for item, ref in zip(items, record["answers"], strict=True):
+                require(
+                    set(item) == {"text", "domain"} and item["domain"] == "real",
+                    "nonblind case",
+                )
+                text = item["text"]
+                tree = _unwrapped(text)
+                trees.append(tree)
+                require(motif(tree), "expected held-out combination")
+                program = list(plan_labels(tree))
+                require(
+                    program == ref["program"] and program[0][0] == ref["partner"],
+                    "bad root annotation",
+                )
+                p, dy, den = fingerprint(text)
+                require(den is None and dy == values(ref["target"]), "derivative")
+                key = group, ref["partner"]
+                shape, layout = structure(tree), mask(text)
+                if alias == 0:
+                    require(
+                        key not in prev and p != dy and {p, dy}.isdisjoint(used),
+                        "reused polynomial",
+                    )
+                    require(shape not in shapes, "reused shape")
+                    used.update((p, dy))
+                    shapes.add(shape)
+                    prev[key] = (p, shape)
+                    counts["anchors"] += 1
+                require(prev[key] == (p, shape), "alias changed expression")
+                require(
+                    layout not in layouts and paired.setdefault(layout, group) == group,
+                    "reused layout",
+                )
+                counts["annotations"] += 1
+            changes = swapped(*trees)
+            require(len(changes) == 2 and changes[0][1:] == changes[1][:0:-1], "leaf multiset")
+            depths = sorted(d for d, _, _ in changes)
+            require(depths == sorted(record["depths"]), "leaf distances")
+            if record["panel"] == "distant":
+                require(depths == [7, 7], "radius")
+            if alias == 0:
+                counts[record["panel"] + "_pairs"] += 1
+        counts["paired_groups"] += len(prev) // 2
+    layouts.update(paired)
+    info = read(PUBLIC / "reach/design/index.json")["audit"]
+    require(len(shapes) - shape_count == info["new_shapes"] == counts["anchors"], "shape count")
+    require(
+        len(used) - keys == info["new_polynomials"] == 2 * counts["anchors"], "function count"
+    )
+    return {
+        **counts,
+        "new_signatures": len(used) - keys,
+        "new_layouts": len(layouts) - mask_count,
     }
 
 
@@ -307,7 +405,8 @@ def mathematics(work):
         "excluded_masks": excluded,
         "prior_shapes": len(shapes),
         "programs": calculus(work, old, layouts, shapes),
-        "search": proofs(work, old, shapes),
+        "search": proofs(work, old, shapes, layouts),
+        "reach": reach(work, old, layouts, shapes),
     }
 
 
@@ -391,14 +490,14 @@ def complex_step(row, ref):
     return gap
 
 
-def fields(work, radii, graphs):
+def fields(work, radii, graphs, study="laws"):
     seen = set()
     audit = Counter()
     for stage in STAGES:
-        dev = locked(work, "laws", stage, "development")
-        data = locked(work, "laws", stage, "test")
-        labels = locked(work, "laws", stage, "reference")
-        for system in ("clock", "graph"):
+        dev = locked(work, study, stage, "development")
+        data = locked(work, study, stage, "test")
+        labels = locked(work, study, stage, "reference")
+        for system in ("clock", "graph") if study == "laws" else ("graph",):
             graph = system == "graph"
             panels = data[system] | {p: r["inputs"] for p, r in dev[system].items()}
             for panel, row in panels.items():
@@ -564,6 +663,7 @@ def audit(work):
     results["laws"] = fields(work, radii, shapes)
     results["signals"] = signals(work, radii)
     results["metrics"] = metrics(work)
+    results["response"] = fields(work, radii, shapes, "response")
     return results
 
 

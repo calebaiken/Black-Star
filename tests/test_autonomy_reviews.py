@@ -36,7 +36,18 @@ def test_independent_smoke_references(monkeypatch):
     assert stats["twins"] == 90
     assert groups.signals(work, set())["radii"] == 36
     assert groups.metrics(work)["groups"] == 40
-    assert groups.proofs(work, set(), set())["witness_steps"] == 59
+    assert groups.proofs(work, set(), set(), set())["witness_steps"] == 59
+    assert groups.fields(work, set(), set(), "response")["graph_groups"] == 32
+
+
+def test_independent_leaf_exchange():
+    a = groups._parse("(2+3)-x")
+    b = groups._parse("(2+x)-3")
+    values = groups.swapped(a, b)
+    assert sorted(d for d, _, _ in values) == [1, 2]
+    assert values[0][1:] == values[1][:0:-1]
+    with pytest.raises(ValueError):
+        groups.swapped(a, groups._parse("(2*x)-3"))
 
 
 def test_reviewer_requires_distinct_unmodified_locks(tmp_path):

@@ -15,7 +15,7 @@ from ..geometry.records import locked, publish, read, require_hash
 from ..geometry.tasks import memory_check
 from ..training import Settings
 
-STUDIES = ("programs", "laws", "signals", "metrics", "search")
+STUDIES = ("programs", "laws", "signals", "metrics", "search", "reach", "response")
 ROLES = ("development", "banks", "test", "reference")
 ARCHIVE = Path("results/autonomy")
 

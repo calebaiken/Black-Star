@@ -251,3 +251,25 @@ at every step. The first update introduces O(h²) speed error per
 step and the latter O(h³) angular error. Check the respective first
 and second order global trends. These geometric projections are
 supplied constructions, not learned geodesic equations.
+## Locked designs for reach and response
+
+* [Reach configuration](configs/autonomy_reach.json) and [manifest](results/autonomy/reach/design/index.json)
+  bind 16 pilot and 48 confirmation pairs per panel, each with original,
+  renamed and commuted views. Including the two smoke pairs per panel
+  there are 396 new masked tree shapes and 792 new input and derivative
+  coefficient maps. The paired 6/10 round networks use widths 32
+  (tree pointer) and 54 (scalar-message MLPs). Use pilot seeds
+  1801–1803 and confirmation 1811–1815.
+* [Response configuration](configs/autonomy_response.json) and
+  [manifest](results/autonomy/response/design/index.json) bind 12 pilot
+  and 32 confirmation graph groups per panel. Including smoke and
+  development there are 506 layouts, four coefficient tuples each,
+  after blocking 4,954 historical normalized shapes and all 1,704
+  graph laws from the first identification study. The force network
+  retains its original 32 hidden units and 12-channel context, 300
+  steps of 16, lr 0.003 and double precision. Use pilot seeds
+  1901–1903 and confirmation 1911–1915.
+
+The two studies reuse no fitted models. Their measurement code and
+independent audits are committed before scientific fitting. Each
+confirmation receives its own decision record after full pilot review.
