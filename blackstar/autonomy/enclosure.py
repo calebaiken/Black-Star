@@ -274,3 +274,38 @@ def certify(model):
     finally:
         dep.clear()
         net.clear()
+
+
+def concrete(model, expr):
+    """Try to determine every exact-real decision for a single in-radius witness."""
+    if type(model) is not Upward or expr.depth - 1 > model.rounds:
+        raise ValueError("the occurrence tree must be inside the message radius")
+    dep, net = Network(model.dependency), Network(model.decisions)
+
+    def bit(x, bound=0):
+        return 1 if x[0] > bound else 0 if x[1] < bound else None
+
+    def visit(node):
+        k = node.op
+        if not node.children:
+            return _message(dep, k, _ZERO), []
+        (x, p), (y, q) = map(visit, node.children)
+        total = add(x, y)
+        a, *rules = net.bound(kinds(k) + kinds(*(child.op for child in node.children)), total)
+        winner = next(
+            (
+                i
+                for i, (lo, _) in enumerate(rules)
+                if all(hi < lo for j, (_, hi) in enumerate(rules) if j != i)
+            ),
+            None,
+        )
+        step = [bit(a), winner, bit(x, ONE // 2), bit(y, ONE // 2)]
+        return _message(dep, k, total), [step, *p, *q]
+
+    try:
+        _, program = visit(expr)
+        return program if all(None not in row for row in program) else None
+    finally:
+        dep.clear()
+        net.clear()

@@ -123,3 +123,22 @@ def test_dependency_signs_cover_the_restricted_and_full_grammars():
             b < ONE // 2 if not active else a > ONE // 2
             for (_, active), (a, b) in states.items()
         )
+
+
+def test_concrete_witness_uses_only_in_radius_decisions():
+    from blackstar.autonomy.calculus import structural
+    from blackstar.autonomy.enclosure import concrete
+    from blackstar.composition.expressions import parse
+    from examples.check_autonomy_enclosures import examples
+
+    model = handwired()
+    sources = examples()
+    assert sources == sorted(set(sources), key=lambda x: (len(x), x))
+    small = parse("(x+2)**2*(3-3)")
+    assert concrete(model, small) == structural(small)
+    with pytest.raises(ValueError):
+        concrete(model, parse("x+(x+(x+(x+2)))"))
+    with torch.no_grad():
+        model.decisions[-1].weight[0].zero_()
+        model.decisions[-1].bias[0] = 0
+    assert concrete(model, small) is None
