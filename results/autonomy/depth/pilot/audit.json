@@ -1,0 +1,21 @@
+{
+  "attempt_outcomes": {
+    "no further legal move": 3,
+    "node budget": 158,
+    "target reached": 287
+  },
+  "effects": 72,
+  "effects_sha256": "91afbbca224435e9ccda2bf44c6ae9a4d3ed8c67f7510e435935b83301ac8579",
+  "expanded_budget": {
+    "calls": 24,
+    "nodes": 23
+  },
+  "original_sha256": "8aa626e66beb5a34c72768b14cd9ec1547137799cc322b1c7d595368bd0cfa84",
+  "predictions_sha256": "a470d32b9a61dcce3f382388a6d8028f7b6302b5d56c4e12466ba398bcef2a02",
+  "proofs_sha256": "7ec43dc3047dc95fc7673d8f2af6603e442c92715a2f7c8e2f54d4e4704d1cf0",
+  "rechecked_steps": 1511,
+  "rejected": 0,
+  "searches": 448,
+  "unique_proofs": 157,
+  "verified_unique_proofs": 157
+}
