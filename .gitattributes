@@ -8,3 +8,10 @@ results/jepa/figures/*.svg text eol=lf
 results/jepa/**/*.csv linguist-generated=true
 results/jepa/**/evaluation/*.json linguist-generated=true
 results/jepa/figures/*.svg linguist-generated=true
+# Reproducible summaries. Generated grids remain accessible as ordinary files.
+results/autonomy/**/*.md text eol=lf
+results/autonomy/figures/*.svg text eol=lf
+results/autonomy/**/*.csv linguist-generated=true
+results/autonomy/**/review/*.json linguist-generated=true
+results/autonomy/**/lock/*.json linguist-generated=true
+results/autonomy/figures/*.svg linguist-generated=true

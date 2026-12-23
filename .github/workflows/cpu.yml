@@ -62,6 +62,10 @@ jobs:
           python -c 'import blackstar, pathlib; assert pathlib.Path(blackstar.__file__).resolve().is_relative_to(pathlib.Path("installed").resolve())'
           python -c 'from blackstar.geometry import verify_metric; assert verify_metric("sphere", "round").outcome.value == "VERIFIED"'
           python - <<'PY'
+          import torch
+          from blackstar.autonomy.reach import Upward
+          from blackstar.autonomy.trace import explain
+          from blackstar.geometry.surface import verify_curvature
           from blackstar.composition import Expr, parse
           from blackstar.composition.derivations import Limits, search
           from blackstar.composition.potentials import PotentialMap
@@ -71,6 +75,13 @@ jobs:
           result = search("(x+7)*(16+3)", "compact", Limits(9, 12), assumption="positive")
           assert result.outcome == "VERIFIED"
           assert Round(2).dimension == 2
+          assert verify_curvature("polar", "flat").outcome.value == "VERIFIED"
+          model = Upward(2, 4)
+          with torch.no_grad():
+              for tensor in model.parameters():
+                  tensor.zero_()
+          assert explain(model, "x*x")["verification"]["outcome"] == "CONTRADICTED"
+          assert explain(model, "x/x")["status"] == "obligation"
           assert sum(p.numel() for p in PotentialMap("hybrid").parameters() if p.requires_grad) == 674
           PY
           python -m blackstar request "$GITHUB_WORKSPACE/configs/verify_v3.json"

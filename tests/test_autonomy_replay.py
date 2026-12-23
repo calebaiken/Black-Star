@@ -50,3 +50,30 @@ def test_depth_controls_preserve_shared_weight_and_prediction_counts():
         assert set(current["paired_digest_matches"].values()) == {n}
         assert current["tensor_digests"] == 3 * n
         assert current["jobs"] == 10 * n + 1
+
+
+def test_frozen_public_records_and_all_registered_effects(tmp_path):
+    from blackstar.autonomy.design import ARCHIVE
+    from examples.review_autonomy import review
+    from examples.summarize_autonomy import build
+
+    data = read(ARCHIVE / "first.json")
+    current = review()
+    assert data.keys() == current.keys()
+    for key, row in current.items():
+        # Full proof replay is separate. Keep CI independent of any local sweep.
+        assert {
+            k: v
+            for k, v in data[key].items()
+            if k not in {"verified_unique_proofs", "rechecked_steps"}
+        } == row
+    directory = tmp_path / "summary"
+    totals = build(directory)
+    assert totals["fits"] == 456 and totals["updates"] == 136800
+    assert totals["restarts"] == 114 and totals["checkpoints"] == 1048
+    assert totals["prediction_jobs"] == 580 and totals["comparisons"] == 4726
+    assert all(sum(x.values()) == 72 for x in totals["primary"].values())
+    for name in ("totals.json", "compute.csv", "budgets.csv", "primary.csv", "primary.md"):
+        assert (directory / name).read_text(encoding="utf8") == (
+            ARCHIVE / "overview" / name
+        ).read_text(encoding="utf8")

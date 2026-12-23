@@ -1,0 +1,25 @@
+{
+  "analysis_cpu_s": 186.95722981300005,
+  "checkpoints": 1048,
+  "comparisons": 4726,
+  "fit_elapsed_s": 837.7214252310123,
+  "fits": 456,
+  "inference_cpu_s": 536.812245935,
+  "peak_bytes": 849534976,
+  "prediction_jobs": 580,
+  "presentations": 2188800,
+  "primary": {
+    "confirm": {
+      "inconclusive": 24,
+      "opposite": 5,
+      "supports": 43
+    },
+    "pilot": {
+      "inconclusive": 32,
+      "supports": 40
+    }
+  },
+  "restarts": 114,
+  "update_cpu_s": 767.053574063,
+  "updates": 136800
+}
