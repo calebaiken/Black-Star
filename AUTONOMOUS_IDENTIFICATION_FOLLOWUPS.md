@@ -224,3 +224,30 @@ reconstruct, propagate, extended and rotation versus base, and matched
 versus shuffled and observable. Report all arms and unforced panels.
 Use the original four stiffness strata, group and seed bootstrap.
 Do not count this calculation as fresh independent evidence.
+## E · Does projection supply most of the prediction?
+
+**Exploratory after the first scores.** Projecting the ambient-network
+predictions gave lower overlap error than either chart metric family.
+On a round sphere a free trajectory has zero *tangential* acceleration.
+Projection alone might do much of the work. On both original stages
+and both speed ranges compare projected deployment with an exactly
+zero ambient acceleration under the very same position and tangent
+projection. Also rescale the latter velocity to its measured initial
+speed after each projection. This supplies an additional invariant.
+Use 16 steps, then 32 and 64 for these two deterministic controls,
+scoring only on the same original time grid. Include unprojected
+constant velocity at the original budget. Reproduce each zero-field
+result independently by a scalar angle and speed recurrence, checking
+one tensor implementation against the formulas below. Do not double
+count charts. Use the original signed paired contrasts and intervals
+for state NRMSE of the learned projection against each control on
+each speed range. This addition cannot change the registered table.
+
+If speed is v, tangent step length hv gives a turn through
+atan(hv/R). Projection of the original velocity onto the new
+tangent therefore reduces speed to v/√(1+(hv/R)²). Iteration gives
+1/vₙ² = 1/v₀²+n(h/R)². Rescaling instead keeps the same angle
+at every step. The first update introduces O(h²) speed error per
+step and the latter O(h³) angular error. Check the respective first
+and second order global trends. These geometric projections are
+supplied constructions, not learned geodesic equations.
