@@ -19,9 +19,9 @@ renames. Use short NTFS paths on Windows, for example `C:\bs`.
 | Regenerate all artifacts | Source, pinned CPU environment | 456 fits plus checks |
 
 If you have only Git, the full replay below builds every dataset and
-checkpoint needed for all three packs. For a narrower training check use
-`--study reach`. Its experiment code rebuilds the strict training set
-from the committed parent design. A full pack requires the complete grid.
+checkpoint needed for all three packs. You can also regenerate the data
+without fitting, or train just the readers. The full model pack needs
+the complete scientific grid.
 
 ## Environment
 
@@ -181,6 +181,37 @@ to [portable.json](results/autonomy/replay/portable.json). CPU time and
 process high-water marks vary. It took 578 seconds including unpacking
 and the example here. The highest reported process memory was 675 MiB.
 
+## Rebuild only the data or train just the readers
+
+To regenerate all 100 data records without fitting any model, use
+`generate`. It requires a fresh local directory, a prospective output
+name and the research dependencies. It checks all nine design commitments
+before publishing the directory. The first line alone suffices to obtain
+the data pack for prediction replay. To reproduce the five confirmation
+readers, continue through `trained-readers` in that same directory.
+Use the last line to test the new deep problems. The height collision
+check requires the search and route designs even if no proof policy is
+trained.
+
+```bash
+python -m examples.pack_autonomy generate runs/local/groups.zip runs/local/data
+python -m examples.replay_autonomy runs/local/data --study reach --full --strict
+python -m examples.pack_autonomy trained-readers runs/local/readers.zip runs/local/data
+python -m examples.evaluate_autonomy_height runs/local/data --strict
+```
+
+```powershell
+Invoke-BlackStarPython -m examples.pack_autonomy generate runs/local/groups.zip runs/local/data
+Invoke-BlackStarPython -m examples.replay_autonomy runs/local/data --study reach --full --strict
+Invoke-BlackStarPython -m examples.pack_autonomy trained-readers runs/local/readers.zip runs/local/data
+Invoke-BlackStarPython -m examples.evaluate_autonomy_height runs/local/data --strict
+```
+
+A single `--study reach` fit grid can also start in a fresh directory
+without materializing the other study splits. This suffices for extracting
+the compact readers. Choose the four-line procedure above when checking
+the separate height study as well.
+
 ## Train, save and resume
 
 The smoke command runs all eight training studies sequentially on the
@@ -255,9 +286,8 @@ Invoke-BlackStarPython -m examples.recheck_autonomy runs/autonomy-repeat runs/se
   `python -m examples.review_autonomy --first runs/autonomy/first --proofs`
   for the original traces. Replays use the separate repeat checker.
 * A full replay with `--study programs` includes the order comparison.
-  `--study reach` trains just the four depth settings. For the independent
-  height run after reach use `python -m examples.evaluate_autonomy_height runs/autonomy-repeat --strict`
-  if the height directory is absent. Standalone searches are `search`
+  `--study reach` trains just the four depth settings. Use the separate
+  height instructions above for that subset. Standalone searches are `search`
   and `routes`. Standalone physical studies are `laws`, `response`,
   `signals` and `metrics`. Pass the same study to `examples.repeat_autonomy`
   for a partial replay. Only run the complete secondary suite after

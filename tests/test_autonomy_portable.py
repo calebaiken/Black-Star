@@ -128,3 +128,32 @@ def test_minimal_reader_pack_checks_each_archived_digest_and_scope(tmp_path, mon
         pytest.raises(ValueError, match="digest"),
     ):
         subset.model("reach", "confirm", "upward10", 1811)
+
+
+def test_registry_generation_without_training_and_atomic_failure(tmp_path, monkeypatch):
+    from examples import pack_autonomy
+
+    work = tmp_path / "groups"
+    called = []
+
+    def generate(study):
+        assert not work.exists()
+        study.root.mkdir(parents=True)
+        called.append(study.name)
+
+    def reject(root):
+        assert all((root / n).exists() for n in pack_autonomy.STUDIES)
+        raise ValueError("wrong depth design")
+
+    monkeypatch.setattr(pack_autonomy.Study, "generate", generate)
+    monkeypatch.setattr(pack_autonomy.height_score, "register", reject)
+    with pytest.raises(ValueError, match="wrong depth design"):
+        pack_autonomy.regenerate(work)
+    assert called == list(pack_autonomy.STUDIES) and not work.exists()
+    monkeypatch.setattr(
+        pack_autonomy.height_score, "register", lambda root: (root / "height").mkdir()
+    )
+    pack_autonomy.regenerate(work)
+    assert (work / "height").is_dir()
+    with pytest.raises(FileExistsError):
+        pack_autonomy.regenerate(work)

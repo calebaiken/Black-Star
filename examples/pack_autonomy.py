@@ -6,9 +6,10 @@ from pathlib import Path
 
 import torch
 
-from blackstar.autonomy import portable
-from blackstar.autonomy.design import STUDIES
+from blackstar.autonomy import height_score, portable
+from blackstar.autonomy.design import STUDIES, Study
 from blackstar.autonomy.frozen import restored
+from blackstar.autonomy.run import stage_directory
 from blackstar.generalization.manifest import file_sha
 from blackstar.generalization.train import digest_weights
 from blackstar.geometry.tasks import memory_check
@@ -22,20 +23,35 @@ def data(work):
         memory_check()
 
 
-def models(work):
+def regenerate(work):
+    """Reconstruct only the ordered data. New groups must match every published hash."""
+    with stage_directory(work) as folder:
+        for name in STUDIES:
+            Study(name, folder / name).generate()
+        # The height exclusion list depends on the reach, search and route designs.
+        height_score.register(folder)
+
+
+def models(work, *, readers_only=False):
     """The exporter requires trusted local training runs. Only new tensor blocks leave them."""
     seen = set()
-    for study in STUDIES:
-        for stage in portable.STAGES:
-            locked = restored(work, study, stage)
-            for (arm, seed), digest in sorted(portable.catalogue(study, stage).items()):
-                model = locked.model(arm, seed)
-                if digest_weights(model) != digest:
-                    raise ValueError("changed source tensor")
-                if digest not in seen:
-                    yield digest + ".bin", portable.encode(model)
-                    seen.add(digest)
-            memory_check()
+    grids = (
+        [("reach", "confirm")]
+        if readers_only
+        else ((study, stage) for study in STUDIES for stage in portable.STAGES)
+    )
+    for study, stage in grids:
+        locked = restored(work, study, stage)
+        for (arm, seed), digest in sorted(portable.catalogue(study, stage).items()):
+            if readers_only and arm not in ("upward6", "upward10"):
+                continue
+            model = locked.model(arm, seed)
+            if digest_weights(model) != digest:
+                raise ValueError("changed source tensor")
+            if digest not in seen:
+                yield digest + ".bin", portable.encode(model)
+                seen.add(digest)
+        memory_check()
 
 
 def readers(weights):
@@ -65,7 +81,16 @@ def check_models(path):
 def main():
     arguments = argparse.ArgumentParser(description=__doc__)
     arguments.add_argument(
-        "operation", choices=("data", "models", "unpack", "verify", "readers")
+        "operation",
+        choices=(
+            "data",
+            "generate",
+            "models",
+            "unpack",
+            "verify",
+            "readers",
+            "trained-readers",
+        ),
     )
     arguments.add_argument("pack", type=Path)
     arguments.add_argument(
@@ -76,13 +101,22 @@ def main():
         arguments.error("specify the full pack for readers or a local work directory")
     torch.set_num_threads(1)
     result = {}
-    if args.operation == "readers":
-        result["members"] = portable.write_pack(args.pack, readers(args.work))
+    if args.operation == "generate":
+        if args.pack.exists():
+            raise FileExistsError(args.pack)
+        regenerate(args.work)
+    if args.operation in ("readers", "trained-readers"):
+        items = (
+            readers(args.work)
+            if args.operation == "readers"
+            else models(args.work, readers_only=True)
+        )
+        result["members"] = portable.write_pack(args.pack, items)
         with portable.Weights(args.pack, readers_only=True) as subset:
             for arm, seed in portable.catalogue("reach", "confirm"):
                 if arm in ("upward6", "upward10"):
                     subset.model("reach", "confirm", arm, seed)
-    if args.operation in ("models", "data"):
+    if args.operation in ("models", "data", "generate"):
         items = models if args.operation == "models" else data
         result["members"] = portable.write_pack(args.pack, items(args.work))
     if args.operation in ("verify", "models"):
