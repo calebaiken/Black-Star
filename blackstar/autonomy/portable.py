@@ -112,11 +112,25 @@ class Archive:
         self.z.close()
 
 
+def reader_inventory():
+    """Only the confirmation readers for the local differentiation example."""
+    return {
+        digest + ".bin"
+        for (arm, _), digest in catalogue("reach", "confirm").items()
+        if arm in {"upward6", "upward10"}
+    }
+
+
 class Weights(Archive):
-    def __init__(self, path: Path):
-        super().__init__(path, inventory())
+    def __init__(self, path: Path, *, readers_only=False):
+        self.readers_only = readers_only
+        super().__init__(path, reader_inventory() if readers_only else inventory())
 
     def model(self, study, stage, name, seed):
+        if self.readers_only and (
+            study != "reach" or stage != "confirm" or name not in ("upward6", "upward10")
+        ):
+            raise ValueError("only the two confirmation upward readers are available")
         expected = catalogue(study, stage).get((name, seed))
         if expected is None:
             raise ValueError("unknown model and seed")

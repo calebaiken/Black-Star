@@ -91,3 +91,40 @@ def test_content_check_precedes_publication_and_no_overwrite(tmp_path, monkeypat
     assert (out / key).read_bytes() == value
     with pytest.raises(FileExistsError):
         portable.unpack_data(path, out)
+
+
+def test_minimal_reader_pack_checks_each_archived_digest_and_scope(tmp_path, monkeypatch):
+    from examples.pack_autonomy import readers
+
+    assert len(portable.reader_inventory()) == 5
+    # A tiny synthetic equivalent of the two schedules and a third, excluded model.
+    reader = Upward(10)
+    digest = digest_weights(reader)
+    other = Upward(4)
+    inventory = {
+        ("upward10", 1811): digest,
+        ("upward6", 1811): digest,
+        ("pointer6", 1811): digest_weights(other),
+    }
+    monkeypatch.setattr(portable, "catalogue", lambda *args: inventory)
+    full = tmp_path / "full.zip"
+    pack = tmp_path / "readers.zip"
+    blocks = [(digest_weights(m) + ".bin", portable.encode(m)) for m in [reader, other]]
+    portable.write_pack(full, blocks)
+    assert portable.write_pack(pack, readers(full)) == 1
+    with portable.Weights(pack, readers_only=True) as subset:
+        for rounds in (6, 10):
+            view = subset.model("reach", "confirm", f"upward{rounds}", 1811)
+            assert digest_weights(view) == digest and view.rounds == rounds
+        for name, stage in (("pointer6", "confirm"), ("upward6", "pilot")):
+            with pytest.raises(ValueError, match="only the two"):
+                subset.model("reach", stage, name, 1811)
+    with pytest.raises(ValueError, match="unexpected"):
+        portable.Weights(pack)
+    tampered = tmp_path / "changed.zip"
+    portable.write_pack(tampered, [(digest + ".bin", blocks[1][1])])
+    with (
+        portable.Weights(tampered, readers_only=True) as subset,
+        pytest.raises(ValueError, match="digest"),
+    ):
+        subset.model("reach", "confirm", "upward10", 1811)

@@ -38,6 +38,18 @@ def models(work):
             memory_check()
 
 
+def readers(weights):
+    """Extract both schedules of the five final upward fits from an audited full pack."""
+    with portable.Weights(weights) as reader:
+        seen = set()
+        for (arm, seed), digest in sorted(portable.catalogue("reach", "confirm").items()):
+            if arm in ("upward6", "upward10"):
+                model = reader.model("reach", "confirm", arm, seed)
+                if digest not in seen:
+                    yield digest + ".bin", portable.encode(model)
+                    seen.add(digest)
+
+
 def check_models(path):
     count = 0
     with portable.Weights(path) as reader:
@@ -52,14 +64,24 @@ def check_models(path):
 
 def main():
     arguments = argparse.ArgumentParser(description=__doc__)
-    arguments.add_argument("operation", choices=("data", "models", "unpack", "verify"))
+    arguments.add_argument(
+        "operation", choices=("data", "models", "unpack", "verify", "readers")
+    )
     arguments.add_argument("pack", type=Path)
-    arguments.add_argument("work", nargs="?", type=Path)
+    arguments.add_argument(
+        "work", nargs="?", type=Path, help="Run directory, or the full weight pack for readers"
+    )
     args = arguments.parse_args()
     if args.operation != "verify" and args.work is None:
-        arguments.error("specify a local work directory")
+        arguments.error("specify the full pack for readers or a local work directory")
     torch.set_num_threads(1)
     result = {}
+    if args.operation == "readers":
+        result["members"] = portable.write_pack(args.pack, readers(args.work))
+        with portable.Weights(args.pack, readers_only=True) as subset:
+            for arm, seed in portable.catalogue("reach", "confirm"):
+                if arm in ("upward6", "upward10"):
+                    subset.model("reach", "confirm", arm, seed)
     if args.operation in ("models", "data"):
         items = models if args.operation == "models" else data
         result["members"] = portable.write_pack(args.pack, items(args.work))
