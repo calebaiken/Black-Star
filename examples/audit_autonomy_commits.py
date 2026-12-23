@@ -95,6 +95,40 @@ def check_study(study, commits, positions, tip, replay):
     print(study, count, "frozen config, designs, fits, decisions and scores")
 
 
+def check_height(positions, tip, prerequisite):
+    folder = ROOT + "/height"
+    c = json.loads(Path(folder, "lineage.json").read_bytes())
+    stages = (
+        "protocol",
+        "traversal",
+        "design",
+        "pilot",
+        "decision",
+        "confirm",
+        "diagnosis",
+        "wheel",
+    )
+    ordered([prerequisite, *[c[name] for name in stages]], positions)
+    require(len(set(c.values())) == len(stages), "distinct depth gates")
+    for k in ("protocol", "design"):
+        check_protocol(FOLLOW, c[k])
+    first_file("configs/autonomy_height.json", c["design"], tip)
+    first_file(folder + "/groups.json", c["design"], tip)
+    first(c["design"], folder + "/design", tip)
+    first_file(folder + "/decision.json", c["decision"], tip)
+    first_file(folder + "/checks.json", c["diagnosis"], tip)
+    unchanged(["blackstar/autonomy/traversal.py"], tree(c["traversal"]), tree(c["design"]))
+    methods = ["examples/evaluate_autonomy_height.py", "examples/audit_autonomy_height.py"]
+    for key in ("pilot", "confirm", "wheel"):
+        check_code(c["design"], c[key])
+        unchanged(methods, tree(c["design"]), tree(c[key]))
+        if key != "wheel":
+            first(c[key], folder + "/" + key, tip)
+    print(
+        "height: committed protocol, traversal, design, pilot, decision, confirmation and check"
+    )
+
+
 def main():
     meta = json.loads(Path(ROOT, "chronology.json").read_bytes())
     line = git("rev-list", "--first-parent", "--reverse", "HEAD").decode().splitlines()
@@ -128,6 +162,7 @@ def main():
             s = timing["programs" if name == "localization" else "signals"]
             ordered([s["confirm_lock"], spec, method, s["confirm_scores"], record], positions)
         print(name, "first additional record retained")
+    check_height(positions, tip, meta["additional_checks"]["regions"]["commits"][-1])
 
 
 if __name__ == "__main__":
