@@ -108,7 +108,7 @@ def classify(text, answer, program):
     return category, program[0][0] - canonical[0][0], sorted(errors), sorted(live)
 
 
-def recount(work, stage):
+def recount(work, stage, abstentions=None):
     folder = audit.PUBLIC / "sites" / stage / "review"
     queries = [item for pair in audit.locked(work, "sites", stage, "test") for item in pair]
     manifest = read(folder / "inference.json.gz")
@@ -134,6 +134,10 @@ def recount(work, stage):
             if row["answer"] is None:
                 counts["no_answer"] += 1
                 counts["status_" + row["status"]] += 1
+                if abstentions is not None:
+                    abstentions.setdefault(stage, {}).setdefault(
+                        arm, {"job": key, "index": j, "text": item["text"], **row}
+                    )
                 continue
             code = tuple(map(tuple, row["program"]))
             category, change, errors, live = classify(item["text"], row["answer"], code)
@@ -171,16 +175,23 @@ def recount(work, stage):
     return {"jobs": jobs, "examples": examples, "points": len(audit.GRID)}
 
 
-def run(work):
-    return {stage: recount(work, stage) for stage in ("pilot", "confirm")}
+def run(work, abstentions=None):
+    return {stage: recount(work, stage, abstentions) for stage in ("pilot", "confirm")}
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("work", type=Path)
     cli.add_argument("--output", type=Path)
+    cli.add_argument(
+        "--abstentions", type=Path, help="Separate first examples without a derivative"
+    )
     args = cli.parse_args()
-    result = json.dumps(run(args.work), indent=2, sort_keys=True)
+    missing = {}
+    result = json.dumps(run(args.work, missing), indent=2, sort_keys=True)
+    if args.abstentions:
+        with args.abstentions.open("x", encoding="utf8", newline="\n") as target:
+            target.write(json.dumps(missing, sort_keys=True) + "\n")
     if args.output:
         with args.output.open("x", encoding="utf8", newline="\n") as target:
             target.write(result + "\n")
