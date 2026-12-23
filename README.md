@@ -21,7 +21,13 @@ force histories identify, why latent prediction can lower state error
 while worsening phase, and how learned metrics and proof policies compare
 with classical controls. The optional predictive loss stays off.
 
-[All 72 primary contrasts](results/autonomy/overview/primary.md) ·
+In a [follow-up on repeated operators](AUTONOMOUS_OCCURRENCE_REPORT.md),
+a position code helped distinguish some sites. Reading local states
+raised paired verification from zero to 52.84% at equal parameter count.
+Complete plans still matched on only 0.25% of pairs.
+
+[First 72 comparisons](results/autonomy/overview/primary.md) ·
+[Eight further comparisons](results/autonomy/sites/overview/primary.csv) ·
 [Implementation](AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md) ·
 [Evidence](results/autonomy/README.md) ·
 [Linux and PowerShell commands](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)
@@ -32,6 +38,7 @@ directory.
 
 ```sh
 python -m examples.review_autonomy
+python -m examples.review_autonomy_sites
 python -m examples.replay_autonomy runs/autonomy-smoke --exercise-restart
 ```
 

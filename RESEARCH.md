@@ -6,7 +6,11 @@
 choosing operator sites from supplying calculus, and predicting forces
 from identifying equations. The upward reader transferred a dependency
 decision beyond training depth. An answer check still missed noncanonical
-steps. A clean force history can distinguish observational twins within
+steps. A [local error analysis](AUTONOMOUS_OCCURRENCE_REPORT.md)
+shows how the pointer differentiated an entire constant branch and
+still got the right answer at each node.
+
+A clean force history can distinguish observational twins within
 a fixed library. Noise and overlapping families limit identification.
 With matched encoder gradients the latent auxiliary traded phase accuracy
 for a smaller state error. [Follow-up priorities](ROADMAP.md#research-priorities)

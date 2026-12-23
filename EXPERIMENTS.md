@@ -15,6 +15,13 @@ height and longer proofs from exploratory analyses of the original errors.
 The grid comprises 456 fits including 24 development-only order fits.
 The greater-height comparison reuses earlier weights.
 
+A [separately registered comparison](AUTONOMOUS_OCCURRENCE_PROTOCOL.md)
+added 56 fits on shared development examples and new leaf-swap pairs.
+Its [eight primary effects](AUTONOMOUS_OCCURRENCE_REPORT.md) distinguish
+operator addresses, local access and extra STOP supervision. A
+[post-fit audit](AUTONOMOUS_OCCURRENCE_AUDIT.md) traces signed errors
+in the decoded derivatives. Both studies together used 153,600 updates.
+
 ## Auxiliary latent prediction
 
 [Findings](JEPA_REPORT.md) · [Mechanism](JEPA_ARCHITECTURE.md) ·

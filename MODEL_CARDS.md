@@ -31,6 +31,15 @@ has a production routing policy or calibrated scientific confidence.
 | Intrinsic mechanics, FP64 | 673–843 parameters for ambient or chart acceleration, or positive-definite metric estimates | Radius, coordinates, tangents, field construction and projection are supplied. Squared speeds enter only the calibrated loss. A positive metric can fail on a second chart. |
 | Rewrite order, FP32 | 2,569-parameter ranker or 1,273-parameter successor cost model on typed features | Supplied moves, ordered goal and local development teacher. Every accepted step goes through SENTINEL. The long-motif study did not establish a learned advantage. |
 
+In the [repeated-operator experiment](AUTONOMOUS_OCCURRENCE_REPORT.md)
+four 9,799-parameter FP32 readers share initialization and differ in
+whether they see preorder positions or individual states. Two
+7,675-parameter upward readers differ only in the weight on STOP during
+training. The 7,719-parameter local pointer and a deterministic selector
+supply controls. [Per-condition budgets](results/autonomy/sites/overview/budgets.csv)
+cover all 56 new fits. Extra STOP weighting helped one confirmation
+seed. There is no evidence here for a reliable benefit across seeds.
+
 The [portable format](blackstar/autonomy/portable.py) stores arrays for
 trusted architectures. The compact reader pack contains all five
 confirmation seeds. It cannot resume training. Full optimizer snapshots

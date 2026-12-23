@@ -3,6 +3,8 @@
 * Trained local, attentive, iterative and upward derivative selectors
   with an independent bounded executor and SENTINEL checks. Retained
   failures in [fresh depth and composition tests](AUTONOMOUS_INTELLIGENCE_REPORT.md).
+* [Separated occurrence and context](AUTONOMOUS_OCCURRENCE_REPORT.md)
+  with paired readers. Traced which program errors preserved the derivative.
 * Tested force identification under ambiguous measurements, latent
   propagation versus readout, overlapping sphere charts and verified
   derivation search. Added [paired CPU evidence](results/autonomy/README.md).

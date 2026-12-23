@@ -1,7 +1,8 @@
 # Structure and identification evidence
 
 [Research report](../../AUTONOMOUS_INTELLIGENCE_REPORT.md) ·
-[All primary differences](overview/primary.md) ·
+[First 72 differences](overview/primary.md) ·
+[Eight later differences](sites/overview/primary.csv) ·
 [Full-precision spreadsheet data](overview/primary.csv) ·
 [CPU instructions](../../AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)
 
@@ -13,6 +14,7 @@
 | Training order on validation only | [Order](programs/pilot/order/review/means.csv) | [Order](programs/confirm/order/review/means.csv) | Validation tree |
 | Counterfactual root decisions | [Reach](reach/pilot/review/means.csv) | [Reach](reach/confirm/review/means.csv) | Exchanged-leaf pair |
 | Greater depth with fixed weights | [Height](height/pilot/means.csv) | [Height](height/confirm/means.csv) | Pair within depth, operator and domain |
+| Address and context | [Sites](sites/pilot/review/means.csv) | [Sites](sites/confirm/review/means.csv) | Pair within outer and repeated operator |
 | Measured forces and short histories | [Laws](laws/pilot/review/means.csv) | [Laws](laws/confirm/review/means.csv) | Shared initial group |
 | Distinguishing weak repulsion | [Response](response/pilot/review/means.csv) | [Response](response/confirm/review/means.csv) | Graph with both signs |
 | Latent dynamics and readout | [Signals](signals/pilot/review/means.csv) | [Signals](signals/confirm/review/means.csv) | Orbit within stiffness |
@@ -28,6 +30,15 @@ summarize within-fit samples with separate seed rows. Use
 `python -m examples.summarize_autonomy runs/summary` to regenerate this
 directory's `overview/` from its inputs. The [figures](figures) have a
 separate [renderer](../../examples/autonomy_figures.py).
+
+The [occurrence study](../../AUTONOMOUS_OCCURRENCE_REPORT.md) has its
+own [lineage](sites/lineage.json), [design checks](sites/groups.json),
+[first receipt](sites/overview/first.json), [costs](sites/overview/compute.csv)
+and [training budgets](sites/overview/budgets.csv). Recount its tables
+with `python -m examples.review_autonomy_sites --output runs/sites-count`.
+Read [how plan errors propagated](sites/explanation.json) alongside
+[the first unanswered cases](sites/abstentions.json). The [second run](sites/replay.json)
+used a fresh wheel. The earlier `overview/` excludes this study.
 
 ## How to read a study
 
@@ -78,8 +89,8 @@ prospective work and analyses informed by the first data.
   [sphere projection](projection) and [larger search budget](depth).
 * [Installed replay](replay/installed.json), [uninterrupted training](replay/training.json),
   [final checkpoint comparison](replay/restarts.json), [mechanism checks](replay/checks.json)
-  and [portable predictions](replay/portable.json). The replay used a
-  fresh installation on the same Linux CPU and software stack.
+  and [portable predictions](replay/portable.json). A [third pass](replay/fresh.json)
+  used a new dependency installation with restart tests on the same Linux CPU.
   Independent references validate specific computations. No external
   replication is claimed.
 

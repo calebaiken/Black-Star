@@ -148,11 +148,13 @@ The [new studies](AUTONOMOUS_INTELLIGENCE_REPORT.md) tested competing
 power sites, intermediate exposure counts, measured law histories,
 matched encoder gradients, reconstruction, horizon, geometric transport
 and longer checked proof paths. Preserve the [first outcomes](results/autonomy/overview/primary.md).
-The following experiments should use fresh groups and commitments.
+The [occurrence study](AUTONOMOUS_OCCURRENCE_REPORT.md) then separated
+operator position from access to local states. Further experiments need
+fresh groups and commitments.
 
-1. Separate the cost of global pooling from the cost of tying repeated
-   operator decisions. Compare occurrence-aware heads and upward recurrence.
-   Measure inactive instructions and semantic cancellations separately.
+1. Hold upward message passing fixed and vary which stored node states a
+   decoder may query. Test the STOP weight on independent training sets.
+   Measure syntactic inactivity and semantic cancellation separately.
 2. Choose a probe that separates still-compatible force laws. Compare
    passive and active observations at fixed measurement and noise budgets.
    Include errors in states as well as forces.
