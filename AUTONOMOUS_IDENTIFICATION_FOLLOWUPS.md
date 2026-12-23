@@ -340,3 +340,41 @@ lengths are six to eleven moves. They are upper bounds. Use seeds
 The deterministic overlap cost is 128 times the unmatched subtree
 count plus ordered mismatch. This orders counts lexicographically
 since the trees contain at most 31 nodes apiece. No scale fitting.
+## A–B · How far do the learned messages generalize?
+
+**Post-fit mathematical diagnostic on the fixed upward networks.**
+The empirical reach result is near ceiling for correct derivatives.
+Its failures on exact plans concern inactive subtrees. Test a stronger
+conditional claim about the *real-arithmetic interpretation* of the
+stored weights. This is a bounded network check independent of held-out
+performance. No refit, selected seed, changed official score or
+population extrapolation.
+
+Consider well-typed expression occurrence trees over constants and one
+variable, with +, −, × and a positive integer power whose second operand
+is a number leaf. Check (i) unrestricted bases and (ii) the subclass
+in which every power base syntactically depends on the variable. Include
+arbitrary inactive compound terms. Ignore bounds on sizes for the
+induction, making the claim stronger. Require tree height in **edges**
+at most the number of trained rounds. Treat tree construction, the rule
+table and exact sparse arithmetic as supplied. Exclude lexical parsing,
+overflow, rendering, chart/domain extension and SENTINEL resource limits
+from the property.
+
+Use interval induction over kind and syntactic dependence for the
+upward scalar signal. Include every child pair, even pairs not seen
+in training. A bound on the sum suffices for each nonlinear map
+given the kinds. Check the signs of the dependency and expansion
+logits, then compare the lower bound of the prescribed rule with
+all other upper bounds. Separately allow either stop or the typed
+operator on a constant subtree with correct inactive flags. Report
+the deepest proved prefix per condition, together with unresolved
+local contexts. Use exact integer affine bounds, outward rounding,
+monotone nonlinearities and deterministic subdivision where needed.
+Save the results for every six- and ten-round pilot and confirmation
+network. Intervals that cross a decision boundary are inconclusive.
+A *counterexample* requires a concrete tree and an independent check.
+Exercise small analytic trees and the known real task through the
+ordinary FP32 pathway for comparison. No formal guarantee about a
+BLAS kernel, rounding at deployment, the public parser or correctness
+of unrelated functions follows from this test.
