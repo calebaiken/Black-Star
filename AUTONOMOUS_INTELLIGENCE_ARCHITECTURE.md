@@ -144,6 +144,43 @@ An explicit consistency intervention tests whether conjoining
 those predicted bits would help. It supplies logic and is scored
 apart from learned selection.
 
+### Giving a pooled reader an address
+
+The [separate occurrence study](AUTONOMOUS_OCCURRENCE_PROTOCOL.md)
+asks how much of the first result follows from tied decisions. For kind
+embedding \(e_i\), final tree state \(h_i\), mask-aware pooled vector
+\(g=W[h_1;\max_i h_i]+b\) and fixed position code \(c_i\), the four
+readouts share a trainable map
+
+\[
+  r_i = V\tanh(e_i+g+\alpha c_i+\beta h_i)+a.
+\]
+
+The original pooled head has \(\alpha=\beta=0\). The indexed and
+ordered arms set only \(\alpha=1\), and the context arm sets both
+coefficients to one. Only ordered and context add the code to each kind
+embedding **before** the six message rounds. Expansion and rule logits
+come from the parent row. Operand logits come from the two child rows.
+
+For a nonpadding index \(1\le i\le63\) and channel \(1\le j\le32\),
+\(c_{ij}=\tfrac12(-1)^{\mathrm{popcount}(i\,\&\,j)}\). The channels
+1, 2, 4, 8, 16 and 32 read the six individual bits. Thus the code is
+injective on the supported positions. It conveys neither a relevant-site
+tag nor a dependency label. At the original head two equal kinds have
+identical rule logits within one expression. With the code they can
+differ, though the global vector still has to explain all occurrences.
+Preorder can change under commutation. The test keeps those views coupled.
+
+[The weighted upward control](blackstar/autonomy/sites.py) minimizes
+the same mean of address, rule and edge losses with just the rule term
+replaced by \(-\sum_i w_i\log p_i(y_i)/\sum_i w_i\), where
+\(w_i=4\) for STOP and 1 otherwise. The sum runs over valid operator
+sites in that minibatch. The predictions do not see labels at inference.
+Multiplying one class weight changes the optimization trajectory and
+relative gradient scale. It does not change the canonical program or
+the verifier. A constant subtree with a redundant instruction still
+counts against the structural target, even if its derivative vanishes.
+
 ## C · Identifying a conditional force field
 
 [The observable episode](blackstar/autonomy/fields.py) consists of nine
