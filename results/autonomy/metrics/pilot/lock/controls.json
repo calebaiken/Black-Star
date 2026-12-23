@@ -1,0 +1,5 @@
+{
+  "exact": "round exponential and transported velocity",
+  "projected": "project the ambient fit after each RK4 step",
+  "supplied": "exact Christoffel contraction on a fixed chart, RK4"
+}
