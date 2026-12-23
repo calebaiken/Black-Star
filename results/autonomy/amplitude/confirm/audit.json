@@ -1,0 +1,8 @@
+{
+  "cells": 42880,
+  "effects": 315,
+  "effects_sha256": "deedcd80df07990d1f2306dd9bb424359c05e4d6a66d56e27e172dd58e6cf642",
+  "max_gap": 2.220446049250313e-16,
+  "max_group_closure": 2.1584296849841422e-15,
+  "per_seed": 268
+}
