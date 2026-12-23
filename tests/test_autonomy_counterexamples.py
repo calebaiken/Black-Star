@@ -107,3 +107,19 @@ def test_projecting_free_space_motion_already_turns_on_the_sphere():
         predicted = 3.0 if keep else 1 / math.sqrt(1 / 9 + 1 / 64)
         assert abs(float(path[0, -1, 3:].norm()) - predicted) < 1e-13
         assert torch.equal(path[1], initial[1].expand_as(path[1]))
+
+
+def test_equivalent_derivative_does_not_verify_the_computational_path():
+    from examples.diagnose_autonomy_plans import classify
+
+    text = "(4+2)*x"
+    item = {"text": text, "domain": "real"}
+    steps = structural(request(text).expression)
+    label = {"program": steps, "answer": "6", "target": [["0", "6"]]}
+    alternative = [steps[0], [0, 1, 0, 0]]
+    counts = classify(item, label, propose(**item, program=alternative))
+    assert counts["verified"] == counts["masked"] == counts["inactive_only"] == 1
+    assert counts["wrong_program"] == counts["inner"] == 1
+    dropped = [[0, 3, 0, 0], steps[1]]
+    error = classify(item, label, propose(**item, program=dropped))
+    assert error["propagated"] == error["lost_edge"] == 1 and not error["verified"]
