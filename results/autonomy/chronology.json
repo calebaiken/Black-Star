@@ -1,0 +1,194 @@
+{
+  "base": "d01a37864dbb06544a4bf2aa1a34216db16a0263",
+  "wheel_source": "ecbb0d96612f07104b009a02fee7c4ffa410e2cd",
+  "studies": {
+    "programs": {
+      "protocol": "2d68d443b092bb53e30835c240e01b15009dd8fa",
+      "design": "111351cebd543374d982c3b1434cf874efce2eff",
+      "scoring": "2a14e6c4b3811d7203759a4b7df16cf50efa2d3a",
+      "pilot_lock": "c24eeddd843d7bc20dedd7c11321d19cee0860ac",
+      "pilot_scores": "5fe02d36d96528709c84314fd8f87371ec379180",
+      "decision": "98cf0b842b71aec882645ec439c17bebf4e1f6cc",
+      "confirm_lock": "895fa7160ec6ec9d577d73f9d3a555011d14e0a6",
+      "confirm_scores": "dff3f3dfb5ca1ac09c78b6d72513dd081b10ba35",
+      "pilot_order": "de2587f55d5f384dee131899f7e1b59f06a18312",
+      "confirm_order": "111cc00295f8ab555d053bafe759d805178e95c7"
+    },
+    "laws": {
+      "protocol": "d7881198ba30ab38aa5dbfcf177743aa63b4466a",
+      "design": "b28eae1e48b06d51044875182c253580aad7a52a",
+      "scoring": "2a14e6c4b3811d7203759a4b7df16cf50efa2d3a",
+      "pilot_lock": "e983aab4d6a6c79b53a396495f0f5d699aaa6bd1",
+      "pilot_scores": "7593098ef0ec22b02626336a168e6049cae675b8",
+      "decision": "5fd3fff6bb8d091f409d6652cb2cf934280fec4b",
+      "confirm_lock": "a778082c74161e1fc421482e9058ec82bff0a6e2",
+      "confirm_scores": "9ab8630974bab0486aff1dbb126a4b915f64856b"
+    },
+    "signals": {
+      "protocol": "1b63b1617b0b1f1b2ca6a62eee8c700154d40d56",
+      "design": "a3b6ac825b3db19dbaa8b32ebb35b2b179b797e4",
+      "scoring": "2a14e6c4b3811d7203759a4b7df16cf50efa2d3a",
+      "pilot_lock": "cebb10e2d1c28ed45a8dd62a64bf8daf65b07de1",
+      "pilot_scores": "5f765f401db7a0a254c352d214ee19512fe7b54a",
+      "decision": "b40d3f5bdcbecae1c77b38d6485c31c124d830ba",
+      "confirm_lock": "54b2ccb668f789707fbc53bcb4ec7dbcdd1a7532",
+      "confirm_scores": "da7fe55ac028577072d3f4f683a2149534089224"
+    },
+    "metrics": {
+      "protocol": "c2e2454b006db9ab8f6465b468b6ddba92a05691",
+      "design": "7c4eb0651e7ada0ef5e8ce97ad5dcbaf464e4e51",
+      "scoring": "2a14e6c4b3811d7203759a4b7df16cf50efa2d3a",
+      "pilot_lock": "f4bf471419024d42aae1a12b2c57939153b8900b",
+      "pilot_scores": "b8318603535481b82db9c73aadf29fde8ac59654",
+      "decision": "5ec28f8d5ee07bc1d7a611319c0fbb2d660d62da",
+      "confirm_lock": "a52d60756ce82b28a3e9717a2943fa1dcb983d43",
+      "confirm_scores": "2dbcb1f00bd0a8465f576a927cddd9d562f66490"
+    },
+    "search": {
+      "protocol": "2f86bd423ef5fa9141d35692ec5ef5bd516307db",
+      "design": "aaf657b9be478ba6289228c0d518fcdbadadab30",
+      "scoring": "2a14e6c4b3811d7203759a4b7df16cf50efa2d3a",
+      "pilot_lock": "d58405a2b5625ac92b829abe48458b212af0e4db",
+      "pilot_scores": "181d12889aee8d1e4e59d965db5d4ab8b105a9af",
+      "decision": "d17e3c877713be22170cdbf787ce0d175caf36df",
+      "confirm_lock": "342418f3b9bfa5daae80eb541aa7236382863825",
+      "confirm_scores": "96d244992085d09ece78e5613c7f493c22d24714"
+    },
+    "reach": {
+      "protocol": "939371b3e1ab6d8bd836e973580e14494a961ba3",
+      "design": "88e1f23d1b274c9cf4c89d12dcce45751e6ee997",
+      "scoring": "88e1f23d1b274c9cf4c89d12dcce45751e6ee997",
+      "pilot_lock": "4c85a4bbe96a2733a837cfae87aa2a405c4a97a5",
+      "pilot_scores": "53e6bfbb459f9025f73a4bde53c88eba517de2f2",
+      "decision": "271452aa27b80246cea078470a6d1f995ce6d7ea",
+      "confirm_lock": "595a2af760810755745f077e73afdbed037c1b57",
+      "confirm_scores": "89b2d85027b3b3bd026ee96ac4a32d1c1a494502",
+      "config": "ed0fd8f6f964ef59d6c17b9c16b3b625bd8191a7"
+    },
+    "response": {
+      "protocol": "fcd381018f2aa752da0bdaf932dbb9d994f0c72b",
+      "design": "88e1f23d1b274c9cf4c89d12dcce45751e6ee997",
+      "scoring": "88e1f23d1b274c9cf4c89d12dcce45751e6ee997",
+      "pilot_lock": "ae0d5bca695bc395845149b46189c52eb60abe0f",
+      "pilot_scores": "98dd4ffce09844f11d186da6a44c6a0390d8fdd2",
+      "decision": "f3e4e0572bf2658c0c065b21f02bc60bae2cecf4",
+      "confirm_lock": "99fa24cec8eaea59092c04f628faf7fb73d94949",
+      "confirm_scores": "33ae07089fd4079d4c4241182041b349d398e404",
+      "config": "f271e6f023be59f1afd36545a325602992e647c6"
+    },
+    "routes": {
+      "protocol": "33b39a4be4053f4e7e7393f49d1cdef118e0c219",
+      "design": "c7765acb8f3b3c21cd9a4349b9683f90d4ae63ee",
+      "scoring": "c7765acb8f3b3c21cd9a4349b9683f90d4ae63ee",
+      "pilot_lock": "b40b19fde7573dc0f44839bd968ad7d94f7c3373",
+      "pilot_scores": "a352f9472ff3afc16a750513387b44af8c9a5194",
+      "decision": "9d9df72fd58156b46db4313e6532b863179ec86b",
+      "confirm_lock": "55c1d36d74ef91ce0e37dd10a63d9ca4aaaa9cd6",
+      "confirm_scores": "0358ebf7d6318e7a8390ec41fdd2afa60ebe8e9f",
+      "config": "1219d3c37a62f2e9cba2adadcd9238044f3ae82d"
+    }
+  },
+  "additional_checks": {
+    "localization": {
+      "commits": [
+        "d1c25a13c45cf21f1b513ccc2a32becdac26cca7",
+        "68f24724b193b9305a8e385675d729377f270084",
+        "ffd4f68c2b108c7ce64b7bdb6429c7f88b59f3e5"
+      ],
+      "path": "programs/localization.json.gz",
+      "source": [
+        "examples/localize_autonomy_errors.py"
+      ]
+    },
+    "twins": {
+      "commits": [
+        "99e31097e52b0e8d65c39af6c2394d693ea28982",
+        "1934d12adf662237481c1392ad7bea0fc51cd6bf",
+        "cf41a0cddecb2085a2d5b863698a1ad45eb74327"
+      ],
+      "path": "twins",
+      "source": [
+        "examples/contrast_autonomy_twins.py"
+      ]
+    },
+    "amplitude": {
+      "commits": [
+        "473c685ea11c926769ed55191443d6582bb3f740",
+        "ac12978880346d1305bb8b2ff39e52a5d581fab4",
+        "57c1faf6ef46e9f51e9196712b62219d2d5932ad"
+      ],
+      "path": "amplitude",
+      "source": [
+        "examples/contrast_autonomy_amplitude.py"
+      ]
+    },
+    "projection": {
+      "commits": [
+        "58e60c842a327cf6f46219df77e41a71a0c74dac",
+        "02e76884892cfc233abe29ace3c5f7aa72cf3380",
+        "f1065d7d953f5f901a543c45f094fcb2bfd0ab66"
+      ],
+      "path": "projection",
+      "source": [
+        "examples/contrast_autonomy_projection.py"
+      ]
+    },
+    "plans": {
+      "commits": [
+        "3e297d2f2e92462f95e6fcf379307eff13070d9b",
+        "d43226cde876a91dcd61b24cbf2b9bcbbb0621b6",
+        "dd66b936f9935a0634ae99545520da863755a318"
+      ],
+      "path": "reach/consequences.json.gz",
+      "source": [
+        "examples/diagnose_autonomy_plans.py"
+      ]
+    },
+    "bounds": {
+      "commits": [
+        "3448e6f59e34091ade1d824c9329b6c973eac75d",
+        "6faf3930c3e0e682fe3a54f480ecdcebcb6e2def",
+        "e53a880e8ada7521c1b3c35352b4abaf5ec71a14"
+      ],
+      "path": "reach/enclosures.json.gz",
+      "source": [
+        "examples/check_autonomy_enclosures.py",
+        "blackstar/autonomy/enclosure.py"
+      ]
+    },
+    "confidence": {
+      "commits": [
+        "6bd5e7050239af7c370ef58cb340291f348e1697",
+        "8dd27c6d21a7e88b4f85e2e8b4edb9a3b2f6d764",
+        "33fbcfe5abb2f88f257e1650362c6086a81a42da"
+      ],
+      "path": "confidence",
+      "source": [
+        "examples/check_autonomy_law_sets.py",
+        "blackstar/autonomy/compatibility.py"
+      ]
+    },
+    "depth": {
+      "commits": [
+        "6bd5e7050239af7c370ef58cb340291f348e1697",
+        "aaa800d72f3c44db32bf505f9d87271e88b12f2b",
+        "b9d148c84f593cab08b21f5585bb6eee2638c40c"
+      ],
+      "path": "depth",
+      "source": [
+        "examples/contrast_autonomy_depth.py"
+      ]
+    },
+    "regions": {
+      "commits": [
+        "4ec9d710f49d65db06ef98cb355abdb305743b65",
+        "9c21e1bc2748d6b516fd1d337cf8b0066e77aad6",
+        "a1453323110202637350c9bf5c6a0301714f5e40"
+      ],
+      "path": "reach/regions.json.gz",
+      "source": [
+        "examples/review_autonomy_regions.py"
+      ]
+    }
+  }
+}
