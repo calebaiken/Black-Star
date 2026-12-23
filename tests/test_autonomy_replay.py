@@ -73,7 +73,14 @@ def test_frozen_public_records_and_all_registered_effects(tmp_path):
     assert totals["restarts"] == 114 and totals["checkpoints"] == 1048
     assert totals["prediction_jobs"] == 580 and totals["comparisons"] == 4726
     assert all(sum(x.values()) == 72 for x in totals["primary"].values())
-    for name in ("totals.json", "compute.csv", "budgets.csv", "primary.csv", "primary.md"):
+    for name in (
+        "totals.json",
+        "compute.csv",
+        "budgets.csv",
+        "primary.csv",
+        "primary.md",
+        "signals.csv",
+    ):
         assert (directory / name).read_text(encoding="utf8") == (
             ARCHIVE / "overview" / name
         ).read_text(encoding="utf8")

@@ -203,6 +203,46 @@ def budgets(study, stage):
         }
 
 
+def signal_profiles(stage):
+    """Summarize within-fit diagnostics. Updates are correlated observations, not replicates."""
+    _, rows = training("signals", stage)
+    spectra = read(folder("signals", stage) / "spectra.json.gz")
+    joint = {(s["arm"], s["seed"]): s for s in spectra if s["panel"] == "joint"}
+    for row in sorted(rows, key=lambda r: (r["name"], r["seed"])):
+        samples = row["objective_gradients"]
+        require([g["step"] for g in samples] == [1, *range(10, 301, 10)], "gradient times")
+        arm, seed = row["name"], row["seed"]
+        cosines = [g["cosine"] for g in samples if g["cosine"] is not None]
+        ratios = [g["weighted_norm"] / g["primary_norm"] for g in samples if g["primary_norm"]]
+        record = joint.pop((arm, seed), {})
+        require(bool(record) == (arm != "rotation"), "latent spectrum")
+        yield {
+            "stage": stage,
+            "arm": arm,
+            "seed": seed,
+            "logged": len(samples),
+            "encoder_cosines": len(cosines),
+            "encoder_cosine_mean": statistics.fmean(cosines) if cosines else None,
+            "conflict_fraction": statistics.fmean(c < 0 for c in cosines) if cosines else None,
+            "gradient_ratio_mean": statistics.fmean(ratios) if ratios else None,
+            "gradient_ratios": len(ratios),
+            **{
+                "joint_" + k: record[k]
+                for k in (
+                    "mean_variance",
+                    "effective_rank",
+                    "within_orbit_fraction",
+                    "leading_fraction",
+                    "offdiag_corr_rms",
+                    "collapsed",
+                    "phase_blind",
+                )
+                if record
+            },
+        }
+    require(not joint, "unpaired joint spectrum")
+
+
 def build(outputs):
     stages = {s: [row for k in TITLES for row in contrasts(k, s)] for s in STAGES}
     for rows in stages.values():
@@ -221,6 +261,7 @@ def build(outputs):
         table(tmp / "primary.csv", stages["pilot"] + stages["confirm"])
         publish_bytes(tmp / "primary.md", ("\n".join(contrast_table(stages)) + "\n").encode())
         table(tmp / "compute.csv", costs)
+        table(tmp / "signals.csv", (r for s in STAGES for r in signal_profiles(s)))
         table(
             tmp / "budgets.csv",
             (
