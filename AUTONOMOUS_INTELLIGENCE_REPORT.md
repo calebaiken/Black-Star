@@ -457,8 +457,11 @@ closure error was below 2.1 × 10⁻¹⁵ in confirmation.
 
 The last three columns are mean normalized squared-error contributions.
 They add to mean normalized MSE before rounding. Squaring a mean NRMSE
-gives a different quantity. Phase is evaluated when resolved and the
-coverage is reported alongside conditional errors.
+gives a different quantity. An unresolved prediction for a resolved
+target incurs the maximum circular error of four. All directions were
+resolved on this panel. Unwrapped phase drift also needs each increment
+to be unambiguous. That test retained 99.22% of base and 98.91% of
+matched trajectories, so their drift means are conditional.
 
 ![Paired state and phase differences and the amplitude decomposition](results/autonomy/figures/prediction.svg)
 

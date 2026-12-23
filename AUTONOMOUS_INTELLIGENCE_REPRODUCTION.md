@@ -4,8 +4,11 @@
 
 Use the root of `research/autonomous-compositional-intelligence`. The wheel
 contains the library and CLI. Keep `examples/`, `configs/` and `results/` from
-the same source revision for the studies. No training data download, GPU,
-Polyloquy, background service or paid resource is required. Start each
+the same source revision for the studies. Include the full `results/`
+tree. The data generator checks overlap with earlier releases and
+needs their keys, including `results/composition/algebra/prior.json.gz`.
+No training data download, GPU, Polyloquy, background service or
+paid resource is required. Start each
 independent run in an unused local directory under `runs/`. Records are
 written once. Use a filesystem with hard links and same-volume atomic
 renames. Use short NTFS paths on Windows, for example `C:\bs`.
@@ -14,14 +17,18 @@ renames. Use short NTFS paths on Windows, for example `C:\bs`.
 |---|---|---|
 | Check published results | Source checkout | None |
 | Inspect a learned plan | Source plus `readers.zip` or `weights.zip` | None |
-| Repeat all 580 prediction jobs | Source, `weights.zip` and `groups.zip` | None |
+| Repeat the first 580 prediction jobs | Source, `weights.zip` and `groups.zip` | None |
 | Check the training loop | Source with included smoke fixtures | A few updates per condition |
-| Regenerate all artifacts | Source, pinned CPU environment | 456 fits plus checks |
+| Regenerate the first studies | Source, pinned CPU environment | 456 fits plus checks |
+| [Repeat the later study](#repeat-the-separate-occurrence-study) | Source and first designs | 56 fits, 58 prediction jobs |
 
 If you have only Git, the full replay below builds every dataset and
 checkpoint needed for all three packs. You can also regenerate the data
 without fitting, or train just the readers. The full model pack needs
-the complete scientific grid.
+all 432 original scientific fits. It omits 24 development-only order
+runs and the later occurrence study. The data pack contains the 100
+original design files. The occurrence study uses these to exclude earlier
+evaluation cases and draws new groups locally.
 
 ## Environment
 
@@ -29,9 +36,10 @@ The [audit](results/autonomy/baseline/audit.json) records Python 3.12.14 on
 Linux x86-64. The first run used the versions below. Other kernels and
 platforms can change floating-point results, symbolic behavior and file
 encoding. A failed strict comparison deserves investigation. Keep such
-outputs separately. PowerShell 7.4.19 on Linux parsed the blocks below
-and ran the three compact reader examples. Native Windows has not been
-validated.
+outputs separately. PowerShell 7.4.19 on Linux parsed all eleven
+blocks. With the Linux interpreter path it ran the public recount,
+reader examples, wheel check and complete occurrence study including
+the group and signed-error audits. Native Windows has not been validated.
 
 ### Linux with Bash
 
@@ -364,6 +372,75 @@ try {
     Pop-Location
 }
 ```
+
+## Repeat the separate occurrence study
+
+[Study report](AUTONOMOUS_OCCURRENCE_REPORT.md) ·
+[Protocol](AUTONOMOUS_OCCURRENCE_PROTOCOL.md) ·
+[Registration and data checks](results/autonomy/sites/lineage.json) ·
+[First summaries](results/autonomy/sites/overview)
+
+Check the public tables and exercise all seven readers in a small separate
+directory. These commands work without the large designs.
+
+```bash
+python -m examples.review_autonomy_sites --output runs/sites-count
+diff -r results/autonomy/sites/overview runs/sites-count
+python -m examples.run_autonomy_sites runs/sites-quick --exercise-restart
+python -m examples.run_autonomy_sites runs/sites-quick --resume
+```
+
+```powershell
+Invoke-BlackStarPython -m examples.review_autonomy_sites --output runs/sites-count
+foreach ($file in Get-ChildItem "results/autonomy/sites/overview" -File) {
+    if ((Get-FileHash $file.FullName).Hash -ne (Get-FileHash "runs/sites-count/$($file.Name)").Hash) {
+        throw "Different occurrence summary $($file.Name)"
+    }
+}
+Invoke-BlackStarPython -m examples.run_autonomy_sites runs/sites-quick --exercise-restart
+Invoke-BlackStarPython -m examples.run_autonomy_sites runs/sites-quick --resume
+```
+
+For the full comparison, use the unpacked design files. To run with
+only Git, replace `unpack` with `generate` and supply a new path for
+the zip file. If you have already run the first full grid, skip the
+unpack line and use `runs/autonomy-repeat` for `runs/sites-repeat`
+throughout. This adds a `sites/` subdirectory. If interrupted, add
+`--resume` to the training command with the same root and settings.
+
+```bash
+python -m examples.pack_autonomy unpack runs/packs/groups.zip runs/sites-repeat
+python -m examples.run_autonomy_sites runs/sites-repeat --stage both --strict
+python -m examples.review_autonomy_sites --replay runs/sites-repeat --output runs/sites-replay.json
+python -m examples.audit_autonomy_sites runs/sites-repeat --output runs/sites-groups.json
+python -m examples.explain_autonomy_sites runs/sites-repeat --output runs/sites-explanation.json --abstentions runs/sites-abstentions.json
+for name in groups explanation abstentions; do
+    cmp "results/autonomy/sites/$name.json" "runs/sites-$name.json"
+done
+```
+
+```powershell
+Invoke-BlackStarPython -m examples.pack_autonomy unpack runs/packs/groups.zip runs/sites-repeat
+Invoke-BlackStarPython -m examples.run_autonomy_sites runs/sites-repeat --stage both --strict
+Invoke-BlackStarPython -m examples.review_autonomy_sites --replay runs/sites-repeat --output runs/sites-replay.json
+Invoke-BlackStarPython -m examples.audit_autonomy_sites runs/sites-repeat --output runs/sites-groups.json
+Invoke-BlackStarPython -m examples.explain_autonomy_sites runs/sites-repeat --output runs/sites-explanation.json --abstentions runs/sites-abstentions.json
+foreach ($name in "groups", "explanation", "abstentions") {
+    if ((Get-FileHash "results/autonomy/sites/$name.json").Hash -ne (Get-FileHash "runs/sites-$name.json").Hash) {
+        throw "Different study audit $name"
+    }
+}
+```
+
+The [installed rerun](results/autonomy/sites/replay.json) matched 168
+checkpoint tensor digests, 112 complete checkpoint files, all 58
+prediction digests and 144 paired comparisons. The duration and memory
+measurements and their enclosing file hashes can differ. Use
+`--first runs/autonomy/sites-first` in
+place of `--replay runs/sites-repeat` and omit `--output` only when
+checking restored original files. With a full Git history, verify the
+sequence with `python -S -m examples.audit_autonomy_sites_commits` or
+`Invoke-BlackStarPython -S -m examples.audit_autonomy_sites_commits`.
 
 ## Keeping the evidence usable
 
