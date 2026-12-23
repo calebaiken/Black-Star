@@ -249,6 +249,7 @@ Model predictions are frozen before the privileged control receives
 coefficients. The second implementation checks query forces against
 complex-step derivatives of scalar energies, adding external forces
 explicitly.
+
 ### Measured force scale and response
 
 [Response](blackstar/autonomy/response.py) holds all trainable tensors
@@ -349,6 +350,7 @@ space. For a separate code-space measure compare squared chord error
 with keeping the initial code fixed. Report missing skill when the
 persistence denominator is unresolved. None of these diagnostics
 asserts global invertibility, identifiability or calibrated confidence.
+
 ## E · Intrinsic dynamics, connections and learned metrics
 
 The [new local objects](blackstar/geometry/connection.py) carry a
@@ -437,6 +439,7 @@ calibrated network receives additional training speed information.
 Anisotropy and the behavior away from observed paths need not be
 identified even with an absolute scale measurement. Both chart views
 are scored from one physical initial condition.
+
 ## F · Goal-directed proof search
 
 The [state](blackstar/autonomy/routing.py) contains an ordered AXIOM
@@ -481,6 +484,7 @@ archive shares identical proofs by digest and keeps a complete index,
 including inconclusive searches and termination reasons. A competing
 search that fails to reach a proven identity is a planning failure.
 It does not disprove the identity.
+
 ### Motifs, deterministic overlap and depth
 
 The [routes generator](blackstar/autonomy/routes_data.py) wraps a long
