@@ -1,0 +1,48 @@
+{
+  "cells": [
+    [
+      "rank",
+      2011
+    ],
+    [
+      "value",
+      2011
+    ],
+    [
+      "rank",
+      2012
+    ],
+    [
+      "value",
+      2012
+    ],
+    [
+      "rank",
+      2013
+    ],
+    [
+      "value",
+      2013
+    ],
+    [
+      "rank",
+      2014
+    ],
+    [
+      "value",
+      2014
+    ],
+    [
+      "value",
+      2015
+    ],
+    [
+      "rank",
+      2015
+    ]
+  ],
+  "confirmation_sha256": "7fe3258c946df5f1ffecb3bceaf3aa2090e4c208697550b1a5df33d6b6e8eb20",
+  "decision": "retain complete registered grid, last update",
+  "design_sha256": "f7aa5985abfa1c5890bc97a00417f8a2a7082e467ee512a0d02f3d2b3a012a78",
+  "pilot_sha256": "b979672e781777f09813478637bfe186421a286a8dcbbdfb03be8828087b5420"
+}
