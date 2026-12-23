@@ -123,3 +123,46 @@ def test_equivalent_derivative_does_not_verify_the_computational_path():
     dropped = [[0, 3, 0, 0], steps[1]]
     error = classify(item, label, propose(**item, program=dropped))
     assert error["propagated"] == error["lost_edge"] == 1 and not error["verified"]
+
+
+def test_pooled_expansion_conflict_can_allow_an_exact_answer_or_preclude_it():
+    from blackstar.autonomy.calculus import execute
+    from examples.bound_autonomy_pool import ceiling
+
+    for expr, recoverable in (
+        ("((x+x)*(x*x)**3)-x**3", True),
+        ("((x+x**3)*8)*(x-7*x)**2", False),
+    ):
+        query = request(expr)
+        plan = structural(query.expression)
+        ok, conflicts = ceiling(query, plan, execute(query, plan))
+        assert "**" in conflicts["address"]
+        assert not ok["joint"] and ok["equivalent"] == recoverable
+
+
+def test_pool_bound_keeps_every_attainable_polynomial_even_with_stops():
+    import itertools
+
+    from blackstar.autonomy.calculus import execute, operators
+    from blackstar.composition.expressions import Invalid
+    from examples.bound_autonomy_pool import collisions, possibilities
+
+    # Exhaust all 40 x 40 label combinations, including illegal moves.
+    labels = [list(bits) for bits in itertools.product(range(2), range(5), range(2), range(2))]
+    for expr, domain in (
+        ("(2*3)*x", "real"),
+        ("(x**2)**3", "real"),
+        ("((x-2)**2)/x", "nonzero"),
+    ):
+        query = request(expr, domain)
+        nodes = [node for *_, node in operators(query.expression)]
+        complete = set()
+        for pair in itertools.product(labels, repeat=2):
+            if any(collisions(nodes, pair).values()):
+                continue
+            try:
+                complete.add(frozenset(execute(query, list(pair)).items()))
+            except Invalid:
+                pass
+        minimal = {frozenset(execute(query, p).items()) for p in possibilities(nodes)}
+        assert minimal and minimal == complete

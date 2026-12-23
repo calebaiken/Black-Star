@@ -83,7 +83,19 @@ loss and the average of the two binary edge losses.
 * The global control adapts the original root plus max-pool readout to
   multiple sites by combining it with raw node kind. Two occurrences of
   one kind necessarily have the same expansion prediction. This is an
-  architectural limitation of this control.
+  architectural limitation of this control. The
+  [exploratory capacity bound](examples/bound_autonomy_pool.py) relaxes
+  its weights to an arbitrary table per input. A complete plan requires
+  expansion and rule labels to agree for all sites of each kind, and
+  derivative bits to agree for all incoming edges of each child kind.
+  For an equivalent answer there are at most 2⁶ such edge tables and
+  two power expansion choices. Any valid STOP has both edges off and
+  can be replaced by its typed operation with zero result. At every
+  non-power operator the two edge bits determine expansion. Discard
+  inconsistent assignments. Executing the remaining tables over exact
+  rationals gives a per-input upper bound even before rendering and
+  verification. This argument concerns the adapted head, not all uses
+  of a pooled representation.
 * Attention adds one masked within-tree attention update. Iteration
   reinjects tentative logits and a pooled summary after three rounds,
   then runs three more rounds with shared weights.

@@ -18,6 +18,7 @@ CHECKS = {
     "height": ("audit_autonomy_height", "height/groups.json"),
     "decisions": ("review_autonomy_height", "height/checks.json"),
     "localization": ("localize_autonomy_errors", "programs/localization.json.gz"),
+    "pool": ("bound_autonomy_pool", "programs/pooled.json"),
     "plans": ("diagnose_autonomy_plans", "reach/consequences.json.gz"),
     "twins": ("contrast_autonomy_twins", "twins"),
     "response_sets": ("check_autonomy_law_sets", "confidence"),
