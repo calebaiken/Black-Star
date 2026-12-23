@@ -457,3 +457,68 @@ This is a conditional robustness model, not a bound on an actual
 CPU kernel. A failed enclosure is inconclusive even if all sampled
 answers are correct. No promise about inputs beyond the available
 message rounds. Retain both outcomes on every fit.
+## A–B · Does a learned recurrence work beyond its trained radius?
+
+**Prospective held-out inference experiment, `height`.** Both interval
+calculations on the fixed upward fits found sufficient execution margins
+for complete subtrees. The second check established closure of the
+candidate regions under one further update of any legal kind. This
+motivates a structural extrapolation test using the original last
+checkpoints and no additional supervision. The new inputs are held
+out. The seeds and weights are exactly those in `reach`, hence this
+is no additional training replication.
+
+Create two equal-topology terms with opposite root expansion decisions
+by exchanging one constant and one variable at distances **11, 12 or
+13**. Use each of addition, subtraction and multiplication at the root,
+with a product and a power of a compound base in the right child.
+The left spine is initially constant. Include a fixed outer division by
+the independent variable on half the groups, with the nonzero domain
+retained. Count depth in edges inside the numerator, since the outer
+quotient is supplied separately. Reserve two pilot and five confirmation
+pairs per depth × root kind × domain stratum. Keep the two partners and
+their original, renamed and commuted views together. Reject historical
+functions, derivatives, masked layouts, AC shapes and previous study
+groups. Generate without model predictions or verifier success filters.
+The trees may exceed the earlier 64-token prompt budget. Use a graph
+compiler directly on the bounded AXIOM input, with identical channels
+on overlaps. No Small decoder comparison at the extended text length.
+
+For **all** upward and pointer models from the six- and ten-round
+training runs, compare their original prediction with fourteen
+synchronous rounds using the same weights. Also evaluate a single
+bottom-up sweep of the same upward network. Compute each node's scalar
+from final child scalars once in increasing order of height. Evaluate
+the local decision from the two child kinds and their scalar sum,
+binding each edge by the child's final logit. This traversal supplies
+syntax and scheduling only. It has no dependency test, teacher
+locations or calculus labels. In exact arithmetic a node of height
+h stabilizes after its dependency has been evaluated h+1 times.
+The fourteen-round and scheduled programs should agree, including
+any redundant operations on constants. Check actual FP32 decisions
+and report mismatches. Include the deterministic structural control.
+Use the unchanged typed executor, independent coefficient comparison
+and SENTINEL derivative check. Count failures and unsupported cases
+on the full sample. A small step evaluation count is not a guarantee
+of faster implementation.
+
+The **four primary effects** compare the scheduled ten-round-trained
+upward weights with (i) the same weights at their original radius and
+(ii) the ten-round-trained conventional pointer expanded to fourteen
+rounds. Expect higher **both roots correct** and **both verified**
+fractions on the pooled balanced panel, using 4,000 crossed paired
+resamples of the original seeds and whole pairs within the 18 strata.
+Use the earlier support criterion. The first comparison has an exact
+root blind spot by construction. The second gives both methods access
+to the whole tree. Neither matches compute. Record local evaluation
+counts, inference times, per-depth, domain, exact-plan, equivalence and
+failure diagnostics, including the six-round and supplied controls.
+A certificate conditional on real computation and bounded errors does
+not cover the numerical implementation or guarantee acceptance by a
+resource-bounded verifier.
+
+Freeze the generator, ordered data commitments, original tensor
+identities, graph compiler, schedules and scorer before pilot inference.
+Bind the complete grid to the pilot before confirmation, without
+dropping settings. Reproduce from the independent installation's
+training replay. Archive first outputs as digests and grouped records.
