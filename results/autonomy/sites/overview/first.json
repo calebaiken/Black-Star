@@ -1,0 +1,26 @@
+{
+  "confirm": {
+    "checkpoints": 105,
+    "effects": 72,
+    "fits": 35,
+    "positive": 3,
+    "predictions": 36,
+    "primary": 8,
+    "restarts": 7,
+    "rows": 5832,
+    "training_values_sha256": "ce9867f51ef0fc0058956504c3aac95f97221384350cedb53675ca177b744519",
+    "updates": 10500
+  },
+  "pilot": {
+    "checkpoints": 63,
+    "effects": 72,
+    "fits": 21,
+    "positive": 3,
+    "predictions": 22,
+    "primary": 8,
+    "restarts": 7,
+    "rows": 1188,
+    "training_values_sha256": "71e9fd03155dceae71b66da40aa6bf7d86434a4d030ae13804a72ae20e65eac1",
+    "updates": 6300
+  }
+}

@@ -1,0 +1,15 @@
+study,stage,arm,fits,parameters,steps,batch,lr,precision,presentations,supervision,labels_min,labels_max,auxiliary_vectors,update_cpu_mean_s,update_cpu_median_s,peak_process_bytes
+sites,pilot,context,3,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,2.0036847840000003,1.941076607,350298112
+sites,pilot,global,3,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.9605348163333334,2.00612244,350298112
+sites,pilot,indexed,3,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.9449405823333334,1.9550473160000001,350298112
+sites,pilot,ordered,3,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,2.015747827666667,2.06506583,350298112
+sites,pilot,pointer,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.831430949666667,1.8168743090000001,350298112
+sites,pilot,upward,3,7675,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.916089994,1.8939215660000002,350298112
+sites,pilot,weighted,3,7675,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,2.0425216496666665,1.939542542,350298112
+sites,confirm,context,5,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.7189650652000001,1.736098007,350941184
+sites,confirm,global,5,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.7847066198000001,1.6686153380000002,350941184
+sites,confirm,indexed,5,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.6120282164000002,1.6547030090000001,350941184
+sites,confirm,ordered,5,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.7417861124000003,1.796616122,350941184
+sites,confirm,pointer,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.6004952328000002,1.5421113480000002,350941184
+sites,confirm,upward,5,7675,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.6872734134000003,1.6966048020000002,350941184
+sites,confirm,weighted,5,7675,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.7439636012000002,1.6455877810000001,350941184
