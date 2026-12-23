@@ -273,3 +273,45 @@ supplied constructions, not learned geodesic equations.
 The two studies reuse no fitted models. Their measurement code and
 independent audits are committed before scientific fitting. Each
 confirmation receives its own decision record after full pilot review.
+## F follow-up · Can a ranker navigate longer derivations?
+
+**New prospective study, `routes`.** Both greedy and beam rankers tied
+edit search at 100% in the first composite panel. A diagnostic on
+twelve deeper problems (only three recurring deep components) gave
+66.7% learned rank success against 25% greedy edit success. That
+difference could be specific to search ordering, the small sample,
+or a particular subproof. Test on fresh identities using two panels.
+
+1. `recurring` repeats the three long local motifs with new surrounding
+   contexts and co-occurring goals. This measures transfer to fresh
+   compositions involving published motifs.
+2. `different` uses eight additional long witness patterns, written
+   independently of any scored output on the new problems. All use
+   the same legal operators. The generator takes cases without
+   consulting policy successes, mismatch, greedy costs or difficulty
+   for any particular method. Block canonical equality groups and
+   masked endpoint reuse across both panels and all earlier math
+   studies. Keep distinct constants, contexts and domains together
+   **within** each long motif for the primary analysis.
+
+Use the original F development and validation problems only, no deep
+training, new paired seeds and training banks, the same width, 300
+updates, loss definitions, 12 expanded states and 16 SENTINEL calls.
+Evaluate every prior search and a new deterministic heuristic based
+on exact common subexpressions. Count unmatched subtrees including
+multiplicity on both sides of a candidate and its goal. Prefer fewer,
+breaking ties by the ordered edit heuristic, then by enumeration order.
+Apply both greedy and width-two search. This uses the same supplied
+features as the value MLP. No change to the rule library or permission
+to accept an unchecked move.
+
+Compare rank against edit and against subtree overlap, each in greedy
+and width-two form on each panel. Predict higher verified success.
+The eight primary intervals use crossed seed and **whole long motif**
+resampling. This is deliberately conservative about pseudoreplication
+from the same short catalog. Report grouped per-seed differences,
+per-motif results, and secondary intervals resampling identities inside
+fixed motif strata. Keep calls and proof lengths alongside success,
+record rule and budget failures and replay every accepted derivation.
+A gain on recurring motifs alone cannot support transfer to other
+proof patterns. Three or eight motifs are too few for a broad claim.
