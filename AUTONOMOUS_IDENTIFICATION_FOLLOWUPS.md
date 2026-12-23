@@ -105,3 +105,35 @@ A better root decision alone does not establish compositional execution.
 Keep the blind-spot checks exact and preserve failures, even if none
 of the directional hypotheses is supported. Freeze generator, audit,
 seeds, all samples and executable scoring before fitting.
+## C · How much of the distinguishing force signal survived?
+
+**Exploratory decomposition on the first outputs.** The clock basis
+model's relative probe error barely changed with access to history.
+Graph models improved rollout more consistently than force prediction.
+The original absolute squared training loss, relative evaluation and
+wide range of force scales could obscure useful distinctions between
+twins. Re-examine the frozen force predictions without changing the
+training or the registered metrics.
+
+For every method with predicted probes, partition each original physical
+group into its exact first-observation equivalence classes. Let P, F
+denote predicted and true vectors on the common probes. Center each
+within its class, writing P′, F′. Use equally weighted scalar components
+and report
+
+* within-class MSE E‖P′−F′‖², common-mode MSE E‖mean(P−F)‖² and total
+  MSE. Check additive closure per class.
+* relative skill `1 − E‖P′−F′‖² / E‖F′‖²`. A method always predicting
+  identical forces for the twins scores zero. The target scores one.
+  Also compute response gain `E(P′·F′)/E‖F′‖²`. A negative gain means
+  opposite movement on average.
+* For graphs split initially attractive pairs from initially repulsive
+  pairs. Compare absolute force RMSE and relative force error. Keep
+  both pairs in their common original group in pooled results.
+
+Aggregate by original physical group and seed. Include the first and
+nine-frame sparse estimates, direct, initial-only, equivariant where
+available, potential, basis and hybrid models. The privileged solver
+is excluded because its probes are computed only in grading. Verify
+the analytical ambiguity bound and the first-frame negative controls.
+Treat any resulting hypotheses about model changes as new questions.
