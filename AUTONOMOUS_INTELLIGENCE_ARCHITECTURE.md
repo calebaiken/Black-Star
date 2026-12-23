@@ -469,3 +469,182 @@ archive shares identical proofs by digest and keeps a complete index,
 including inconclusive searches and termination reasons. A competing
 search that fails to reach a proven identity is a planning failure.
 It does not disprove the identity.
+### Motifs, deterministic overlap and depth
+
+The [routes generator](blackstar/autonomy/routes_data.py) wraps a long
+proof and a short proof in a fresh common expression. Its label is a
+witness, an upper bound on the shortest path. A scheduled transition
+can alter either subproblem. The [overlap control](blackstar/autonomy/routes_score.py)
+counts unmatched **occurrences** on both sides after subtracting
+common subtrees as a multiset. It uses the candidate–goal features
+available to the value network. Its score is \(128 U+D\) for unmatched
+count U and ordered mismatch D. The bounded size of both trees keeps D
+below 128. This implements lexicographic priority. Recurring and new
+witness motifs have separate panels. An entire long motif is the
+resampling unit. The secondary `_cases` panels condition on this
+specific set of motifs and resample identities inside each.
+
+A fully occupied width-two search consumes \(1+2(d-1)\) expansions to
+finish the transitions to depth d. Twelve expansions cannot complete
+that schedule through depth seven. Smaller frontiers and shorter
+solutions are possible. The [budget check](examples/contrast_autonomy_depth.py)
+therefore re-runs the same policies and actual verification calls at
+23 expansions and 24 calls. Report consumed counts, recoveries and
+lost successes. Never treat additional budget as a change of search
+quality at the original budget.
+
+## When does an upward recurrence suffice?
+
+The [traversal](blackstar/autonomy/traversal.py) accepts a typed
+occurrence tree. It discards names and numeric values for selection.
+Write \(e_i\) for its node-kind one-hot vector of length seven,
+\(C_i\) for its two children or the empty set and set \(m_i^0=0\).
+The exact forward definitions at the decision step are
+
+\[
+s_i^r=\sum_{j\in C_i}m_j^r,\qquad
+m_i^{r+1}=\sigma\big(f_\theta(e_i,s_i^r)\big),\qquad
+d_i^r=g_\theta\left(e_i,\sum_{j\in C_i} e_j,s_i^r\right).
+\]
+
+Here f has one scalar output and g has six outputs. Both MLPs have two
+tanh hidden layers of width 54. At a binary occurrence the expansion
+bit is the strict positivity of the first g logit. The remaining five
+select a rule by argmax. For each ordered child, the sign of its
+own f logit at the final incoming sum decides whether to use that
+derivative. Subtraction keeps the operand order for execution even
+though swapping children preserves the expansion decision and opcode.
+
+Leaves have a constant message after one evaluation. If every child
+of a height-h subtree has stabilized by update h, the parent message
+stabilizes by h+1 and its decisions use final child messages by h.
+This proves equivalence in exact arithmetic between enough synchronous
+rounds and an increasing-height traversal. A packed sweep visits each
+occurrence once for f and each internal node once for g. It gathers
+ordered child logits for the edge decisions. Its longest dependency
+path is bounded by tree height. The sparse child indices and dense
+six-channel comparison graph are compiled from the same preorder.
+The graph extends to the inherited 63-node, 14-level AXIOM limit
+independently of the smaller prompt decoder. [Tests](tests/test_autonomy_traversal.py)
+check channel equality on the common domain and stabilized logits on
+untrained networks. The [height transfer](blackstar/autonomy/height_score.py)
+checks actual FP32 decisions after training, on fresh pairs at
+distances 11–13.
+
+### A sufficient decision property for a stored network
+
+Label each occurrence by its kind and a **proof-only** bit indicating
+variable occurrence. There are ten possible classes. Two leaves have
+fixed bits and four operators each admit both bits. For powers the
+exponent is a positive integer literal. Let \(I_c\) enclose the
+stabilized message for class c. Require all of the following locally.
+
+1. Each leaf output lies in its own interval. For every legal parent and
+   pair of child types a,b, the output for every input in \(I_a+I_b\)
+   lies in the parent's interval. Induction then gives inclusion at
+   every complete subtree.
+2. All binding logits have the correct strict sign. For binary arithmetic
+   the expansion bit must be true exactly when both children contain
+   the variable. For powers it must be true exactly for a compound,
+   variable-dependent base.
+3. The lower bound of at least one admissible rule must exceed **every**
+   upper bound of the other, inadmissible rules. On active expressions
+   only the typed operator is admissible. For a canonical plan the only
+   admissible instruction on a constant subtree is stop. For correct
+   execution the typed operator is also allowed there. Its two inactive
+   derivative inputs force a zero output, including the unbound power
+   case in [the executor](blackstar/autonomy/calculus.py).
+
+By structural induction, conditions 1–3 under the relaxed criterion
+give the exact derivative with the **supplied** leaf derivatives and
+rules. The base case is constant or variable. A discarded derivative
+is zero. For a compound power, a required inner derivative propagates
+through the supplied factor \(n u^{n-1}\). For a literal power of the
+variable the implicit inner derivative is one. A wrapper \(P/x\)
+requires \(x\ne0\) and applies the supplied quotient formula.
+Cancellation does not erase that restriction. Syntactic dependence
+can remain true when an algebraic derivative vanishes. The stronger
+canonical criterion still distinguishes stop from redundant work.
+
+[The first calculation](blackstar/autonomy/enclosure.py) propagates
+height-dependent hulls, with endpoints in units of \(2^{-40}\).
+Every finite FP32 coefficient is an integer multiple of \(2^{-149}\).
+The affine endpoint sums are integer operations followed by floor
+and ceiling. For the sigmoid, enclose the correctly rounded decimal
+exponential between its immediate decimal neighbors, use monotonicity
+and exact rational endpoint divisions, and express tanh through the
+sigmoid. Handle the remote tails using \(e>2\). Where sufficient
+margins remain unresolved, split the scalar sum, up to 16 intervals.
+A negative interval margin alone is inconclusive. The [witness check](examples/check_autonomy_enclosures.py)
+requires concrete inputs and checks the discrete ideal decisions.
+
+[The second calculation](examples/review_autonomy_regions.py) treats
+the previous message boxes only as candidates. Expand both sides
+by 0.00005. Use directed 72-digit arithmetic and enumerate both
+leaves, \(3\cdot10^2\) ordered binary inputs and ten power bases.
+For \(0\le t<64\), \(N=2^{42}\), the inequalities for
+\(\log(1+u)\le u\) and \(\log(1-u)\le-u\) give
+
+\[
+(1-t/N)^N\ \le\ e^{-t}\ \le\ (1+t/N)^{-N}.
+\]
+
+Repeated squaring evaluates the two bounds. For \(t\ge64\) use
+\(e^{-t}<2^{-64}\), and for negative arguments use sigmoid symmetry.
+Test the whole parent sum interval first. A sufficient enclosure there
+covers all 16 subintervals. Otherwise check the subintervals separately
+with overlapping outward-rounded boundaries. In addition to the ideal
+test, permit absolute errors up to \(10^{-6}\) on the incoming sum,
+each affine result, each tanh and each sigmoid, with exact kind counts.
+These bounds are hypotheses on arithmetic. They have **not** been
+proved for a particular matrix library. Neither calculation asserts
+correct lexical parsing, finite output capacity, verifier completeness
+or correctness of truncated messages on a taller input.
+
+## Conditional uncertainty over graph supports
+
+The [compatibility check](blackstar/autonomy/compatibility.py) asks a
+different question from sparse selection. Apply it to m net force
+components with a fixed three-column design X and independent
+\(N(0,\sigma^2)\) measurement errors within one episode. For an
+orthonormal three-frame Q containing the columns of X, project onto Q
+and its orthogonal complement. The test requires
+
+\[
+\min_{\beta\in C}\|Q^\top(y-X\beta)\|^2
+  \le \sigma^2\chi^2_{3,.975},\qquad
+\|(I-QQ^\top)y\|^2\le \sigma^2\chi^2_{m-3,.975}.
+\]
+
+For the true in-family mean the projected residual before minimization
+has the corresponding chi-squared law after division by the variance.
+A union bound gives at least 95% inclusion per episode and prefix under
+the stated assumptions in exact arithmetic. It gives no joint coverage
+promise across episode families or repeated time prefixes. QR supplies
+the full frame even for rank-deficient data. Numerical rank is reported
+separately. In the noiseless calculation use whole-vector RMS tolerance
+\(10^{-8}\). The simple rays admit a clipped projection. For the
+two-generator core cone compare both faces with a feasible least-squares
+interior solution. Nearly collinear designs deserve particular caution.
+
+The closed sign constraints include a negative constant force
+coefficient on the boundary of the core family. Consequently a true
+push can be compatible with two families even with arbitrarily precise
+measurements. This is a deliberate ambiguity. An empty set rejects the
+specified library only under the measurement assumptions. These tests
+use observed net forces and exact positions. Errors in measured
+positions would change the statistical problem.
+
+## Inspection and replay boundaries
+
+The [portable reader](blackstar/autonomy/portable.py) builds architectures
+and expected tensor digests from trusted source records. The optional
+weight archive holds only fixed-size little-endian arrays in state-dict
+order. Its entries cannot specify Python classes or tensor shapes.
+A full training restart requires the original trusted local training
+checkpoint. The [trace](blackstar/autonomy/trace.py) keeps the learned
+instructions, supplied operations, original domain, answer and
+SENTINEL verdict separate. Local inspection does not use a target
+derivative. The [public benchmark grader](blackstar/autonomy/programs_score.py)
+additionally requires agreement with an independent coefficient map.
+These experimental paths do not extend the public NEXUS contract.
