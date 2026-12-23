@@ -150,3 +150,36 @@ def test_occurrence_release_includes_all_primary_results_without_refitting(tmp_p
     export(out, receipt)
     for name in ("first.json", "compute.csv", "budgets.csv", "primary.csv"):
         assert (out / name).read_text("utf8") == (archive / "overview" / name).read_text("utf8")
+
+
+def test_project_state_separates_the_original_grid_from_the_followup():
+    from blackstar.generalization.partition import sha
+    from examples.summarize_autonomy import contrasts, resources
+
+    original = read(Path("PROJECT_STATE.json"))["experiments"]["autonomy-1"]
+    study = original["occurrence_followup"]
+    assert sha(read(Path(study["design"]))) == study["design_sha256"]
+    for stage, col in [("pilot", "pilot_seeds"), ("confirm", "confirmation_seeds")]:
+        assert read(Path(study["config"]))["stages"][stage]["seeds"] == study[col]
+    totals = original["including_occurrence_followup"]
+    for key in [
+        "fits",
+        "updates",
+        "presentations",
+        "restarts",
+        "checkpoints",
+        "prediction_jobs",
+        "comparisons",
+    ]:
+        assert sum(resources("sites", s)[key] for s in ("pilot", "confirm")) == study[key]
+        assert original[key] + study[key] == totals[key]
+    results = list(contrasts("sites", "confirm"))
+    assert study["primary"] == len(results)
+    assert study["support"] == sum(r["verdict"] == "supports" for r in results)
+    assert study["inconclusive"] == sum(r["verdict"] == "inconclusive" for r in results)
+    assert study["opposite"] == sum(r["verdict"] == "opposite" for r in results)
+    fresh = read(Path(original["verification"]["fresh_environment"]))
+    assert fresh["effects_including_height"] == original["comparisons"]
+    assert fresh["prediction_digests_including_height"] == original["prediction_jobs"]
+    assert totals["replayed_predictions"] == totals["prediction_jobs"]
+    assert totals["replayed_tensors"] == totals["checkpoints"]

@@ -1813,11 +1813,68 @@
         "matching_weights": 1048,
         "identical_checkpoint_files": 592,
         "matched_prediction_jobs": 580,
-        "scope": "Same software and CPU. Independent analytical and numerical controls for individual claims. No external replication or native Windows validation."
+        "scope": "Same software and CPU. Independent analytical and numerical controls for individual claims. No external replication or native Windows validation.",
+        "fresh_environment": "results/autonomy/replay/fresh.json"
       },
       "checkpoints_in_git": false,
       "first_local_root": "runs/autonomy/first",
-      "jepa_default": false
+      "jepa_default": false,
+      "occurrence_followup": {
+        "scope": "Separate study with fresh held-out pairs and training seeds. The 456-fit grid and portable catalogs remain fixed.",
+        "protocol": "AUTONOMOUS_OCCURRENCE_PROTOCOL.md",
+        "post_fit_method": "AUTONOMOUS_OCCURRENCE_AUDIT.md",
+        "config": "configs/autonomy_sites.json",
+        "pilot_seeds": [
+          2101,
+          2102,
+          2103
+        ],
+        "confirmation_seeds": [
+          2111,
+          2112,
+          2113,
+          2114,
+          2115
+        ],
+        "design": "results/autonomy/sites/design/index.json",
+        "lineage": "results/autonomy/sites/lineage.json",
+        "groups": "results/autonomy/sites/groups.json",
+        "first": "results/autonomy/sites/overview/first.json",
+        "effects": "results/autonomy/sites/overview/primary.csv",
+        "costs": "results/autonomy/sites/overview/compute.csv",
+        "budgets": "results/autonomy/sites/overview/budgets.csv",
+        "confirmation": "results/autonomy/sites/confirm/review/means.csv",
+        "replay": "results/autonomy/sites/replay.json",
+        "explanation": "results/autonomy/sites/explanation.json",
+        "abstentions": "results/autonomy/sites/abstentions.json",
+        "design_sha256": "b9843c0f352c36581b7e8e9e70e6d8c916f7a00fbbad12e7d1fdf865c4d5c1fc",
+        "fits": 56,
+        "updates": 16800,
+        "presentations": 268800,
+        "restarts": 14,
+        "checkpoints": 168,
+        "prediction_jobs": 58,
+        "comparisons": 144,
+        "peak_bytes": 358875136,
+        "primary": 8,
+        "support": 3,
+        "inconclusive": 5,
+        "opposite": 0,
+        "first_local_root": "runs/autonomy/sites-first/sites",
+        "finding": "At equal parameter count and initialization, local states improved verified pairs over an indexed global reader from zero to 52.84 percent. Both upward arms verified every pair. One seed supplied the STOP-weighting gain, with intervals including zero."
+      },
+      "including_occurrence_followup": {
+        "fits": 512,
+        "updates": 153600,
+        "presentations": 2457600,
+        "restarts": 128,
+        "checkpoints": 1216,
+        "prediction_jobs": 638,
+        "comparisons": 4870,
+        "primary_per_stage": 80,
+        "replayed_tensors": 1216,
+        "replayed_predictions": 638
+      }
     }
   },
   "interfaces": {
