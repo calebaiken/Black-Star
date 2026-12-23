@@ -315,3 +315,16 @@ fixed motif strata. Keep calls and proof lengths alongside success,
 record rule and budget failures and replay every accepted derivation.
 A gain on recurring motifs alone cannot support transfer to other
 proof patterns. Three or eight motifs are too few for a broad claim.
+## A–B · What did the correct answer hide?
+
+**Post-confirmation diagnostic on reach.** The ten-round upward
+reader verified both derivatives on all the distant pairs. It only
+matched both reference plans on 87.1%. Recheck every program on both
+stages. Count errors at roots and proper descendants. Distinguish
+differences between a constant-stop instruction and another rule
+with inactive operands, redundant differentiation of an inactive
+subtree, and omitted active work. Count sites and expressions
+separately. Test whether changes of rule on syntactically constant
+subtrees with no active edge can affect the derivative. Keep every
+original score. Never relabel a noncanonical program as a correct
+structural prediction because of the final answer.
