@@ -86,3 +86,24 @@ def test_smaller_amplitude_can_lower_mse_with_the_wrong_phase():
     assert correct["alignment"] == 1 and correct["mse"] == correct["angular"] == 0
     with pytest.raises(ValueError):
         split(y, 0 * y, start)
+
+
+def test_projecting_free_space_motion_already_turns_on_the_sphere():
+    import math
+
+    import torch
+
+    from examples.contrast_autonomy_projection import project_path, scalar
+
+    initial = torch.tensor(
+        [[2.0, 0.0, 0.0, 0.0, 3.0, 0.0], [2.0, 0.0, 0.0, 0.0, 0.0, 0.0]], dtype=torch.float64
+    )
+    for keep in (False, True):
+        path = project_path(initial, 2.0, 1.0, 16, keep)
+        torch.testing.assert_close(
+            path, torch.tensor(scalar(initial.numpy(), 2.0, 1.0, 16, keep))
+        )
+        assert path[0, 1, 0] < 2.0 and path[0, 1, 3] < 0.0
+        predicted = 3.0 if keep else 1 / math.sqrt(1 / 9 + 1 / 64)
+        assert abs(float(path[0, -1, 3:].norm()) - predicted) < 1e-13
+        assert torch.equal(path[1], initial[1].expand_as(path[1]))
