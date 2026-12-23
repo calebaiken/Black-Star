@@ -1,0 +1,25 @@
+{
+  "analysis_cpu_s": 2.452214173999998,
+  "diagnostics": {
+    "attempt_outcomes": {
+      "no further legal move": 5,
+      "node budget": 324,
+      "target reached": 1071,
+      "verification budget": 56
+    },
+    "proofs_sha256": "fc236bd38c87d6cb734d2a8928d33c9c5af61bf8dc45f9e0fc8eb945ff4a53ab",
+    "rejected": 0,
+    "unique_proofs": 183
+  },
+  "effects": 168,
+  "effects_sha256": "bf6008b09c32de80260f0940b5cab97cdf49a7aec96243187e269eb9b2e1fee5",
+  "group_cells": 1456,
+  "inference_cpu_s": 22.613025591999996,
+  "lock_sha256": "5c1bd32e337f9cbd4460e27adf389a298b8fb8e0056f1d0a0de2dd2a82262787",
+  "observations_sha256": "c9273fbc2085d926a2ac09506b9a7f5eee1129ac165897b36a7a8ad377bdd5bf",
+  "outputs_sha256": "eaf15aea244bc894f470e95cef8767a48f56feb54b6573b723bd53cd2815d441",
+  "peak_analysis_bytes": 307146752,
+  "peak_inference_bytes": 284143616,
+  "rows": 1456,
+  "test_sha256": "44a4b48e624cb1143db4112b1a970c8ea4f66077e315e3a5709103d648bade60"
+}
