@@ -102,3 +102,58 @@ def test_figures_are_derived_from_the_bundled_evidence(tmp_path):
         svg = ET.parse(path).getroot()
         assert svg.attrib["role"] == "img" and svg.findtext("{*}desc")
         assert not svg.findall(".//{*}script")
+
+
+def test_installed_replay_matches_every_first_output_and_supplemental_record():
+    import hashlib
+
+    from blackstar.autonomy.design import ARCHIVE
+    from examples.summarize_autonomy import folder
+
+    root = ARCHIVE / "replay"
+    results = read(root / "portable.json")
+    installation = read(root / "installed.json")
+    replay = read(root / "training.json")
+    observed = read(ARCHIVE / "overview/totals.json")
+    restarts = read(root / "restarts.json")
+    assert results["weights_zip_sha256"] == installation["packs"]["weights.zip"]["sha256"]
+    assert (
+        installation["example_sha256"]
+        == hashlib.sha256((ARCHIVE / "height/example.json").read_bytes()).hexdigest()
+    )
+    assert (
+        installation["new_prediction_jobs"] == results["matched"] == observed["prediction_jobs"]
+    )
+    assert len(results["panels"]) == 2 * (len(STUDIES) + 1)
+    assert sum(r["matched"] for r in results["panels"].values()) == results["matched"]
+    for k, row in results["panels"].items():
+        study, stage = k.split("/")
+        expected = read(folder(study, stage) / "analysis.json")
+        assert row["outputs_sha256"] == expected["outputs_sha256"]
+        if study == "height":
+            record = installation["height"][stage]
+            assert row["matched"] == record["jobs"]
+            for field in (
+                "effects_sha256",
+                "outputs_sha256",
+                "observations_sha256",
+                "test_sha256",
+            ):
+                assert record[field] == expected[field]
+        else:
+            assert replay["results"][k]["outputs_sha256"] == row["outputs_sha256"]
+    summary = replay["summary"]
+    assert summary["repeat_restarts"] == 0 and summary["first_restarts"] == observed["restarts"]
+    assert summary["fits"] == restarts["restarts"] == observed["fits"]
+    assert summary["tensor_matches"] == observed["checkpoints"]
+    assert (
+        summary["file_matches"] + restarts["files"]["last_different"] == observed["checkpoints"]
+    )
+    details = read(root / "checks.json")
+    assert details.keys() == recheck_autonomy.CHECKS.keys()
+    assert sum(len(r["digests"]) for r in details.values()) == installation["post_fit_records"]
+    for key, (script, path) in recheck_autonomy.CHECKS.items():
+        assert details[key]["script"] == script
+        assert details[key]["digests"] == recheck_autonomy.compare(
+            ARCHIVE / path, ARCHIVE / path
+        )
