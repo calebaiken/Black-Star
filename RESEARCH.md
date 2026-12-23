@@ -1,5 +1,17 @@
 # Black Star 0.5.0 · Mathematical Transfer
 
+## What did the learned decisions contribute?
+
+[New prospective tests](AUTONOMOUS_INTELLIGENCE_REPORT.md) separate
+choosing operator sites from supplying calculus, and predicting forces
+from identifying equations. The upward reader transferred a dependency
+decision beyond training depth. An answer check still missed noncanonical
+steps. A clean force history can distinguish observational twins within
+a fixed library. Noise and overlapping families limit identification.
+With matched encoder gradients the latent auxiliary traded phase accuracy
+for a smaller state error. [Follow-up priorities](ROADMAP.md#research-priorities)
+retain the negative results and test these mechanisms on fresh groups.
+
 ## Which supplied structures helped?
 
 On [new expressions and physical systems](COMPOSITION_REPORT.md), a

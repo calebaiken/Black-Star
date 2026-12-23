@@ -8,6 +8,35 @@ from its study module. [Reproduction instructions](REPRODUCIBILITY.md)
 identify the artifacts. The [earlier architecture cards](ARCHITECTURE.md)
 retain measurements for Dynamics.
 
+## Structure and identification · eight training grids
+
+[Architecture and supplied operations](AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md) ·
+[First measurements](AUTONOMOUS_INTELLIGENCE_REPORT.md) ·
+[Per-arm budgets](results/autonomy/overview/budgets.csv) ·
+[Checkpoint access](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)
+
+Single-thread CPU, three pilot and five separate confirmation seeds,
+300 updates of 16, constant rate, AdamW and final-step evaluation.
+The data are synthetic. The weights are research artifacts. No arm
+has a production routing policy or calibrated scientific confidence.
+
+| Family | Prediction and inputs | Supplied structure and limits |
+|---|---|---|
+| LOGOS programs, FP32 | 7,719-parameter local pointer predicts expansion, rule and two edges at every binary occurrence. Global, attention, iterative and oracle variants span 7,751–10,791 parameters. | AXIOM tree and candidate list, symbolic derivative formulas and exact rational execution. The oracle alone sees true expansion markers. Pooling ties decisions by kind. |
+| Small, FP32 | 126,336 parameters, autoregressive token answer with EOS, width 64, two layers and four heads | Text input with scope gate only. Equal examples and updates, different rate, labels and compute. Zero verified success on the reserved combination. |
+| Reach and height, FP32 | 7,675-parameter upward MLP emits a learned dependency message, using local kinds and a sum from child states. Six- and ten-round fits share identical final tensors within seed. | Upward direction and schedule are supplied. A bounded sufficient execution check allows redundant constant operations. It cannot guarantee a canonical plan or verifier acceptance. |
+| NOETHER fields, FP64 | 2,400–4,302 parameters. History-conditioned force, scalar potential or coefficient predictions from states, measured forces and graph context. | Dictionary terms, topology, timesteps, scales and numerical solvers are supplied where used. Good conservation and force fit do not identify a unique interaction. |
+| Response, FP64 | 2,675 trainable parameters for each of seven graph coefficient variants | The anchor assumes equal initial edge length. Trend adds an observable slope estimate. Noise can make either misleading. |
+| COSMOS signals, FP64 | 1,491-parameter H2 flow, optional 296-parameter head, or 697-parameter rate network. Initial normalized state and stiffness only. | The rotation form is supplied to the rate control. Auxiliary targets and reconstruction use training data only. The externally forced correction uses an exact formula. JEPA remains disabled. |
+| Intrinsic mechanics, FP64 | 673–843 parameters for ambient or chart acceleration, or positive-definite metric estimates | Radius, coordinates, tangents, field construction and projection are supplied. Squared speeds enter only the calibrated loss. A positive metric can fail on a second chart. |
+| Rewrite order, FP32 | 2,569-parameter ranker or 1,273-parameter successor cost model on typed features | Supplied moves, ordered goal and local development teacher. Every accepted step goes through SENTINEL. The long-motif study did not establish a learned advantage. |
+
+The [portable format](blackstar/autonomy/portable.py) stores arrays for
+trusted architectures. The compact reader pack contains all five
+confirmation seeds. It cannot resume training. Full optimizer snapshots
+remain local. No JEPA auxiliary, symbolic oracle or proof policy has been
+added to the ordinary CLI answer path.
+
 ## Composition 1 · task-specific research models
 
 [Detailed operations](COMPOSITION_ARCHITECTURE.md) ·

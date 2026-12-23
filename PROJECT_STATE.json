@@ -26,7 +26,8 @@
     "T": "Five-seed Academy II order and rate comparisons, token-role probes and exact-rational arithmetic diagnostics on two fresh panels",
     "U": "Typed geometry, local metric verification, two geometric force graphs and paired phase-space experiments with 280 CPU fits",
     "V": "Six preregistered composition and geometry studies with 34 primary contrasts, including new follow-ups on power location and attraction",
-    "W": "Optional latent prediction on nine paired settings with 558 fits, independent regrading and head-free deployment checks"
+    "W": "Optional latent prediction on nine paired settings with 558 fits, independent regrading and head-free deployment checks",
+    "X": "Autonomous node selection and controlled identification on fresh mathematical and physical groups with 456 CPU fits and 72 registered primary comparisons"
   },
   "active_research_questions": [
     "Can operand extraction generalize when all anonymized input patterns and expression families are new?",
@@ -42,7 +43,11 @@
     "Can a predictive target preserve phase information at a fixed gradient budget and beat observation and shuffled controls?",
     "How much of latent flow error comes from decoding the initial state versus integrating a latent trajectory?",
     "When do local edge predictions outperform persistence if neighboring particles vary independently?",
-    "Does tree prediction help on several competing powers at intermediate levels of joint supervision?"
+    "Does tree prediction help on several competing powers at intermediate levels of joint supervision?",
+    "Does a global head with separate occurrence addresses match upward local decisions on new counterfactual pairs?",
+    "Can one additional active probe distinguish weak interactions under state and force noise?",
+    "Can phase error improve without attenuating the forecast amplitude?",
+    "Can a learned metric transfer through coordinate changes with nonzero tangential forces?"
   ],
   "runtime": {
     "python": "3.12.14",
@@ -1548,6 +1553,271 @@
         "scope": "Rechecked PR #6 and JEPA after fixing the Academy II external archive guard for extracted studies. First measurements unchanged."
       },
       "runtime_validation": "Linux x86_64 CPU, isolated wheel, source regression and PowerShell 7.4.19 command checks on Linux. Native Windows remains untested."
+    },
+    "autonomy-1": {
+      "base": "d01a37864dbb06544a4bf2aa1a34216db16a0263",
+      "status": "trained, evaluated and replayed on Linux CPU",
+      "version": "0.5.0",
+      "protocol": "AUTONOMOUS_INTELLIGENCE_PROTOCOL.md",
+      "follow_ups": "AUTONOMOUS_IDENTIFICATION_FOLLOWUPS.md",
+      "report": "AUTONOMOUS_INTELLIGENCE_REPORT.md",
+      "architecture": "AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md",
+      "reproduction": "AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md",
+      "chronology": "results/autonomy/chronology.json",
+      "height_lineage": "results/autonomy/height/lineage.json",
+      "baseline": "results/autonomy/baseline/audit.json",
+      "first": "results/autonomy/first.json",
+      "group_audit": "results/autonomy/groups.json",
+      "height_audit": "results/autonomy/height/groups.json",
+      "effects": "results/autonomy/overview/primary.csv",
+      "costs": "results/autonomy/overview/compute.csv",
+      "budgets": "results/autonomy/overview/budgets.csv",
+      "totals": "results/autonomy/overview/totals.json",
+      "studies": {
+        "programs": {
+          "config": "configs/autonomy_programs.json",
+          "design": "results/autonomy/programs/design/index.json",
+          "design_sha256": "c53af447eee0348ae62af23f69144aa8b05d51fd59d16ee9f70245bf2a7412fb",
+          "pilot_seeds": [
+            1301,
+            1302,
+            1303
+          ],
+          "confirmation_seeds": [
+            1311,
+            1312,
+            1313,
+            1314,
+            1315
+          ],
+          "fits": 80,
+          "primary": 8,
+          "support": 2,
+          "confirmation": "results/autonomy/programs/confirm/review/means.csv"
+        },
+        "reach": {
+          "config": "configs/autonomy_reach.json",
+          "design": "results/autonomy/reach/design/index.json",
+          "design_sha256": "9439f0fbe5d321e0d2078be14195f91368de9b4dbec7705b08224f343f5d9071",
+          "pilot_seeds": [
+            1801,
+            1802,
+            1803
+          ],
+          "confirmation_seeds": [
+            1811,
+            1812,
+            1813,
+            1814,
+            1815
+          ],
+          "fits": 32,
+          "primary": 8,
+          "support": 6,
+          "confirmation": "results/autonomy/reach/confirm/review/means.csv"
+        },
+        "height": {
+          "config": "configs/autonomy_height.json",
+          "design": "results/autonomy/height/design/index.json",
+          "design_sha256": "cce7bb855f9331b2af64a3f2853db94c33b54326dc342d5f3d349588f894ae45",
+          "pilot_seeds": [
+            1801,
+            1802,
+            1803
+          ],
+          "confirmation_seeds": [
+            1811,
+            1812,
+            1813,
+            1814,
+            1815
+          ],
+          "fits": 0,
+          "primary": 4,
+          "support": 4,
+          "confirmation": "results/autonomy/height/confirm/means.csv"
+        },
+        "laws": {
+          "config": "configs/autonomy_laws.json",
+          "design": "results/autonomy/laws/design/index.json",
+          "design_sha256": "7bcf0cc7305b2e663dafc23dc6658041188a8a6379b8e66bdaebc96c3600d01d",
+          "pilot_seeds": [
+            1401,
+            1402,
+            1403
+          ],
+          "confirmation_seeds": [
+            1411,
+            1412,
+            1413,
+            1414,
+            1415
+          ],
+          "fits": 88,
+          "primary": 20,
+          "support": 16,
+          "confirmation": "results/autonomy/laws/confirm/review/means.csv"
+        },
+        "response": {
+          "config": "configs/autonomy_response.json",
+          "design": "results/autonomy/response/design/index.json",
+          "design_sha256": "7c598d814138e31989353e140b1fe71bb9cf6385153965e1641a691e9d0c0543",
+          "pilot_seeds": [
+            1901,
+            1902,
+            1903
+          ],
+          "confirmation_seeds": [
+            1911,
+            1912,
+            1913,
+            1914,
+            1915
+          ],
+          "fits": 56,
+          "primary": 8,
+          "support": 8,
+          "confirmation": "results/autonomy/response/confirm/review/means.csv"
+        },
+        "signals": {
+          "config": "configs/autonomy_signals.json",
+          "design": "results/autonomy/signals/design/index.json",
+          "design_sha256": "08dd5f43650fd673f0c991671a718470cce0a0a371357a66bfa6ff097d0f650a",
+          "pilot_seeds": [
+            1501,
+            1502,
+            1503
+          ],
+          "confirmation_seeds": [
+            1511,
+            1512,
+            1513,
+            1514,
+            1515
+          ],
+          "fits": 104,
+          "primary": 9,
+          "support": 5,
+          "confirmation": "results/autonomy/signals/confirm/review/means.csv"
+        },
+        "metrics": {
+          "config": "configs/autonomy_metrics.json",
+          "design": "results/autonomy/metrics/design/index.json",
+          "design_sha256": "e6e86f9c3da5215ae5c3900c30ff0b3f373f3f15c0bbce2873d00f48b70cf4da",
+          "pilot_seeds": [
+            1601,
+            1602,
+            1603
+          ],
+          "confirmation_seeds": [
+            1611,
+            1612,
+            1613,
+            1614,
+            1615
+          ],
+          "fits": 40,
+          "primary": 3,
+          "support": 2,
+          "confirmation": "results/autonomy/metrics/confirm/review/means.csv"
+        },
+        "search": {
+          "config": "configs/autonomy_search.json",
+          "design": "results/autonomy/search/design/index.json",
+          "design_sha256": "edbbde97f384e7c5a5bd61d52c441871af5b06cb0033764648ae3c419f8c5a18",
+          "pilot_seeds": [
+            1701,
+            1702,
+            1703
+          ],
+          "confirmation_seeds": [
+            1711,
+            1712,
+            1713,
+            1714,
+            1715
+          ],
+          "fits": 16,
+          "primary": 4,
+          "support": 0,
+          "confirmation": "results/autonomy/search/confirm/review/means.csv"
+        },
+        "routes": {
+          "config": "configs/autonomy_routes.json",
+          "design": "results/autonomy/routes/design/index.json",
+          "design_sha256": "f7aa5985abfa1c5890bc97a00417f8a2a7082e467ee512a0d02f3d2b3a012a78",
+          "pilot_seeds": [
+            2001,
+            2002,
+            2003
+          ],
+          "confirmation_seeds": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ],
+          "fits": 16,
+          "primary": 8,
+          "support": 0,
+          "confirmation": "results/autonomy/routes/confirm/review/means.csv"
+        }
+      },
+      "order_validation_fits": 24,
+      "checkpoints": 1048,
+      "comparisons": 4726,
+      "fits": 456,
+      "peak_bytes": 849534976,
+      "prediction_jobs": 580,
+      "presentations": 2188800,
+      "primary": {
+        "confirm": {
+          "inconclusive": 24,
+          "opposite": 5,
+          "supports": 43
+        },
+        "pilot": {
+          "inconclusive": 32,
+          "supports": 40
+        }
+      },
+      "restarts": 114,
+      "updates": 136800,
+      "settings": {
+        "batch": 16,
+        "updates_per_fit": 300,
+        "device": "cpu",
+        "threads": 1,
+        "paired_resamples": 4000,
+        "optimizer": "AdamW",
+        "schedule": "constant",
+        "checkpoint": "last"
+      },
+      "evidence": {
+        "selection": "Local pointer reached 99.375 percent joint and verified success on 32 product-chain groups. It uses supplied syntax and calculus. The pooled readout ties repeated operators.",
+        "depth": "The scheduled upward reader verified both answers on all 90 new deep pairs using prior reach weights. Both plans were canonical on 84.44 percent. The gap arose from redundant operations on constants.",
+        "identification": "Nine clean frames identify the in-family coefficients subject to a supplied dictionary and support constraints. With relaxed signs alone 25 percent of clean graph episodes remain ambiguous.",
+        "responses": "A supplied slope improved weak repulsion in clean histories. Performance degraded with force noise.",
+        "auxiliary": "Four of eight required effects supported matched prediction. Lower state error coincided with weaker power and worse phase. JEPA stays off.",
+        "geometry": "Positive learned metrics helped over chart acceleration in one overlap. Conformal restriction hurt. Metric scale cannot be identified from free trajectories alone.",
+        "proofs": "A learned ranker tied a deterministic control on short goals. None of eight intervals supported a longer-route ranking advantage."
+      },
+      "local_example": "results/autonomy/height/example.json",
+      "verification": {
+        "training": "results/autonomy/replay/training.json",
+        "checkpoints": "results/autonomy/replay/restarts.json",
+        "diagnostics": "results/autonomy/replay/checks.json",
+        "wheel": "results/autonomy/replay/installed.json",
+        "predictions": "results/autonomy/replay/portable.json",
+        "matching_weights": 1048,
+        "identical_checkpoint_files": 592,
+        "matched_prediction_jobs": 580,
+        "scope": "Same software and CPU. Independent analytical and numerical controls for individual claims. No external replication or native Windows validation."
+      },
+      "checkpoints_in_git": false,
+      "first_local_root": "runs/autonomy/first",
+      "jepa_default": false
     }
   },
   "interfaces": {
@@ -1591,16 +1861,19 @@
     "JEPA comparisons use five paired confirmation seeds and descriptive intervals conditional on fixed panels, with no multiplicity adjustment.",
     "Latent flow winding was unresolved for 29 paired seed-groups. Both models attenuated the radius on the joint panel.",
     "The X comparison has four effective trees per panel, floor and ceiling outcomes, and one anonymized derivative shape in the primary group.",
-    "Times for pilot-derived prefixes differ in confirmation. Original and auxiliary supervision differ for force and tree tasks."
+    "Times for pilot-derived prefixes differ in confirmation. Original and auxiliary supervision differ for force and tree tasks.",
+    "Upward execution bounds require the registered grammar, complete subtree information and an explicit arithmetic model. Correct answers can hide noncanonical instructions.",
+    "Law identification uses short state and force histories and a supplied library. Projected class accuracy and conditional compatibility are separate metrics.",
+    "The height study reuses reach weights. The long proof panels have three and eight motifs. Matched latent prediction failed its complete criterion."
   ],
   "next_priorities": [
-    "Keep the optional predictive loss disabled by default. On fresh groups separate reconstruction and dynamics error and match gradient scales.",
-    "Test coverage of new joint compositions at intermediate exposure and with several ambiguous operation locations.",
-    "Compare learned and supplied power locations with a compute-matched second pass and multiple competing powers",
+    "Test occurrence-specific global readouts, inactive subtree supervision and semantic cancellation separately.",
+    "Select probes to distinguish compatible force laws under joint state and force uncertainty.",
+    "Keep the predictive auxiliary off and compare state, phase and amplitude against zero, persistence and rotation controls.",
+    "Separate the effects of projection, speed calibration and learned dynamics on held-out charts.",
+    "Use new proof motifs and deeper teacher costs at fixed verification budgets.",
     "Probe signed arithmetic nuisance terms and half-integer targets beyond integer rounding",
     "Hold out a restoring potential outside the supplied basis, and test amplitude-dependent frequency",
-    "Separate law identification from sign constraints using observed prefixes and a repulsive core",
-    "Evaluate proof ranking on independently authored goals that diverge from the teacher heuristic",
     "Test uncertainty bands across prespecified shifts"
   ],
   "reproduction": "REPRODUCIBILITY.md",
@@ -1609,8 +1882,8 @@
     "main_at_audit": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
     "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
-    "development": "research/jepa-auxiliary",
-    "review_base": "research/geometric-compositional-intelligence",
+    "development": "research/autonomous-compositional-intelligence",
+    "review_base": "research/jepa-auxiliary",
     "integration": "Development branches submitted for review. No release tag or deployment.",
     "pull_requests": {
       "verification": "https://github.com/calebaiken/Black-Star/pull/1",
@@ -1618,13 +1891,15 @@
       "academy_ii": "https://github.com/calebaiken/Black-Star/pull/3",
       "academy_ii_followup": "https://github.com/calebaiken/Black-Star/pull/4",
       "geometric_reasoning": "https://github.com/calebaiken/Black-Star/pull/5",
-      "geometric_compositional_intelligence": "https://github.com/calebaiken/Black-Star/pull/6"
+      "geometric_compositional_intelligence": "https://github.com/calebaiken/Black-Star/pull/6",
+      "jepa_auxiliary": "https://github.com/calebaiken/Black-Star/pull/7"
     },
     "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
     "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
     "research/academy-ii-followup": "50891cd6e19b987e50920cf1b3456f8da75c6381",
     "research/geometric-reasoning": "096953f7919a5e28cdff254b69debf24798eb3a1",
-    "research/geometric-compositional-intelligence": "7aefd982e76810c376974347f34254e2fd495bd7"
+    "research/geometric-compositional-intelligence": "7aefd982e76810c376974347f34254e2fd495bd7",
+    "research/jepa-auxiliary": "d01a37864dbb06544a4bf2aa1a34216db16a0263"
   },
   "repeat_audit": {
     "record": "results/v05/complete_audit.json",
@@ -1693,6 +1968,13 @@
     "JEPA_COMPOSITION_PROTOCOL.md",
     "JEPA_REPRODUCTION.md",
     "results/jepa/README.md",
-    "results/jepa/CONFIRMATION.md"
+    "results/jepa/CONFIRMATION.md",
+    "AUTONOMOUS_INTELLIGENCE_PROTOCOL.md",
+    "AUTONOMOUS_IDENTIFICATION_FOLLOWUPS.md",
+    "AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md",
+    "AUTONOMOUS_INTELLIGENCE_REPORT.md",
+    "AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md",
+    "results/autonomy/README.md",
+    "results/autonomy/overview/primary.md"
   ]
 }

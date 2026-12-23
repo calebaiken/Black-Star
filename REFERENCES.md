@@ -100,3 +100,19 @@ identify the works. The study did not rerun the authors' original experiments.
   separates target and context passes and a momentum teacher.
   Black Star's normalized auxiliary forecast, observations, data and
   supervision are specific to this work.
+
+## Structure, identification and reference checks
+
+* The sparse controls use the library idea of Brunton, Proctor and Kutz
+  above. Black Star enumerates small supports and checks coefficients
+  by SVD. The histories already contain force measurements. This is a
+  restricted regression problem with additional sign and rank gates.
+* PyTorch 2.16 [singular values](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/linalg/__init__.py#L1899),
+  SciPy 1.17 [DOP853](https://github.com/scipy/scipy/blob/v1.17.0/scipy/integrate/_ivp/ivp.py#L214)
+  and [chi-squared distribution](https://github.com/scipy/scipy/blob/v1.17.0/scipy/stats/_continuous_distns.py#L1608)
+  document the numerical primitives used for rank, independent trajectories
+  and the conditional Gaussian residual sets.
+* Python's [decimal rounding modes](https://github.com/python/cpython/blob/3.12/Doc/library/decimal.rst#L1568-L1579)
+  support the second, outward-rounded enclosure calculation. The
+  [decision argument](AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md#when-does-an-upward-recurrence-suffice)
+  and the bounded-error assumptions are specific to the stored networks.

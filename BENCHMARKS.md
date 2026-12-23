@@ -12,6 +12,16 @@ use independent DOP853, closed-form solutions and step refinement.
 Run it with the [dedicated commands](GEOMETRY_REPRODUCIBILITY.md).
 The historical benchmark command above is unchanged.
 
+The [identification studies](AUTONOMOUS_INTELLIGENCE_PROTOCOL.md)
+ask which interaction could explain measured states and forces. Shared
+initial conditions distinguish one-frame ambiguity from evidence in
+longer histories. The same grid checks free latent forecasts against
+re-encoded truth and geodesic predictions on a second coordinate chart.
+[Results](AUTONOMOUS_INTELLIGENCE_REPORT.md) report discrepancies against
+DOP853, analytic limits, independent potential gradients, energy or work
+balance and finite integration failures. These are separate opt-in CPU
+experiments.
+
 ## Information and budgets
 
 All units are dimensionless. Let a be the family parameter. Use 24 evenly spaced

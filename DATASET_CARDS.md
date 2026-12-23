@@ -6,6 +6,38 @@ recordings, human labels, external training corpora or Polyloquy inputs enter
 these studies. Released seeds allow reruns. Further comparisons on them are
 exploratory. Use a new commitment before tuning future systems.
 
+## Structure and identification · fresh at registration
+
+[Protocol](AUTONOMOUS_INTELLIGENCE_PROTOCOL.md) ·
+[Follow-ups](AUTONOMOUS_IDENTIFICATION_FOLLOWUPS.md) ·
+[Independent audit](results/autonomy/groups.json) ·
+[New depth groups](results/autonomy/height/groups.json)
+
+These generators use dimensionless variables. Each index binds ordered
+development, bank, test and reference documents with separate smoke,
+pilot and confirmation partitions. Released group commitments are public.
+Use new structures and parameters for future model selection.
+
+| Design | Confirmation population | Boundaries and dependent views |
+|---|---|---|
+| [Programs](results/autonomy/programs/design/index.json) | 24 separate, 32 product–chain, 20 nested and 16 rational tree groups | Three literal draws per group with original, renamed and commuted versions. Exclude canonical source, target, numerator, masked layout and associative-commutative shape collisions across groups. Only an outer quotient by the variable is allowed, on its nonzero domain. |
+| [Reach](results/autonomy/reach/design/index.json) | 48 pairs in each of three panels | Opposite expansion decisions from exchanging a variable and a literal. Count both partners and all three views together. Training reuses strict development examples from programs. |
+| [Height](results/autonomy/height/design/index.json) | 90 new pairs in 18 depth × root × domain strata | Matched swaps 11–13 edges away. Six views per pair. No additional training, same reach checkpoints. |
+| [Laws](results/autonomy/laws/design/index.json) | 20 physical groups per oscillator or graph panel | Match initial force and state across laws. Use nine observations followed by held-apart probes and future trajectories. Graph sign twins share the geometry. Scale, topology, noise and omitted laws stay separate. |
+| [Response](results/autonomy/response/design/index.json) | 32 graph groups per panel | Four interacting systems per graph. Same law catalog and new masses, shapes, couplings and observations. Initial measurement noise is shared within each identical-start pair. |
+| [Signals](results/autonomy/signals/design/index.json) | 32 orbits per panel at four stiffnesses | Four quarter-turns per orbit. Block published radii. Corrected and uncorrected forcing share the same paths. Forecasts exclude future observations. |
+| [Metrics](results/autonomy/metrics/design/index.json) | 24 angular speeds each at ordinary and higher speeds | Two stereographic charts of the same free motion on the radius-2.5 sphere. Hold out whole speeds. One chart is used for training. |
+| [Search](results/autonomy/search/design/index.json) | 32 composite identities plus deeper and quotient panels | One algebraic identity per primary group. Independent constructed witness paths are hidden during training and inference. Their lengths give upper bounds. |
+| [Routes](results/autonomy/routes/design/index.json) | 36 recurring and 48 different identities | Reuse search development only. Cluster by the long motif, leaving three and eight primary groups. Identities alone would overstate independence. |
+
+Training order is a separate validation-only comparison over programs.
+The initial physics controls supply known equations. Sparse identification
+and learned coefficients use the specified libraries. Noise experiments
+assume exact states and additive force noise. Proof endpoints are provided
+to each searcher. No experiment covers unrestricted inference from text,
+arbitrary measurement uncertainty or general identification of metrics.
+[The evidence index](results/autonomy/README.md) links all affected tables.
+
 ## Composition 1 · frozen mathematical and physical groups
 
 [Protocol](COMPOSITION_PROTOCOL.md) ·

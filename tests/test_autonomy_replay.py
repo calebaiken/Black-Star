@@ -157,3 +157,46 @@ def test_installed_replay_matches_every_first_output_and_supplemental_record():
         assert details[key]["digests"] == recheck_autonomy.compare(
             ARCHIVE / path, ARCHIVE / path
         )
+
+
+def test_project_index_agrees_with_source_inputs_outcomes_and_counts():
+    from blackstar.autonomy.design import ARCHIVE
+    from blackstar.generalization.partition import sha
+    from examples.summarize_autonomy import contrasts, folder
+
+    state = read(Path("PROJECT_STATE.json"))
+    current = state["experiments"]["autonomy-1"]
+    assert current["version"] == state["version"] == "0.5.0"
+    branches = state["branches"]
+    assert current["base"] == branches[branches["review_base"]]
+    assert current["base"] == read(ARCHIVE / "chronology.json")["base"]
+    assert current["jepa_default"] is False
+    assert current["studies"].keys() == set(STUDIES) | {"height"}
+    totals = read(Path(current["totals"]))
+    for key in (
+        "fits",
+        "checkpoints",
+        "updates",
+        "presentations",
+        "primary",
+        "comparisons",
+        "restarts",
+        "prediction_jobs",
+        "peak_bytes",
+    ):
+        assert totals[key] == current[key]
+    fits = current["order_validation_fits"]
+    measures = 0
+    for study, spec in current["studies"].items():
+        fits += spec["fits"]
+        cfg = read(Path(spec["config"]))
+        design = read(Path(spec["design"]))
+        assert sha(cfg) == design["config_sha256"] and sha(design) == spec["design_sha256"]
+        for stage, column in (("pilot", "pilot_seeds"), ("confirm", "confirmation_seeds")):
+            assert cfg["stages"][stage]["seeds"] == spec[column]
+        effects = list(contrasts(study, "confirm"))
+        assert len(effects) == spec["primary"]
+        measures += len(effects)
+        assert sum(r["verdict"] == "supports" for r in effects) == spec["support"]
+        assert Path(spec["confirmation"]) == folder(study, "confirm") / "means.csv"
+    assert fits == current["fits"] and measures == 72

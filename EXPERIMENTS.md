@@ -1,5 +1,20 @@
 # Experiment index
 
+## Structure and identification
+
+[Results](AUTONOMOUS_INTELLIGENCE_REPORT.md) ·
+[Primary table](results/autonomy/overview/primary.md) ·
+[Artifacts](results/autonomy/README.md) ·
+[CPU replay](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)
+
+The [first protocol](AUTONOMOUS_INTELLIGENCE_PROTOCOL.md) compares program
+selection, law identification from measured forces, latent forecasting, metric
+learning and finite proof search. The [follow-ups](AUTONOMOUS_IDENTIFICATION_FOLLOWUPS.md)
+distinguish fresh tests of distant leaves, weak repulsion, greater tree
+height and longer proofs from exploratory analyses of the original errors.
+The grid comprises 456 fits including 24 development-only order fits.
+The greater-height comparison reuses earlier weights.
+
 ## Auxiliary latent prediction
 
 [Findings](JEPA_REPORT.md) · [Mechanism](JEPA_ARCHITECTURE.md) ·
