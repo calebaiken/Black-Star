@@ -1,7 +1,7 @@
 """Positive, negative and rounding controls for the post-fit ideal-network check."""
 
 from decimal import Decimal, localcontext
-from itertools import product
+from itertools import pairwise, product
 
 import pytest
 import torch
@@ -156,3 +156,41 @@ def test_concrete_witness_records_the_existing_string_verdict():
     assert record["verified_native"] == "VERIFIED"
     assert record["agreement"] and record["canonical_counterexample"]
     assert not record["execution_counterexample"]
+
+
+@pytest.mark.parametrize(
+    "magnitude", ["0", "1e-60", "0.123456789", "3.5", "30", "63.999", "64", "83"]
+)
+def test_independent_logistic_enclosure(magnitude):
+    from examples.review_autonomy_regions import logistic
+
+    with localcontext() as ctx:
+        ctx.prec = 140
+        for sign in ("", "-"):
+            t = Decimal(sign + magnitude)
+            lo, hi = logistic(t)
+            assert 0 <= lo <= 1 / (1 + (-t).exp()) <= hi <= 1
+            assert hi - lo < Decimal("1e-11")
+
+
+def test_directed_partition_union_and_message_closure():
+    from examples.review_autonomy_regions import ZERO, check, partition
+
+    left, right = Decimal("-1e-96"), Decimal("0.9")
+    splits = list(partition((left, right)))
+    assert len(splits) == 16 and splits[0][0] <= left and splits[-1][1] >= right
+    assert all(a <= c <= b <= d for (a, b), (c, d) in pairwise(splits))
+    reader = handwired()
+    candidates = certify(reader)
+    assert check(reader, candidates, ZERO)["closed_and_typed"]
+    assert check(reader, candidates, Decimal("1e-6"))["closed_and_typed"]
+    with torch.no_grad():
+        reader.decisions[-1].bias[0] = 10
+    failed = check(reader, candidates, ZERO)
+    assert not failed["closed_and_typed"] and failed["nonpositive"]
+    assert Decimal(failed["margins"]["expansion"]) < 0
+    with pytest.raises(ValueError):
+        check(reader, candidates, Decimal("-0.01"))
+    candidates["all_bases"]["bounds"][-1]["messages"].pop()
+    with pytest.raises(ValueError):
+        check(reader, candidates, ZERO)
