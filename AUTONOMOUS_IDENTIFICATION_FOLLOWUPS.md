@@ -522,3 +522,16 @@ identities, graph compiler, schedules and scorer before pilot inference.
 Bind the complete grid to the pilot before confirmation, without
 dropping settings. Reproduce from the independent installation's
 training replay. Archive first outputs as digests and grouped records.
+### Height locked design
+
+[Configuration](configs/autonomy_height.json),
+[committed groups and weights](results/autonomy/height/design/index.json)
+and [reference checks](results/autonomy/height/groups.json) cover 126
+pairs in disjoint partitions, 252 source and target pairs, 504 masked
+layouts, and 756 expressions including aliases. The inference grid
+has 31 pilot and 51 confirmation jobs. A synchronous dependency row
+is one application to a single node, including padding. The original
+implementation applies the scalar network once more for its final
+edge flags after fourteen rounds. Compare those actual rows with the
+occurrence count, in addition to recording job CPU time. Use all original
+last weights. No new fits are credited to this study.

@@ -1,0 +1,16 @@
+{
+  "study": "height",
+  "version": "autonomy-height-1",
+  "source": "reach",
+  "models": ["pointer6","pointer10","upward6","upward10"],
+  "synchronous": 14,
+  "depths": [11,12,13],
+  "operators": ["+", "-", "*"],
+  "domains": ["real", "nonzero"],
+  "batch": 32,
+  "bootstrap": {"draws": 4000, "seed": 2283038},
+  "stages": {
+    "pilot": {"seeds": [1801,1802,1803], "draw": 8711039, "pairs_per_stratum": 2},
+    "confirm": {"seeds": [1811,1812,1813,1814,1815], "draw": 9826053, "pairs_per_stratum": 5}
+  }
+}
