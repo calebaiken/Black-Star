@@ -436,3 +436,24 @@ noiseless limit require a force RMS residual ≤10⁻⁸. Use exact-data
 rank deficiency and support overlap as negative controls. The
 averages use whole groups with both signs. These checks do not use
 the timing of later states to estimate the acceleration independently.
+## A–B · Independent review of the bounded decision claim
+
+**Secondary verification, same weights.** The real-arithmetic interval
+test for all 16 upward fits proved the sufficient execution property
+through their registered radii. Check this result using a second
+calculation. Use the final child-message intervals only as *candidate*
+sets. Expand each side by 0.00005, include every ordered child pair,
+and check closure under the learned update, including both leaves.
+Require expansion and operand decisions with strict sign margins and
+a strict gap separating allowed rules from all disallowed ones.
+Check a single common partition into 16 subintervals per input sum.
+
+Use directed decimal arithmetic. Bound the exponential independently
+by powers of 1 ± x/n, with n=2⁴², using repeated squaring rather than
+the exponential function. Check first with no perturbation then with
+arbitrary absolute offsets up to 10⁻⁶ on each affine result, each
+tanh or sigmoid, and the incoming scalar sum. Keep kind counts exact.
+This is a conditional robustness model, not a bound on an actual
+CPU kernel. A failed enclosure is inconclusive even if all sampled
+answers are correct. No promise about inputs beyond the available
+message rounds. Retain both outcomes on every fit.
