@@ -40,3 +40,25 @@ def test_compound_constant_does_not_activate_both_edges_of_subtraction():
     )
     decisions[0][0] = 1
     assert propose(expr, "real", decisions)["status"] == "abstain"
+
+
+def test_distinguishing_force_response_ignores_shared_bias():
+    import numpy as np
+    import pytest
+
+    from examples.contrast_autonomy_twins import split
+
+    f = np.array([[[3.0, -1.0], [7.0, 1.0]]])
+    constant = np.ones_like(f)
+    tied = split(f, constant)
+    assert tied["skill"] == tied["gain"] == 0
+    assert tied["total"] == tied["common"] + tied["floor"]
+    assert tied["closure"] == 0
+    for bias in (0.0, 3.0):
+        faithful = split(f, f + bias)
+        assert faithful["skill"] == faithful["gain"] == 1
+        assert faithful["total"] == faithful["common"] == bias**2
+    reversed_law = split(f, f[:, ::-1])
+    assert reversed_law["gain"] == -1 and reversed_law["skill"] == -3
+    with pytest.raises(ValueError):
+        split(f, f[:, :1])
