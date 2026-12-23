@@ -142,3 +142,17 @@ def test_concrete_witness_uses_only_in_radius_decisions():
         model.decisions[-1].weight[0].zero_()
         model.decisions[-1].bias[0] = 0
     assert concrete(model, small) is None
+
+
+def test_concrete_witness_records_the_existing_string_verdict():
+    from blackstar.autonomy.pointers import predict
+    from examples.check_autonomy_enclosures import witness
+
+    model = handwired()
+    case = {"text": "(2+3)*x", "domain": "real"}
+    with torch.no_grad():
+        model.decisions[-1].bias[1] = -10
+    record = witness(model, case, predict(model, [case])[0])
+    assert record["verified_native"] == "VERIFIED"
+    assert record["agreement"] and record["canonical_counterexample"]
+    assert not record["execution_counterexample"]

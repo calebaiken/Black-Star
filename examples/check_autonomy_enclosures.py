@@ -53,9 +53,7 @@ def witness(model, item, program):
     response = propose(**item, program=program)
     same = exact(item, response)
     answer = response["answer"]
-    verification = (
-        verdict(Query("diff " + item["text"], "real"), answer).value if answer else None
-    )
+    verification = verdict(Query("diff " + item["text"], "real"), answer) if answer else None
     confirmed = real is not None and real == program
     return {
         "text": item["text"],

@@ -193,10 +193,16 @@ def _decide(network, key, interval):
     op, left, right = key
     fixed = kinds(op) + kinds(left[0], right[0])
     for splits in (1, 4, 16):
-        margins = classify(*key, network.bound(fixed, interval, splits))
-        if min(margins.values()) > 0 or interval[1] - interval[0] < ONE // 4096:
+        box = network.bound(fixed, interval, splits)
+        margins = classify(*key, box)
+        # The same endpoint formulas with lower and upper swapped bound each gap
+        # above. If the entire box is strictly on one side of every threshold,
+        # subdivision cannot help. A negative gap alone is still no witness.
+        ceiling = classify(*key, [(b, a) for a, b in box])
+        resolved = all(margins[k] > 0 or ceiling[k] < 0 for k in margins)
+        if resolved or interval[1] - interval[0] < ONE // 4096:
             break
-    return margins
+    return margins, resolved
 
 
 def _record(key):
@@ -224,8 +230,8 @@ def _inspect(network, dep, restricted, rounds):
                 if not (outer[0] <= span[0] <= span[1] <= outer[1]):
                     raise ArithmeticError("lost enclosure inclusion")
             else:
-                m = _decide(network, key, span)
-                if min(m.values()) > 0:
+                m, resolved = _decide(network, key, span)
+                if resolved:
                     cache[key] = span, m
             margins.append(m)
             if min(m.values()) <= 0:
