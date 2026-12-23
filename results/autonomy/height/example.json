@@ -1,0 +1,192 @@
+{
+  "answer": "7*x**6+48*x**5+120*x**4+128*x**3+48*x**2+10*x-10",
+  "domain": "real",
+  "height": 4,
+  "instructions": [
+    {
+      "expand": true,
+      "instruction": "sum",
+      "operands": [
+        {
+          "differentiate": true,
+          "index": 2,
+          "role": "summand"
+        },
+        {
+          "differentiate": true,
+          "index": 11,
+          "role": "summand"
+        }
+      ],
+      "site": 1,
+      "subtree": "(((x**3)*((x+2)**4))+(5*((x-1)**2)))"
+    },
+    {
+      "expand": true,
+      "instruction": "product",
+      "operands": [
+        {
+          "differentiate": true,
+          "index": 3,
+          "role": "factor"
+        },
+        {
+          "differentiate": true,
+          "index": 6,
+          "role": "factor"
+        }
+      ],
+      "site": 2,
+      "subtree": "((x**3)*((x+2)**4))"
+    },
+    {
+      "expand": false,
+      "instruction": "power",
+      "operands": [
+        {
+          "differentiate": true,
+          "index": 4,
+          "role": "base"
+        },
+        {
+          "differentiate": false,
+          "index": 5,
+          "role": "exponent"
+        }
+      ],
+      "site": 3,
+      "subtree": "(x**3)"
+    },
+    {
+      "expand": true,
+      "instruction": "power",
+      "operands": [
+        {
+          "differentiate": true,
+          "index": 7,
+          "role": "base"
+        },
+        {
+          "differentiate": false,
+          "index": 10,
+          "role": "exponent"
+        }
+      ],
+      "site": 6,
+      "subtree": "((x+2)**4)"
+    },
+    {
+      "expand": false,
+      "instruction": "sum",
+      "operands": [
+        {
+          "differentiate": true,
+          "index": 8,
+          "role": "summand"
+        },
+        {
+          "differentiate": false,
+          "index": 9,
+          "role": "summand"
+        }
+      ],
+      "site": 7,
+      "subtree": "(x+2)"
+    },
+    {
+      "expand": false,
+      "instruction": "product",
+      "operands": [
+        {
+          "differentiate": false,
+          "index": 12,
+          "role": "factor"
+        },
+        {
+          "differentiate": true,
+          "index": 13,
+          "role": "factor"
+        }
+      ],
+      "site": 11,
+      "subtree": "(5*((x-1)**2))"
+    },
+    {
+      "expand": true,
+      "instruction": "power",
+      "operands": [
+        {
+          "differentiate": true,
+          "index": 14,
+          "role": "base"
+        },
+        {
+          "differentiate": false,
+          "index": 17,
+          "role": "exponent"
+        }
+      ],
+      "site": 13,
+      "subtree": "((x-1)**2)"
+    },
+    {
+      "expand": false,
+      "instruction": "difference",
+      "operands": [
+        {
+          "differentiate": true,
+          "index": 15,
+          "role": "minuend"
+        },
+        {
+          "differentiate": false,
+          "index": 16,
+          "role": "subtrahend"
+        }
+      ],
+      "site": 14,
+      "subtree": "(x-1)"
+    }
+  ],
+  "learned": [
+    "expansion",
+    "rule",
+    "left dependency",
+    "right dependency"
+  ],
+  "model": "upward10",
+  "schedule": "sweep",
+  "seed": 1811,
+  "source": "x**3*(x+2)**4+5*(x-1)**2",
+  "status": "decoded",
+  "supplied": [
+    "AXIOM occurrence tree",
+    "local derivative library",
+    "exact Laurent arithmetic"
+  ],
+  "training_rounds": 10,
+  "verification": {
+    "assumptions": [
+      "real",
+      "principal branch"
+    ],
+    "check": "derivative",
+    "derivation": null,
+    "detail": "exact on the declared domain",
+    "error": null,
+    "evidence": [
+      {
+        "detail": "zero difference",
+        "measurements": {},
+        "method": "exact numerator comparison"
+      }
+    ],
+    "extraneous": [],
+    "missing": [],
+    "obligations": [],
+    "outcome": "VERIFIED",
+    "relation": "equality",
+    "version": "sentinel-3"
+  },
+  "weights_sha256": "30027bd46d23ac35cbfd37a160d55c56a16dc5cd8e23672b3f5d7e34b8168c3e"
+}
