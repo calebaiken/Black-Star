@@ -1,0 +1,4 @@
+{
+  "consistent": "conjoin predicted child flags on +, -, *",
+  "exact": "structural oracle"
+}
