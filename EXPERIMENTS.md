@@ -1,5 +1,12 @@
 # Experiment index
 
+## Mathematical conjecture discovery
+
+The [Conjecture Lab](CONJECTURE_LAB.md) studies finite-part generating-function identities
+and continuous polynomial first integrals under matched verifier and elapsed-time budgets.
+The [registration](CONJECTURE_PROTOCOL.md) defines the withheld constructions and six
+primary criteria.
+
 ## Structure and identification
 
 [Results](AUTONOMOUS_INTELLIGENCE_REPORT.md) ·
