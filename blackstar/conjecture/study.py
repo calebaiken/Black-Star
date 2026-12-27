@@ -282,6 +282,7 @@ def run(out, stage, weights=DEFAULT_WEIGHTS, sample=False):
     torch.use_deterministic_algorithms(True)
     out.mkdir(parents=True, exist_ok=False)
     start = time.perf_counter()
+    cpu_start = time.process_time()
     try:
         revision = subprocess.check_output(
             ["git", "rev-parse", "HEAD"],
@@ -353,6 +354,7 @@ def run(out, stage, weights=DEFAULT_WEIGHTS, sample=False):
             "decisions": assess(summary) if stage == "final" else {},
             "rows": len(rows),
             "peak_process_mib": peak_mib(),
+            "process_cpu_s": time.process_time() - cpu_start,
             "elapsed_s": time.perf_counter() - start,
         },
     )
