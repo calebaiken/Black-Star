@@ -3,9 +3,12 @@
 import argparse
 import ctypes
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import time
+from importlib.metadata import version
 from pathlib import Path
 
 from .qualify_conjecture import ROOT, pin_study, read_json, sample_worker, write_json
@@ -110,6 +113,7 @@ def compare(out, local):
     study = out / "study"
     expected = read_json(REFERENCE / "replay_signatures.json")
     actual = signatures(study)
+    write_json(out / "signatures.json", actual)
     if set(expected) != set(actual):
         raise ValueError("incomplete or different worker population")
     registered = read_json(REFERENCE / "fit-lock.json")
@@ -157,7 +161,46 @@ def compare(out, local):
         }
         for k in metrics
     }
+    linux_signatures = REFERENCE / "linux_replay_signatures.json"
+    if linux_signatures.exists():
+        other = read_json(linux_signatures)
+        if actual.keys() != other.keys():
+            raise ValueError("Linux replay population differs")
+        result["matched_linux_replay_groups"] = {
+            k: sum(v[k] == other[n][k] for n, v in actual.items()) for k in ("count", "clock")
+        }
+        result["linux_criteria"] = linux["criteria"]
     write_json(out / "comparison.json", result)
+    lines = [
+        "# Five-seed panel qualification",
+        "",
+        local["platform"],
+        "",
+        "| Measurement | Local | Linux replay | Difference |",
+        "|---|---:|---:|---:|",
+    ]
+    for k, v in result["resources"].items():
+        lines.append(
+            "| "
+            + k
+            + " | "
+            + " | ".join("unmeasured" if x is None else f"{x:.2f}" for x in v.values())
+            + " |"
+        )
+    lines += [
+        "",
+        (
+            f"Compared with the first evaluation, {trained}/{len(seal['fits'])} tensor digests matched. "
+            f"Complete candidate-budget evidence matched in {result['count_evidence_matched']}/{len(actual)} worker groups. "
+            f"Clock hit decisions matched in {result['clock_decisions_matched']}/{len(actual)} groups."
+        ),
+        "",
+        "System RAM includes all applications and the operating system. Sampling interval is 0.5 seconds.",
+        "",
+        "The JSON comparison includes hypothesis decisions and available Linux replay group comparisons.",
+    ]
+    with (out / "comparison.md").open("x", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
     print(
         f"CPU {local['process_cpu_s']:.2f} s, peak process {local['peak_process_mib']:.1f} MiB, "
         f"peak host RAM {local['system_peak_used_mib']:.1f} MiB. Comparison saved to {out / 'comparison.json'}."
@@ -184,6 +227,19 @@ def main():
     print(f"Panel qualification output is {out}", flush=True)
     host = sample_worker(out, "examples.qualify_panels")
     local = {**host, **read_json(out / "workload.json")}
+    local["python"] = sys.version
+    local["packages"] = {k: version(k) for k in ("torch", "numpy", "scipy", "sympy")}
+    local["registration"] = read_json(out / "study/report/outcome.json")["registration"]
+    revision = (
+        subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False
+        )
+        if shutil.which("git")
+        else None
+    )
+    local["study_revision"] = (
+        revision.stdout.strip() if revision and revision.returncode == 0 else None
+    )
     write_json(out / "resources.json", local)
     compare(out, local)
 
