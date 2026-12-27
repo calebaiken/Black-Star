@@ -26,6 +26,10 @@ Training uses contrastive logistic terms for matching, mismatched and single-sig
 
 ## Reproduce on CPU
 
+Use `Candidate.statistics()` to inspect operator counts, tree depth and node count for
+either domain. `Candidate.euler_product()` returns the ordered numerator and denominator
+trees in the formal indeterminate q. The score's A complexity term counts factors.
+
 From the repository root, use the CPU PyTorch installation in the [PR #8 reproduction guide](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md#environment). Install the checkout with its research extra. Set OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS to 1 before launching Python. The following commands use the same arguments in Bash and PowerShell, with the activated environment's Python. Choose a fresh output path for each run.
 
 ```sh

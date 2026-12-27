@@ -5,7 +5,8 @@
 The [Conjecture Lab](CONJECTURE_LAB.md) studies finite-part generating-function identities
 and continuous polynomial first integrals under matched verifier and elapsed-time budgets.
 The [registration](CONJECTURE_PROTOCOL.md) defines the withheld constructions and six
-primary criteria.
+primary criteria. The [first report](CONJECTURE_REPORT.md) records a single withheld neural
+rediscovery and the performance of the algebraic controls.
 
 ## Structure and identification
 
