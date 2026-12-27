@@ -44,6 +44,21 @@ Across S2–S4 the A8 observation embeddings had effective rank 1.83–2.95 in A
 
 ## Reproduction
 
-The [panel protocol](CONJECTURE_PANEL_PROTOCOL.md#replay) gives the four replay commands. After a fresh run, `python -m examples.review_conjecture_panels RUN NEW_OUTPUT` checks the stored trace hashes, regrades each distinct mathematical submission against the hidden system and emits the full-benchmark and split tables. Regrading reproduced all 2,672,847 graded emissions using 64,086 distinct case, observation and candidate checks. [Regrade receipt](results/conjecture/panels_v2/regrade.json)
+The [panel protocol](CONJECTURE_PANEL_PROTOCOL.md#replay) gives the four replay commands. After a fresh run, `python -m examples.review_conjecture_panels RUN NEW_OUTPUT` checks the stored trace hashes, regrades each distinct mathematical submission against the hidden system and emits the full-benchmark and split tables. The post-run audit repeated the registered grader for 64,086 distinct case, observation and candidate combinations. It matched all 2,672,492 on-time accept/refute decisions and the recorded screen flags on 355 late calls. Late calls carry no accepted mathematical verdict. [Regrade receipt](results/conjecture/panels_v2/regrade.json)
 
 Complete timed emission logs and model checkpoints live under the run directory. The [three-seed historical report](CONJECTURE_REPORT.md) uses its original cases, grammar and budget definition.
+
+## Linux replay and remaining laptop qualification
+
+PowerShell 7.4.7 replayed the complete five-seed workload on one Linux logical CPU. All 120 model tensor digests, the S6 records and the full ordered candidate-budget evidence in all 200 worker groups matched the first run. The 25 ms hit decision changed in **163 of 4,480** clock sessions, 29 in A and 134 in B. All six hypothesis decisions agreed. The first run used CPU 3 and repository tests ran on CPU 4 during part of that evaluation. The instrumented replay used CPU 0 after the test suite and regrade finished. Clock outcomes depend on available time and host conditions. [Scientific comparison](results/conjecture/panels_v2/linux_comparison.json) · [Replay evidence hashes](results/conjecture/panels_v2/linux_replay_signatures.json)
+
+| Measured workload | Linux replay |
+|---|---:|
+| Fit, freeze, generate, evaluate and report | 394.46 s elapsed |
+| Study process and child CPU | 391.81 s |
+| Peak individual process resident memory | 473.02 MiB |
+| Whole-system RAM before start | 829.08 MiB |
+| Highest sampled whole-system RAM use | 1,267.86 MiB |
+| OS-visible total physical RAM | 18,007.89 MiB |
+
+System RAM was sampled 792 times at a nominal 0.5 s interval. The Linux host had more physical memory than the target laptop. The native Windows 11 run on an 8 GB machine is pending. With the CPU environment installed, run `.\examples\qualify_conjecture.ps1 -Panels` from the checkout. Open `comparison.md` in the printed directory for the local measurements and Linux differences. The full test suite passed 1,214 tests and both Ruff checks passed. [Linux resource receipt](results/conjecture/panels_v2/linux_replay.json) · [System RAM samples](results/conjecture/panels_v2/linux_memory.csv) · [Windows runner instructions](CONJECTURE_LAB.md#five-seed-panel-qualification)

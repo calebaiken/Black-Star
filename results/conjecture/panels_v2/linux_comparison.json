@@ -1,0 +1,38 @@
+{
+  "changed_clock_hits_by_domain": {
+    "A": 29,
+    "B": 134
+  },
+  "changed_clock_hits_by_split": {
+    "S0": 9,
+    "S1": 13,
+    "S2": 30,
+    "S3": 14,
+    "S4": 53,
+    "S6": 34,
+    "validation": 10
+  },
+  "changed_clock_session_hits": 163,
+  "clock_decisions_matched": 126,
+  "clock_sessions": 4480,
+  "count_evidence_matched": 200,
+  "fits": 120,
+  "fitted_weights_matched": 120,
+  "local_criteria": {
+    "H1": false,
+    "H2": false,
+    "H3": false,
+    "H4": false,
+    "H5": false,
+    "H6": false
+  },
+  "original_criteria": {
+    "H1": false,
+    "H2": false,
+    "H3": false,
+    "H4": false,
+    "H5": false,
+    "H6": false
+  },
+  "worker_groups": 200
+}
