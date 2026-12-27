@@ -1,0 +1,57 @@
+{
+  "H7": "new prospective test; original studies deferred H7",
+  "base": "0e9ed8b61d1a3c519ee5f7badca0b24b6f9da1fd",
+  "bootstrap": 999,
+  "bootstrap_seed": 75109,
+  "budget": "640 Adam updates, 16 samples each, two equal phases, reset at midpoint, same 180 fit CPU-second ceiling and architecture. Report actual cost. Ranking budget 256, primary cut 16.",
+  "config": {
+    "batch": 16,
+    "candidate_budget": 256,
+    "checkpoint_every": 32,
+    "fit_cpu_seconds": 180,
+    "max_bits": 512,
+    "max_cache": 2048,
+    "max_degree": 192,
+    "max_nodes": 256,
+    "max_runtime": 43200,
+    "memory_limit": 2560,
+    "parents": 32,
+    "per_family": 6,
+    "profile": "qualification",
+    "seeds": [
+      17,
+      43,
+      71,
+      101,
+      139
+    ],
+    "steps": 640,
+    "symbolic_seconds": 3,
+    "threads": 2,
+    "width": 64,
+    "workers": 0
+  },
+  "criterion": "Each directional effect positive with parent/family/seed bootstrap lower 95% bound above zero and Holm-adjusted one-sided family sign-test p < 0.05 across six comparisons. Report directions independently.",
+  "design": "C1/C2 scratch, C3/C4 directional transfer, C5 balanced joint, C6 unrelated supervised source task, C7 frozen shared core, C8 deranged source labels",
+  "effective_families": 2,
+  "eligibility": "independent A/B generator, verifier and reconstruction fixtures pass; primary scientific advantage not required",
+  "exclusions": "none",
+  "forgetting": "Same source held-out parents before and after fine-tuning. Catastrophic threshold final minus before <= -0.20 with decline at every seed.",
+  "manifest": "3d527009de8e4314511bc3aa5cbefbe87c44799d3dc129d27716a39ced836f95",
+  "paired_controls": [
+    "scratch target",
+    "unrelated pretraining",
+    "shuffled pretraining"
+  ],
+  "primary": "Family-weighted exact Discovery@16 on the two withheld target families per domain. All frozen test parents retained.",
+  "seeds": [
+    17,
+    43,
+    71,
+    101,
+    139
+  ],
+  "selection": "fixed final weights; no selection from test results",
+  "source": "4045dea0a0b55209a6a6912e3e2ad7e4e6ee3fb451eddfc2c24948dc915b5899",
+  "version": "discovery-transfer-1"
+}
