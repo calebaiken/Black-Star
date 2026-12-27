@@ -210,6 +210,8 @@ def measure(out):
         "sample_interval_s": PERIOD,
         "sample_count": len(samples),
     }
+    if sys.platform == "win32":
+        resources["windows_build"] = sys.getwindowsversion().build
     write_json(out / "resources.json", resources)
     return resources
 
@@ -289,7 +291,7 @@ def compare(out, local, instrumented):
     lines = [
         "# Conjecture Lab qualification",
         "",
-        f"Local host: {local['platform']}.",
+        f"This run used {local['platform']}.",
         "",
         "| Measurement | Local | Archived Linux wheel | Instrumented Linux | Local minus instrumented |",
         "|---|---:|---:|---:|---:|",
@@ -304,6 +306,7 @@ def compare(out, local, instrumented):
                 values,
             )
         )
+        metrics[k]["delta_from_linux_wheel"] = local[k] - original[k] if k in original else None
         lines.append(
             "| "
             + label
@@ -316,13 +319,25 @@ def compare(out, local, instrumented):
             "",
             "System RAM includes other processes and the OS. Its peak is sampled every 0.5 s.",
             "",
-            "| Exact comparison with archived Linux wheel | Records | Result |",
+            (
+                "Relative to the archived wheel, local study elapsed time differed by "
+                f"{metrics['elapsed_s']['delta_from_linux_wheel']:+.2f} s and peak process memory by "
+                f"{metrics['peak_process_mib']['delta_from_linux_wheel']:+.2f} MiB."
+            ),
+            "",
+            "| Exact comparison with archived Linux wheel | Records | Whole-group result |",
             "|---|---:|---|",
         ]
     )
-    for k, v in evidence.items():
+    for k, label in (
+        ("weights", "Fitted weight digests"),
+        ("diagnostics", "Representation diagnostics"),
+        ("count", "Candidate-budget records excluding timing"),
+        ("clock", "50 ms hit decisions"),
+    ):
+        v = evidence[k]
         lines.append(
-            f"| {k} | {v['records']} | {'match' if v['exact_match'] else 'different'} |"
+            f"| {label} | {v['records']} | {'match' if v['exact_match'] else 'different'} |"
         )
     lines.extend(["", "| Registered criterion | Local | Linux replay |", "|---|---|---|"])
     for k in sorted(criteria):

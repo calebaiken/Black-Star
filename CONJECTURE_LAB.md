@@ -42,3 +42,26 @@ python -m blackstar.conjecture.taste runs/conjecture/confirm runs/conjecture/tas
 A run evaluates one model and one seed at a time and reloads each saved checkpoint before scoring. Interrupted directories retain completed evidence. A new run uses a fresh directory. The committed split manifest can be regenerated with `python -m blackstar.conjecture.study freeze runs/conjecture/design.json`. SHA-256 commits ordered records and canonical constructions. Inference APIs accept observations, training references and model weights. The local verifier accepts typed objects. The public NEXUS interface and its external input protocol are separate.
 
 Every trial starts at `proposed`. Accepted sample checks add `numerically_screened` and `independently_stress_tested` to its history. A nonzero residual or coefficient mismatch yields `refuted`. Exact successful checks yield `symbolically_verified`. `invalid_expression`, `domain_error`, `resource_limit`, `timeout` and `unresolved` represent distinct failure or inconclusive outcomes. A proposal timeout before a complete candidate exists is recorded on the trial. All novelty reviews start as `unreviewed`. The interface reserves `formally_proved` for qualified external proof evidence.
+
+### Windows 11 laptop qualification
+
+Use the PR #9 checkout and the CPU-only `.venv` from the [Windows setup instructions](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md#windows-11-with-powershell). From the repository root, run this command in Windows PowerShell 5.1 or PowerShell 7.
+
+```powershell
+.\examples\qualify_conjecture.ps1
+```
+
+The runner prints a fresh output directory under `runs\conjecture`, then runs all 30 fits and 3,072 final trials sequentially on one logical CPU. It sets the thread counts in the study process. To use a different prepared interpreter or choose a fresh output directory, pass `-Python 'C:\path to venv\Scripts\python.exe'` or `-OutputDirectory 'D:\research runs\qualification-01'`.
+
+Open **`comparison.md`** in the printed directory for the side-by-side results. `comparison.json` contains numeric values, signed differences and replay digests. `resources.json` records the OS, processor, interpreter, package versions, source revision and sample count. `system-memory.csv` records a baseline immediately before the study starts, a sample every half second and a final sample on exit. Runs keep their original evidence, including the partial memory trace if the study fails.
+
+| Measurement | Scope |
+|---|---|
+| Study elapsed seconds | The registered study timer covers manifest creation, training, checkpoint reloads, inference, verification and result collection. |
+| Study process CPU seconds | User and kernel CPU time consumed by the study process over the same interval. Time spent waiting can make elapsed time longer. |
+| Peak process memory | The OS working-set high-water mark for the Python study process on Windows. The Linux counterpart is peak resident set size. Values use MiB. |
+| Total system RAM use | OS-visible physical capacity minus available physical memory. The report gives starting use, maximum sampled use, increase over baseline and least available memory. This includes Windows and background programs. Brief spikes between samples can be missed. |
+
+After measurement, the runner regrades local candidates, checks the H1–H6 decisions and compares weight, representation, candidate-budget and clock-hit digests. This review runs outside the study timers and memory trace. Timing-sensitive results can differ across machines. Review the differences alongside the decisions.
+
+The **archived Linux wheel** column uses the historical replay. Its recorded elapsed time was 93.52 seconds and peak process memory was 398.40 MiB. The **instrumented Linux** column uses a separate run of this runner that also measured CPU seconds and system RAM. The comparison labels missing historical counters as unrecorded. The laptop run supplies the native Windows measurements. [Historical wheel receipt](results/conjecture/first/wheel_replay.json) · [Instrumented Linux measurements](results/conjecture/linux_qualification.json)

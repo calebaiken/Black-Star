@@ -6,7 +6,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$interpreter = (Get-Command -Name $Python -CommandType Application -ErrorAction Stop).Source
+$command = Get-Command -Name $Python -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $command) {
+    throw "Cannot find '$Python'. Use the Windows CPU environment setup in CONJECTURE_LAB.md or pass -Python with its python.exe path."
+}
+$interpreter = $command.Source
 $arguments = @('-m', 'examples.qualify_conjecture')
 if ($OutputDirectory) {
     $destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
