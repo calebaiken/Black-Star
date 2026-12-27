@@ -6,7 +6,7 @@ The [Conjecture Lab](CONJECTURE_LAB.md) studies finite-part generating-function 
 and continuous polynomial first integrals under matched verifier and elapsed-time budgets.
 The [registration](CONJECTURE_PROTOCOL.md) defines the withheld constructions and six
 primary criteria. The [first report](CONJECTURE_REPORT.md) records a single withheld neural
-rediscovery and the performance of the algebraic controls. The [five-seed panel protocol](CONJECTURE_PANEL_PROTOCOL.md) adds S0–S7, exact leakage checks, reachability and budgets charged before filtering.
+rediscovery and the performance of the algebraic controls. The [five-seed panel protocol](CONJECTURE_PANEL_PROTOCOL.md) adds S0–S7, exact leakage checks, reachability and budgets charged before filtering. The [five-seed results](CONJECTURE_PANEL_REPORT.md) include budget-specific outcomes for all primary arms and validation-only variants.
 
 ## Structure and identification
 

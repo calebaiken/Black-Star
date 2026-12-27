@@ -1,0 +1,702 @@
+[
+  {
+    "budget": "K16",
+    "control": "A0",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      -1.0,
+      -0.3333333333333333
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H1",
+    "mean_effect": -0.75,
+    "median_family_effect": -1.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -0.75,
+      "139": -0.75,
+      "17": -0.75,
+      "43": -0.75,
+      "71": -0.75
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "uniform",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H1",
+    "mean_effect": 0.0,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0,
+      "17": 0,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "shortest",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H1",
+    "mean_effect": 0.0,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0,
+      "17": 0,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "A3",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      -0.09999999999999999,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H3",
+    "mean_effect": -0.016666666666666666,
+    "median_family_effect": 0.0,
+    "method": "A6",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0,
+      "17": 0,
+      "43": -0.08333333333333333,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "A4",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      -0.10000000000000002,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H3",
+    "mean_effect": -0.016666666666666666,
+    "median_family_effect": 0.0,
+    "method": "A6",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -0.08333333333333333,
+      "139": 0,
+      "17": 0,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "A5",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H3",
+    "mean_effect": 0.0,
+    "median_family_effect": 0.0,
+    "method": "A6",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0,
+      "17": 0,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "A5",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H4",
+    "mean_effect": 0.0,
+    "median_family_effect": 0.0,
+    "method": "A7",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0,
+      "17": 0,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "A6",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H4",
+    "mean_effect": 0.0,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0,
+      "17": 0,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "A0",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      -16.0,
+      -5.333333333333333
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H5",
+    "mean_effect": -12.0,
+    "median_family_effect": -16.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -12,
+      "139": -12,
+      "17": -12,
+      "43": -12,
+      "71": -12
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "uniform",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H5",
+    "mean_effect": 0.0,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0,
+      "17": 0,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "shortest",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H5",
+    "mean_effect": 0.0,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0,
+      "17": 0,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "clock",
+    "control": "A0",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      -0.10000000000000002,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H6",
+    "mean_effect": -0.016666666666666666,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -0.08333333333333333,
+      "139": 0.0,
+      "17": 0.0,
+      "43": 0.0,
+      "71": 0.0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "clock",
+    "control": "uniform",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      -0.10000000000000002,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H6",
+    "mean_effect": -0.016666666666666666,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -0.08333333333333333,
+      "139": 0.0,
+      "17": 0.0,
+      "43": 0.0,
+      "71": 0.0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "clock",
+    "control": "shortest",
+    "domain": "A",
+    "families": 3,
+    "group_bootstrap_95": [
+      -0.10000000000000002,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H6",
+    "mean_effect": -0.016666666666666666,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -0.08333333333333333,
+      "139": 0.0,
+      "17": 0.0,
+      "43": 0.0,
+      "71": 0.0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "A0",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      -1.0,
+      -0.6
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H1",
+    "mean_effect": -0.8833333333333333,
+    "median_family_effect": -1.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -1,
+      "139": -0.8333333333333334,
+      "17": -0.9166666666666666,
+      "43": -0.75,
+      "71": -0.9166666666666666
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "uniform",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.3508333333333326
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H1",
+    "mean_effect": 0.09999999999999999,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0.16666666666666666,
+      "17": 0.08333333333333333,
+      "43": 0.25,
+      "71": 0.0
+    },
+    "sign_test_p": 0.5
+  },
+  {
+    "budget": "K16",
+    "control": "shortest",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.39999999999999997
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H1",
+    "mean_effect": 0.11666666666666665,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0.16666666666666666,
+      "17": 0.08333333333333333,
+      "43": 0.25,
+      "71": 0.08333333333333333
+    },
+    "sign_test_p": 0.5
+  },
+  {
+    "budget": "K16",
+    "control": "A3",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.15
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H3",
+    "mean_effect": 0.03333333333333333,
+    "median_family_effect": 0.0,
+    "method": "A6",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0.08333333333333333,
+      "17": 0.0,
+      "43": 0.0,
+      "71": 0.08333333333333333
+    },
+    "sign_test_p": 0.5
+  },
+  {
+    "budget": "K16",
+    "control": "A4",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      -0.15,
+      0.2333333333333333
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H3",
+    "mean_effect": 0.016666666666666666,
+    "median_family_effect": 0.0,
+    "method": "A6",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -0.16666666666666666,
+      "139": 0.08333333333333333,
+      "17": 0.0,
+      "43": 0.16666666666666666,
+      "71": 0.0
+    },
+    "sign_test_p": 0.5
+  },
+  {
+    "budget": "K16",
+    "control": "A5",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.08333333333333333
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H3",
+    "mean_effect": 0.016666666666666666,
+    "median_family_effect": 0.0,
+    "method": "A6",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0.08333333333333333,
+      "17": 0.0,
+      "43": 0.0,
+      "71": 0.0
+    },
+    "sign_test_p": 0.5
+  },
+  {
+    "budget": "K16",
+    "control": "A5",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.08333333333333333
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H4",
+    "mean_effect": 0.016666666666666666,
+    "median_family_effect": 0.0,
+    "method": "A7",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0.08333333333333333,
+      "17": 0.0,
+      "43": 0.0,
+      "71": 0.0
+    },
+    "sign_test_p": 0.5
+  },
+  {
+    "budget": "K16",
+    "control": "A6",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H4",
+    "mean_effect": 0.0,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 0.0,
+      "17": 0.0,
+      "43": 0.0,
+      "71": 0.0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "A0",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      -16.0,
+      -11.342500000000006
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H5",
+    "mean_effect": -14.666666666666666,
+    "median_family_effect": -16.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -16,
+      "139": -14.666666666666666,
+      "17": -14.916666666666666,
+      "43": -12.5,
+      "71": -15.25
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "K16",
+    "control": "uniform",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      4.300833333333332
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H5",
+    "mean_effect": 1.1166666666666667,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 1.3333333333333333,
+      "17": 1.0833333333333333,
+      "43": 3.5,
+      "71": -0.3333333333333333
+    },
+    "sign_test_p": 0.5
+  },
+  {
+    "budget": "K16",
+    "control": "shortest",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      0.0,
+      4.657499999999993
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H5",
+    "mean_effect": 1.3333333333333333,
+    "median_family_effect": 0.0,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": 0,
+      "139": 1.3333333333333333,
+      "17": 1.0833333333333333,
+      "43": 3.5,
+      "71": 0.75
+    },
+    "sign_test_p": 0.5
+  },
+  {
+    "budget": "clock",
+    "control": "A0",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      -0.16666666666666666,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H6",
+    "mean_effect": -0.05,
+    "median_family_effect": -0.05,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -0.08333333333333333,
+      "139": 0,
+      "17": -0.16666666666666666,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "clock",
+    "control": "uniform",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      -0.16666666666666666,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H6",
+    "mean_effect": -0.05,
+    "median_family_effect": -0.05,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -0.08333333333333333,
+      "139": 0,
+      "17": -0.16666666666666666,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  },
+  {
+    "budget": "clock",
+    "control": "shortest",
+    "domain": "B",
+    "families": 3,
+    "group_bootstrap_95": [
+      -0.16666666666666666,
+      0.0
+    ],
+    "holm_p": 1.0,
+    "hypothesis": "H6",
+    "mean_effect": -0.05,
+    "median_family_effect": -0.05,
+    "method": "A8",
+    "paired_seed_parent_records": 60,
+    "parents": 12,
+    "per_seed_differences": {
+      "101": -0.08333333333333333,
+      "139": 0,
+      "17": -0.16666666666666666,
+      "43": 0,
+      "71": 0
+    },
+    "sign_test_p": 1.0
+  }
+]
