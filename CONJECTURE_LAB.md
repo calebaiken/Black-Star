@@ -65,3 +65,16 @@ Open **`comparison.md`** in the printed directory for the side-by-side results. 
 After measurement, the runner regrades local candidates, checks the H1–H6 decisions and compares weight, representation, candidate-budget and clock-hit digests. This review runs outside the study timers and memory trace. Timing-sensitive results can differ across machines. Review the differences alongside the decisions.
 
 The **archived Linux wheel** column uses the historical replay. Its recorded elapsed time was 93.52 seconds and peak process memory was 398.40 MiB. The **instrumented Linux** column uses a separate run of this runner that also measured CPU seconds and system RAM. The comparison labels missing historical counters as unrecorded. The laptop run supplies the native Windows measurements. [Historical wheel receipt](results/conjecture/first/wheel_replay.json) · [Instrumented Linux measurements](results/conjecture/linux_qualification.json)
+
+
+## Five-seed panel qualification
+
+The [panel protocol](CONJECTURE_PANEL_PROTOCOL.md) covers S0–S7, matched raw and elapsed budgets, and A0–A10. With the same CPU environment installed, run the complete five-seed workload from the repository root in native Windows PowerShell.
+
+```powershell
+.\examples\qualify_conjecture.ps1 -Panels
+```
+
+Use `-Python` for another CPU interpreter and `-OutputDirectory` for a fresh run folder. This option fits and freezes each checkpoint, draws S6, evaluates all registered cases and writes the statistical report. It uses one logical CPU with sequential workers. Windows starts a fresh interpreter for each worker. Allow time and disk space for the raw receipts.
+
+Open `comparison.md` in the printed folder for elapsed and CPU seconds, the highest individual process working set, and whole-system physical RAM use. `comparison.json` adds scientific evidence and the per-metric difference from Linux. OS CPU counters cover the study process and its children. Peak process memory is the maximum across the study parent and its individual workers. The host sample in `system-memory.csv` includes other applications. Sub-second system peaks can fall between samples. After timing, the runner checks ordered count-limited evidence, clock decisions, model tensor digests, the post-freeze challenge and hypothesis decisions. The original three-seed workload remains available through the default invocation in the preceding section.
