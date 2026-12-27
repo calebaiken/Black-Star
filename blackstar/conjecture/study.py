@@ -258,9 +258,12 @@ def peak_mib():
 
         data = Counters()
         data.cb = ctypes.sizeof(data)
-        if not ctypes.windll.psapi.GetProcessMemoryInfo(
-            ctypes.windll.kernel32.GetCurrentProcess(), ctypes.byref(data), data.cb
-        ):
+        process = ctypes.windll.kernel32.GetCurrentProcess
+        process.restype = wintypes.HANDLE
+        inspect = ctypes.windll.psapi.GetProcessMemoryInfo
+        inspect.argtypes = (wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD)
+        inspect.restype = wintypes.BOOL
+        if not inspect(process(), ctypes.byref(data), data.cb):
             raise OSError("GetProcessMemoryInfo failed")
         return data.peak / 2**20
     import resource

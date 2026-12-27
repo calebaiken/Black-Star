@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from itertools import combinations, product
+from math import isfinite
 from random import Random
 
 from .ir import BASIS, LIMIT, Candidate, Parts, Sequence, identifier
@@ -86,15 +87,23 @@ GRID = tuple(product((-2, -1, 1, 2), (-2, -1, 1, 2)))
 @dataclass(frozen=True)
 class Observation:
     domain: str
-    rows: tuple[tuple[int, ...], ...]
+    rows: tuple[tuple[int | float, ...], ...]
 
     def __post_init__(self):
         width = {"A": 1, "B": 4}.get(self.domain)
+
+        def valid(value):
+            return type(value) is int or (
+                self.domain == "B" and type(value) is float and isfinite(value)
+            )
+
         if (
             width is None
+            or not isinstance(self.rows, tuple)
             or not 1 <= len(self.rows) <= 128
             or any(
-                len(row) != width or any(type(x) is not int for x in row) for row in self.rows
+                not isinstance(row, tuple) or len(row) != width or not all(map(valid, row))
+                for row in self.rows
             )
         ):
             raise ValueError("invalid observation table")

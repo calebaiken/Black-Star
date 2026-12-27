@@ -1,6 +1,7 @@
 from dataclasses import replace
 from fractions import Fraction
 
+import numpy as np
 import pytest
 import torch
 
@@ -16,7 +17,7 @@ from blackstar.conjecture.model import (
     numeric_features,
     tokens,
 )
-from blackstar.conjecture.search import algebraic, features, proposals, weighted
+from blackstar.conjecture.search import algebraic, consistency, features, proposals, weighted
 from blackstar.conjecture.study import DESIGN, fit, freeze, load_fit
 from blackstar.conjecture.verify import Status, scalar_equality, verify
 from blackstar.geometry.records import read
@@ -131,6 +132,15 @@ def test_signed_features_trajectory_and_padding():
     assert positive.reshape(128, 4, 3)[1, 0].tolist() == [0.0, 0.0, 0.0]
     with pytest.raises(ValueError):
         Observation("A", ((1, 2),))
+
+
+def test_short_prefix_and_noninteger_samples():
+    assert consistency(Observation("A", ((1,),)), Candidate("A", (5, -12))) == 0
+    table = Observation("B", ((0.5, -0.25, 1.0, 0.0),)).rows
+    assert torch.equal(numeric_features(np.asarray(table)), numeric_features(table))
+    assert torch.equal(numeric_features(torch.tensor(table)), numeric_features(table))
+    assert numeric_features(((10**1000,),)).isfinite().all()
+    assert numeric_features(((np.int64(-(2**63)),),)).isfinite().all()
 
 
 @pytest.mark.parametrize("arm", ARMS)

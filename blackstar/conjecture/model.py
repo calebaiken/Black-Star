@@ -2,6 +2,7 @@
 
 import math
 from dataclasses import dataclass
+from numbers import Integral
 from random import Random
 
 import torch
@@ -37,15 +38,23 @@ def tokens(candidates, reverse=False):
 
 def numeric_features(rows):
     """Fixed 128 x 4 scalar table flattened in order. No fitted test statistics."""
+    if isinstance(rows, torch.Tensor):
+        rows = rows.detach().cpu().tolist()
     if not 1 <= len(rows) <= 128 or any(not 1 <= len(row) <= 4 for row in rows):
         raise ValueError("observation exceeds sequence or channel limit")
     # Channel presence distinguishes padding from a measured zero.
     out = torch.zeros(128, 4, 3)
     for i, row in enumerate(rows):
         for j, v in enumerate(row):
-            if not math.isfinite(v):
-                raise ValueError("nonfinite observation")
-            out[i, j] = torch.tensor([float((v > 0) - (v < 0)), math.log1p(abs(v)) / 8, 1.0])
+            if type(v) is not int and isinstance(v, Integral):
+                v = int(v)
+            if isinstance(v, int) and v.bit_length() > 1023:
+                magnitude = math.log(abs(v))
+            else:
+                if not math.isfinite(v):
+                    raise ValueError("nonfinite observation")
+                magnitude = math.log1p(abs(v))
+            out[i, j] = torch.tensor([int(v > 0) - int(v < 0), magnitude / 8, 1.0])
     return out.flatten()
 
 

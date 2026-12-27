@@ -99,6 +99,8 @@ def consistency(obs, c):
         values = np.zeros(len(obs.rows), dtype=np.int64)
         values[0] = 1
         for k in c.terms:
+            if abs(k) >= len(values):
+                continue
             if k < 0:
                 values[-k:] -= values[: len(values) + k].copy()
             else:
