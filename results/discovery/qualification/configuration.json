@@ -1,0 +1,32 @@
+{
+  "binding": "85495c2f50c36c92b37a2a6a4bbfaf654c5e5b019862b322a6717d1e8785a3e9",
+  "config": {
+    "batch": 16,
+    "candidate_budget": 256,
+    "checkpoint_every": 32,
+    "fit_cpu_seconds": 180,
+    "max_bits": 512,
+    "max_cache": 2048,
+    "max_degree": 192,
+    "max_nodes": 256,
+    "max_runtime": 43200,
+    "memory_limit": 2560,
+    "parents": 32,
+    "per_family": 6,
+    "profile": "qualification",
+    "seeds": [
+      17,
+      43,
+      71,
+      101,
+      139
+    ],
+    "steps": 640,
+    "symbolic_seconds": 3,
+    "threads": 2,
+    "width": 64,
+    "workers": 0
+  },
+  "manifest": "3d527009de8e4314511bc3aa5cbefbe87c44799d3dc129d27716a39ced836f95",
+  "source": "4045dea0a0b55209a6a6912e3e2ad7e4e6ee3fb451eddfc2c24948dc915b5899"
+}

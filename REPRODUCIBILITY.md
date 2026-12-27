@@ -6,6 +6,8 @@ wheel includes the Python library and CLI. It omits study scripts under
 `examples/`, settings, trained weights and recorded data. Do not write to
 `results/` when repeating an experiment.
 
+For the discovery CLI, both domain pilots and the transfer qualification replay, use the [PowerShell reproduction guide](DISCOVERY_REPRODUCTION.md).
+
 For **structure and identification**, the [CPU guide](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)
 covers public result checks, interrupted smoke runs, full paired replay,
 isolated wheels and portable model packs. Start with

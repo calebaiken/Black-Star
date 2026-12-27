@@ -1,0 +1,200 @@
+[
+  {
+    "domain": "A",
+    "evidence": "finite product cross multiplication",
+    "parent": "2343c16006604ab60fc884d3d19542e52c2418ef244a81ad5f4e2a495dfc111a",
+    "request": {
+      "inputs": {
+        "candidate": "(1-q**22)*(1-q**2)*(1-q**16)",
+        "check": "identity",
+        "context": {
+          "symbols": {
+            "q": "1"
+          }
+        },
+        "reference": "(1-q**2)*(1-q**16)*(1-q**22)"
+      },
+      "operation": "verify",
+      "version": "nexus-2"
+    },
+    "signed_actions": [
+      1,
+      8,
+      -11
+    ],
+    "status": "verified",
+    "verdict": {
+      "assumptions": [
+        "real",
+        "principal branch"
+      ],
+      "check": "identity",
+      "derivation": null,
+      "detail": "exact on the declared domain",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "zero difference",
+          "measurements": {},
+          "method": "exact cancellation"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "equality",
+      "version": "sentinel-3"
+    }
+  },
+  {
+    "domain": "B",
+    "evidence": "identically zero polynomial Lie derivative",
+    "parent": "08633a0017359b62e14e1dba2a869e68f6fdb0ad250ea557ad108ebf181a4b3e",
+    "request": {
+      "inputs": {
+        "candidate": "(-3*x**2*y**3-4*x**3*y)*(-x**4-3*x**3*y**2+5*y**4)",
+        "check": "identity",
+        "context": {
+          "symbols": {
+            "x": "1",
+            "y": "1"
+          }
+        },
+        "reference": "-(5*y**4-3*x**3*y**2-x**4)*(4*x**3*y+3*x**2*y**3)"
+      },
+      "operation": "verify",
+      "version": "nexus-2"
+    },
+    "signed_actions": [
+      4,
+      -7,
+      -10
+    ],
+    "status": "verified",
+    "verdict": {
+      "assumptions": [
+        "real",
+        "principal branch"
+      ],
+      "check": "identity",
+      "derivation": null,
+      "detail": "exact on the declared domain",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "zero difference",
+          "measurements": {},
+          "method": "exact numerator comparison"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "equality",
+      "version": "sentinel-3"
+    }
+  },
+  {
+    "domain": "A",
+    "evidence": {
+      "candidate": 2,
+      "degree": 10,
+      "observed": 1
+    },
+    "parent": "2343c16006604ab60fc884d3d19542e52c2418ef244a81ad5f4e2a495dfc111a",
+    "request": {
+      "inputs": {
+        "candidate": "(1-q**22)*(1-q**2)*(1-q**10)*(1-q**18)",
+        "check": "identity",
+        "context": {
+          "symbols": {
+            "q": "1"
+          }
+        },
+        "reference": "(1-q**2)*(1-q**16)"
+      },
+      "operation": "verify",
+      "version": "nexus-2"
+    },
+    "signed_actions": [
+      1,
+      5,
+      9
+    ],
+    "status": "observation_refutation",
+    "verdict": {
+      "assumptions": [
+        "real",
+        "principal branch"
+      ],
+      "check": "identity",
+      "derivation": null,
+      "detail": "symbolic expansion budget exceeded",
+      "error": null,
+      "evidence": [],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "UNSUPPORTED",
+      "relation": "",
+      "version": "sentinel-3"
+    }
+  },
+  {
+    "domain": "B",
+    "evidence": {
+      "Lie": 129024,
+      "point": [
+        -2,
+        -2
+      ]
+    },
+    "parent": "08633a0017359b62e14e1dba2a869e68f6fdb0ad250ea557ad108ebf181a4b3e",
+    "request": {
+      "inputs": {
+        "candidate": "(-3*x**2*y**3+5*x**4)*(-x**4-3*x**3*y**2+5*y**4)",
+        "check": "identity",
+        "context": {
+          "symbols": {
+            "x": "1",
+            "y": "1"
+          }
+        },
+        "reference": "-(7*y**6-3*x**3*y**2)*(4*x**3*y+3*x**2*y**3)"
+      },
+      "operation": "verify",
+      "version": "nexus-2"
+    },
+    "signed_actions": [
+      1,
+      6,
+      -10
+    ],
+    "status": "observation_refutation",
+    "verdict": {
+      "assumptions": [
+        "real",
+        "principal branch"
+      ],
+      "check": "identity",
+      "derivation": null,
+      "detail": "expressions differ on the declared domain",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "nonzero difference",
+          "measurements": {},
+          "method": "exact numerator comparison"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "CONTRADICTED",
+      "relation": "unequal",
+      "version": "sentinel-3"
+    }
+  }
+]

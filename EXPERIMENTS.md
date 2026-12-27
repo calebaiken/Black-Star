@@ -8,6 +8,8 @@ The [registration](CONJECTURE_PROTOCOL.md) defines the withheld constructions an
 primary criteria. The [first report](CONJECTURE_REPORT.md) records a single withheld neural
 rediscovery and the performance of the algebraic controls. The [five-seed panel protocol](CONJECTURE_PANEL_PROTOCOL.md) adds S0–S7, exact leakage checks, reachability and budgets charged before filtering. The [five-seed results](CONJECTURE_PANEL_REPORT.md) include budget-specific outcomes for all primary arms and validation-only variants.
 
+The [discovery assessment](DISCOVERY_RESULTS.md) adds a separately preregistered, five-seed bidirectional transfer comparison with resource-guarded and resumable CPU profiles. [Architecture](DISCOVERY_ARCHITECTURE.md) · [Mathematics](DISCOVERY_MATHEMATICS.md) · [Reproduction](DISCOVERY_REPRODUCTION.md)
+
 ## Structure and identification
 
 [Results](AUTONOMOUS_INTELLIGENCE_REPORT.md) ·

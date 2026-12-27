@@ -1,0 +1,27 @@
+{
+  "binding": "313458755721b48db495413be67f486c2678d8deaf487a0b50e675cc95375006",
+  "local_minus_linux": {
+    "elapsed_s": 4.003553293000095,
+    "host_total_mib": 0.0,
+    "sampled_cpu_s": 4.610000000000001,
+    "sampled_peak_host_used_mib": 465.91015625,
+    "sampled_peak_process_mib": -0.14453125,
+    "sampled_peak_tree_mib": 0.14453125
+  },
+  "matching_ordered_proposal_and_verification_logs": 24,
+  "matching_segment_tensors": 4,
+  "measured": {
+    "elapsed_s": 12.558464693000133,
+    "host_total_mib": 18007.88671875,
+    "sampled_cpu_s": 16.98,
+    "sampled_peak_host_used_mib": 1782.375,
+    "sampled_peak_process_mib": 319.234375,
+    "sampled_peak_tree_mib": 828.26171875
+  },
+  "measurement_invocations": 2,
+  "platform": "linux",
+  "profile": "smoke",
+  "reference_measurement": "first Linux profile",
+  "training_segments": 4,
+  "trial_sessions": 24
+}
