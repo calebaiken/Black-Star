@@ -129,3 +129,27 @@ def test_instrumented_linux_summary_matches_memory_trace():
     assert (max(used) - used[0]) / qualification.MIB == reference[
         "system_peak_above_baseline_mib"
     ]
+
+
+def test_panel_signatures_separate_clock_outcomes_and_count_receipts(tmp_path):
+    from blackstar.geometry.records import publish
+    from examples.qualify_panels import signatures
+
+    trials = tmp_path / "trials"
+
+    def row(cap, state, elapsed):
+        return {
+            "id": "case",
+            "pool_scored": 1,
+            "cap": cap,
+            "events": [[[1], 0.2, state, True, True, True, True, False, elapsed]],
+        }
+
+    rows = [row(1, "verified", 0.01), row(None, "refuted", 0.01)]
+    publish(trials / "first.json.gz", rows)
+    publish(trials / "timing.json.gz", [row(1, "verified", 0.02), row(None, "refuted", 0.02)])
+    publish(trials / "late.json.gz", [row(1, "verified", 0.01), row(None, "verified", 0.01)])
+    keys = signatures(tmp_path)
+    assert keys["first.json.gz"] == keys["timing.json.gz"]
+    assert keys["first.json.gz"]["count"] == keys["late.json.gz"]["count"]
+    assert keys["first.json.gz"]["clock"] != keys["late.json.gz"]["clock"]

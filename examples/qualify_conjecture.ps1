@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [string]$Python = (Join-Path $PSScriptRoot '..\.venv\Scripts\python.exe'),
-    [string]$OutputDirectory
+    [string]$OutputDirectory,
+    [switch]$Panels
 )
 
 $ErrorActionPreference = 'Stop'
@@ -11,7 +12,8 @@ if (-not $command) {
     throw "Cannot find '$Python'. Use the Windows CPU environment setup in CONJECTURE_LAB.md or pass -Python with its python.exe path."
 }
 $interpreter = $command.Source
-$arguments = @('-m', 'examples.qualify_conjecture')
+$module = if ($Panels) { 'examples.qualify_panels' } else { 'examples.qualify_conjecture' }
+$arguments = @('-m', $module)
 if ($OutputDirectory) {
     $destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
     $arguments += @('--output', $destination)

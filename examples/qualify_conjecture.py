@@ -120,7 +120,7 @@ def study_worker(out):
     run(out / "study", "final")
 
 
-def measure(out):
+def sample_worker(out, module):
     env = dict(
         os.environ,
         OMP_NUM_THREADS="1",
@@ -130,7 +130,7 @@ def measure(out):
         PYTHONHASHSEED="314159",
         CUDA_VISIBLE_DEVICES="",
     )
-    command = [sys.executable, "-m", "examples.qualify_conjecture", "--worker", str(out)]
+    command = [sys.executable, "-m", module, "--worker", str(out)]
     started = datetime.now(timezone.utc).isoformat()
     clock = time.monotonic()
     with (out / "system-memory.csv").open("x", encoding="utf-8", newline="") as f:
@@ -172,8 +172,6 @@ def measure(out):
                     process.kill()
                     process.wait()
 
-    outcome = read_json(out / "study/outcome.json")
-    manifest = read_json(out / "study/manifest.json")
     total, baseline = samples[0]
     peak = max(used for _, used in samples)
     processor = platform.processor()
@@ -192,15 +190,6 @@ def measure(out):
         "processor": processor or platform.machine(),
         "logical_cpus_on_host": os.cpu_count(),
         "logical_cpu": read_json(out / "affinity.json")["logical_cpu"],
-        "study_revision": manifest["revision"],
-        "python": manifest["python"],
-        "torch": manifest["torch"],
-        "numpy": manifest["numpy"],
-        "split_digest": manifest["split_digest"],
-        "rows": outcome["rows"],
-        "elapsed_s": outcome["elapsed_s"],
-        "process_cpu_s": outcome["process_cpu_s"],
-        "peak_process_mib": outcome["peak_process_mib"],
         "system_total_mib": total / MIB,
         "system_baseline_used_mib": baseline / MIB,
         "system_peak_used_mib": peak / MIB,
@@ -212,6 +201,25 @@ def measure(out):
     }
     if sys.platform == "win32":
         resources["windows_build"] = sys.getwindowsversion().build
+    return resources
+
+
+def measure(out):
+    host = sample_worker(out, "examples.qualify_conjecture")
+    outcome = read_json(out / "study/outcome.json")
+    manifest = read_json(out / "study/manifest.json")
+    resources = {
+        **host,
+        "study_revision": manifest["revision"],
+        "python": manifest["python"],
+        "torch": manifest["torch"],
+        "numpy": manifest["numpy"],
+        "split_digest": manifest["split_digest"],
+        "rows": outcome["rows"],
+        "elapsed_s": outcome["elapsed_s"],
+        "process_cpu_s": outcome["process_cpu_s"],
+        "peak_process_mib": outcome["peak_process_mib"],
+    }
     write_json(out / "resources.json", resources)
     return resources
 
