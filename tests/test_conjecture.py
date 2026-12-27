@@ -59,6 +59,7 @@ def test_partition_independent_count_and_late_disagreement():
     odd = Parts(1, 5, 2, (1,), cap=1)
     assert coefficients((odd,), 9).values == (1, 1, 0, 1, 1, 1, 1, 0, 1, 1)
     c = Candidate("A", (3, -9))
+    assert c.statistics() == {"nodes": 11, "depth": 4, "operators": {"**": 2, "-": 2, "/": 1}}
     assert verify((Parts(3, 3, cap=2),), c).status == Status.symbolically_verified
     too_long = verify((Parts(2, 2, cap=24),), Candidate("A", (2,)))
     assert too_long.status == Status.refuted

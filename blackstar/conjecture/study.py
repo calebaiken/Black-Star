@@ -284,7 +284,10 @@ def run(out, stage, weights=DEFAULT_WEIGHTS, sample=False):
     start = time.perf_counter()
     try:
         revision = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=DESIGN.parents[2], text=True
+            ["git", "rev-parse", "HEAD"],
+            cwd=DESIGN.parents[2],
+            text=True,
+            stderr=subprocess.DEVNULL,
         ).strip()
     except (OSError, subprocess.CalledProcessError):
         revision = None

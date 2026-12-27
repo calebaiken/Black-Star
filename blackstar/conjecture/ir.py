@@ -243,6 +243,29 @@ class Candidate:
             atoms.append(("-" if t < 0 else "+") + "*".join(factors))
         return parse("".join(atoms).lstrip("+"))
 
+    def euler_product(self):
+        """Numerator and unit denominator trees in the formal indeterminate q."""
+        if self.domain != "A":
+            raise ValueError("expected formal Euler product")
+
+        def factors(sizes):
+            return parse("*".join(f"(1-q**{i})" for i in sizes) or "1")
+
+        return factors(-i for i in self.terms if i < 0), factors(i for i in self.terms if i > 0)
+
+    def statistics(self):
+        if self.domain == "B":
+            return tree_stats(self.polynomial())
+        numerator, denominator = (tree_stats(p) for p in self.euler_product())
+        operators = Counter(numerator["operators"])
+        operators.update(denominator["operators"])
+        operators["/"] += 1
+        return {
+            "nodes": 1 + numerator["nodes"] + denominator["nodes"],
+            "depth": 1 + max(numerator["depth"], denominator["depth"]),
+            "operators": dict(operators),
+        }
+
     def render(self):
         if self.domain == "B":
             return self.polynomial().render()
