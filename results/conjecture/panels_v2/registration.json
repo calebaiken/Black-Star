@@ -1,0 +1,448 @@
+{
+  "H2": "At least one verified N2 recovery in each S2/S3/S4 stratum at each seed in both domains.",
+  "H3": "A6 vs A3, A4, A5",
+  "H4": "A7 vs A5 and A8 vs A6",
+  "H5": "reduction in restricted first rank (17 for failure)",
+  "H6": "clock discovery rate vs three controls",
+  "H7": "deferred",
+  "challenge_seed": 117049,
+  "code": {
+    "domains": "0e3186b020a92dd7a246e0b5dc2f2fa478c30ee2e833ae6a35c2cd7f8ce782b9",
+    "ir": "a400ad8ad309433c1b3fdd2b441d2c33c5deca59190b869c9f93f33badeb44d5",
+    "model": "5bacf33940b95ebbe25e1c883b5f64cc4e2e7f0ac3bd7b65d02b8e999da22703",
+    "panel_metrics": "3b6944bbbc6bc224431ce61b6e26f451a5097620a78a9b17f22b22bcdccb49be",
+    "panel_models": "e473eb2ad2aaaefd4fbba92a0ed768c3a87e654410845642658b1bd2750f7282",
+    "panel_report": "fa7b14874fe772dc44432f1202a66b6facedefef163080ff1578ccc8a57ffc59",
+    "panel_run": "9d2f1356ecb1485340f87328ae92810da5f7ad50f0118fd9a94af94e95311fbc",
+    "panel_trials": "00de98821bf2833e38a96730eeb1ead1ffe3870f9b27399767aa345e2bc89194",
+    "panel_verify": "04c2ecec9270d038fd888a6bc17d449ccc77518db23fe3c9d3af4f2f6829d989",
+    "panels": "eeca6e54cd9f5c4ab19df2e0d73e6d048dbc632e042a09f47c1cfe5eb58d990c",
+    "study": "5edb984c520a26e314e6cdcf98e1a2923f3ec6055ed3d6706949c741be330979",
+    "verify": "98e0b75c0c122bb65d3aabf0e13a71a94828225a5f2da4151f3b6412f3c043da"
+  },
+  "cohorts": {
+    "primary": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "uniform",
+      "shortest"
+    ],
+    "secondary": [
+      "A8",
+      "no_complexity",
+      "no_novelty",
+      "no_hard_negative",
+      "unordered",
+      "half_observations",
+      "width16",
+      "two_atoms"
+    ],
+    "secondary_split": "validation"
+  },
+  "development_environment": {
+    "numpy": "2.5.5",
+    "os": "Linux",
+    "python": "3.12.14",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "torch": "2.16.0+cpu"
+  },
+  "event_fields": [
+    "terms",
+    "confidence",
+    "status",
+    "prefix",
+    "stress",
+    "planted",
+    "independent",
+    "independent_of_plant",
+    "completed_s",
+    "inference_cpu_s",
+    "inference_wall_s",
+    "verification_cpu_s",
+    "verification_wall_s",
+    "total_cpu_s"
+  ],
+  "exclusions": "none from frozen denominators; no adaptive model selection or test tuning",
+  "expected_resources": "one CPU thread, sequential workers, <2 GiB resident, planning allowance 5-30 min on laptop; OS and speed vary",
+  "grammar": {
+    "A": [
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        24,
+        0
+      ]
+    ],
+    "B": [
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "max_terms": 3,
+  "models": {
+    "A0": {
+      "arm": "A0",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A1": {
+      "arm": "A1",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A10": {
+      "arm": "A10",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A2": {
+      "arm": "A2",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A3": {
+      "arm": "A3",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A4": {
+      "arm": "A4",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A5": {
+      "arm": "A5",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A6": {
+      "arm": "A6",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A7": {
+      "arm": "A7",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A8": {
+      "arm": "A8",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "A9": {
+      "arm": "A9",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "half_observations": {
+      "arm": "A8",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 2,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "no_complexity": {
+      "arm": "A8",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.0,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "no_hard_negative": {
+      "arm": "A8",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": false,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "no_novelty": {
+      "arm": "A8",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.0,
+      "steps": 24,
+      "width": 32
+    },
+    "shortest": {
+      "arm": "shortest",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "two_atoms": {
+      "arm": "A8",
+      "atoms": 2,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "uniform": {
+      "arm": "uniform",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "unordered": {
+      "arm": "A8",
+      "atoms": 3,
+      "canonical": false,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 32
+    },
+    "width16": {
+      "arm": "A8",
+      "atoms": 3,
+      "canonical": true,
+      "complexity": 0.03,
+      "fraction": 1,
+      "hard_negative": true,
+      "redundancy": 0.05,
+      "steps": 24,
+      "width": 16
+    }
+  },
+  "partitions": {
+    "S0": "fresh instances of familiar templates",
+    "S1": "free part 24 or speed coefficient 7 withheld",
+    "S2": "new template within familiar family",
+    "S3": "new construction family",
+    "S4": "unseen combination of trained primitives",
+    "S5": "four terms beyond training maximum two",
+    "S6": "post-freeze independent seeded draw",
+    "S7": "prefix/grid aliases"
+  },
+  "preprocessing": "numeric_features and ordered positional integer digit embeddings; fixed sample-local transforms",
+  "primary": "Discovery@16 on S2/S3/S4, equal family weights within each domain, A8 vs A0/uniform/shortest",
+  "primary_k": 16,
+  "profile_digest": "7766fce8b3b88d8d152550c94ce86faa578352fc2d980026715752cbec29e55a",
+  "profile_rule": "K=1,4,16 plus 64 if validation P90 at K16 <=3 ms; clock = 2*P90 rounded up to 5 ms within [10,100] ms",
+  "raw_budgets": [
+    1,
+    4,
+    16
+  ],
+  "seed": 65291,
+  "seeds": [
+    17,
+    43,
+    71,
+    101,
+    139
+  ],
+  "static_digest": "db0b3da2cccafeb6eb2b472362bb767e54930b560d0bd7cc0b4e0afc794ea176",
+  "statistics": {
+    "bootstrap": 999,
+    "multiplicity": "Holm across all directional H1/H3/H4/H5/H6 contrasts",
+    "qualification": "positive mean effect, lower bootstrap limit >0 and adjusted p<0.05 for every registered contrast; H2 descriptive threshold",
+    "seed": 75109,
+    "test": "one-sided exact family sign test on nonzero paired effects",
+    "unit": "family, then distinct parent, crossed paired training seed"
+  },
+  "training": {
+    "auxiliary_weight": 0.1,
+    "batch": 8,
+    "clip": 2,
+    "dropout": 0,
+    "lr": 0.003,
+    "optimizer": "Adam",
+    "variance_floor": 0.25,
+    "weights": "last"
+  },
+  "verifier_call_budgets": [
+    1,
+    4,
+    16
+  ],
+  "version": "conjecture-panel-2",
+  "wall_seconds": 0.025
+}
