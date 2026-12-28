@@ -1,11 +1,14 @@
 # Black Star
 
 Black Star is a PyTorch research project for a future Polyloquy scientific agent.
-**Version 0.3.0 · Dynamics** trains small scientific models from scratch and compares
-them with symbolic and numerical controls. It runs locally without Polyloquy or a GPU.
+**Version 0.4.0 · Verification** checks mathematical steps, domain restrictions
+and physical claims locally on CPU. Try the [lost-root example](configs/verify_v3.json)
+or read the [verification study](VERIFICATION.md). It includes claims the checker
+could not decide and gaps found outside the benchmark.
 
-The [development report](RESEARCH.md) covers the new experiments, including the
-failure of both Nano models to transfer to unseen powers. See also the
+The [Dynamics audit](AUDIT_V03.md) and [research report](RESEARCH.md) cover
+the experiments, including the failure of both Nano models to transfer to
+unseen powers. See also the
 [architecture notes](ARCHITECTURE.md), [physics protocols](BENCHMARKS.md),
 [development state](PROJECT_STATE.json) and [references](REFERENCES.md).
 
@@ -18,6 +21,8 @@ PowerShell and Bash with the virtual environment active.
 python -m blackstar train configs/quick.json runs/quick
 python -m blackstar inspect runs/quick/small-mixed-7/last.pt
 python -m blackstar evaluate runs/quick/small-mixed-7/last.pt
+python -m blackstar request configs/verify_v3.json
+python -m blackstar schema mathematical_problem
 python -m blackstar request configs/verify.json
 python -m blackstar benchmark damped --steps 20
 ```
@@ -41,6 +46,7 @@ python -m examples.ask runs/curriculum/nano.pt "diff 3*x**4+5" --reference "12*x
 With the separate checkpoint archive, extract the included runs folder into the
 repository root and skip training. The staged pilot got 208 of 225 held-out
 questions right in familiar formats and 10 of 243 in unfamiliar formats.
+All 78 distinct familiar-format target strings were present in training.
 Use it for experiments with short prompts. Verify its answers independently.
 
 ## Run locally

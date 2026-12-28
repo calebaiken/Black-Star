@@ -1,0 +1,13 @@
+{
+  "version": "scientific-claims-1",
+  "development_seed": 46097,
+  "blind_seed_sha256": "0f95f2a70563982b24b94bb348aae1b4b28f6144f1f7788f6b8eeddadf232363",
+  "development": {
+    "count": 384,
+    "sha256": "84f0052769a2b101fb26ffe4603a75f2f348350a63208b9492f9a1a78c727a01"
+  },
+  "blind": {
+    "count": 1536,
+    "sha256": "052cdf8f1f9a7e5faa2dd11173eaacefbb7313f4c76d24781dc3b8132cacdfe5"
+  }
+}

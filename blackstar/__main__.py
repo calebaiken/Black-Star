@@ -36,8 +36,18 @@ def main():
     req = cmds.add_parser("request")
     req.add_argument("file", type=Path)
     req.add_argument("--checkpoint", type=Path)
+    schemas = cmds.add_parser("schema")
+    schemas.add_argument("name", nargs="?", default="request")
     args = parser.parse_args()
     torch.set_num_threads(args.threads)
+    if args.command == "schema":
+        from .schemas import schema
+
+        try:
+            print(json.dumps(schema(args.name), indent=2))
+        except ValueError as exc:
+            parser.error(str(exc))
+        return
     if args.command == "train":
         experiment(json.loads(args.config.read_text()), args.directory, args.resume)
         return
@@ -61,12 +71,35 @@ def main():
     else:
         api = registry(args.checkpoint)
         if args.command == "request":
-            problem = Problem(**json.loads(args.file.read_text()))
+            from .schemas import VERSION, ContractError
+
+            try:
+                with args.file.open("rb") as source:
+                    data = source.read(65537)
+                if len(data) > 65536:
+                    raise ContractError("request exceeds 64 KiB")
+                message = json.loads(data)
+                if not isinstance(message, dict):
+                    raise ContractError("expected a request object")
+                if message.get("version") == VERSION:
+                    from .provider import LocalProvider
+
+                    result = LocalProvider(args.checkpoint).request(message)
+                    print(json.dumps(result, indent=2, allow_nan=False))
+                    return
+                problem = Problem(**message)
+                if problem.version != "nexus-1":
+                    raise ContractError("unknown NEXUS version")
+            except (TypeError, ValueError, RecursionError) as exc:
+                parser.error(str(exc))
         else:
             problem = Problem(
                 args.command, {"prompt": args.prompt} if args.command == "predict" else {}
             )
-        result = asdict(api.request(problem))
+        try:
+            result = asdict(api.request(problem))
+        except (TypeError, ValueError, KeyError, RecursionError) as exc:
+            parser.error(str(exc))
     print(json.dumps(result, indent=2, allow_nan=False))
 
 

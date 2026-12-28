@@ -1,0 +1,26 @@
+{
+  "version": "nexus-2",
+  "operation": "verify",
+  "inputs": {
+    "check": "derivation",
+    "problem": "Find all real solutions without losing a branch",
+    "expression": "x*(x-1)=0",
+    "context": {"domain": "real", "symbols": {"x": "1"}},
+    "steps": [
+      {
+        "transformation": "divide",
+        "previous": "x*(x-1)=0",
+        "operand": "x",
+        "result": "x-1=0",
+        "justification": "Divide both sides by x"
+      },
+      {
+        "transformation": "add",
+        "previous": "x-1=0",
+        "operand": "1",
+        "result": "x=1",
+        "justification": "Add one to both sides"
+      }
+    ]
+  }
+}

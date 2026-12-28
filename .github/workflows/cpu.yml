@@ -19,3 +19,6 @@ jobs:
       - run: python -m pytest -q
       - run: python -m blackstar train configs/quick.json runs/quick
       - run: python -m blackstar evaluate runs/quick/small-mixed-7/last.pt
+      - run: python -m blackstar inspect runs/quick/small-mixed-7/best.pt
+      - run: python -m blackstar request configs/verify_v3.json
+      - run: python -m pip wheel --no-deps . -w dist

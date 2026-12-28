@@ -14,3 +14,12 @@ Use the repository root for example commands. Keep CPU defaults practical for an
 Keep training rows separate from evaluation. Record seeds, data partition, training budget, reference solver and metrics. Compare equal budgets where practical and name important differences. Preserve prior runs when adding comparisons. Identify exploratory checks added after looking at the results.
 
 Keep weights and transient logs under `runs/`. Commit compact measurement records with reproduction instructions. Never execute expressions emitted by a model. Treat unsupported syntax as inconclusive and distinguish dimensional consistency from equality.
+
+## Verification
+
+For new scientific claims, record the domain, assumptions, units and proof obligations.
+Add a counterexample and an independently motivated positive case. Keep legacy
+comparators stable. Freeze development and final splits before tuning, commit
+evaluation logic before scoring, and retain the first results. For externally
+supplied JSON use the isolated NEXUS v2 verifier. Keep valid but unsupported
+requests distinct from malformed protocol messages and incorrect claims.

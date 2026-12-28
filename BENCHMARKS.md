@@ -76,3 +76,12 @@ this horizon. Discrete norm uses Δx Σ|ψ|². Multiply each prediction by the p
 of its inner product with the reference before scoring. Never renormalize away
 norm errors. Box endpoints are checked separately. The closed forms and grid
 refinements are specific to these potential, horizon and mode choices.
+
+## Verification cross-check
+
+The [adaptive integration audit](AUDIT_V03.md) compares each mechanical
+reference here to an independent NumPy right-hand side integrated by SciPy
+DOP853 with two tolerance pairs. [SENTINEL v3](VERIFICATION.md) adds explicit
+applicability, signed exchanges, sampled balance and refinement reports. Its
+[paired challenges](results/v04/verification_blind.json) are tests of the
+checker. They do not score predictive dynamics.
