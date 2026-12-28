@@ -1,0 +1,18 @@
+{
+  "study": "academy-followup-1",
+  "base": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
+  "seeds": [7, 8, 9, 10, 11],
+  "architectures": ["small", "nano", "rotary"],
+  "orders": ["shuffle", "strict", "replay", "reverse"],
+  "profiles": {
+    "flat": {"schedule": "constant", "lr": 0.0005515},
+    "start": {"schedule": "constant", "lr": 0.001},
+    "cosine": {"schedule": "cosine", "lr": 0.001}
+  },
+  "readers": ["canonical", "varied", "digits", "classes"],
+  "arithmetic": ["original", "crossed"],
+  "offset_cycle": [-3, 0, 3],
+  "panels": ["A", "B"],
+  "degree_bands": {"familiar": [4, 5, 6], "unseen": [7, 8, 9], "two_digit": [10, 11, 12]},
+  "bootstrap": {"draws": 5000, "seed": 71391}
+}

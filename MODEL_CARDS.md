@@ -27,6 +27,23 @@ arithmetic units operate only on derivative requests. They need a supplied
 route and renderer. They cannot validate scientific claims independently.
 The original and rotary Nano differ in several architectural choices.
 
+### Academy II follow-up
+
+The [210-fit design](configs/academy_ii_followup.json) uses the same
+Small, Nano and Rotary Nano parameter counts. Each of five seeds has
+36 decoder cells, four 89,925-parameter readers and two 8-parameter
+arithmetic models. Decoder supervision is answer-only. Each reader learns
+one tag per token. Digit masking and optional single-letter masking
+remove token identity from attention while retaining position and syntax.
+An external copy step recovers values from the original text.
+
+The numerical controls include a separate rank-checked linear decrement
+with four fitted coefficients and the original learned multiplier.
+Exact arithmetic and oracle field replacements are diagnostic controls.
+The modular route is told which operations to apply and where to place
+their outputs. Its accuracy measures execution under that supplied
+structure. See the [fixed design](ACADEMY_FOLLOWUP_PROTOCOL.md).
+
 ## From a prompt to a derivative
 
 All primary neural fits use seeds 17–21 and the **last** checkpoint.

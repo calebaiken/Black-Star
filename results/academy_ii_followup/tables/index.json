@@ -1,0 +1,31 @@
+{
+  "positive_in_both": {
+    "arithmetic": true,
+    "extraction": true,
+    "order": false
+  },
+  "reports": {
+    "A": "f06a020f4358bb82f12cab141c13369c310df1d42e0175dfacf0f20b7eb5366f",
+    "B": "9931d46e75ddc523364725035cae0736b9f5d02a2ff4cc5a0d9b721a76233ce9"
+  },
+  "study_sha256": "10b9655fb21f740c8db30b9449416eb46f39082bc91bbc6891608e7da7d3db20",
+  "tables": {
+    "arithmetic.csv": {
+      "rows": 180,
+      "sha256": "552029cc574a561aef4f0bea9ffd986ccd1656b30678e6bc6f130d4e3f32ad9e"
+    },
+    "contrasts.csv": {
+      "rows": 138,
+      "sha256": "2b6d0c4294e93b62b9c34b6805abf32f0ae7e8b4b9634ae8aa306e39363b31da"
+    },
+    "curriculum.csv": {
+      "rows": 360,
+      "sha256": "0b62a9fe181194a0fd36bc9ebcb669b208d83325cbad020e371666d76dd1a211"
+    },
+    "readers.csv": {
+      "rows": 240,
+      "sha256": "1d2b384e62eb64fbee1d5afa308e908840cd781da5b5fe4ca08c9da63cb2fccc"
+    }
+  },
+  "version": "academy-followup-1"
+}

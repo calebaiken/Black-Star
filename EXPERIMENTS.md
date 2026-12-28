@@ -1,5 +1,28 @@
 # Experiment index
 
+## Academy II follow-up · operand errors and constant learning rates
+
+[First results](ACADEMY_FOLLOWUP_REPORT.md) ·
+[Preregistration](ACADEMY_FOLLOWUP_PROTOCOL.md) ·
+[CPU reproduction](ACADEMY_FOLLOWUP_REPRODUCTION.md) ·
+[Evidence guide](results/academy_ii_followup/README.md)
+
+| Question | Evidence |
+| --- | --- |
+| Which holdouts and minibatches were fixed before training? | [Configuration](configs/academy_ii_followup.json), [design](results/academy_ii_followup/design.json), [A](results/academy_ii_followup/panel_A.json), [B](results/academy_ii_followup/panel_B.json), [five batch banks](results/academy_ii_followup/exposure.json.gz) |
+| Which effects did the two panels support? | [A estimates](results/academy_ii_followup/A/summary.json), [B estimates](results/academy_ii_followup/B/summary.json), [paired contrasts](results/academy_ii_followup/tables/contrasts.csv) |
+| Which skills survived each order and learning rate? | [Training audit](results/academy_ii_followup/training_audit.json), [validation curves](results/academy_ii_followup/training.json.gz), [family and seed results](results/academy_ii_followup/tables/curriculum.csv) |
+| What did the exploratory checks find? | [Time since last practice](results/academy_ii_followup/order_audit.json), [answer reassignment](results/academy_ii_followup/answer_audit.csv), [masked layouts](results/academy_ii_followup/pattern_audit.json), [arithmetic invariance](results/academy_ii_followup/arithmetic_audit.json) |
+| Where did the derivative pipeline fail? | [Field repairs](results/academy_ii_followup/tables/readers.csv), [numerical residuals](results/academy_ii_followup/tables/arithmetic.csv), [support and rounding checks](results/academy_ii_followup/diagnostics.json.gz) |
+| Which results were checked again? | [Independent recount](results/academy_ii_followup/recount.json), [seed 11 repeat](results/academy_ii_followup/repeat.json), [inference and grading repeat](results/academy_ii_followup/reanalysis.json) |
+| Did retraining reproduce all measurements? | [Second sweep](results/academy_ii_followup/refit/training_audit.json), [paired comparison](results/academy_ii_followup/refit/comparison.json), [restart state](results/academy_ii_followup/refit/restart_check.json) |
+
+The 210 fits comprise 180 direct decoders, 20 token readers and ten pairs
+of numerical heads. The second panel uses the same models. A seed-11
+repeat of 42 fits, a full repeat of 210 fits, the smoke checks and
+the linear control are outside the registered count. The earlier
+measurements below retain their original partitions and budgets.
+
 ## Academy II · controlled mathematical generalization
 
 [Protocol](ACADEMY_II.md) · [Results](ACADEMY_II_REPORT.md) ·

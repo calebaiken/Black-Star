@@ -1,0 +1,101 @@
+{
+  "comparison": {
+    "best_file_sha256": {
+      "changed": [],
+      "identical": 42,
+      "n": 42
+    },
+    "best_weights_sha256": {
+      "changed": [],
+      "identical": 42,
+      "n": 42
+    },
+    "exposure_sha256": {
+      "changed": [],
+      "identical": 42,
+      "n": 42
+    },
+    "history_sha256": {
+      "changed": [],
+      "identical": 42,
+      "n": 42
+    },
+    "initial_tensors": {
+      "changed": [],
+      "identical": 42,
+      "n": 42
+    },
+    "last_file_sha256": {
+      "changed": [
+        "nano_replay_cosine-11",
+        "nano_replay_flat-11",
+        "nano_replay_start-11",
+        "nano_reverse_cosine-11",
+        "nano_reverse_flat-11",
+        "nano_reverse_start-11",
+        "nano_shuffle_cosine-11",
+        "nano_shuffle_flat-11",
+        "nano_shuffle_start-11",
+        "nano_strict_cosine-11",
+        "nano_strict_flat-11",
+        "nano_strict_start-11",
+        "reader_canonical-11",
+        "reader_classes-11",
+        "reader_digits-11",
+        "reader_varied-11",
+        "rotary_replay_cosine-11",
+        "rotary_replay_flat-11",
+        "rotary_replay_start-11",
+        "rotary_reverse_cosine-11",
+        "rotary_reverse_flat-11",
+        "rotary_reverse_start-11",
+        "rotary_shuffle_cosine-11",
+        "rotary_shuffle_flat-11",
+        "rotary_shuffle_start-11",
+        "rotary_strict_cosine-11",
+        "rotary_strict_flat-11",
+        "rotary_strict_start-11",
+        "small_replay_cosine-11",
+        "small_replay_flat-11",
+        "small_replay_start-11",
+        "small_reverse_cosine-11",
+        "small_reverse_flat-11",
+        "small_reverse_start-11",
+        "small_shuffle_cosine-11",
+        "small_shuffle_flat-11",
+        "small_shuffle_start-11",
+        "small_strict_cosine-11",
+        "small_strict_flat-11",
+        "small_strict_start-11",
+        "units_crossed-11",
+        "units_original-11"
+      ],
+      "identical": 0,
+      "n": 42
+    },
+    "last_weights_sha256": {
+      "changed": [],
+      "identical": 42,
+      "n": 42
+    },
+    "lr_sha256": {
+      "changed": [],
+      "identical": 42,
+      "n": 42
+    },
+    "supervised_tokens": {
+      "changed": [],
+      "identical": 42,
+      "n": 42
+    }
+  },
+  "peak_process_bytes": 404078592,
+  "replay_fits_sha256": "01a6b8aa1997500933446e3816efc883733fbb606786271bfa40795f0963bd54",
+  "seed": 11,
+  "study_sha256": "10b9655fb21f740c8db30b9449416eb46f39082bc91bbc6891608e7da7d3db20",
+  "sweep": {
+    "elapsed_this_invocation": 554.4659481369999,
+    "fits": 42,
+    "skipped": []
+  }
+}

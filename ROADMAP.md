@@ -43,16 +43,25 @@ parameters in every Small pair. All direct decoders failed at degrees 7–9.
 [Run the CPU study](ACADEMY_II_REPRODUCTION.md). This branch carries no
 new release designation.
 
-The next registered comparison should separate order from rate of decay
-by adding a constant learning rate, and measure margin to the nearest
-rounding boundary before claiming arithmetic transfer. Add role-swapped
-digits and unseen anonymized templates to isolate failures of the reader.
+## Academy II follow-up · implemented and evaluated
+
+The [210-fit follow-up](ACADEMY_FOLLOWUP_REPORT.md) paired four orders
+under two constant rates and a cosine schedule. Both panels showed a
+strict-order deficit. The comparison also tested swapped roles, masked
+input reuse, hidden field errors and exact rounding margins. It found
+one changed integer on a misread input, with no change to correctness.
+[Reproduce the results](ACADEMY_FOLLOWUP_REPRODUCTION.md).
+
+Next, hold the final practice time for each family fixed while varying
+its early order. Include a common interleaved final block. Compare
+forgetting just before and after that block. Require transfer on new
+mathematical groups at the same budget.
 
 ## Research priorities
 
-1. **Transfer.** Freeze a factorial test of digit widths, symbols, signs
-   and unseen trees. Hold out every token pattern produced by anonymizing
-   digits. Compare the previous tagger, a grammar-constrained reader and
+1. **Transfer.** Reserve new signed magnitudes, expression trees and
+   layouts disjoint after masking digits and names. Compare the
+   previous tagger, a grammar-constrained reader and
    an order-aware model. Include a rank-checked linear decrement, learned
    sparse arithmetic and deterministic controls. Score success jointly
    over extraction, numeric outputs, syntax and verification. Require

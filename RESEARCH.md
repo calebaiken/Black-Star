@@ -1,5 +1,39 @@
 # Black Star 0.5.0 · Mathematical Transfer
 
+## Do the order and arithmetic effects survive tighter controls?
+
+The [Academy II follow-up](ACADEMY_FOLLOWUP_REPORT.md) used five
+paired seeds, two fresh external samples and the same 480 training
+examples. At 0.0005515 the strict Small decoder lost all correct
+validation answers on addition and equations by step 300. Replay
+retained more of these skills. Strict and reverse used the same middle
+block of 100 equation batches. At both constant rates, all 60 blocked
+fits had some correct validation equations at the end of that block
+and none 50 updates later. The [timing audit](results/academy_ii_followup/order_audit.json)
+is exploratory. A matched final practice block could test the role of
+recency more directly.
+
+An exploratory [answer reassignment](results/academy_ii_followup/answer_audit.csv)
+kept each fit's output frequencies and broke the association between
+answers and prompts within each task family. Shuffled Small scored
+6.02% and 7.60% on the two parameter samples at the matched constant
+rate. The expected scores after reassignment were 5.32% and 5.18%.
+Strict Small rarely produced an answer belonging to the right family.
+An advantage on these familiar targets is weak evidence of transfer.
+
+The varied reader assigned every central exponent digit to the coefficient.
+Digit masking repaired this particular layout. On sequences absent from
+the masked training support, all-field accuracy stayed below 1.4% in
+each panel. New tests should exclude familiar patterns after masking.
+
+With true operands, rounding recovered many biased decrements. Exact
+evaluation of the learned coefficients gave the same integer decisions
+as FP32. Counterbalancing an irrelevant input helped the largest offset
+test, but one seed accounted for the entire improvement at offset 3.
+The linear control solved all tested decrements after rounding. The
+experiment supplied the derivative route and independent arithmetic
+labels, leaving selection of the rule open.
+
 ## What changes when task exposure is held fixed?
 
 [Academy II](ACADEMY_II_REPORT.md) compares four permutations of identical

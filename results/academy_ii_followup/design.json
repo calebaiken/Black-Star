@@ -1,0 +1,15 @@
+{
+  "bank_sha256": "eadd0368e34bd40c2a28bb6267794104cd3b835610f330d0147d02faf4bd149d",
+  "config_sha256": "6bb5eb8d048221ecb3beba81f1e235e366257c6afc08cdeb4536769dee5b8ba5",
+  "development_sha256": "bce4bb07fe171bb8ffa41b01155ab2bb592a29116a5d62c8dfe3b454b8769e51",
+  "exposure_sha256": "eb95e306b93ae3cc4e7d59fb88e6e17720595655ab4da4ecd04f8eade421b910",
+  "fits": 210,
+  "grid_sha256": "873e1b5c7a1c68882cfde9df447970c09ddaff1e7436cdca9cafdde63306deef",
+  "sums_of_rates": {
+    "cosine": 0.16545,
+    "flat": 0.16545,
+    "start": 0.3
+  },
+  "training_ids_sha256": "27d2bc424522f7f19f1b1da217c86c0dd0cc431938c0a57303d281b5f9bbd8e1",
+  "version": "academy-followup-1"
+}

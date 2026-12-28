@@ -13,6 +13,11 @@ from .config import grid, read, settings
 
 def sweep(directory, resume=False):
     config = settings()
+    run_grid(directory, resume, config, grid(config), "blackstar.academy_ii.train")
+
+
+def run_grid(directory, resume, config, cells, worker):
+    """Keep first results intact and use a fresh process per fit."""
     directory = Path(directory)
     if resume:
         if read(directory / "plan.json") != config:
@@ -24,12 +29,12 @@ def sweep(directory, resume=False):
         write(directory / "plan.json", config)
     start = time.perf_counter()
     skipped = []
-    for method, seed in grid(config):
+    for method, seed in cells:
         dest = directory / f"{method}-{seed}"
         cmd = [
             sys.executable,
             "-m",
-            "blackstar.academy_ii.train",
+            worker,
             str(dest),
             "--method",
             method,
@@ -51,7 +56,7 @@ def sweep(directory, resume=False):
         {
             "elapsed_this_invocation": time.perf_counter() - start,
             "skipped": skipped,
-            "fits": len(grid(config)),
+            "fits": len(cells),
         },
     )
 

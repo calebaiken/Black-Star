@@ -25,6 +25,26 @@ families. Future tests of new mathematics need new structures. The
 historical test catalogues and earlier checkpoints are never training
 inputs in Academy II.
 
+### Academy II follow-up
+
+[Panel A](results/academy_ii_followup/panel_A.json) and
+[panel B](results/academy_ii_followup/panel_B.json) use independent
+128-bit keys and disjoint mathematical groups. Each panel contains
+167 parameter problems, 64 shifted scalar problems and 288 derivative
+groups with 24 representations apiece. There are 519 groups in 7,143
+prompts. They share 63 scalar targets across panels. The 288 derivatives
+in each panel are target-disjoint from training and from the other panel.
+Addition and equation interpolation deliberately use known scalar answers.
+
+The same derivative can appear with different variables, constants
+and orders. The primary component contrast uses only 48 canonical
+groups and resamples 16 coefficient suffixes. Both panels use the
+same fits. The public generator permits dummy panels on the same
+support for software testing. Its keys and prompts were withheld for
+the registered runs. The [protocol](ACADEMY_FOLLOWUP_PROTOCOL.md)
+and [effective-input audit](results/academy_ii_followup/supplement.md)
+separate mathematical identity from token-pattern overlap.
+
 ## Adversarial claims
 
 | Version and split | Correct | Corrupted | Unknown | Parameters |

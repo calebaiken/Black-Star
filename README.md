@@ -5,7 +5,21 @@ scientific provider. **0.5.0 · Mathematical Transfer** tests how far small
 models carry a learned relationship beyond their training examples.
 The local tools work without a Polyloquy installation or an external service.
 
-**Academy II research branch.** [The matched-batch experiment](ACADEMY_II_REPORT.md)
+**Academy II follow-up.** On two fresh holdouts, strict training trailed
+shuffling by 6.02 and 7.60 percentage points for Small at a constant
+learning rate. Digit masking solved the central extraction test, where
+all 48 inputs collapsed to one familiar layout. On new masked patterns
+accuracy was 1.24% and 1.31%. With true operands, exact evaluation of
+the learned weights preserved every rounded integer, including the errors.
+[Results](ACADEMY_FOLLOWUP_REPORT.md) · [Preregistration](ACADEMY_FOLLOWUP_PROTOCOL.md) ·
+[Reproduction](ACADEMY_FOLLOWUP_REPRODUCTION.md) · [Tables](results/academy_ii_followup/README.md)
+
+Check the schedules and arithmetic bounds from the checkout with
+`python -S -m examples.review_academy_followup`. The
+[raw prediction recount](ACADEMY_FOLLOWUP_REPRODUCTION.md#verify-with-python-alone)
+also runs without installing PyTorch.
+
+**Original Academy II study.** [The matched-batch experiment](ACADEMY_II_REPORT.md)
 compares three task families, four training orders and 63 CPU fits.
 Strict ordering trailed shuffling on held-out parameter combinations in
 each Small pair. Separate arithmetic practice recovered multiplication,

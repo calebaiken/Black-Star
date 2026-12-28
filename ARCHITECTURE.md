@@ -249,3 +249,42 @@ The new unit of scheduling is a whole homogeneous batch.
    program](blackstar/academy_ii/rounding.py) bounds the arithmetic unit's
    error over finite integer ranges directly from the saved weights.
    [Evidence and limitations](ACADEMY_II_REPORT.md) preserve the first scores.
+
+
+### Academy II follow-up
+
+The [preregistered study](ACADEMY_FOLLOWUP_PROTOCOL.md) adds a rate
+policy to each order. [The design](blackstar/academy_ii/followup/design.py)
+reconstructs the 480-row development training catalogue and one [300,16]
+integer bank per seed. Whole batches move together. A checkpoint stores
+the complete cell name, shared model type, tokenizer version, seed,
+settings and data hashes. [The lock](blackstar/academy_ii/followup/lock.py)
+rebuilds tasks, checks both saved networks, and verifies all 300 actual
+learning rates. Reordering the same batches can change each family's
+sum of rates under decay. Constant rates remove this difference.
+
+The [four reader conditions](blackstar/academy_ii/followup/train.py)
+share the existing 5-role classifier. Substitution maps selected input
+tokens to representatives without changing sequence length. Predicted
+roles always copy from the unmodified prompt. This preserves the existing
+tokenizer and prevents the classifier from reading values that it must
+only locate. [Effective input overlap](blackstar/academy_ii/followup/support.py)
+is computed **after** the substitution. The [token audit](blackstar/academy_ii/followup/roles.py)
+can detect a misplaced digit even when its numeric value is identical.
+
+The two scalar heads take `[a, n, b, 1]`. Training batches are [16,4]
+per operation. The intervention cycles the third coordinate only in the
+decrement stream. [Inference](blackstar/academy_ii/followup/inference.py)
+uses one [1,4] request for each distinct operand tuple. It saves the
+reader-derived inputs and their raw outputs separately from a control
+with true operands. The [numerical audit](blackstar/academy_ii/followup/numerics.py)
+evaluates the stored binary coefficients as exact fractions to separate
+errors in the fitted function from forward arithmetic roundoff.
+
+[Grading](blackstar/academy_ii/followup/score.py) starts only from
+immutable predictions. The [factorial comparison](blackstar/academy_ii/followup/factorial.py)
+scores copied fields with exact and learned arithmetic, retains abstentions
+and records every combination of component and joint correctness.
+The [paired estimator](blackstar/academy_ii/followup/analysis.py)
+uses shared mathematical-group draws after averaging the fitted seeds.
+Raw questions, answers and prediction logs stay outside the checkout.

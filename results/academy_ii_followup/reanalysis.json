@@ -1,0 +1,37 @@
+{
+  "panels": {
+    "A": {
+      "identical": {
+        "commitment_sha256": true,
+        "differences": true,
+        "estimates": true,
+        "inventory": true,
+        "primary": true,
+        "scores_sha256": true
+      },
+      "logs": {
+        "changed": [],
+        "identical": 215,
+        "n": 215
+      },
+      "scores_sha256": "f9a2ab830b365c8271e152229c1c616793f1105af02ee035a1a461c96d3dd080"
+    },
+    "B": {
+      "identical": {
+        "commitment_sha256": true,
+        "differences": true,
+        "estimates": true,
+        "inventory": true,
+        "primary": true,
+        "scores_sha256": true
+      },
+      "logs": {
+        "changed": [],
+        "identical": 215,
+        "n": 215
+      },
+      "scores_sha256": "54dd3558e18c9ee9f79911f6d12d7949b1f7ff5729f2a5ef2ab5bbbd2e27ca8d"
+    }
+  },
+  "study_sha256": "10b9655fb21f740c8db30b9449416eb46f39082bc91bbc6891608e7da7d3db20"
+}

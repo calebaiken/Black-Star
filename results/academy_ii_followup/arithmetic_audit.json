@@ -1,0 +1,528 @@
+{
+  "contrasts": {
+    "crossed": {
+      "coefficient": {
+        "both_correct": 4321,
+        "changed": 4339,
+        "different_wrong": 160,
+        "gained": 1602,
+        "lost": 2577,
+        "pairs": 10800,
+        "same_wrong": 2140,
+        "unresolved": 0
+      },
+      "swap": {
+        "both_correct": 4877,
+        "changed": 9,
+        "different_wrong": 0,
+        "gained": 9,
+        "lost": 0,
+        "pairs": 7200,
+        "same_wrong": 2314,
+        "unresolved": 0
+      },
+      "wide": {
+        "both_correct": 2735,
+        "changed": 3505,
+        "different_wrong": 1040,
+        "gained": 323,
+        "lost": 2142,
+        "pairs": 7200,
+        "same_wrong": 960,
+        "unresolved": 0
+      }
+    },
+    "original": {
+      "coefficient": {
+        "both_correct": 3439,
+        "changed": 5117,
+        "different_wrong": 1707,
+        "gained": 1899,
+        "lost": 1511,
+        "pairs": 10800,
+        "same_wrong": 2244,
+        "unresolved": 0
+      },
+      "swap": {
+        "both_correct": 4951,
+        "changed": 146,
+        "different_wrong": 0,
+        "gained": 136,
+        "lost": 10,
+        "pairs": 7200,
+        "same_wrong": 2103,
+        "unresolved": 0
+      },
+      "wide": {
+        "both_correct": 240,
+        "changed": 6960,
+        "different_wrong": 2239,
+        "gained": 0,
+        "lost": 4721,
+        "pairs": 7200,
+        "same_wrong": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "stage": "post hoc",
+  "study_sha256": "10b9655fb21f740c8db30b9449416eb46f39082bc91bbc6891608e7da7d3db20",
+  "units": {
+    "units_crossed-10": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 640,
+          "changed": 400,
+          "different_wrong": 80,
+          "gained": 320,
+          "lost": 0,
+          "pairs": 2160,
+          "same_wrong": 1120,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 800,
+          "changed": 0,
+          "different_wrong": 0,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 640,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 0,
+          "changed": 1440,
+          "different_wrong": 640,
+          "gained": 0,
+          "lost": 800,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 0.20809337147511542,
+        "offset_plus_311": -1.0875624646432698,
+        "residual_degree_plus_3": -0.4641745090484619
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 1600,
+        "unresolved": 0,
+        "wrong": 2720
+      }
+    },
+    "units_crossed-11": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 2160,
+          "changed": 0,
+          "different_wrong": 0,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 2160,
+          "same_wrong": 0,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 1440,
+          "changed": 0,
+          "different_wrong": 0,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 1440,
+          "changed": 0,
+          "different_wrong": 0,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 0.17995196976698935,
+        "offset_plus_311": -0.09731483139330521,
+        "residual_degree_plus_3": -0.1453639268875122
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 4320,
+        "unresolved": 0,
+        "wrong": 0
+      }
+    },
+    "units_crossed-7": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 240,
+          "changed": 1860,
+          "different_wrong": 0,
+          "gained": 1031,
+          "lost": 829,
+          "pairs": 2160,
+          "same_wrong": 60,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 792,
+          "changed": 7,
+          "different_wrong": 0,
+          "gained": 7,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 641,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 581,
+          "changed": 379,
+          "different_wrong": 0,
+          "gained": 168,
+          "lost": 211,
+          "pairs": 1440,
+          "same_wrong": 480,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 0.833292247261852,
+        "offset_plus_311": 0.30494824901688844,
+        "residual_degree_plus_3": -0.5695077180862427
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 2340,
+        "unresolved": 0,
+        "wrong": 1980
+      }
+    },
+    "units_crossed-8": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 321,
+          "changed": 1839,
+          "different_wrong": 0,
+          "gained": 91,
+          "lost": 1748,
+          "pairs": 2160,
+          "same_wrong": 0,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 805,
+          "changed": 2,
+          "different_wrong": 0,
+          "gained": 2,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 633,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 714,
+          "changed": 246,
+          "different_wrong": 0,
+          "gained": 155,
+          "lost": 91,
+          "pairs": 1440,
+          "same_wrong": 480,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 0.8749299275223166,
+        "offset_plus_311": -0.12763963502948172,
+        "residual_degree_plus_3": -0.21614545583724976
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 2481,
+        "unresolved": 0,
+        "wrong": 1839
+      }
+    },
+    "units_crossed-9": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 960,
+          "changed": 240,
+          "different_wrong": 80,
+          "gained": 160,
+          "lost": 0,
+          "pairs": 2160,
+          "same_wrong": 960,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 1040,
+          "changed": 0,
+          "different_wrong": 0,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 400,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 0,
+          "changed": 1440,
+          "different_wrong": 400,
+          "gained": 0,
+          "lost": 1040,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 0.12634908343898132,
+        "offset_plus_311": -1.3167915572412312,
+        "residual_degree_plus_3": -0.30881720781326294
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 2080,
+        "unresolved": 0,
+        "wrong": 2240
+      }
+    },
+    "units_original-10": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 400,
+          "changed": 1280,
+          "different_wrong": 400,
+          "gained": 640,
+          "lost": 240,
+          "pairs": 2160,
+          "same_wrong": 480,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 800,
+          "changed": 80,
+          "different_wrong": 0,
+          "gained": 80,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 560,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 0,
+          "changed": 1440,
+          "different_wrong": 640,
+          "gained": 0,
+          "lost": 800,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 0.5845123319886625,
+        "offset_plus_311": -4.3468839367851615,
+        "residual_degree_plus_3": -0.4841573238372803
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 1680,
+        "unresolved": 0,
+        "wrong": 2640
+      }
+    },
+    "units_original-11": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 1440,
+          "changed": 240,
+          "different_wrong": 0,
+          "gained": 240,
+          "lost": 0,
+          "pairs": 2160,
+          "same_wrong": 480,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 1440,
+          "changed": 0,
+          "different_wrong": 0,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 240,
+          "changed": 1200,
+          "different_wrong": 0,
+          "gained": 0,
+          "lost": 1200,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 0.21361206891015172,
+        "offset_plus_311": -0.6509701716713607,
+        "residual_degree_plus_3": -0.143079936504364
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 3120,
+        "unresolved": 0,
+        "wrong": 1200
+      }
+    },
+    "units_original-7": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 0,
+          "changed": 2160,
+          "different_wrong": 831,
+          "gained": 689,
+          "lost": 640,
+          "pairs": 2160,
+          "same_wrong": 0,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 641,
+          "changed": 47,
+          "different_wrong": 0,
+          "gained": 47,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 752,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 0,
+          "changed": 1440,
+          "different_wrong": 799,
+          "gained": 0,
+          "lost": 641,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 1.0478868847712874,
+        "offset_plus_311": -4.202313526533544,
+        "residual_degree_plus_3": -0.5284920930862427
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 1329,
+        "unresolved": 0,
+        "wrong": 2991
+      }
+    },
+    "units_original-8": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 799,
+          "changed": 957,
+          "different_wrong": 316,
+          "gained": 10,
+          "lost": 631,
+          "pairs": 2160,
+          "same_wrong": 404,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 1110,
+          "changed": 19,
+          "different_wrong": 0,
+          "gained": 9,
+          "lost": 10,
+          "pairs": 1440,
+          "same_wrong": 311,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 0,
+          "changed": 1440,
+          "different_wrong": 320,
+          "gained": 0,
+          "lost": 1120,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 0.6311706674750894,
+        "offset_plus_311": -1.2519541890360415,
+        "residual_degree_plus_3": -0.2165316939353943
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 2239,
+        "unresolved": 0,
+        "wrong": 2081
+      }
+    },
+    "units_original-9": {
+      "contrasts": {
+        "coefficient": {
+          "both_correct": 800,
+          "changed": 480,
+          "different_wrong": 160,
+          "gained": 320,
+          "lost": 0,
+          "pairs": 2160,
+          "same_wrong": 880,
+          "unresolved": 0
+        },
+        "swap": {
+          "both_correct": 960,
+          "changed": 0,
+          "different_wrong": 0,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 1440,
+          "same_wrong": 480,
+          "unresolved": 0
+        },
+        "wide": {
+          "both_correct": 0,
+          "changed": 1440,
+          "different_wrong": 480,
+          "gained": 0,
+          "lost": 960,
+          "pairs": 1440,
+          "same_wrong": 0,
+          "unresolved": 0
+        }
+      },
+      "exact_shifts": {
+        "coefficient_plus_1800": 0.1577157760038972,
+        "offset_plus_311": -2.7997677186504006,
+        "residual_degree_plus_3": -0.33613747358322144
+      },
+      "unresolved_integers": 0,
+      "verdicts": {
+        "correct": 1920,
+        "unresolved": 0,
+        "wrong": 2400
+      }
+    }
+  },
+  "unresolved_integers": 0,
+  "verdicts": {
+    "correct": 23109,
+    "unresolved": 0,
+    "wrong": 20091
+  }
+}
