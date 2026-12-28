@@ -1,5 +1,13 @@
 # What transferred in learning the power rule?
 
+For the later comparison with digit and name masking, grammar constraints,
+tree encoders and disjoint compositions, see
+[Studies A and E](COMPOSITION_REPORT.md). Their joint endpoint includes
+the operation choices. Recovering the operands can succeed even when
+the chosen derivative rule is wrong.
+
+## Original Mathematical Transfer experiment
+
 **The same rotary model that read 174 of 180 unseen-degree prompts correctly
 generated zero correct derivatives for those prompts.** Giving its predicted
 fields to a separately supervised multiplication and addition network recovered

@@ -1,0 +1,344 @@
+{
+  "force_bounded-401": {
+    "adaptive_peak_q": 47.963546347937225,
+    "calls": 920,
+    "certificate": {
+      "assumptions": [
+        "continuous, autonomous unit-mass Hamiltonian H=p\u00b2/2+V(q) on the real line",
+        "V is two tanh layers and an unbiased linear output with the supplied coefficients",
+        "initial data and weights interpreted as exact binary fractions"
+      ],
+      "check": "escape",
+      "derivation": null,
+      "detail": "the continuous learned orbit leaves every bounded interval in forward time",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "p\u00b2/2 exceeds 1/2 on the forward ray. The momentum cannot change sign. The bounded smooth potential and conserved energy give global existence.",
+          "measurements": {
+            "direction": -1,
+            "intervals": 2,
+            "kinetic_lower": 1.6022931267507374
+          },
+          "method": "rational interval cover"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "sufficient",
+      "version": "sentinel-3"
+    },
+    "initial_duffing_energy": "684297734603970262351323771919255581732493346229888260064647927079057/107839786668602559178668060348078522694548577690162289924414440996864",
+    "loose_calls": 593,
+    "refinement": {
+      "1": {
+        "force_calls": 193,
+        "max_gap": 0.08038264435695197,
+        "peak_q": 48.04392899229418
+      },
+      "2": {
+        "force_calls": 385,
+        "max_gap": 0.020269194750795805,
+        "peak_q": 47.98381554268802
+      },
+      "4": {
+        "force_calls": 769,
+        "max_gap": 0.005078082176744658,
+        "peak_q": 47.96862443011397
+      }
+    },
+    "start": [
+      0.07420246310478014,
+      -3.5616689440335842
+    ],
+    "tightening": 3.327635056393774e-09,
+    "view_index": 12
+  },
+  "force_bounded-402": {
+    "adaptive_peak_q": 48.59603533097512,
+    "calls": 881,
+    "certificate": {
+      "assumptions": [
+        "continuous, autonomous unit-mass Hamiltonian H=p\u00b2/2+V(q) on the real line",
+        "V is two tanh layers and an unbiased linear output with the supplied coefficients",
+        "initial data and weights interpreted as exact binary fractions"
+      ],
+      "check": "escape",
+      "derivation": null,
+      "detail": "the continuous learned orbit leaves every bounded interval in forward time",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "p\u00b2/2 exceeds 1/2 on the forward ray. The momentum cannot change sign. The bounded smooth potential and conserved energy give global existence.",
+          "measurements": {
+            "direction": 1,
+            "intervals": 2,
+            "kinetic_lower": 1.8912206103559583
+          },
+          "method": "rational interval cover"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "sufficient",
+      "version": "sentinel-3"
+    },
+    "initial_duffing_energy": "42768608412748141292275369772966914431279980675414638590820865749377/6739986666787659948666753771754907668409286105635143120275902562304",
+    "loose_calls": 542,
+    "refinement": {
+      "1": {
+        "force_calls": 193,
+        "max_gap": 0.07679870825201363,
+        "peak_q": 48.67283403922713
+      },
+      "2": {
+        "force_calls": 385,
+        "max_gap": 0.01936491475574087,
+        "peak_q": 48.61540024573086
+      },
+      "4": {
+        "force_calls": 769,
+        "max_gap": 0.0048531105663585095,
+        "peak_q": 48.60088844154148
+      }
+    },
+    "start": [
+      -0.07420246310477993,
+      3.5616689440335842
+    ],
+    "tightening": 2.9911930710113666e-09,
+    "view_index": 14
+  },
+  "force_bounded-403": {
+    "adaptive_peak_q": 43.07255466279802,
+    "calls": 896,
+    "certificate": {
+      "assumptions": [
+        "continuous, autonomous unit-mass Hamiltonian H=p\u00b2/2+V(q) on the real line",
+        "V is two tanh layers and an unbiased linear output with the supplied coefficients",
+        "initial data and weights interpreted as exact binary fractions"
+      ],
+      "check": "escape",
+      "derivation": null,
+      "detail": "the continuous learned orbit leaves every bounded interval in forward time",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "p\u00b2/2 exceeds 1/2 on the forward ray. The momentum cannot change sign. The bounded smooth potential and conserved energy give global existence.",
+          "measurements": {
+            "direction": 1,
+            "intervals": 1,
+            "kinetic_lower": 0.5738484233152121
+          },
+          "method": "rational interval cover"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "sufficient",
+      "version": "sentinel-3"
+    },
+    "initial_duffing_energy": "42768608412748141292275369772966914431279980675414638590820865749377/6739986666787659948666753771754907668409286105635143120275902562304",
+    "loose_calls": 533,
+    "refinement": {
+      "1": {
+        "force_calls": 193,
+        "max_gap": 0.08775336715785897,
+        "peak_q": 43.16030802995588
+      },
+      "2": {
+        "force_calls": 385,
+        "max_gap": 0.02210086245669629,
+        "peak_q": 43.094655525254716
+      },
+      "4": {
+        "force_calls": 769,
+        "max_gap": 0.005538116496531131,
+        "peak_q": 43.07809277929455
+      }
+    },
+    "start": [
+      -0.07420246310477993,
+      3.5616689440335842
+    ],
+    "tightening": 2.404902943453635e-09,
+    "view_index": 14
+  },
+  "rollout_bounded-401": {
+    "adaptive_peak_q": 48.26914962195254,
+    "calls": 920,
+    "certificate": {
+      "assumptions": [
+        "continuous, autonomous unit-mass Hamiltonian H=p\u00b2/2+V(q) on the real line",
+        "V is two tanh layers and an unbiased linear output with the supplied coefficients",
+        "initial data and weights interpreted as exact binary fractions"
+      ],
+      "check": "escape",
+      "derivation": null,
+      "detail": "the continuous learned orbit leaves every bounded interval in forward time",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "p\u00b2/2 exceeds 1/2 on the forward ray. The momentum cannot change sign. The bounded smooth potential and conserved energy give global existence.",
+          "measurements": {
+            "direction": -1,
+            "intervals": 2,
+            "kinetic_lower": 1.6143811158835888
+          },
+          "method": "rational interval cover"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "sufficient",
+      "version": "sentinel-3"
+    },
+    "initial_duffing_energy": "684297734603970262351323771919255581732493346229888260064647927079057/107839786668602559178668060348078522694548577690162289924414440996864",
+    "loose_calls": 578,
+    "refinement": {
+      "1": {
+        "force_calls": 193,
+        "max_gap": 0.07960771653238652,
+        "peak_q": 48.34875733848493
+      },
+      "2": {
+        "force_calls": 385,
+        "max_gap": 0.020135548953518878,
+        "peak_q": 48.28928517090606
+      },
+      "4": {
+        "force_calls": 769,
+        "max_gap": 0.00504447603545799,
+        "peak_q": 48.274194097988
+      }
+    },
+    "start": [
+      0.07420246310478014,
+      -3.5616689440335842
+    ],
+    "tightening": 4.335397818522324e-09,
+    "view_index": 12
+  },
+  "rollout_bounded-402": {
+    "adaptive_peak_q": 48.71850575857499,
+    "calls": 905,
+    "certificate": {
+      "assumptions": [
+        "continuous, autonomous unit-mass Hamiltonian H=p\u00b2/2+V(q) on the real line",
+        "V is two tanh layers and an unbiased linear output with the supplied coefficients",
+        "initial data and weights interpreted as exact binary fractions"
+      ],
+      "check": "escape",
+      "derivation": null,
+      "detail": "the continuous learned orbit leaves every bounded interval in forward time",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "p\u00b2/2 exceeds 1/2 on the forward ray. The momentum cannot change sign. The bounded smooth potential and conserved energy give global existence.",
+          "measurements": {
+            "direction": 1,
+            "intervals": 2,
+            "kinetic_lower": 1.9346603464800864
+          },
+          "method": "rational interval cover"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "sufficient",
+      "version": "sentinel-3"
+    },
+    "initial_duffing_energy": "42768608412748141292275369772966914431279980675414638590820865749377/6739986666787659948666753771754907668409286105635143120275902562304",
+    "loose_calls": 569,
+    "refinement": {
+      "1": {
+        "force_calls": 193,
+        "max_gap": 0.07636311455133438,
+        "peak_q": 48.794868873126326
+      },
+      "2": {
+        "force_calls": 385,
+        "max_gap": 0.01927069931952019,
+        "peak_q": 48.73777645789451
+      },
+      "4": {
+        "force_calls": 769,
+        "max_gap": 0.004829708425489798,
+        "peak_q": 48.72333546700048
+      }
+    },
+    "start": [
+      -0.07420246310477993,
+      3.5616689440335842
+    ],
+    "tightening": 3.38362582397167e-09,
+    "view_index": 14
+  },
+  "rollout_bounded-403": {
+    "adaptive_peak_q": 43.474515149758076,
+    "calls": 893,
+    "certificate": {
+      "assumptions": [
+        "continuous, autonomous unit-mass Hamiltonian H=p\u00b2/2+V(q) on the real line",
+        "V is two tanh layers and an unbiased linear output with the supplied coefficients",
+        "initial data and weights interpreted as exact binary fractions"
+      ],
+      "check": "escape",
+      "derivation": null,
+      "detail": "the continuous learned orbit leaves every bounded interval in forward time",
+      "error": null,
+      "evidence": [
+        {
+          "detail": "p\u00b2/2 exceeds 1/2 on the forward ray. The momentum cannot change sign. The bounded smooth potential and conserved energy give global existence.",
+          "measurements": {
+            "direction": 1,
+            "intervals": 1,
+            "kinetic_lower": 0.6415153855923563
+          },
+          "method": "rational interval cover"
+        }
+      ],
+      "extraneous": [],
+      "missing": [],
+      "obligations": [],
+      "outcome": "VERIFIED",
+      "relation": "sufficient",
+      "version": "sentinel-3"
+    },
+    "initial_duffing_energy": "42768608412748141292275369772966914431279980675414638590820865749377/6739986666787659948666753771754907668409286105635143120275902562304",
+    "loose_calls": 545,
+    "refinement": {
+      "1": {
+        "force_calls": 193,
+        "max_gap": 0.08696730049327073,
+        "peak_q": 43.56148245025135
+      },
+      "2": {
+        "force_calls": 385,
+        "max_gap": 0.02190465661725227,
+        "peak_q": 43.49641980637533
+      },
+      "4": {
+        "force_calls": 769,
+        "max_gap": 0.005488945809076995,
+        "peak_q": 43.48000409556715
+      }
+    },
+    "start": [
+      -0.07420246310477993,
+      3.5616689440335842
+    ],
+    "tightening": 2.5660753522060986e-09,
+    "view_index": 14
+  }
+}

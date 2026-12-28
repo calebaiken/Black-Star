@@ -1,5 +1,16 @@
 # Black Star architecture
 
+The [compositional research modules](COMPOSITION_ARCHITECTURE.md)
+add bounded AXIOM trees and source spans, LOGOS role and tree readers,
+NOETHER potentials and conditional force graphs, COSMOS flow and rate
+diagnostics, and SENTINEL-checked finite derivations.
+[Metric mechanics](blackstar/geometry/riemannian.py) and
+[round geometry](blackstar/geometry/round.py) implement local
+configuration-dependent metrics and intrinsic reference maps.
+The studies reuse the optimizer and checkpoint loop, geometry record
+writer and validation controls. These interfaces are local Python
+APIs for research. Existing NEXUS operations and schemas are unchanged.
+
 For typed tensors and charts, invariant potentials, phase-aware objectives
 and the scope of the geometric checks, see the
 [geometric reasoning architecture](GEOMETRY_ARCHITECTURE.md).

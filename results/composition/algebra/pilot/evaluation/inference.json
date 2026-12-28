@@ -1,0 +1,38 @@
+{
+  "301": {
+    "cpu_s": 29.011563687,
+    "elapsed_s": 29.03150404600092,
+    "file_sha256": "6b2b532dadd4d07580f14dc68e8141165e462bcc4abe498c3ddc06f9144f38fa",
+    "job": "301",
+    "outputs_sha256": "be3a28a44af8bc9323dd47b678be0ed10ec3d0ab2bd22af7f188e4b159200e54",
+    "peak_bytes": 388734976,
+    "plan_sha256": "dc3d39f153107a1886bdd3fa6216b0fb7020221308ca30edb5a2d10233dfd5f8"
+  },
+  "302": {
+    "cpu_s": 29.374230378,
+    "elapsed_s": 29.405873259000145,
+    "file_sha256": "157ebd80fe4ffae4cb367819610945d5c530cac041acd66ea5f6dff379a8a220",
+    "job": "302",
+    "outputs_sha256": "8dc60c9d11541d46d0915515f610636c8415db6f614c9f7d5b95723440d47a53",
+    "peak_bytes": 403525632,
+    "plan_sha256": "dc3d39f153107a1886bdd3fa6216b0fb7020221308ca30edb5a2d10233dfd5f8"
+  },
+  "303": {
+    "cpu_s": 31.008226076000007,
+    "elapsed_s": 31.040419798000585,
+    "file_sha256": "bb0c2d2ddfce36611ebcc5c42cba431a489c2423ba656f4faf43aea57c104dd4",
+    "job": "303",
+    "outputs_sha256": "6a7a57716ce8466c714627b6fecce288f646f337d81679c4c67386d81d4cb24e",
+    "peak_bytes": 421556224,
+    "plan_sha256": "dc3d39f153107a1886bdd3fa6216b0fb7020221308ca30edb5a2d10233dfd5f8"
+  },
+  "tools": {
+    "cpu_s": 1.2073997010000002,
+    "elapsed_s": 1.2087081059999036,
+    "file_sha256": "a6de4ef38096815e7b58f337d2d2a17099e9fccc34bfc2be6ac9d3f8d08512f0",
+    "job": "tools",
+    "outputs_sha256": "f9cd9916246e2e2680f1a202c6045f994da31b44d253948ae6369a01c79628e8",
+    "peak_bytes": 278425600,
+    "plan_sha256": "dc3d39f153107a1886bdd3fa6216b0fb7020221308ca30edb5a2d10233dfd5f8"
+  }
+}

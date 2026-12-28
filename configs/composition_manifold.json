@@ -1,0 +1,17 @@
+{
+  "version": "composition-manifold-1",
+  "threads": 1,
+  "methods": ["ambient", "project", "speed", "intrinsic", "atlas_rk4"],
+  "rate_range": [0.65, 1.4],
+  "radius_range": [0.6, 2.4],
+  "duration": 3.0,
+  "steps": [16, 32, 64],
+  "primary_steps": 32,
+  "reference_max": 1e-9,
+  "intrinsic_max": 1e-10,
+  "stages": {
+    "smoke": {"seeds": [599], "groups_per_dimension": 1, "duration": 0.5, "steps": [4, 8], "primary_steps": 4},
+    "pilot": {"seeds": [501, 502, 503], "groups_per_dimension": 4},
+    "confirm": {"seeds": [511, 512, 513, 514, 515], "groups_per_dimension": 4}
+  }
+}

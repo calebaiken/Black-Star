@@ -8,6 +8,46 @@ from its study module. [Reproduction instructions](REPRODUCIBILITY.md)
 identify the artifacts. The [earlier architecture cards](ARCHITECTURE.md)
 retain measurements for Dynamics.
 
+## Composition 1 · task-specific research models
+
+[Detailed operations](COMPOSITION_ARCHITECTURE.md) ·
+[Results including failures](COMPOSITION_REPORT.md) ·
+[Weights, timing and restarts](COMPOSITION_REPRODUCTION.md)
+
+All fitted arms used the same CPU optimizer infrastructure, batch 16,
+gradient norm cap 1, constant learning rate, no early stopping and the
+last weights for primary endpoints. They use 300 updates except for
+600 on the arithmetic units. Both stages have separate data and seeds.
+The test prompts and states contain no supplied answers. Parameter
+counts below are trainable entries, including inactive input columns
+in masked primitive fits. A sweep trains a separate model per arm and
+seed. Shared decoding and counterfactual controls have no additional fit.
+
+| Arm | Parameters | Learned quantity | Supplied information and scope |
+| --- | ---: | --- | --- |
+| A · Small decoder | 126,336 | Next answer token | Existing tokenizer, maximum 64 generated tokens. No exact rules in decoding. |
+| A · raw and masked | 89,925 | Token labels and two operation flags | Existing tagger with visible or anonymized input. Grammar constrains the masked logits. Operand copying and differentiation templates are supplied. |
+| A · tree | 8,303 | Labels and flags from six message rounds | Exact tree, role edges and source spans. Fails to combine the two flags in A. |
+| A · NMU or NAU | 4 | One multiplication or decrement per model | Explicit unit family, supervision on that operation, optional channel masks, rounding for the integer task. |
+| B · Duffing | 2, 672 or 674 | Coefficients, bounded scalar network or both | Unit mass, canonical step, potential gradient, sometimes exact tail or known polynomial basis. No discrete stability guarantee. |
+| B · harmonic | 697 | Energy or angular rate | Normalized canonical plane, action, stiffness and exact angular update. Context-only excludes amplitude. |
+| B · forces | 1,010 | MessageGraph forces, directed or symmetric pair weights, or invariant energy | Weighted edges, visible α and mass-aware integrator. Only the gradient head guarantees an energy force. |
+| C · S¹ and S² | 0 | Deterministic comparison | Exact round metric, projection, supplied speed or geodesic, and local RK4. |
+| D · proof policy | 1,320 | Ordering from local structural features | Imitates the compact first move. All rules, goal predicate and independent identity checks are supplied. |
+| E · localized tree | 8,303 | Role labels and operation switches | Same architecture as A. Two variants get an additional pass at the supplied power node or its subtree. |
+| F · sign controls | 1,010 | Direct forces or symmetric edge coefficients | Offset, positive transform or no restriction. Clipping reuses the signed checkpoint. Attraction is appropriate only for these laws. |
+
+A also uses exact template parsing, symbolic differentiation, least
+squares, exact arithmetic and mixed routes. The physics controls use
+the known law, numerical integration, exact harmonic rotation or a
+linear slope fit. Deterministic search orders in D use no network.
+These controls are labeled separately throughout the reports.
+
+None of these methods is an external service. Training checkpoints
+include local state for trusted recovery. Use the recorded hashes to
+check their provenance. The studies supply no general reliability or
+calibration guarantee outside the frozen tasks.
+
 ## Academy II
 
 [Configuration](configs/academy_ii.json) · [Budget and interventions](ACADEMY_II.md) ·

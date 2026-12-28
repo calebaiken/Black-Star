@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Black Star · Experimental evidence</title>
+<style>
+:root{--ink:#12273e;--soft:#4f6271;--accent:#00695d;--warm:#aa491c;--line:#d7e1e5;--paper:white}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f4;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white;border-bottom:4px solid #25b3a0}
+header div,main{width:min(1110px,94%);margin:auto}
+header div{padding:24px 0}header p{margin:0;color:#bdcfd9}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em;font-weight:680}
+h1{margin:5px 0 8px;font-size:clamp(26px,4vw,40px)}
+h2{margin:0;font-size:24px}h3{font-size:18px;margin:0 0 .6em}
+p{margin:8px 0 14px}small,label,.tag{font-size:13px;font-weight:650}
+.tag{letter-spacing:.115em;color:var(--accent);text-transform:uppercase}
+header .tag{color:#75e1d0}
+section{margin:20px 0;background:var(--paper);padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-radius:11px}
+.filters,.grid,.pair,.stats{display:grid;gap:16px;align-items:start}
+.filters{grid-template-columns:1.3fr 2fr 1fr;margin:18px 0}
+#pathFilters{grid-template-columns:1.1fr 1fr .7fr 1.6fr}
+.grid{grid-template-columns:1fr 1.1fr}
+.pair{grid-template-columns:1fr 1fr}
+.stats{grid-template-columns:repeat(3,1fr)}
+select{width:100%;color:var(--ink);font:500 15px/1.35 system-ui,sans-serif;border:1px solid #9baeb8;border-radius:5px;background:white;padding:9px;margin-top:4px}
+:focus-visible{outline:3px solid #da8516;outline-offset:2px}
+select, label, .grid>*,.stats>*{min-width:0}
+.meta{font-size:14px;color:var(--soft)}
+.bar{background:#e9eff0;height:10px;margin:4px 0 15px;border-radius:3px}
+.fill{height:100%;background:var(--accent);border-radius:3px}
+.first{color:var(--accent)}.second{color:var(--warm)}
+#rightBar{background:var(--warm)}
+.strong{font-size:26px;font-weight:680;line-height:1.25;display:block;overflow-wrap:anywhere}
+.figure{background:#f7f9fa;border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:system-ui,sans-serif;fill:var(--soft);font-size:14px}
+#delta{display:block;font-size:36px;font-weight:700;line-height:1.2;letter-spacing:-.04em}
+#interval{color:var(--ink);margin-top:4px}
+.note{margin-top:14px;background:#e9f4f1;padding:14px 16px;border-radius:7px;font-size:15px}
+#slider{display:block;width:100%;accent-color:var(--accent);cursor:pointer;margin:15px 0}
+#time{float:right}
+#paths{scroll-margin:12px}
+footer{font-size:14px;padding:0 0 28px;color:var(--soft)}
+a{color:inherit}
+@media(max-width:760px){.grid,.filters{grid-template-columns:1fr}#pathFilters{grid-template-columns:1fr 1fr}.strong{font-size:20px}.stats{gap:10px}#delta{font-size:30px}.figure{padding:10px 12px}}
+@media print{section{break-inside:avoid}body{background:#fff}header{background:none;color:var(--ink)}header p{color:var(--soft)}.bar,.fill{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div><span class="tag">Black Star &nbsp; / &nbsp; Research notebook</span>
+<h1>What transferred?</h1>
+<p>Six registered studies · 34 paired comparisons · 408 fitted models · CPU only</p></div></header>
+<main>
+<noscript>This offline viewer requires JavaScript. The same numbers appear in the overview CSV files.</noscript>
+<section>
+<span class="tag">01 &nbsp; / &nbsp; Evidence</span>
+<h2>Compare paired outcomes</h2>
+<div class="filters">
+<label>Study<select id="study"></select></label>
+<label>Registered comparison<select id="question"></select></label>
+<label>Panel<select id="stage"><option value="confirm">Confirmation</option><option value="pilot">Pilot</option></select></label>
+</div>
+<h3 id="metric"></h3>
+<div class="grid">
+<div>
+<div class="pair"><div><small id="firstName" class="first"></small><output class="strong first" id="first"></output>
+<div class="bar"><div class="fill" id="leftBar"></div></div></div>
+<div><small id="secondName" class="second"></small><output class="strong second" id="second"></output>
+<div class="bar"><div class="fill" id="rightBar"></div></div></div></div>
+<small>Paired difference · first minus second</small>
+<output id="delta" aria-live="polite"></output><p id="interval"></p>
+<div id="direction" class="meta"></div>
+</div>
+<div class="figure">
+<small id="seedLabel"></small>
+<svg id="pairs" viewBox="0 0 460 215" role="img" aria-label="Individual paired differences relative to zero"></svg>
+</div></div>
+<div id="explain" class="note"></div>
+<p class="meta">Each bar starts at zero. Proportions use a maximum of one. The unit pp means percentage points. For error metrics, the larger mean sets the bar scale. The 95% intervals describe paired differences within the sampled groups. Meeting a direction only checks the sign of the mean. There is no multiple-comparison adjustment.</p>
+</section>
+<section id="paths" hidden>
+<span class="tag">02 &nbsp; / &nbsp; Physical paths</span>
+<h2>Follow a held-out trajectory</h2>
+<p class="meta">Larger configurations at the final 300-update checkpoint. Drag the time control to compare a free prediction with its reference. No refitting or interpolation occurs.</p>
+<div id="pathFilters" class="filters">
+<label>System<select id="system"></select></label>
+<label>Model<select id="model"></select></label>
+<label>Seed<select id="seed"></select></label>
+<label>Initial condition<select id="case"></select></label>
+</div>
+<div class="stats">
+<div><small>Whole path NRMSE</small><output id="error" class="strong"></output></div>
+<div><small>Current state RMSE</small><output id="instant" class="strong"></output></div>
+<div><small id="observable"></small><output id="drift" class="strong"></output></div>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="figure"><small id="spaceTitle"></small>
+<svg id="space" viewBox="0 0 420 338" role="img" aria-label="Positions or phase plane of simulated path"></svg></div>
+<div><div class="figure"><small id="traceTitle"></small>
+<svg id="trace" viewBox="0 0 460 250" role="img" aria-label="Observable against physical time"></svg></div>
+<p class="meta"><b class="first">Solid · learned</b> &nbsp; <b class="second">Dashed · reference</b></p>
+<label for="slider">Time in model units <output id="time"></output></label>
+<input type="range" id="slider" min="0" max="192" value="100" step="1">
+</div></div>
+<div class="note" id="scope"></div>
+<p class="meta">The controls expose the first of four phase views for all 24 larger amplitudes. For graphs they expose the first configuration for each particle count, topology and α, 16 of the 48 scale configurations. The study comparisons above use all registered groups. Paths in this viewer are individual examples.</p>
+</section>
+<footer>Black Star · Composition 1 · Public synthetic research data · All computation stays on this device. See COMPOSITION_REPORT.md for the experimental controls and limitations.</footer>
+</main>
+<script id="measurements" type="application/json">__COMPOSITION_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("measurements").textContent);
+const $=id=>document.getElementById(id);
+const put=(id,s)=>$(id).textContent=s;
+const nice=s=>s.replaceAll("_"," ").replace("graph ","").replace(/^message$/,"MessageGraph");
+const number=x=>Number(x)===0?"0":Number(x).toLocaleString("en-US",{
+  maximumSignificantDigits:5,notation:Math.abs(x)>1e5||Math.abs(x)<1e-4?"scientific":"standard"
+});
+function options(id,items){
+  $(id).replaceChildren();
+  for (const [key,name] of items) $(id).add(new Option(name,key));
+}
+function svg(parent,type,attrs,content){
+  const el=document.createElementNS("http://www.w3.org/2000/svg",type);
+  for (const [key,val] of Object.entries(attrs)) el.setAttribute(key,String(val));
+  if (content!=null) el.textContent=content;
+  parent.append(el);
+}
+function line(p,x1,y1,x2,y2,stroke="#bac9cf",w=1){
+  svg(p,"line",{x1,y1,x2,y2,stroke,"stroke-width":w});
+}
+function label(p,x,y,s,align="middle"){svg(p,"text",{x,y,"text-anchor":align},s)}
+const first="#00695d", second="#aa491c";
+const titles={
+  algebra:"A · Algebra",physics:"B · Dynamics",manifold:"C · Manifolds",
+  proof:"D · Proof search",locality:"E · Power location",restoring:"F · Force sign"
+};
+const notes={
+  algebra:"Reader scores combine operand copying and operation selection. The Small decoder is graded on equivalent answers. The primitive panels use absolute error before rounding. The tree is parsed exactly.",
+  physics:"All clock and graph predictions use supplied coordinates or context. B4 fixes training force calls. At equal updates its direction reverses. Energy preservation does not imply a correct frequency.",
+  manifold:"Each seed supplies four circle and four sphere starts. Intrinsic motion uses the exact geodesic. Speed restoration supplies the initial speed. No network was fitted.",
+  proof:"The learned policy imitates a deterministic compact first move. Every arm uses the same rules and verifier with caps of nine expanded nodes and twelve calls. The held-out families have only five shapes.",
+  locality:"A fresh follow-up after A. Both localized readers receive the exact power address. The combination panel contains only shifted examples. The novel cubic panel balances the shift flag.",
+  restoring:"A fresh follow-up after B. Clipping uses the signed weights without retraining. Nonnegative coefficients eliminate repulsive edges for a strictly attractive law. They do not guarantee a conservative field."
+};
+const metrics={joint:"Joint accuracy",equivalent:"Equivalent answers",absolute:"Mean absolute error",
+  rate_error:"Absolute frequency error",state_nrmse:"State NRMSE",circular_mse:"Circular phase MSE",
+  nrmse:"State NRMSE",success:"Verified success",shift:"Shift accuracy"};
+function paired(){
+  const row=data.contrasts.find(r=>r.id===$("question").value && r.stage===$("stage").value);
+  const rate=["joint","equivalent","success","shift"].includes(row.endpoint);
+  const format=x=>rate?number(100*x)+"%":number(x);
+  const diff=x=>rate?number(100*x)+" pp":number(x);
+  const limit=rate?1:Math.max(Number(row.first_mean),Number(row.second_mean),1e-20);
+  put("metric",metrics[row.endpoint]+" · "+nice(row.population)+" · "+nice(row.budget)+" · "+row.direction+" is better");
+  for(const [side,bar] of [["first","leftBar"],["second","rightBar"]]){
+    put(side+"Name",nice(row[side]));put(side,format(row[side+"_mean"]));
+    $(bar).style.width=100*row[side+"_mean"]/limit+"%";
+  }
+  put("delta",diff(row.difference));
+  put("interval","Grouped 95% interval ["+diff(row.lower_95)+", "+diff(row.upper_95)+"]");
+  put("direction", "Registered direction "+(row.direction_met==="True"?"met":"missed or tied")+
+      " · SD across seeds "+diff(row.seed_sd));
+  put("explain",notes[row.study]);
+  put("seedLabel",row.study==="manifold"?"Difference by block of physical starts":"Difference by paired training seed");
+  const seeds=row.seeds.split(" "), deltas=seeds.map((_,i)=>+row["difference_"+(i+1)]);
+  const p=$("pairs"), mid=184, range=Math.max(...deltas.map(Math.abs))||1;
+  p.replaceChildren();line(p,mid,8,mid,186,"#8da4ae");
+  label(p,mid,207,"0");label(p,62,207,"−");label(p,306,207,"+");
+  seeds.forEach((s,i)=>{
+    const y=16+164*(i+.5)/seeds.length, end=mid+deltas[i]*122/range;
+    label(p,0,y+5,s,"start");line(p,mid,y,end,y,first,3);
+    svg(p,"circle",{cx:end,cy:y,r:4.7,fill:first});label(p,459,y+5,diff(deltas[i]),"end");
+  });
+}
+function questions(){
+  const rows=data.contrasts.filter(r=>r.study===$("study").value && r.stage==="confirm");
+  options("question",rows.map(r=>[r.id,r.id+"  "+nice(r.first)+" − "+nice(r.second)]));
+  paired();
+}
+options("study",Object.entries(titles));
+$("study").onchange=questions;$("stage").onchange=paired;$("question").onchange=paired;
+questions();$("question").value="A4";paired();
+
+const systems={duffing:"Duffing",unit:"Harmonic",graph:"Graphs"};
+const physicalNotes={
+  duffing:"The analytic Duffing trajectory stays within its amplitude. A bounded learned potential can escape. Even a confining continuous potential may give a poor phase or a poor discrete step.",
+  unit:"The model rotates on a circle in a supplied action chart. Its energy can be nearly exact even after the trajectory has moved far out of phase. The physical angular speed here is one.",
+  graph:"The graph shows positions. State error includes both position and momentum. Spread is the square root of the sum of squared distances from the unweighted centroid. The reference uses the true attractive law with adaptive integration."
+};
+function unpack(encoded,d){
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const view=new DataView(bytes.buffer);
+  return Array.from({length:bytes.length/8/d},(_,i)=>
+    Array.from({length:d},(_,j)=>view.getFloat64(8*(i*d+j),true)));
+}
+function drawSeries(p,points,color,dashed=false){
+  svg(p,"polyline",{points:points.map(x=>x.join(",")).join(" "),fill:"none",stroke:color,
+      "stroke-width":2,"stroke-dasharray":dashed?"6 4":"none","stroke-linejoin":"round"});
+}
+let active;
+function paint(){
+  const {truth,model,graph,edges,dt}=active;
+  const i=+$("slider").value, n=graph?truth[0].length/4:1, steps=truth.length-1;
+  const rmse=Math.sqrt(truth[i].reduce((s,x,j)=>s+(x-model[i][j])**2,0)/truth[i].length);
+  put("instant",number(rmse));
+  put("time",(i*dt).toFixed(2)+" / "+(steps*dt).toFixed(2));
+  function spread(v){
+    const xs=[0,1].map(k=>Array.from({length:n},(_,j)=>v[2*j+k]));
+    let sum=0;
+    for(const a of xs) {
+      const avg=a.reduce((t,y)=>t+y,0)/n;
+      sum+=a.reduce((t,y)=>t+(y-avg)**2,0);
+    }
+    return Math.sqrt(sum);
+  }
+  function energy(v){return (v[0]**2+v[1]**2)/2+(active.system==="duffing"?v[0]**4/4:0)}
+  put("drift",number(graph?spread(model[i])/spread(model[0]):Math.abs(energy(model[i])-energy(model[0]))));
+  const space=$("space"), trace=$("trace");
+  space.replaceChildren();trace.replaceChildren();
+  const paths=[[model,first,false],[truth,second,true]];
+  const scale=Math.max(...[model,truth].flatMap(z=>z.flatMap(s=>s.slice(0,2*n))).map(Math.abs))*1.05 || 1;
+  const x=q=>220+145*q/scale, y=q=>156-145*q/scale;
+  for(const unit of [-1,-.5,0,.5,1]){
+    const c=unit===0?"#96adb6":"#dce6e9", a=unit*scale;
+    line(space,x(-scale),y(a),x(scale),y(a),c);
+    line(space,x(a),y(-scale),x(a),y(scale),c);
+    if(Number.isInteger(unit)){
+      label(space,66,y(a)+5,number(+a.toPrecision(3)),"end");
+      label(space,x(a),325,number(+a.toPrecision(3)));
+    }
+  }
+  const coord=(state,j)=>[x(state[2*j]),y(state[2*j+1])];
+  for(const [states,color,dash] of paths){
+    for(const [a,b] of edges){
+      line(space,...coord(states[i],a),...coord(states[i],b),color,1);
+    }
+    for(let j=0;j<n;j++){
+      drawSeries(space,states.slice(0,i+1).map(s=>coord(s,j)),color,dash);
+      const [cx,cy]=coord(states[i],j);
+      svg(space,"circle",{cx,cy,r:dash?6:4,fill:dash?"none":color,stroke:color,"stroke-width":2});
+    }
+  }
+  const values=paths.map(([states])=>states.map(s=>graph?spread(s):s[0]));
+  const all=values.flat();
+  const top=Math.max(...all,1e-10)*1.06, base=Math.min(...all,0)*1.06;
+  const tx=j=>68+366*j/steps,ty=v=>214-201*(v-base)/(top-base);
+  for(const v of [base,top,(base+top)/2]){
+    line(trace,68,ty(v),434,ty(v),"#d6e2e6");
+    label(trace,59,ty(v)+5,number(+v.toPrecision(3)),"end");
+  }
+  line(trace,68,ty(0),434,ty(0));
+  for(const t of [0,steps/2,steps])label(trace,tx(t),240,number(t*dt));
+  line(trace,tx(i),9,tx(i),214,"#708aa0");
+  paths.forEach(([,color,dash],k)=>{
+    drawSeries(trace,values[k].map((v,j)=>[tx(j),ty(v)]),color,dash);
+    svg(trace,"circle",{cx:tx(i),cy:ty(values[k][i]),r:dash?5:3,fill:dash?"none":color,stroke:color,"stroke-width":2});
+  });
+}
+function path(){
+  const system=$("system").value, block=data.rollouts[system], graph=system==="graph";
+  const index=+$("case").value, c=block.cases[index];
+  const [candidate,error]=block.curves[$("seed").value+"-"+$("model").value][index];
+  active={system,graph,edges:c.edges,truth:unpack(c.target,c.d),model:unpack(candidate,c.d),dt:graph ? 0.04 : 0.1};
+  put("spaceTitle",graph?"Positions · x and y":"Phase plane · position and momentum");
+  put("traceTitle",graph?"Spread against time":"Position against time");
+  put("observable",graph?"Current spread / start":"Absolute true energy drift");
+  put("error",number(error));put("scope",physicalNotes[system]);
+  paint();
+}
+function system(){
+  const key=$("system").value, block=data.rollouts[key];
+  options("model",block.methods.map(s=>[s,s==="message"?"MessageGraph":nice(s)]));
+  options("seed",block.seeds.map(s=>[s,s]));
+  options("case",block.cases.map((c,i)=>[i,c.label]));
+  $("slider").max=key==="graph"?80:192;$("slider").value=$("slider").max;
+  $("model").value=key==="duffing"?"hybrid":key==="graph"?"signed":"energy";
+  path();
+}
+if(Object.keys(data.rollouts).length){
+  $("paths").hidden=false;
+  options("system",Object.entries(systems));
+  $("system").onchange=system;
+  for(const id of ["case","model","seed"])$(id).onchange=path;
+  $("slider").oninput=paint;
+  system();
+}
+</script>
+</body>
+</html>

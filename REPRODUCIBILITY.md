@@ -6,6 +6,12 @@ wheel includes the Python library and CLI. It omits study scripts under
 `examples/`, settings, trained weights and recorded data. Do not write to
 `results/` when repeating an experiment.
 
+For **geometric and compositional research**, use the [Linux and
+PowerShell instructions](COMPOSITION_REPRODUCTION.md). Check public
+tables with `python -m examples.review_composition`. To test every
+study in sequence, run `python -m examples.replay_composition runs/composition-smoke`
+once in a fresh directory. Full reruns are opt-in.
+
 For **geometric reasoning**, use the [CPU and PowerShell guide](GEOMETRY_REPRODUCIBILITY.md).
 It covers the standard-library recount, fresh study generation, a three-step
 smoke test, resumable fits, scoring, archive checks and interrupted replay.

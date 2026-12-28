@@ -1,0 +1,15 @@
+{
+  "study": "restoring",
+  "version": "composition-restoring-1",
+  "threads": 1,
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "lr": 0.004, "validate_every": 30, "schedule": "constant", "device": "cpu", "precision": "float64"},
+  "methods": ["graph_message", "graph_signed", "graph_offset", "graph_positive"],
+  "network": {"dt": 0.04, "horizon": 80, "sizes": [3,4,5,6]},
+  "bootstrap": {"draws": 4000, "seed": 840233},
+  "reference": {"rtol": 1e-12, "atol": 1e-14, "looser_factor": 100, "max": 1e-7},
+  "stages": {
+    "smoke": {"seeds": [899], "draw": 253405, "steps": 4, "train": 64, "validation": 1, "per_size": 1, "symmetry": 1, "horizon": 6},
+    "pilot": {"seeds": [801,802,803], "draw": 6349612, "train": 320, "validation": 4, "per_size": 8, "symmetry": 3},
+    "confirm": {"seeds": [811,812,813,814,815], "draw": 5530288, "train": 320, "validation": 4, "per_size": 12, "symmetry": 4}
+  }
+}

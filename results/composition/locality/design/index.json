@@ -1,0 +1,32 @@
+{
+  "audit": {
+    "layouts": {
+      "combo": 32,
+      "novel": 32,
+      "seen": 32,
+      "train": 64,
+      "validation": 59
+    },
+    "new_distinct_input_and_derivative_keys": 2976,
+    "prior_keys": 10532,
+    "trees": {
+      "combo": 4,
+      "novel": 4,
+      "seen": 4,
+      "train": 8,
+      "validation": 8
+    }
+  },
+  "config_sha256": "72fe4b092ac6788ab66ea8790bc3a6882e1f367fc57e2991b119434dfbf1c1d4",
+  "records": {
+    "confirm_banks": "2ce534ddedcd52b99b92c74406235fb8ada9a5784741f2b7929537907254a30f",
+    "confirm_development": "e7c86d14fe40f9972cc4a2dc1a587e2827e04009a902c74242269c0ec63fb87d",
+    "confirm_test": "165e38eab314f3ec81efb319d98a0fb487a36b288bdcff33181f60d5474abdc4",
+    "pilot_banks": "11f903abada79e805f9d62f9716fc2bf679b400a9625593431d75b56b9323bc0",
+    "pilot_development": "ba54884b7f2b20dc0772874b1022b148c3a506af854857984c58173fc7920345",
+    "pilot_test": "7276c13bba865a272be4788d98f9a24b26e67479404836eff9cef650da80ef6b",
+    "smoke_banks": "4b47c0dcc90df6daf0db28b1035f664526bdd8b0acaaa87900a00afec3bbf772",
+    "smoke_development": "872003b99b8fef9b7f215d22f574fbaac1db752bcf85243db724f2e86018d426",
+    "smoke_test": "2f35fad0a23f71ffda2982679a444c38932dfd4fac4f99472b5b87461e1c23fc"
+  }
+}

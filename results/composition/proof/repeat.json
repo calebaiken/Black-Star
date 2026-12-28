@@ -1,0 +1,46 @@
+{
+  "confirm": {
+    "first_lock_sha256": "dd86d223d675bea916012e8b0be45294c39bf97a4b25e969b47e9e11a783ae5e",
+    "identical_checkpoint_files": 5,
+    "identical_fits_excluding_resources_resume_and_file_encoding": 5,
+    "identical_output_sha256": "f6ca67bfcc0e0f28c0717aa60113d247eccf1fa154c54113d5059910d3bf6b04",
+    "identical_tables": {
+      "attempts.csv": "4482746ef5c5a530ab125df4362740e84297dd2057c99fbeed09d8005410857d",
+      "means.csv": "1e547daef0dee4bd60b4c454aa0fd8e514210580e5a38e260d01ccaec00750d2",
+      "per_family.csv": "ea42baa7403abf4d5e2ac6a3caf2ec27ccdddbfc039aefccabbcc1c9b19a32b1",
+      "per_seed.csv": "8cd1dd9af96d07a1aafa0453b4c800123e0383b11bb9b2f221d4a2a43b9ec00b",
+      "traces.json.gz": "8609b80d3eb2eb307f1bce733d169a6e2dbd3811c7215e8d20f238093f94005e"
+    },
+    "identical_weight_digests": 10,
+    "repeat_inference_cpu_s": 2.394312479,
+    "repeat_lock_sha256": "bfb645e90b11ee29f84a3682031a657372a45e9451f3e81b3a8286d42fa8a87e",
+    "repeat_peak_bytes": 328699904,
+    "repeat_training_sha256": "60abe9894d57c41d1ca8a9a326ec3dd34b2bc2a7bf0ef2e37ded7f59cf5dc6f7",
+    "repeat_update_cpu_s": 0.9997957370000001,
+    "restarted_fits": 1,
+    "run_sha256": "c66b0b16dddc3e483ce1b3451c9e6e405ce39ccba46d3f6aa842a771ab7a1abf",
+    "updates": 1500
+  },
+  "pilot": {
+    "first_lock_sha256": "18f2946707e096d568838aea491a1594c54ddb2a6082aa0a00cf2539d37862f7",
+    "identical_checkpoint_files": 3,
+    "identical_fits_excluding_resources_resume_and_file_encoding": 3,
+    "identical_output_sha256": "0c1af95cb27c1e39a5cffd11c26556df71352594424b1ea73dd410a9e7267a59",
+    "identical_tables": {
+      "attempts.csv": "2629fa9148ad7b4ba5fbaf53bd173fdb9dbec7b079aa0cbaabec99333eba4c1d",
+      "means.csv": "6ccc0947c81948e8b3a3f46f75202331244781ba2a9b251034297ab370e206b1",
+      "per_family.csv": "a84679456f3ab0a7348636998546cc92dee2a5a57769a028620b697b73d951d4",
+      "per_seed.csv": "db007aa70a7c51373d8580423bb09db5f68dd9ddc99720e290d8e87ea88cfab4",
+      "traces.json.gz": "56304d5f0ae851a11a3ed69316f0eb78caad5e84ec4514616cba5c1f469b3e73"
+    },
+    "identical_weight_digests": 6,
+    "repeat_inference_cpu_s": 1.2511682069999999,
+    "repeat_lock_sha256": "785414504d3a06e7bcd3bc8f3f302ea33f9ac43fefb037138cd8117a0661e279",
+    "repeat_peak_bytes": 329502720,
+    "repeat_training_sha256": "9d660fc28d2aaba50f1908736d1a555baf7249f51152094070986d4d21d36594",
+    "repeat_update_cpu_s": 0.583565935,
+    "restarted_fits": 1,
+    "run_sha256": "3d0dc1261b5089d2a5fc84f62f27607631134e7c2d7a1206691ebbe93562d3d3",
+    "updates": 900
+  }
+}

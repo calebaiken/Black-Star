@@ -1,0 +1,5 @@
+method,runs,call_stop,calls,candidates,failed_calls,length,length_runs,node_stop,nodes,success,within_4,within_6,within_8
+compact,40,0.0,6.6,16.375,0.0,6.0,32,0.2,6.6,0.8,0.2,0.4,0.8
+inner,40,0.0,6.6,16.6,0.0,6.0,32,0.2,6.6,0.8,0.2,0.4,0.8
+learned,120,0.0,6.6,16.5,0.0,6.0,96,0.2,6.6,0.8,0.2,0.4,0.8
+outer,40,0.0,8.7,50.525,0.0,6.0,4,0.9,8.7,0.1,0.0,0.1,0.1

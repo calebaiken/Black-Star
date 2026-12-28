@@ -5,6 +5,40 @@ scientific provider. **0.5.0 · Mathematical Transfer** tests how far small
 models carry a learned relationship beyond their training examples.
 The local tools work without a Polyloquy installation or an external service.
 
+## Geometric and compositional research
+
+**What helped models transfer?** A tree reader recovered every operand on
+48 unfamiliar compositions across five seeds but missed every inner
+shift. In a fresh study, supplying the power's location raised joint
+accuracy from 0% to 90% on the new combination. On larger Duffing
+orbits a two-parameter fit with the correct polynomial basis achieved
+0.0274 normalized state error. A bounded network reached 4.777.
+The learned search policy tied two simple deterministic orders.
+
+[All 34 comparisons](COMPOSITION_REPORT.md) ·
+[Development and review guide](DEVELOPMENT_REPORT.md) ·
+[Assumptions and derivations](COMPOSITION_ARCHITECTURE.md) ·
+[Preregistration](COMPOSITION_PROTOCOL.md) ·
+[Data and results](results/composition/README.md) ·
+[CPU setup and replay](COMPOSITION_REPRODUCTION.md)
+
+With the research dependencies installed, check the measurements and
+run small, sequential fits on separate smoke inputs from the checkout.
+
+```sh
+python -m examples.review_composition
+python -m examples.replay_composition runs/composition-smoke --exercise-restart
+```
+
+To explore the paired differences in a local browser, build the
+[offline viewer](COMPOSITION_REPRODUCTION.md#inspect-the-paired-differences-and-example-paths)
+with `python -m examples.explore_composition runs/comparisons.html`.
+
+These are experimental modules on a research branch. The package
+version, tokenizer, local NEXUS contracts and Polyloquy remain unchanged.
+
+## Earlier experiments
+
 **Geometric reasoning.** Across five paired confirmation seeds, normalized
 rollout error on larger spring configurations was 0.624 for MessageGraph,
 0.052 for a directed equivariant model and 0.041 for a potential gradient.

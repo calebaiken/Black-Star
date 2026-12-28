@@ -1,0 +1,125 @@
+{
+  "audit_utc": "2026-12-22T03:57:31+00:00",
+  "baseline_sha": "096953f7919a5e28cdff254b69debf24798eb3a1",
+  "base": "research/geometric-reasoning",
+  "development": "research/geometric-compositional-intelligence",
+  "heads": {
+    "main": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+    "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
+    "research/academy-ii-followup": "50891cd6e19b987e50920cf1b3456f8da75c6381",
+    "research/geometric-reasoning": "096953f7919a5e28cdff254b69debf24798eb3a1",
+    "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+    "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
+    "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3"
+  },
+  "open_prs": [
+    {
+      "baseRefName": "main",
+      "headRefName": "v0.4-verification",
+      "headRefOid": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
+      "number": 1,
+      "title": "Verification 0.4.0 \u2014 stepwise SENTINEL, blinded challenges and local NEXUS contracts",
+      "url": "https://github.com/calebaiken/Black-Star/pull/1"
+    },
+    {
+      "baseRefName": "v0.4-verification",
+      "headRefName": "v0.5-mathematical-transfer",
+      "headRefOid": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
+      "number": 2,
+      "title": "Mathematical Transfer 0.5.0 \u2014 five-seed ablations, physics guidance and verified inference",
+      "url": "https://github.com/calebaiken/Black-Star/pull/2"
+    },
+    {
+      "baseRefName": "v0.5-mathematical-transfer",
+      "headRefName": "research/academy-ii",
+      "headRefOid": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
+      "number": 3,
+      "title": "Academy II: isolate task order, representation and arithmetic transfer",
+      "url": "https://github.com/calebaiken/Black-Star/pull/3"
+    },
+    {
+      "baseRefName": "research/academy-ii",
+      "headRefName": "research/academy-ii-followup",
+      "headRefOid": "50891cd6e19b987e50920cf1b3456f8da75c6381",
+      "number": 4,
+      "title": "Academy II follow-up \u2014 compare constant-rate curricula and trace derivative errors",
+      "url": "https://github.com/calebaiken/Black-Star/pull/4"
+    },
+    {
+      "baseRefName": "research/academy-ii-followup",
+      "headRefName": "research/geometric-reasoning",
+      "headRefOid": "096953f7919a5e28cdff254b69debf24798eb3a1",
+      "number": 5,
+      "title": "Test geometric force learning, phase accuracy and physical verification on CPU",
+      "url": "https://github.com/calebaiken/Black-Star/pull/5"
+    }
+  ],
+  "base_workflows": [
+    {
+      "conclusion": "success",
+      "databaseId": 50756760270,
+      "event": "pull_request",
+      "headSha": "096953f7919a5e28cdff254b69debf24798eb3a1",
+      "status": "completed",
+      "url": "https://github.com/calebaiken/Black-Star/actions/runs/50756760270"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50756645879,
+      "event": "push",
+      "headSha": "096953f7919a5e28cdff254b69debf24798eb3a1",
+      "status": "completed",
+      "url": "https://github.com/calebaiken/Black-Star/actions/runs/50756645879"
+    }
+  ],
+  "clean_tree_before_and_after": true,
+  "all_remote_heads_are_ancestors": true,
+  "environment": {
+    "platform": "Linux",
+    "arch": "x86_64",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.8",
+    "jsonschema": "4.26.0"
+  },
+  "checks": {
+    "python -m pip check": "No broken requirements found.",
+    "python -m ruff check .": "All checks passed!",
+    "python -m ruff format --check .": "271 files already formatted",
+    "python -m pytest -q": "629 passed in 82.62s (0:01:22)",
+    "python -S -m examples.review_geometry --archive runs/geometry": [
+      "Distinct groups: 1448 particle shapes and 386 clock amplitudes",
+      "pilot G1 potential-message state_nrmse -0.522239215",
+      "pilot G2 equivariant-message state_nrmse -0.513822387",
+      "pilot G3 potential-equivariant momentum_drift -0.0144511553",
+      "pilot P1 phase-data circular_mse +0.0598187304",
+      "pilot P2 symplectic_phase-symplectic circular_mse +0.0187733664",
+      "pilot P3 action_phase-phase true_energy_drift -0.179135192",
+      "pilot verified 105 fits, 31500 updates and 420 checkpoint records",
+      "confirm G1 potential-message state_nrmse -0.58283229",
+      "confirm G2 equivariant-message state_nrmse -0.572215896",
+      "confirm G3 potential-equivariant momentum_drift -0.0165688455",
+      "confirm P1 phase-data circular_mse +0.0472673068",
+      "confirm P2 symplectic_phase-symplectic circular_mse +0.0464826917",
+      "confirm P3 action_phase-phase true_energy_drift -0.139114339",
+      "confirm verified 175 fits, 52500 updates and 840 checkpoint records"
+    ]
+  },
+  "wheel": {
+    "scope": "Fresh git archive, pip wheel --no-deps, installed with --target outside checkout. Checked import location, verify_metric, NEXUS v2, train, inspect best and evaluate last. Also evaluated historical runs/quick/small-mixed-7/last.pt.",
+    "sha256": "1863c2065106767f1ed334fee05f0d6cc5e2fd8cf5b007d3a4982c41770bd211",
+    "version": "0.5.0",
+    "nexus": "INCOMPLETE_SOLUTION",
+    "historical_sha256": "dec9c565a84bdde5bf0e111a372dc8341ca5d6297cb550c7c461d78c2fc5f4a7"
+  },
+  "historical": {
+    "paths": "git ls-files -z results configs | xargs -0 sha256sum",
+    "files": 179,
+    "sha256": "c6d4eca5dfc0241c8c4a708f33c1950b84a8729e47745a884c47ef6d22da00a4"
+  }
+}

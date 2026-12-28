@@ -1,0 +1,18 @@
+{
+  "study": "physics",
+  "version": "composition-mechanics-1",
+  "threads": 1,
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "lr": 0.004, "validate_every": 30, "schedule": "constant", "device": "cpu", "precision": "float64"},
+  "potentials": ["bounded", "augmented", "tail", "polynomial", "hybrid"],
+  "objectives": ["energy", "derivative", "frequency", "context", "short", "multi"],
+  "graphs": ["message", "directed", "symmetric", "potential"],
+  "clock": {"dt": 0.1, "horizon": 192, "views": 4, "targets": [1,4,16,32], "excursion": 3.0},
+  "network": {"dt": 0.04, "horizon": 80, "sizes": [3,4,5,6], "held": [7,8]},
+  "bootstrap": {"draws": 4000, "seed": 581643},
+  "reference": {"rtol": 1e-12, "atol": 1e-14, "looser_factor": 100, "max": 1e-7},
+  "stages": {
+    "smoke": {"seeds": [499], "draw": 516713, "steps": 4, "train": 64, "validation": 1, "clock": 1, "per_size": 1, "symmetry": 1, "horizon": 6},
+    "pilot": {"seeds": [401,402,403], "draw": 3121568, "train": 320, "validation": 4, "clock": 16, "per_size": 8, "symmetry": 3},
+    "confirm": {"seeds": [411,412,413,414,415], "draw": 9317148, "train": 320, "validation": 4, "clock": 24, "per_size": 12, "symmetry": 4}
+  }
+}

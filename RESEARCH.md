@@ -1,5 +1,18 @@
 # Black Star 0.5.0 · Mathematical Transfer
 
+## Which supplied structures helped?
+
+On [new expressions and physical systems](COMPOSITION_REPORT.md), a
+parse tree supported perfect recognition on familiar operations in new
+layouts. It did not resolve one unseen combination. Giving the network
+the power's location helped on fresh examples. For dynamics, a supplied
+polynomial basis outperformed a neural correction on the matching
+Duffing law. On new long edges, enforcing attraction helped a central
+force model while MessageGraph retained lower state error. The earlier
+spring results below depend on that specific law and task. See the
+[registered comparisons](COMPOSITION_PROTOCOL.md) and the
+[remaining questions](ROADMAP.md).
+
 ## Which symmetries helped extrapolation?
 
 In the [geometric dynamics study](GEOMETRIC_DYNAMICS_REPORT.md) both

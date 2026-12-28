@@ -1,0 +1,118 @@
+{
+  "analysis_cpu_s": 0.08037436200000014,
+  "attempts": 1296,
+  "groups": 144,
+  "inference_cpu_s": 0.490588397,
+  "lock_sha256": "a17a8fbf09d6d39d2c17bab1a8ae9ce55fde86c7c726a4bccf790aee5509563e",
+  "outputs_sha256": "8bda38e9f867a5263bb8e94c59fc6e211863c509e0767073398bcb97797b1ac6",
+  "peak_analysis_bytes": 271376384,
+  "peak_inference_bytes": 285503488,
+  "primary": {
+    "E1": {
+      "direction": "higher",
+      "endpoint": "shift",
+      "first": "subtree",
+      "first_mean": 1.0,
+      "interval": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "population": "combo",
+      "sd": 0.0,
+      "second": "global",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "701": 1.0,
+        "702": 1.0,
+        "703": 1.0
+      },
+      "shape": [
+        3,
+        48
+      ],
+      "supported": true
+    },
+    "E2": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "subtree",
+      "first_mean": 1.0,
+      "interval": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "population": "combo",
+      "sd": 0.0,
+      "second": "global",
+      "second_mean": 0.0,
+      "seed_differences": {
+        "701": 1.0,
+        "702": 1.0,
+        "703": 1.0
+      },
+      "shape": [
+        3,
+        48
+      ],
+      "supported": true
+    },
+    "E3": {
+      "direction": "higher",
+      "endpoint": "joint",
+      "first": "subtree",
+      "first_mean": 1.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "population": "combo",
+      "sd": 0.0,
+      "second": "focus",
+      "second_mean": 1.0,
+      "seed_differences": {
+        "701": 0.0,
+        "702": 0.0,
+        "703": 0.0
+      },
+      "shape": [
+        3,
+        48
+      ],
+      "supported": false
+    },
+    "E4": {
+      "direction": "higher",
+      "endpoint": "shift",
+      "first": "subtree",
+      "first_mean": 1.0,
+      "interval": [
+        0.49999999999999994,
+        0.5
+      ],
+      "mean": 0.5,
+      "population": "novel",
+      "sd": 0.0,
+      "second": "global",
+      "second_mean": 0.5,
+      "seed_differences": {
+        "701": 0.5,
+        "702": 0.5,
+        "703": 0.5
+      },
+      "shape": [
+        3,
+        48
+      ],
+      "supported": true
+    }
+  },
+  "seeds": [
+    701,
+    702,
+    703
+  ],
+  "test_sha256": "7276c13bba865a272be4788d98f9a24b26e67479404836eff9cef650da80ef6b"
+}

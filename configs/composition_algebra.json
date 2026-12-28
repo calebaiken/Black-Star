@@ -1,0 +1,26 @@
+{
+  "study": "algebra",
+  "version": "composition-algebra-1",
+  "threads": 1,
+  "reader": {"width": 64, "layers": 2, "heads": 4, "context": 64},
+  "tree": {"width": 32, "rounds": 6},
+  "decoder": {"width": 64, "layers": 2, "heads": 4, "context": 128},
+  "decode_limit": 64,
+  "orders": ["shuffle", "strict", "reverse", "cycle"],
+  "families": ["power", "shift", "product"],
+  "reader_variants": ["raw", "masked", "tree"],
+  "primitive": {
+    "multiply": ["aligned", "crossed", "factors", "degree"],
+    "decrement": ["aligned", "crossed", "degree"]
+  },
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "validate_every": 20, "schedule": "constant", "device": "cpu", "precision": "float32"},
+  "rates": {"reader": 0.002, "decoder": 0.0005515, "units": 0.03},
+  "practice_steps": 60,
+  "arithmetic_steps": 600,
+  "bootstrap": {"draws": 4000, "seed": 430781},
+  "stages": {
+    "smoke": {"seeds": [399], "draw": 914625, "per_family": 16, "validation": 1, "layout": 1, "shift": 1, "compose": 2, "steps": 6},
+    "pilot": {"seeds": [301,302,303], "draw": 3721467, "per_family": 160, "validation": 16, "layout": 24, "shift": 12, "compose": 36},
+    "confirm": {"seeds": [311,312,313,314,315], "draw": 9783619, "per_family": 160, "validation": 16, "layout": 32, "shift": 16, "compose": 48}
+  }
+}
