@@ -123,7 +123,7 @@ def bank(counts, auxiliary):
                 )
                 flip = rng.randrange(4)
 
-                def join(a, b):
+                def join(a, b, flip=flip, op=op, outer=outer, tag=tag):
                     if flip % 2:
                         a, b = b, a
                     return (
@@ -154,14 +154,14 @@ def bank(counts, auxiliary):
                 rows.append(
                     (
                         p,
-                        dict(
-                            group=f"novel-{i}" if held else f"{i}-{j}",
-                            parent=[held, i, j],
-                            shapes=sorted(keys),
-                            polynomial=sha(coef),
-                            route=route,
-                            length=len(steps),
-                        ),
+                        {
+                            "group": f"novel-{i}" if held else f"{i}-{j}",
+                            "parent": [held, i, j],
+                            "shapes": sorted(keys),
+                            "polynomial": sha(coef),
+                            "route": route,
+                            "length": len(steps),
+                        },
                     )
                 )
                 break
@@ -209,16 +209,16 @@ def execute(p: Problem, action: str, models: dict, limits: Limits = LIMITS):
         question, trace, {"coefficient": [list(c) for c in coeff]}, asdict(limits)
     )
     replay = recheck(proof) if proof else 0
-    return dict(
-        success=bool(replay),
-        verification="exact" if replay else "unresolved",
-        reason=trace["reason"],
-        completed=not trace["reason"].endswith("budget"),
-        expansions=trace["nodes"],
-        calls=trace["calls"] + replay,
-        search_calls=trace["calls"],
-        candidates=trace["candidates"],
-        length=replay,
-        proof=proof,
-        cost=(trace["nodes"] + trace["calls"] + replay) / (limits.nodes + 2 * limits.calls),
-    )
+    return {
+        "success": bool(replay),
+        "verification": "exact" if replay else "unresolved",
+        "reason": trace["reason"],
+        "completed": not trace["reason"].endswith("budget"),
+        "expansions": trace["nodes"],
+        "calls": trace["calls"] + replay,
+        "search_calls": trace["calls"],
+        "candidates": trace["candidates"],
+        "length": replay,
+        "proof": proof,
+        "cost": (trace["nodes"] + trace["calls"] + replay) / (limits.nodes + 2 * limits.calls),
+    }

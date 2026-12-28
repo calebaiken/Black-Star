@@ -52,12 +52,12 @@ def prepare(domain, profile, confirm=False):
     bank, lessons = task.bank({k: getattr(full, k) for k in names}, cfg.lessons)
     start = process_time()
     models = task.specialists(lessons, cfg.fits)
-    receipt = dict(
-        cpu=process_time() - start,
-        weights={
+    receipt = {
+        "cpu": process_time() - start,
+        "weights": {
             k: digest_weights(v) for k, v in models.items() if isinstance(v, torch.nn.Module)
         },
-    )
+    }
     return {k: bank[k][: getattr(cfg, k)] for k in names}, models, receipt
 
 
@@ -73,11 +73,11 @@ def measure(domain, case, action, models):
 def matrix(domain, rows, models):
     names = TASKS[domain].ACTIONS
     return [
-        dict(
-            key=sha(asdict(row[0])),
-            meta=row[-1],
-            outcomes={a: measure(domain, row, a, models) for a in names},
-        )
+        {
+            "key": sha(asdict(row[0])),
+            "meta": row[-1],
+            "outcomes": {a: measure(domain, row, a, models) for a in names},
+        }
         for row in rows
     ]
 
@@ -95,23 +95,24 @@ def summary(domain, records, fixed=None):
     cost = {}
     for k in ("cpu", "calls", "expansions", "candidates", "rss"):
         a = np.array([[v[k] for v in row] for row in values])
-        cost[k] = dict(
-            mean=a.mean(0).tolist(), quantiles=np.quantile(a, [0.1, 0.5, 0.9], axis=0).tolist()
-        )
-    return dict(
-        n=len(records),
-        actions=list(names),
-        fixed=best,
-        cheapest=names[billed.mean(0).argmin()],
-        success=rates.tolist(),
-        oracle=oracle,
-        headroom=float(oracle - rates[names.index(best)]),
-        unique=(y * (y.sum(1) == 1)[:, None]).sum(0).tolist(),
-        agreement=(y[:, :, None] == y[:, None, :]).mean(0).tolist(),
-        rescue=(y.T @ (1 - y) / len(y)).tolist(),
-        cpu=float(billed.sum()),
-        cost=cost,
-    )
+        cost[k] = {
+            "mean": a.mean(0).tolist(),
+            "quantiles": np.quantile(a, [0.1, 0.5, 0.9], axis=0).tolist(),
+        }
+    return {
+        "n": len(records),
+        "actions": list(names),
+        "fixed": best,
+        "cheapest": names[billed.mean(0).argmin()],
+        "success": rates.tolist(),
+        "oracle": oracle,
+        "headroom": float(oracle - rates[names.index(best)]),
+        "unique": (y * (y.sum(1) == 1)[:, None]).sum(0).tolist(),
+        "agreement": (y[:, :, None] == y[:, None, :]).mean(0).tolist(),
+        "rescue": (y.T @ (1 - y) / len(y)).tolist(),
+        "cpu": float(billed.sum()),
+        "cost": cost,
+    }
 
 
 def diagnose(root, profile, confirm=False):
@@ -123,7 +124,7 @@ def diagnose(root, profile, confirm=False):
             if confirm:
                 raise ValueError("measure development first")
             data = {k: matrix(domain, rows, models) for k, rows in bank.items()}
-            publish(path, dict(profile=profile, specialists=receipt, data=data))
+            publish(path, {"profile": profile, "specialists": receipt, "data": data})
         frozen = read(path)
         if (
             frozen["profile"] != profile

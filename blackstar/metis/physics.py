@@ -22,7 +22,7 @@ PLAN = {
     "width": 32,
     "clock": {"window": 9},
 }
-LIMITS = dict(state=0.12, force=0.18, phase=0.20, balance=0.15)
+LIMITS = {"state": 0.12, "force": 0.18, "phase": 0.20, "balance": 0.15}
 
 
 @dataclass(frozen=True)
@@ -99,7 +99,7 @@ def bank(counts, auxiliary):
             if key in seen:
                 raise ValueError("repeated initial state")
             seen.add(key)
-            rows.append((h, ref, dict(group=key, family=family, noise=noise)))
+            rows.append((h, ref, {"group": key, "family": family, "noise": noise}))
         result[split] = rows
     return result, result.pop("specialist")
 
@@ -181,12 +181,12 @@ def diagnostics(path, force, ref):
     def relative(y, y0):
         return float(np.linalg.norm(y - y0) / max(np.linalg.norm(y0), 1e-9))
 
-    return dict(
-        state=relative(pred, ref.trajectory),
-        force=relative(force, ref.forces),
-        phase=float(abs(np.angle(np.exp(1j * (a - r)))).max()),
-        balance=float(np.max(abs(energy[1:] - energy[0] - work)) / max(energy[0], 1e-9)),
-    )
+    return {
+        "state": relative(pred, ref.trajectory),
+        "force": relative(force, ref.forces),
+        "phase": float(abs(np.angle(np.exp(1j * (a - r)))).max()),
+        "balance": float(np.max(abs(energy[1:] - energy[0] - work)) / max(energy[0], 1e-9)),
+    }
 
 
 @torch.no_grad()
@@ -211,15 +211,15 @@ def execute(h: History, action: str, models: dict, ref: Reference):
         probes = torch.column_stack((torch.from_numpy(ref.trajectory), values[1:, 2]))
         metrics = diagnostics(values.numpy(), f(probes).numpy(), ref)
     reasons = [k for k, v in LIMITS.items() if not metrics.get(k, float("inf")) <= v]
-    return dict(
-        success=not reasons,
-        verification="numerical" if not reasons else "rejected",
-        reason=("unstable" if not stable else ",".join(reasons) or "accepted"),
-        completed=stable,
-        stable=stable,
-        metrics=metrics,
-        expansions=0,
-        calls=1,
-        candidates=1,
-        steps=min(len(path), HORIZON),
-    )
+    return {
+        "success": not reasons,
+        "verification": "numerical" if not reasons else "rejected",
+        "reason": ("unstable" if not stable else ",".join(reasons) or "accepted"),
+        "completed": stable,
+        "stable": stable,
+        "metrics": metrics,
+        "expansions": 0,
+        "calls": 1,
+        "candidates": 1,
+        "steps": min(len(path), HORIZON),
+    }
