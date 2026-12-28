@@ -152,3 +152,35 @@ decay and waveform controls are classical calculations. The capability
 registry labels deterministic, numerical, trained, untrained and experimental
 paths separately. There is no public service, learned routing or live
 Polyloquy connection.
+
+## Geometry 1 · learned forces and transitions
+
+[Layer definitions](GEOMETRY_ARCHITECTURE.md) ·
+[Training settings](configs/geometry.json) ·
+[Checkpoint commands](GEOMETRY_REPRODUCIBILITY.md)
+
+The graph model input is a batch of planar positions. The training
+targets are all Cartesian forces on the complete graph. All methods
+receive the graph size. Only the inference integrator uses momenta and
+known masses. The augmented MLP replaces an example with a transformed
+one. Its unaugmented comparison receives the same number of labels.
+The equivariant and invariant-potential heads each have 1,759 parameters.
+PairwiseForce supplies centrality. Symmetry alone does not identify the
+force law or the correct energy.
+
+The residual dynamics inputs are (q,v) plus a driving clock when needed.
+All systems train on four successive states. The balance arm also receives
+the true energy and power functions. Harmonic action models receive the
+exact radial invariant, a Hamiltonian form and a rotation rule. The
+separable model receives the kinetic term. Its open variants have exact
+velocity subflows for the external source. The Lagrangian model learns a
+constant mass in a restricted kinetic ansatz. Labels alone do not fix the
+scale of that mass and potential separately.
+
+These are isolated experiments on clean dimensionless inputs. There is
+no detector noise, unseen force family, deployment or general symbolic
+solver in the training path. Only last-step weights determine primary
+scores. Auxiliary snapshots measure exposure and CPU sensitivity.
+Use the study restoration function with trusted local weights. Never
+interpret repeated seeds on the same finite panel as independent
+measurements of a population of physical systems.

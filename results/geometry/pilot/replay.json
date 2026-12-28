@@ -1,0 +1,101 @@
+{
+  "checkpoints": 420,
+  "file_mismatches": {
+    "last": 105
+  },
+  "first_lock_sha256": "f42ab2f9a097117fe8e1e3d8ced96e4ec69e1eb23ae414253ccd87f38a576b92",
+  "fits": 105,
+  "maximum_review_process_bytes": 289619968,
+  "repeat_lock": {
+    "audit_peak_bytes": 278966272,
+    "checkpoints": 420,
+    "compute_sha256": "8e53d142fc1ea662e6e5b3f9eabaa62d914c2f18ad2845190e4520daa630718b",
+    "cpu_update_s": 92.771269806,
+    "finished": {
+      "elapsed_this_invocation": 110.30360501799987,
+      "fits": 105,
+      "peak_process_bytes": 334135296,
+      "skipped": []
+    },
+    "fit_elapsed_s": 102.37569611899562,
+    "fits": 105,
+    "paired_system_seeds": 18,
+    "schedule_sha256": "ed09b8dfad27c90d9726032337f43ed0a9daf57f94910d568dc74c4b2eeff007",
+    "stage": "pilot",
+    "training_sha256": "18614f5b2f7729825409630fea954283b445d40d22980879ca3554b1f07655d6",
+    "updates": 31500,
+    "worker_peak_bytes": 334135296
+  },
+  "restarted_cells": [
+    "damped_balance-101",
+    "damped_data-101",
+    "damped_symplectic-101",
+    "driven_balance-101",
+    "driven_data-101",
+    "driven_symplectic-101",
+    "duffing_balance-101",
+    "duffing_data-101",
+    "duffing_hamiltonian-101",
+    "duffing_lagrangian-101",
+    "duffing_phase-101",
+    "duffing_symplectic-101",
+    "duffing_symplectic_phase-101",
+    "graph_augmented-101",
+    "graph_equivariant-101",
+    "graph_message-101",
+    "graph_mlp-101",
+    "graph_pairwise-101",
+    "graph_potential-101",
+    "harmonic_action-101",
+    "harmonic_action_phase-101",
+    "harmonic_balance-101",
+    "harmonic_data-101",
+    "harmonic_hamiltonian-101",
+    "harmonic_lagrangian-101",
+    "harmonic_phase-101",
+    "harmonic_symplectic-101",
+    "harmonic_symplectic_phase-101",
+    "pendulum_balance-101",
+    "pendulum_data-101",
+    "pendulum_hamiltonian-101",
+    "pendulum_lagrangian-101",
+    "pendulum_phase-101",
+    "pendulum_symplectic-101",
+    "pendulum_symplectic_phase-101"
+  ],
+  "semantic_mismatches": {
+    "audit": [],
+    "best_step": [],
+    "curve": [],
+    "metadata": [],
+    "restart": [],
+    "weights": []
+  },
+  "stage": "pilot",
+  "systems": {
+    "damped": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "driven": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "duffing": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "graph": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "harmonic": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    },
+    "pendulum": {
+      "path_archive_bytes": true,
+      "scores_and_trajectory_digests": true
+    }
+  }
+}

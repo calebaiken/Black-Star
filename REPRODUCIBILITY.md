@@ -6,6 +6,12 @@ wheel includes the Python library and CLI. It omits study scripts under
 `examples/`, settings, trained weights and recorded data. Do not write to
 `results/` when repeating an experiment.
 
+For **geometric reasoning**, use the [CPU and PowerShell guide](GEOMETRY_REPRODUCIBILITY.md).
+It covers the standard-library recount, fresh study generation, a three-step
+smoke test, resumable fits, scoring, archive checks and interrupted replay.
+The [report](GEOMETRIC_DYNAMICS_REPORT.md) separates same-code repeats
+from independent numerical checks.
+
 For the **Academy II follow-up** use the [five-seed PowerShell guide](ACADEMY_FOLLOWUP_REPRODUCTION.md).
 It separates the portable integrity check, regrading without training,
 the 210-fit order and operand sweep and a clean seed-block repeat.

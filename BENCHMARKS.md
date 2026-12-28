@@ -5,6 +5,13 @@ root. The [implementation](blackstar/benchmarks.py) generates its own float64
 data. [Measurements](results/physics.json) include per-method elapsed seconds,
 parameter counts, interpolation and extrapolation errors and diagnostics.
 
+The separate [geometry benchmark](GEOMETRIC_REASONING_PROTOCOL.md)
+measures larger-separation and held-size spring dynamics, symmetry
+defects and 192-step oscillator rollouts. Its [reference and cost checks](GEOMETRIC_DYNAMICS_REPORT.md)
+use independent DOP853, closed-form solutions and step refinement.
+Run it with the [dedicated commands](GEOMETRY_REPRODUCIBILITY.md).
+The historical benchmark command above is unchanged.
+
 ## Information and budgets
 
 All units are dimensionless. Let a be the family parameter. Use 24 evenly spaced

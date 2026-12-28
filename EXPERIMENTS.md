@@ -1,5 +1,23 @@
 # Experiment index
 
+## Geometry · particle symmetries, phase and energy
+
+[First results](GEOMETRIC_DYNAMICS_REPORT.md) ·
+[Protocol](GEOMETRIC_REASONING_PROTOCOL.md) ·
+[Model assumptions](GEOMETRY_ARCHITECTURE.md) ·
+[CPU reproduction](GEOMETRY_REPRODUCIBILITY.md) ·
+[Evidence guide](results/geometry/README.md)
+
+The [design](results/geometry/design/index.json) reserves separate physical
+groups, transformation tests and paired minibatches. Read the
+[pilot](results/geometry/pilot/evaluation/analysis.json) and
+[five-seed confirmation](results/geometry/confirm/evaluation/analysis.json)
+separately. The 280 sequential fits used 300 updates each. The
+[CPU prefixes](results/geometry/pilot/budget.json) compare shorter training
+runs using the same fits. Angular speed and Duffing escape are exploratory
+diagnostics. The [replay](results/geometry/confirm/replay.json) contributes
+no extra seeds.
+
 ## Academy II follow-up · operand errors and constant learning rates
 
 [First results](ACADEMY_FOLLOWUP_REPORT.md) ·

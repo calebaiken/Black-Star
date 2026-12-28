@@ -1,0 +1,140 @@
+{
+  "interval_max": 1.1102230246251565e-16,
+  "stage": "pilot",
+  "systems": {
+    "damped": {
+      "counts": {
+        "angular_mse": 3456,
+        "circular_mse": 3456,
+        "one_step_nrmse": 3456,
+        "one_step_rmse": 3456,
+        "radial_mse": 3456,
+        "state_nrmse": 3456,
+        "state_rmse": 3456,
+        "true_energy_drift": 3456
+      },
+      "max_disagreement": {
+        "angular_mse": 7.703127025138201e-11,
+        "circular_mse": 2.1564217078662296e-10,
+        "one_step_nrmse": 1.3946691024280256e-12,
+        "one_step_rmse": 1.6474321906656542e-12,
+        "radial_mse": 1.3300582857311838e-11,
+        "state_nrmse": 7.033684745749724e-11,
+        "state_rmse": 3.6883870957460374e-11,
+        "true_energy_drift": 6.661338147750939e-16
+      },
+      "refinement_max": 1.312906727779506e-09
+    },
+    "driven": {
+      "counts": {
+        "angular_mse": 3456,
+        "circular_mse": 3456,
+        "one_step_nrmse": 3456,
+        "one_step_rmse": 3456,
+        "radial_mse": 3456,
+        "state_nrmse": 3456,
+        "state_rmse": 3456,
+        "true_energy_drift": 3456
+      },
+      "max_disagreement": {
+        "angular_mse": 3.956301952712238e-10,
+        "circular_mse": 2.329527681865784e-10,
+        "one_step_nrmse": 3.4712926977320535e-12,
+        "one_step_rmse": 2.410358371229826e-12,
+        "radial_mse": 8.501643833369599e-11,
+        "state_nrmse": 1.5079487658553603e-10,
+        "state_rmse": 1.5546397502674836e-10,
+        "true_energy_drift": 7.105427357601002e-15
+      },
+      "refinement_max": 6.967791281453639e-09
+    },
+    "duffing": {
+      "counts": {
+        "angular_mse": 8064,
+        "circular_mse": 8064,
+        "one_step_nrmse": 8064,
+        "one_step_rmse": 8064,
+        "radial_mse": 8064,
+        "state_nrmse": 8064,
+        "state_rmse": 8064,
+        "true_energy_drift": 8064
+      },
+      "max_disagreement": {
+        "angular_mse": 2.983173175152842e-08,
+        "circular_mse": 4.585116508692977e-09,
+        "one_step_nrmse": 3.840290863088569e-10,
+        "one_step_rmse": 4.92111962291375e-10,
+        "radial_mse": 1.5355510640802095e-08,
+        "state_nrmse": 1.8064449935906168e-09,
+        "state_rmse": 2.4992208302876406e-09,
+        "true_energy_drift": 2.9103830456733704e-11
+      },
+      "refinement_max": 1.5356628431245634e-06
+    },
+    "graph": {
+      "counts": {
+        "angular_momentum_drift": 3600,
+        "momentum_drift": 3600,
+        "one_step_nrmse": 3600,
+        "one_step_rmse": 3600,
+        "state_nrmse": 3600,
+        "state_rmse": 3600
+      },
+      "max_disagreement": {
+        "angular_momentum_drift": 4.440892098500626e-16,
+        "momentum_drift": 8.881784197001252e-16,
+        "one_step_nrmse": 5.041959905138782e-12,
+        "one_step_rmse": 3.0178914922629474e-12,
+        "state_nrmse": 1.0759035329321875e-10,
+        "state_rmse": 8.926866190694938e-11
+      },
+      "refinement_max": 1.1379569730962658e-08
+    },
+    "harmonic": {
+      "counts": {
+        "angular_mse": 10368,
+        "circular_mse": 10368,
+        "one_step_nrmse": 10368,
+        "one_step_rmse": 10368,
+        "radial_mse": 10368,
+        "state_nrmse": 10368,
+        "state_rmse": 10368,
+        "true_energy_drift": 10368
+      },
+      "max_disagreement": {
+        "angular_mse": 3.2408875583200825e-10,
+        "circular_mse": 2.2572099744877505e-10,
+        "one_step_nrmse": 1.2735488323103138e-12,
+        "one_step_rmse": 1.6138895775341666e-12,
+        "radial_mse": 1.2597922705026576e-11,
+        "state_nrmse": 1.415043069698252e-10,
+        "state_rmse": 1.4186063435062124e-10,
+        "true_energy_drift": 1.4210854715202004e-14
+      },
+      "refinement_max": 6.5382810554570625e-09
+    },
+    "pendulum": {
+      "counts": {
+        "angular_mse": 8064,
+        "circular_mse": 8064,
+        "one_step_nrmse": 8064,
+        "one_step_rmse": 8064,
+        "radial_mse": 8064,
+        "state_nrmse": 8064,
+        "state_rmse": 8064,
+        "true_energy_drift": 8064
+      },
+      "max_disagreement": {
+        "angular_mse": 1.285165307507441e-10,
+        "circular_mse": 1.122708592760091e-10,
+        "one_step_nrmse": 1.7660872764224678e-12,
+        "one_step_rmse": 1.900980132855945e-12,
+        "radial_mse": 2.1531221250370436e-11,
+        "state_nrmse": 1.2510462110704168e-10,
+        "state_rmse": 6.529699003721134e-11,
+        "true_energy_drift": 4.440892098500626e-16
+      },
+      "refinement_max": 2.7502067290186005e-09
+    }
+  }
+}

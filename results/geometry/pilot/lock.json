@@ -1,0 +1,19 @@
+{
+  "audit_peak_bytes": 279113728,
+  "checkpoints": 420,
+  "compute_sha256": "7b0e3140b8d1afc4724efb3d2c837507cb70394f7c0270459d8393a8930220e3",
+  "cpu_update_s": 89.33712122300001,
+  "finished": {
+    "elapsed_this_invocation": 441.3176739740011,
+    "fits": 105,
+    "skipped": []
+  },
+  "fit_elapsed_s": 97.98879585000213,
+  "fits": 105,
+  "paired_system_seeds": 18,
+  "schedule_sha256": "ed09b8dfad27c90d9726032337f43ed0a9daf57f94910d568dc74c4b2eeff007",
+  "stage": "pilot",
+  "training_sha256": "acc7788eb74b178490f41c4bd731777f3980facc67367c6f39769965b57bc267",
+  "updates": 31500,
+  "worker_peak_bytes": 329539584
+}

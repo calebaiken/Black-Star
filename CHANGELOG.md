@@ -1,3 +1,13 @@
+# Research branch · geometric reasoning
+
+* Added bounded tensor, chart, group-action and SENTINEL metric checks.
+* Added a directed equivariant graph, conservative potential graph,
+  harmonic action map, phase objectives and discrete map diagnostics.
+* Recorded [paired CPU experiments](GEOMETRIC_DYNAMICS_REPORT.md),
+  independent reference checks and complete same-runtime repeats.
+  Documented the negative phase results and selected Duffing failures.
+* Kept the package version and existing local protocols unchanged.
+
 # 0.5.0 · Mathematical Transfer
 
 * Froze disjoint problem sets and model hashes before scoring the 19-group
