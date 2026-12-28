@@ -6,6 +6,25 @@ recordings, human labels, external training corpora or Polyloquy inputs enter
 these studies. Released seeds allow reruns. Further comparisons on them are
 exploratory. Use a new commitment before tuning future systems.
 
+## Academy II
+
+[The protocol](ACADEMY_II.md) gives the support and the canonical equivalence
+rules. The 480 training rows contain 160 addition problems, 160 linear
+equations and 80 derivatives with two offsets each. The 84 validation rows
+are used for curves. The 576 public primary problems and 108 external
+anchors have separate denominators. Each of 596 paired views reuses an
+anchor. Addition pairs and coefficient triples retain distinct instance
+IDs, even when scalar answers coincide. The group resampling accounts for
+reused answers and crossed linear parameters.
+
+[Counts and commitments](results/academy_ii/evaluation/evaluation.json)
+include distinct targets, groups and training overlap. Keep the external
+key, labels, prompts and individual predictions outside the checkout.
+The [external author](examples/academy_ii_blind.py) uses known structural
+families. Future tests of new mathematics need new structures. The
+historical test catalogues and earlier checkpoints are never training
+inputs in Academy II.
+
 ## Adversarial claims
 
 | Version and split | Correct | Corrupted | Unknown | Parameters |

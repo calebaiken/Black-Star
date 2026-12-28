@@ -1,0 +1,15 @@
+{
+  "baseline": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+  "sha256": {
+    "results/ablation.json": "1ec658f047a219757a7daa478ecc353ca8ea566f3d9cb09acde383c909115220",
+    "results/constraints.json": "0fff96e8d930f58153ff3cf5a71d12ecd1f232aa71d43594b9a3d33dff6dd6ee",
+    "results/curriculum.json": "0e92b1116d97a1fe2f862f5316ef2e38dc2e5daee5191cd497f8f77272558db3",
+    "results/dynamics.json": "42d02fe39449c4c8057407e299941573681c2422992bedd5c0766a79d52ac568",
+    "results/models.json": "fc3d5bb6ff483e214728ecfc5ae05f8ad51b96757aba69b3b0be8afaed334ec0",
+    "results/nano.json": "df6d7bdff86225df07e92ababac45ba6b591e2da17bc17f2e67cdebd5f2b4917",
+    "results/oscillator.json": "9043934a8f7f46134975857ae9c585b585103e6d0c532f567059a46807b4d79f",
+    "results/partitions.json": "00ac13158a58e1aab7985190307159b9e84ea937a55cac597e3ebf22272fcac5",
+    "results/physics.json": "518311632e3ce662b4f51af7fcd27eb2e7d0897d31193415e595483d957500ee",
+    "results/transfer.json": "a66d675d14d052173d0b624a9eeba1853c3f609d004195fab6830068f99a01f0"
+  }
+}

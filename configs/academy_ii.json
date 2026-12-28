@@ -1,0 +1,18 @@
+{
+  "version": "academy-ii-1",
+  "seeds": [7, 8, 9],
+  "threads": 1,
+  "development_seed": 23018,
+  "test_seed": 23019,
+  "primitive_seed": 23020,
+  "decode_limit": 24,
+  "small": {"width": 64, "heads": 4, "layers": 2, "context": 64},
+  "decoder": {"steps": 300, "batch": 16, "validate_every": 25, "lr": 0.001, "clip": 1.0, "schedule": "cosine", "precision": "float32", "device": "cpu"},
+  "architectures": ["small", "nano", "rotary"],
+  "order": ["shuffle", "strict", "replay", "reverse"],
+  "small_controls": ["heterogeneous", "trace_updates", "trace_tokens", "answer_mask", "syntax_mix"],
+  "readers": ["reader", "reader_varied"],
+  "operations": ["units", "mlp"],
+  "component_lr": {"reader": 0.002, "reader_varied": 0.002, "units": 0.03, "mlp": 0.01},
+  "uncertainty": {"draws": 2000, "seed": 23021}
+}

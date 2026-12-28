@@ -5,6 +5,13 @@ scientific provider. **0.5.0 · Mathematical Transfer** tests how far small
 models carry a learned relationship beyond their training examples.
 The local tools work without a Polyloquy installation or an external service.
 
+**Academy II research branch.** [The matched-batch experiment](ACADEMY_II_REPORT.md)
+compares three task families, four training orders and 63 CPU fits.
+Strict ordering trailed shuffling on held-out parameter combinations in
+each Small pair. Separate arithmetic practice recovered multiplication,
+but transferring the learned reader to unseen degrees remained difficult.
+[Protocol](ACADEMY_II.md) · [PowerShell commands](ACADEMY_II_REPRODUCTION.md)
+
 **What transferred?** Across five seeds on the same 36 unseen-degree
 problems, a rotary decoder read all four input fields correctly in 174 of
 180 trials and generated zero correct derivatives. Feeding its fields

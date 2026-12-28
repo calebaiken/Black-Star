@@ -1,0 +1,72 @@
+{
+  "answer_tokens": 224,
+  "best_step": 3,
+  "checkpoints": {
+    "best": {
+      "file_sha256": "8b2bd3118c35a67768ba516c1e27447a1098de6ffb213695eaf459b86aacc6b7",
+      "weights_sha256": "cc285febddd6c74d9cf7d4a85ccaeefb7606593293792c3e69e86b0a36ebd8e8"
+    },
+    "last": {
+      "file_sha256": "083758974c4683641542eebad374d7d5c1459f8a7f1b690f09027767f064a518",
+      "weights_sha256": "cc285febddd6c74d9cf7d4a85ccaeefb7606593293792c3e69e86b0a36ebd8e8"
+    }
+  },
+  "curve": [
+    {
+      "add_exact": 0.0,
+      "add_loss": 5.205761909484863,
+      "linear_exact": 0.0,
+      "linear_loss": 5.274709701538086,
+      "loss": 5.283799171447754,
+      "power_exact": 0.0,
+      "power_loss": 5.423201084136963,
+      "step": 3
+    }
+  ],
+  "elapsed_with_reload": 1.485939916999996,
+  "exposure_sha256": "0ef40eb3339c7a7544b761b6a7aa6de4eaed81bf3d6b100238b55bc244d42314",
+  "lr_sha256": "8dc69680bc9bc4258910915bcd75a2993ee8bd11da118a57d5dfbe97cb8bf3ff",
+  "meta": {
+    "device": "cpu",
+    "estimated_parameter_grad_adam_bytes": 1955840,
+    "parameters": 122240,
+    "python": "3.12.14",
+    "settings": {
+      "accumulate": 1,
+      "batch": 16,
+      "clip": 1.0,
+      "device": "cpu",
+      "lr": 0.001,
+      "patience": 0,
+      "precision": "float32",
+      "schedule": "cosine",
+      "seed": 7,
+      "steps": 3,
+      "validate_every": 3
+    },
+    "task": {
+      "config_sha256": "c37e216793ca2fd26e02850d125d3739553975119061b2ed937881524ca54fb2",
+      "development_sha256": "bce4bb07fe171bb8ffa41b01155ab2bb592a29116a5d62c8dfe3b454b8769e51",
+      "initial_sha256": "d26a13470fa8379860f927bb29b382bf7f9dd284a547b0e34b34e57bc9058058",
+      "method": "small_shuffle",
+      "multiset_sha256": "a5c40a026201d33cc3c7558b2c5b497352f8bb036ce621e72fd15e6f753f3999",
+      "order": "shuffle",
+      "ordered_sha256": "00f9d5638acc6f66e46a12db8ac715cfbdcb35408bea9b6653fdbacf4dba607a",
+      "planned_answer_tokens": 224,
+      "planned_tokens": 224,
+      "seed": 7,
+      "smoke": true,
+      "tokenizer": "science-bytes-1",
+      "version": "academy-ii-1"
+    },
+    "threads": 1,
+    "torch": "2.16.0+cpu"
+  },
+  "peak_process_bytes": 346083328,
+  "presentations": 48,
+  "presentations_per_second": 482.94205887785176,
+  "step": 3,
+  "supervised_tokens": 224,
+  "tokens_per_second": 2253.7296080966416,
+  "training_seconds": 0.09939080499952979
+}

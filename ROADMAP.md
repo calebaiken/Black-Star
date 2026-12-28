@@ -34,6 +34,20 @@ adaptive and spectral references, parameter shifts and operator calibration.
 Local NEXUS can explain every attempt in a verified derivative request.
 These branch milestones remain subject to review.
 
+## Academy II · research extension (implemented and evaluated)
+
+[Three paired seeds](ACADEMY_II_REPORT.md) compare four orders of the same
+batches, syntax exposure, trace budgets, independent arithmetic practice
+and learned token roles. Shuffling outperformed strict ordering on held-out
+parameters in every Small pair. All direct decoders failed at degrees 7–9.
+[Run the CPU study](ACADEMY_II_REPRODUCTION.md). This branch carries no
+new release designation.
+
+The next registered comparison should separate order from rate of decay
+by adding a constant learning rate, and measure margin to the nearest
+rounding boundary before claiming arithmetic transfer. Add role-swapped
+digits and unseen anonymized templates to isolate failures of the reader.
+
 ## Research priorities
 
 1. **Transfer.** Freeze a factorial test of digit widths, symbols, signs

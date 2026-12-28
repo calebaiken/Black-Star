@@ -8,6 +8,25 @@ from its study module. [Reproduction instructions](REPRODUCIBILITY.md)
 identify the artifacts. The [earlier architecture cards](ARCHITECTURE.md)
 retain measurements for Dynamics.
 
+## Academy II
+
+[Configuration](configs/academy_ii.json) · [Budget and interventions](ACADEMY_II.md) ·
+[Measurements](ACADEMY_II_REPORT.md)
+
+| Component | Trainable parameters | Supplied information |
+| --- | ---: | --- |
+| Small, original Nano, Rotary Nano | 122,240 / 1,049,472 / 1,038,674 | Prompt tokens at inference, answer labels during training, optional post-answer trace labels in the two trace arms |
+| Canonical and varied role readers | 89,925 each | Role supervision, span copying and fixed digit parsing |
+| Two independent MLPs | 386 total | Ordered operand vector, input and output scales, one operation label per head |
+| Multiplication and accumulation units | 8 total | Ordered operands, multiplication and addition structure, projected weights and sparsity penalty |
+| Affine and product-feature readouts | 6 / 8 coefficients | Exact parser, target slot definitions and a multiplied input feature for the positive control only |
+| Symbolic solver | 0 | Exact algebra, differentiation and integration under the registered grammar |
+
+Every neural component receives 300 updates per seed. The readers and
+arithmetic units operate only on derivative requests. They need a supplied
+route and renderer. They cannot validate scientific claims independently.
+The original and rotary Nano differ in several architectural choices.
+
 ## From a prompt to a derivative
 
 All primary neural fits use seeds 17–21 and the **last** checkpoint.
