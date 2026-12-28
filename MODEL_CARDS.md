@@ -8,6 +8,14 @@ from its study module. [Reproduction instructions](REPRODUCIBILITY.md)
 identify the artifacts. The [earlier architecture cards](ARCHITECTURE.md)
 retain measurements for Dynamics.
 
+## METIS · research only
+
+The [5,602-parameter router](METIS_ARCHITECTURE.md) observes bounded request or
+history statistics and scores strategy IDs. It learns from measured successes
+and costs. Deployment requires independent verification or held-out numerical
+grading. The [five-seed findings](METIS_REPORT.md) show residual miscalibration
+and no advantage over the tree control. No production endpoint uses it.
+
 ## Structure and identification · eight training grids
 
 [Architecture and supplied operations](AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md) ·

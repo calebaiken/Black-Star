@@ -1,5 +1,16 @@
 # Experiment index
 
+## METIS · opt-in strategy selection
+
+[Architecture](METIS_ARCHITECTURE.md) · [Registration](METIS_PROTOCOL.md) ·
+[Results](METIS_REPORT.md) · [CPU replay](METIS_REPRODUCTION.md) ·
+[Decision explorer](results/metis/qualification/confirmation/index.html)
+
+Five paired seeds compare whole-strategy routing on AXIOM proofs and measured
+clocks. The development-selected fixed baselines lost on both confirmation
+sets. The decision tree had higher observed success than the neural router.
+The released conjecture panels remain separate regression cases.
+
 ## Mathematical conjecture discovery
 
 The [Conjecture Lab](CONJECTURE_LAB.md) studies finite-part generating-function identities

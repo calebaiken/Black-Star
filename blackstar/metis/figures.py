@@ -1,5 +1,6 @@
 """Offline SVG plates and a self-contained, keyboard-accessible decision explorer."""
 
+import base64
 import json
 from pathlib import Path
 
@@ -37,6 +38,8 @@ TRANSFER = ("half", "adapters", "heads", "joint", "pretrain", "frozen", "permute
 
 def save(fig, path):
     FigureCanvasSVG(fig).print_svg(path, metadata={"Date": None})
+    lines = path.read_text(encoding="utf-8").splitlines()
+    path.write_text("".join(line.rstrip() + "\n" for line in lines), encoding="utf-8")
 
 
 def architecture(path):
@@ -141,18 +144,18 @@ def plot(ax, key, domain, result, rows):
         ax.set_xlim(0, 1.01)
         ax.set_xlabel("Success per attempt    /    dotted line = union")
     elif key == "runtime":
-        for i, k in enumerate(POLICIES, 1):
+        for k in POLICIES:
             m = policies[k]
             if "cpu" not in m:
                 continue
             a, b = m["cpu"] * 1000, m["success"]
             color = TEAL if k == "metis" else GOLD if k == "fixed" else INK
             ax.scatter(a, b, s=45, c=color, label=k)
-            if k in ("fixed", "metis", "hand"):
+            if k in ("fixed", "metis", "tree"):
                 ax.annotate(
                     k,
                     (a, b),
-                    xytext=(5, 6 if k != "fixed" else -13),
+                    xytext=(5, -13 if k == "fixed" else 8),
                     textcoords="offset points",
                     color=color,
                 )
@@ -187,9 +190,10 @@ def plot(ax, key, domain, result, rows):
         ax.set_xlabel("Percentage points versus separate training")
     elif key == "errors":
         failures = policies["metis"]["failures"]
-        bars(
-            ax, *zip(*sorted(failures.items(), key=lambda v: -v[1])[:9], strict=True)
-        ) if failures else ax.text(0.1, 0.5, "No observed failures")
+        if failures:
+            bars(ax, *zip(*sorted(failures.items(), key=lambda v: -v[1])[:9], strict=True))
+        else:
+            ax.text(0.1, 0.5, "No observed failures")
         ax.set_xlabel("Failed decisions across seeds")
 
 
@@ -249,6 +253,10 @@ def draw(root: Path, split: str, results: dict):
             ax.set_title(LABELS[d], loc="left", color=TEAL, pad=10)
             plot(ax, key, d, results[d], rows[d])
         save(fig, path / f"{key}.svg")
+    payload["plates"] = {
+        key: base64.b64encode((path / f"{key}.svg").read_bytes()).decode("ascii")
+        for key in ("architecture", *titles)
+    }
     page = HTML.replace("PAYLOAD", json.dumps(payload, separators=(",", ":"))).replace(
         "SPLIT", split
     )
@@ -283,5 +291,5 @@ el('status').textContent='Choice  '+(d.names[choices[i]]||'Abstain')+'   ·   Co
 el('body').replaceChildren(); d.names.forEach((name,j)=>{const tr=el('body').insertRow();if(j===choices[i])tr.className='chosen';
 tr.insertCell().textContent=name;const td=tr.insertCell();const bar=document.createElement('meter');bar.value=scores[i][j];td.append(bar,'  '+pct(bar.value));
 tr.insertCell().textContent=d.truth[i][j]?'Pass':'Fail'});
-el('picture').src=el('plate').value+'.svg'}
+el('picture').src='data:image/svg+xml;base64,'+data.plates[el('plate').value]}
 document.addEventListener('input',update);update()</script></html>"""

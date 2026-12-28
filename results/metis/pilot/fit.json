@@ -1,0 +1,10 @@
+{
+  "auxiliary": true,
+  "profile": "pilot",
+  "seeds": [
+    613,
+    887
+  ],
+  "updates": 100,
+  "width": 32
+}
