@@ -1,5 +1,7 @@
 """Block-paired inference, realized scientific endpoints and forecast diagnostics."""
 
+import functools
+import operator
 from collections import Counter, defaultdict
 from itertools import product
 
@@ -147,7 +149,7 @@ def metrics(domain, dev, rows, runs):
         raise ValueError("fixed action changed")
     policies = {}
     for key, batches in joined.items():
-        flat = sum(batches, [])
+        flat = functools.reduce(operator.iadd, batches, [])
         success = scores[key]
         n = len(flat)
         kept = [r for r in flat if r["action"] is not None]
