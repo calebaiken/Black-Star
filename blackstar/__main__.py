@@ -36,6 +36,7 @@ def main():
     req = cmds.add_parser("request")
     req.add_argument("file", type=Path)
     req.add_argument("--checkpoint", type=Path)
+    req.add_argument("--arithmetic-checkpoint", type=Path)
     schemas = cmds.add_parser("schema")
     schemas.add_argument("name", nargs="?", default="request")
     args = parser.parse_args()
@@ -84,21 +85,41 @@ def main():
                 if message.get("version") == VERSION:
                     from .provider import LocalProvider
 
-                    result = LocalProvider(args.checkpoint).request(message)
+                    result = LocalProvider(
+                        args.checkpoint, arithmetic_checkpoint=args.arithmetic_checkpoint
+                    ).request(message)
                     print(json.dumps(result, indent=2, allow_nan=False))
                     return
+                if args.arithmetic_checkpoint:
+                    raise ContractError("arithmetic checkpoints require nexus-2")
                 problem = Problem(**message)
                 if problem.version != "nexus-1":
                     raise ContractError("unknown NEXUS version")
-            except (TypeError, ValueError, RecursionError) as exc:
+            except (TypeError, ValueError, RecursionError, OSError) as exc:
                 parser.error(str(exc))
         else:
             problem = Problem(
                 args.command, {"prompt": args.prompt} if args.command == "predict" else {}
             )
         try:
+            if args.command in {"inspect", "predict", "evaluate"}:
+                from .generalization.dataset import VERSION as TRANSFER
+                from .training import load
+
+                state = load(args.checkpoint)
+                version = state.get("log", state)["meta"]["task"].get("version")
+                del state
+                if version == TRANSFER:
+                    from .provider import LocalProvider
+                    from .schemas import VERSION
+
+                    result = LocalProvider(args.checkpoint).request(
+                        {**asdict(problem), "version": VERSION}
+                    )
+                    print(json.dumps(result, indent=2, allow_nan=False))
+                    return
             result = asdict(api.request(problem))
-        except (TypeError, ValueError, KeyError, RecursionError) as exc:
+        except (TypeError, ValueError, KeyError, RecursionError, OSError) as exc:
             parser.error(str(exc))
     print(json.dumps(result, indent=2, allow_nan=False))
 

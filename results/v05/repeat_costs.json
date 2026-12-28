@@ -1,0 +1,156 @@
+{
+  "replica-eval-17": {
+    "max_rss_kib": 451636,
+    "user_seconds": 195.498714,
+    "system_seconds": 1.825342,
+    "wall_seconds": 199.02010805999998
+  },
+  "replica-eval-19": {
+    "max_rss_kib": 450428,
+    "user_seconds": 200.719438,
+    "system_seconds": 1.91588,
+    "wall_seconds": 208.17049236000003
+  },
+  "replica-eval-21": {
+    "max_rss_kib": 417524,
+    "user_seconds": 108.32006,
+    "system_seconds": 1.606996,
+    "wall_seconds": 114.39674141500018
+  },
+  "replica-guide-a": {
+    "max_rss_kib": 362196,
+    "user_seconds": 200.418199,
+    "system_seconds": 1.549207,
+    "wall_seconds": 208.12666175899994
+  },
+  "replica-guide-b": {
+    "max_rss_kib": 365844,
+    "user_seconds": 208.271006,
+    "system_seconds": 1.208436,
+    "wall_seconds": 216.06935922000048
+  },
+  "replica-legacy": {
+    "max_rss_kib": 319348,
+    "user_seconds": 33.072557,
+    "system_seconds": 1.0906609999999999,
+    "wall_seconds": 34.2086320949993
+  },
+  "replica-nano": {
+    "max_rss_kib": 384636,
+    "user_seconds": 454.578831,
+    "system_seconds": 4.963549,
+    "wall_seconds": 460.96323551800015
+  },
+  "replica-numeric": {
+    "max_rss_kib": 321828,
+    "user_seconds": 31.614684,
+    "system_seconds": 1.3089330000000001,
+    "wall_seconds": 33.051588278000054
+  },
+  "replica-numerical": {
+    "max_rss_kib": 317944,
+    "user_seconds": 43.027166,
+    "system_seconds": 0.57052,
+    "wall_seconds": 44.888515634000214
+  },
+  "replica-operator-eval": {
+    "max_rss_kib": 291392,
+    "user_seconds": 12.638371,
+    "system_seconds": 1.180506,
+    "wall_seconds": 13.868881761999546
+  },
+  "replica-operator": {
+    "max_rss_kib": 344572,
+    "user_seconds": 59.699393,
+    "system_seconds": 1.033813,
+    "wall_seconds": 63.75493886300046
+  },
+  "replica-phase": {
+    "max_rss_kib": 288460,
+    "user_seconds": 5.688032,
+    "system_seconds": 0.43188699999999997,
+    "wall_seconds": 6.107069809999302
+  },
+  "replica-pilots": {
+    "max_rss_kib": 332764,
+    "user_seconds": 2.224566,
+    "system_seconds": 0.283425,
+    "wall_seconds": 2.49129686499964
+  },
+  "replica-pinn": {
+    "max_rss_kib": 321376,
+    "user_seconds": 10.754277,
+    "system_seconds": 0.789941,
+    "wall_seconds": 12.776455231
+  },
+  "replica-probes": {
+    "max_rss_kib": 293808,
+    "user_seconds": 7.862211,
+    "system_seconds": 0.287806,
+    "wall_seconds": 8.145201469000312
+  },
+  "replica-readers": {
+    "max_rss_kib": 330568,
+    "user_seconds": 83.375246,
+    "system_seconds": 0.924018,
+    "wall_seconds": 87.37399415399977
+  },
+  "replica-rotary": {
+    "max_rss_kib": 382504,
+    "user_seconds": 297.454309,
+    "system_seconds": 3.642483,
+    "wall_seconds": 301.49838139500025
+  },
+  "replica-signs": {
+    "max_rss_kib": 321276,
+    "user_seconds": 31.41615,
+    "system_seconds": 0.703718,
+    "wall_seconds": 33.810636805000286
+  },
+  "replica-small": {
+    "max_rss_kib": 363172,
+    "user_seconds": 529.066948,
+    "system_seconds": 4.39153,
+    "wall_seconds": 536.1298961890006
+  },
+  "scope": "Individual one-thread processes. Excludes separate aggregation, inventory and audit commands.",
+  "assignments": {
+    "nano": [
+      17,
+      18,
+      19
+    ],
+    "rotary": [
+      20,
+      21
+    ],
+    "eval-17": [
+      17,
+      18
+    ],
+    "eval-19": [
+      19,
+      20
+    ],
+    "eval-21": [
+      21
+    ],
+    "guide-a": [
+      "harmonic",
+      "damped",
+      "duffing"
+    ],
+    "guide-b": [
+      "pendulum",
+      "gravity",
+      "driven"
+    ]
+  },
+  "original_phase": {
+    "max_rss_kib": 288652,
+    "user_seconds": 6.229565,
+    "system_seconds": 0.17215999999999998,
+    "wall_seconds": 6.38540592299978
+  },
+  "phase_sha256": "a4d1b47747da8a888c15885527c08bca8405c0b82fdfbb93a84f6c90746168a7"
+}

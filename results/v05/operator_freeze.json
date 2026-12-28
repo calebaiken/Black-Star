@@ -1,0 +1,14 @@
+{
+  "config_sha256": "282c48961e8d40831707aa19a900052aeceaacd008d24c1708289293a85aee56",
+  "functions": {
+    "calibration": "6084d1c1068d8fa74b881602afe2264b06f1cc3a930bbb0d41583aacd8709199",
+    "exterior_parameter": "24f882cff6d61ead335ebc8b2764610629b256af7ca38eb936a79151b12a2208",
+    "interior_parameter": "55d31b88490357991a877248ebda3c8d015a9fe4f1521767b928f71c488d75c4",
+    "new_modes": "d777ff92c2718670c70b75e6a074a3269bef230f8f7f4d22a6a4140d9ea14ff2",
+    "noisy": "df7f8de580a3ae8b6e2fbffed6867709d172227c19250d9dd495051fdb5df04e",
+    "test": "df7f8de580a3ae8b6e2fbffed6867709d172227c19250d9dd495051fdb5df04e",
+    "train": "56ea4d839d24747c9a9f0906b43a195626a4c7075ec9c04d5b90404a0d300ad6",
+    "validation": "ee1ccc68c0e51589bcead1d31a20a86dc8fcb5ec4f32ca48a9ef7e8ad15770fb"
+  },
+  "version": "periodic-evolution-1"
+}

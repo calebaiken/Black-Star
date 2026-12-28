@@ -23,3 +23,21 @@ comparators stable. Freeze development and final splits before tuning, commit
 evaluation logic before scoring, and retain the first results. For externally
 supplied JSON use the isolated NEXUS v2 verifier. Keep valid but unsupported
 requests distinct from malformed protocol messages and incorrect claims.
+
+## Transfer and benchmark maintenance
+
+- Start with [the experiment index](EXPERIMENTS.md), [project state](PROJECT_STATE.json)
+  and [reproduction commands](REPRODUCIBILITY.md). Use the research extra for
+  adaptive references. All registered training and smoke paths run on CPU.
+- Preserve ordered dataset commitments, released keys, first scores and
+  protocol revisions. The released splits are public regression cases. Use new
+  keys and structures for new generalization claims. Keep diagnostic variants
+  out of the primary sample count.
+- Keep reference labels out of inference. Record supplied operations, supervision
+  and solver calls for each condition. Test paired initialization, exposure,
+  token budgets, failed parses, abstentions and sample counts alongside scores.
+- Separate identical file bytes, identical model tensors, same-code reruns
+  and independent numerical controls. For numerical changes check signs,
+  units, scale transformations, applicable symmetries and reference convergence.
+  Avoid full sweeps in CI. Store new raw predictions, weights and logs beneath
+  a fresh `runs/` directory.

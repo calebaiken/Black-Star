@@ -1,0 +1,8 @@
+{
+  "version": "nexus-2",
+  "operation": "verified_derivative",
+  "inputs": {
+    "prompt": "diff 54*x**13+3",
+    "domain": "real"
+  }
+}

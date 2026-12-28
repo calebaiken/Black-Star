@@ -124,3 +124,86 @@ def test_sampled_verification_and_response_schema():
         validate("response", report | {"payload": {"outcome": "VERIFIED"}})
     with pytest.raises(ContractError):
         api.request(request("convert", source="kg", target="kg", value="1/0"))
+
+
+def test_transfer_registration_and_pairing(tmp_path, monkeypatch):
+    from blackstar.generalization.train import train_one
+
+    for method, seed in (("D_extract", 17), ("nmu", 17), ("nmu", 18)):
+        train_one(method, seed, tmp_path, stop_at=1)
+    decoder = (tmp_path / "D_extract-17" / "last.pt").resolve()
+    arithmetic = (tmp_path / "nmu-17" / "last.pt").resolve()
+    other = (tmp_path / "nmu-18" / "last.pt").resolve()
+    query = json.loads(Path("configs/hybrid_v05.json").read_text())
+    monkeypatch.chdir(tmp_path)  # Inference can run away from the repository.
+    for path, aux in (
+        (None, arithmetic),
+        (arithmetic, None),
+        (decoder, other),
+        (decoder, decoder),
+    ):
+        with pytest.raises(ContractError):
+            LocalProvider(path, arithmetic_checkpoint=aux)
+    with pytest.raises(ContractError):
+        LocalProvider(decoder).request(query)
+    api = LocalProvider(decoder, isolate=False, arithmetic_checkpoint=arithmetic)
+    caps = api.request(request("capabilities"))["payload"]
+    assert caps["verified_derivative"]["available"]
+    meta = api.request(request("inspect"))["payload"]
+    assert meta["method"] == "D_extract" and meta["dataset_version"] == "power-transfer-1"
+    prediction = api.request(request("predict", prompt="diff 2*x**5+1"))["payload"]
+    assert prediction["checkpoint"] == meta and prediction["uncertainty"] is None
+    payload = api.request(query)["payload"]
+    assert payload["arithmetic_checkpoint"]["method"] == "nmu"
+    assert payload["checkpoint"] == meta and payload["uncertainty"] is None
+    assert payload["attempts"][0]["route"] == "D"
+    unsupported = api.request(request("verified_derivative", prompt="diff x+y", domain="real"))
+    assert unsupported["payload"]["reason"] == "unsupported_query"
+    assert unsupported["payload"]["text"] is None
+    with pytest.raises(ContractError):
+        api.request(request("verified_derivative", prompt="diff x", domain="complex"))
+    with pytest.raises(ContractError):
+        api.request(
+            request("verified_derivative", prompt="diff x", domain="real", checkpoint="x")
+        )
+
+
+def test_gate_rejects_wrong_claims_and_marks_exact_arithmetic(monkeypatch):
+    from fractions import Fraction
+
+    from blackstar.generalization import service
+    from blackstar.generalization.inference import Prediction
+    from blackstar.generalization.interfaces import Fields
+
+    fields = Fields(Fraction(7), Fraction(3), Fraction(2), "x")
+    monkeypatch.setattr(service, "decode", lambda *args: [Prediction("21*x", fields)])
+    monkeypatch.setattr(service, "compute", lambda *args: [(None, "20*x**2")])
+    verify = LocalProvider(isolate=False)._verify
+    answer = service.verified_derivative(None, None, verify, "diff 7*x**3+2", "real")
+    assert answer["text"] == "21*x**2" and answer["route"] == "E"
+    assert [r["report"]["outcome"] for r in answer["attempts"]] == [
+        "CONTRADICTED",
+        "CONTRADICTED",
+        "VERIFIED",
+    ]
+    answer = service.verified_derivative(None, None, verify, "diff 9*x**3+2", "real")
+    assert answer["text"] is None and answer["reason"] == "no_verified_candidate"
+    monkeypatch.setattr(service, "decode", lambda *args: [Prediction("1", fields)])
+    answer = service.verified_derivative(None, None, verify, "diff x*x/x", "real")
+    assert answer["route"] == "abstain"
+    answer = service.verified_derivative(None, None, verify, "diff x*x/x", "nonzero")
+    assert answer["route"] == "D" and len(answer["attempts"]) == 1
+
+
+def test_transfer_evaluation_is_public_only(monkeypatch):
+    from blackstar.generalization import service
+
+    def answers(model, prompts, limit):
+        rows = service.development()
+        assert prompts == [r.prompt for r in rows]
+        return [r.answer for r in rows]
+
+    monkeypatch.setattr(service, "predict", answers)
+    scores = service.evaluate_development(None)
+    assert set(scores) == {"train", "validation"}
+    assert scores["train"]["verified"] == 324 and scores["validation"]["exact"] == 36

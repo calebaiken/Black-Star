@@ -223,7 +223,8 @@ DEFINITIONS = {
             "seed": {"type": "integer"},
             "tokenizer": TEXT,
             "torch": TEXT,
-        }
+        },
+        {"dataset_version": TEXT, "config_sha256": SHA},
     ),
     "prediction": record(
         {
@@ -254,6 +255,12 @@ OPERATIONS = {
     "simulate": ref("simulation_request"),
     "convert": record(CONVERSION),
     "predict": record({"prompt": TEXT}),
+    "verified_derivative": record(
+        {
+            "prompt": {**TEXT, "pattern": "^diff .+"},
+            "domain": choice("real", "nonzero", "positive"),
+        }
+    ),
     "inspect": EMPTY,
     "evaluate": EMPTY,
     "capabilities": EMPTY,
@@ -273,11 +280,44 @@ DEFINITIONS["simulation"] = record(
     }
 )
 SCORE = record({k: NONNEG for k in ("count", "exact", "verified", "invalid")})
+NULL = {"type": "null"}
+ATTEMPT = record(
+    {
+        "route": choice("D", "G_nmu", "E"),
+        "candidate": either({"type": "string"}, NULL),
+        "report": either(ref("verification_report"), NULL),
+    }
+)
+PROVENANCE = {
+    "checkpoint": ref("checkpoint_metadata"),
+    "arithmetic_checkpoint": ref("checkpoint_metadata"),
+    "uncertainty": NULL,
+}
+DEFINITIONS["verified_derivative"] = either(
+    record(
+        {
+            **PROVENANCE,
+            "text": TEXT,
+            "route": choice("D", "G_nmu", "E"),
+            "attempts": seq(ATTEMPT, 3, 1),
+        }
+    ),
+    record(
+        {
+            **PROVENANCE,
+            "text": NULL,
+            "route": kind("abstain"),
+            "reason": choice("unsupported_query", "no_verified_candidate"),
+            "attempts": seq(ATTEMPT, 3),
+        }
+    ),
+)
 OUTPUTS = {
     "verify": ref("verification_report"),
     "simulate": ref("simulation"),
     "convert": ref("physical_quantity"),
     "predict": ref("prediction"),
+    "verified_derivative": ref("verified_derivative"),
     "inspect": ref("checkpoint_metadata"),
     "evaluate": record(
         {"checkpoint": ref("checkpoint_metadata"), "scores": named_values(SCORE)}

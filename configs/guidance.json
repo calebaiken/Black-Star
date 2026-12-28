@@ -1,0 +1,11 @@
+{
+  "version": "mechanical-guidance-1",
+  "systems": ["harmonic", "duffing", "damped", "driven", "pendulum", "gravity"],
+  "seeds": [7,8,9,10,11],
+  "methods": [
+    "data", "equation", "balance", "combined", "scaled", "adaptive", "grad_balance", "projection",
+    "parity", "neural_ode", "force", "hamiltonian", "lagrangian", "symplectic"
+  ],
+  "training": {"steps":300,"batch":32,"width":24,"lr":0.005,"dt":0.1,"weight":0.2},
+  "evaluation": {"phases":32,"horizons":[1,64,192],"rtol":1e-12,"atol":1e-14}
+}

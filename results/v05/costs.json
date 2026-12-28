@@ -1,0 +1,33 @@
+{
+  "nano": {
+    "max_rss_kib": 384244,
+    "user_seconds": 510.245528,
+    "system_seconds": 5.30696,
+    "wall_seconds": 516.7166347890002
+  },
+  "rotary": {
+    "max_rss_kib": 383284,
+    "user_seconds": 345.738815,
+    "system_seconds": 3.358998,
+    "wall_seconds": 349.87971436900034
+  },
+  "small": {
+    "max_rss_kib": 363108,
+    "user_seconds": 583.568905,
+    "system_seconds": 4.781403,
+    "wall_seconds": 589.8752535399999
+  },
+  "numeric": {
+    "max_rss_kib": 321836,
+    "user_seconds": 34.986749,
+    "system_seconds": 0.657573,
+    "wall_seconds": 35.952991569999995
+  },
+  "assignments": {
+    "nano": "A-D seeds 17,18,19",
+    "rotary": "A-D seeds 20,21",
+    "small": "all Small conditions, all seeds",
+    "numeric": "all arithmetic fits, all seeds"
+  },
+  "checkpoint_bytes": 449255300
+}

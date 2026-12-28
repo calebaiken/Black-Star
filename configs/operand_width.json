@@ -1,0 +1,12 @@
+{
+  "study": "operand-width-1",
+  "reader_plan": "configs/transfer_followup.json",
+  "seeds": [17,18,19,20,21],
+  "exposures": ["fixed","exchange","crossed"],
+  "encodings": ["digits","masked"],
+  "degrees": [22,23,24],
+  "per_degree": 8,
+  "ranges": [[2,9],[26,89],[101,999]],
+  "variables": ["x","z"],
+  "orders": ["canonical","reorder","commute","both"]
+}

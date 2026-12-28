@@ -1,0 +1,42 @@
+{
+  "guide-a": {
+    "max_rss_kib": 361340,
+    "user_seconds": 122.178306,
+    "system_seconds": 0.953897,
+    "wall_seconds": 124.13412421799967
+  },
+  "guide-b": {
+    "max_rss_kib": 362404,
+    "user_seconds": 126.270277,
+    "system_seconds": 1.10643,
+    "wall_seconds": 128.55600764699966
+  },
+  "guide-c": {
+    "max_rss_kib": 366044,
+    "user_seconds": 120.722668,
+    "system_seconds": 1.360259,
+    "wall_seconds": 123.09418550200007
+  },
+  "legacy": {
+    "max_rss_kib": 319392,
+    "user_seconds": 27.829205,
+    "system_seconds": 0.884971,
+    "wall_seconds": 29.460062948000086
+  },
+  "assignments": {
+    "guide-a": [
+      "harmonic",
+      "damped"
+    ],
+    "guide-b": [
+      "duffing",
+      "pendulum"
+    ],
+    "guide-c": [
+      "gravity",
+      "driven"
+    ],
+    "legacy": "v0.3 oscillator settings"
+  },
+  "checkpoint_bytes": 2863915
+}

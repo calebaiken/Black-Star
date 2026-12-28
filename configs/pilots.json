@@ -1,0 +1,33 @@
+{
+  "version": "synthetic-pilots-1",
+  "orbit": {
+    "eccentricity": [0.1, 0.6],
+    "semi_latus_rectum": [8, 12, 30, 100, 1000, 10000],
+    "rtol": [1e-7, 1e-10, 1e-13]
+  },
+  "lifetime": {
+    "seed": 63107,
+    "tau_us": 2.2,
+    "gate_us": [0.2, 8.2],
+    "bin_us": 0.05,
+    "background_fraction": 0.08,
+    "events": 2048,
+    "repeats": 256,
+    "search_us": [0.15, 15.0]
+  },
+  "waveform": {
+    "seed": 63108,
+    "rise_ns": 2.0,
+    "decay_ns": 12.0,
+    "duration_ns": 128,
+    "bin_ns": 2,
+    "onset_ns": [12, 44],
+    "charge_pC": [4, 12],
+    "pedestal_pC": [-0.2, 0.2],
+    "noise_pC": 0.08,
+    "pileup_delay_ns": 14.0,
+    "pileup_fraction": 0.6,
+    "calibrate": 399,
+    "test": 512
+  }
+}

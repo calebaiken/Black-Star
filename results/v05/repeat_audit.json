@@ -1,0 +1,222 @@
+{
+  "ignored_timing_keys": [
+    "decoding_seconds",
+    "fit_seconds",
+    "grading_seconds",
+    "lifetime_seconds",
+    "modular_seconds",
+    "orbit_seconds",
+    "rollout_seconds",
+    "seconds",
+    "waveform_seconds"
+  ],
+  "matched": 11,
+  "records": {
+    "comparisons": {
+      "checkpoint_files": {
+        "identical": 0,
+        "total": 0
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 0,
+        "total": 0
+      },
+      "original_sha256": "bb05ffc1bd43e708a4d754d79df92f1f472bd40dc6583a1aa4b368275ec353c2",
+      "prediction_hashes": {
+        "identical": 0,
+        "total": 0
+      },
+      "repeat_sha256": "bb05ffc1bd43e708a4d754d79df92f1f472bd40dc6583a1aa4b368275ec353c2"
+    },
+    "followup": {
+      "checkpoint_files": {
+        "identical": 35,
+        "total": 70
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 70,
+        "total": 70
+      },
+      "original_sha256": "3e608dba80a2e3c38e887d3e5ad11ea17dd706887e94a5330f7f302acc1bac14",
+      "prediction_hashes": {
+        "identical": 0,
+        "total": 0
+      },
+      "repeat_sha256": "3e608dba80a2e3c38e887d3e5ad11ea17dd706887e94a5330f7f302acc1bac14"
+    },
+    "gradient_cosines": {
+      "checkpoint_files": {
+        "identical": 0,
+        "total": 0
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 0,
+        "total": 0
+      },
+      "original_sha256": "95f9c2bcd1b67d058acd97753268173c08e05bb2421da7951723a96256b69da6",
+      "prediction_hashes": {
+        "identical": 0,
+        "total": 0
+      },
+      "repeat_sha256": "95f9c2bcd1b67d058acd97753268173c08e05bb2421da7951723a96256b69da6"
+    },
+    "guidance": {
+      "checkpoint_files": {
+        "identical": 455,
+        "total": 455
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 455,
+        "total": 455
+      },
+      "original_sha256": "93d130ffe44b5c529529e992d21e1d07982f5d1a5ae6938cfb8835dcd4a03195",
+      "prediction_hashes": {
+        "identical": 0,
+        "total": 0
+      },
+      "repeat_sha256": "93d130ffe44b5c529529e992d21e1d07982f5d1a5ae6938cfb8835dcd4a03195"
+    },
+    "guidance_comparisons": {
+      "checkpoint_files": {
+        "identical": 0,
+        "total": 0
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 0,
+        "total": 0
+      },
+      "original_sha256": "44f7bf35cfb7f5df9f588edcd5c5aa4c2b4f22c63ccd166aea926926a3b773c8",
+      "prediction_hashes": {
+        "identical": 0,
+        "total": 0
+      },
+      "repeat_sha256": "44f7bf35cfb7f5df9f588edcd5c5aa4c2b4f22c63ccd166aea926926a3b773c8"
+    },
+    "numerical": {
+      "checkpoint_files": {
+        "identical": 0,
+        "total": 0
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 0,
+        "total": 0
+      },
+      "original_sha256": "61edd2c6c9c020604d0f4f3283a0c68a0093133fc926842d80fd004b3dbe1094",
+      "prediction_hashes": {
+        "identical": 0,
+        "total": 0
+      },
+      "repeat_sha256": "61edd2c6c9c020604d0f4f3283a0c68a0093133fc926842d80fd004b3dbe1094"
+    },
+    "operators": {
+      "checkpoint_files": {
+        "identical": 20,
+        "total": 20
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 20,
+        "total": 20
+      },
+      "original_sha256": "b94740e908640c2014f9dd97d72d80cc15b8a5c41c71640007130407a8c7353b",
+      "prediction_hashes": {
+        "identical": 180,
+        "total": 180
+      },
+      "repeat_sha256": "b94740e908640c2014f9dd97d72d80cc15b8a5c41c71640007130407a8c7353b"
+    },
+    "pilots": {
+      "checkpoint_files": {
+        "identical": 0,
+        "total": 0
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 0,
+        "total": 0
+      },
+      "original_sha256": "c60770d011bb9d7f01eae79c3adcbc5bb9700fb7dd35f4d61d927933c19ff938",
+      "prediction_hashes": {
+        "identical": 0,
+        "total": 0
+      },
+      "repeat_sha256": "c60770d011bb9d7f01eae79c3adcbc5bb9700fb7dd35f4d61d927933c19ff938"
+    },
+    "pinn": {
+      "checkpoint_files": {
+        "identical": 15,
+        "total": 15
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 15,
+        "total": 15
+      },
+      "original_sha256": "482e6c16818ca3e1d3b57c74bc6cd50ccbde6fda494e44cad4fb038da990eceb",
+      "prediction_hashes": {
+        "identical": 0,
+        "total": 0
+      },
+      "repeat_sha256": "482e6c16818ca3e1d3b57c74bc6cd50ccbde6fda494e44cad4fb038da990eceb"
+    },
+    "scores": {
+      "checkpoint_files": {
+        "identical": 0,
+        "total": 0
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 0,
+        "total": 0
+      },
+      "original_sha256": "9ac5e22d9272dc522858e80b6fa8197ff9793886054cd4871498daa3768062d9",
+      "prediction_hashes": {
+        "identical": 125,
+        "total": 125
+      },
+      "repeat_sha256": "9ac5e22d9272dc522858e80b6fa8197ff9793886054cd4871498daa3768062d9"
+    },
+    "training": {
+      "checkpoint_files": {
+        "identical": 90,
+        "total": 180
+      },
+      "equal": true,
+      "model_weights": {
+        "identical": 180,
+        "total": 180
+      },
+      "original_sha256": "14bfa3bf17da5aff383ba6b600876b72b8ea507d01a5d3ed492100c35ba5134a",
+      "prediction_hashes": {
+        "identical": 0,
+        "total": 0
+      },
+      "repeat_sha256": "14bfa3bf17da5aff383ba6b600876b72b8ea507d01a5d3ed492100c35ba5134a"
+    }
+  },
+  "scope": "Same code and seeds in new directories. Matching results do not establish independent reproduction.",
+  "separate_serialization_keys": [
+    "checkpoint_sha256",
+    "file_sha256"
+  ],
+  "totals": {
+    "checkpoint_files": {
+      "identical": 615,
+      "total": 740
+    },
+    "model_weights": {
+      "identical": 740,
+      "total": 740
+    },
+    "prediction_hashes": {
+      "identical": 305,
+      "total": 305
+    }
+  }
+}

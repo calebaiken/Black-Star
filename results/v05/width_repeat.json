@@ -1,0 +1,100 @@
+{
+  "assignments": {
+    "17": [
+      17,
+      18
+    ],
+    "19": [
+      19,
+      20
+    ],
+    "21": [
+      21
+    ]
+  },
+  "profiles": {
+    "17": {
+      "max_rss_kib": 348372,
+      "user_seconds": 46.36421,
+      "system_seconds": 0.727742,
+      "wall_seconds": 47.36314250900068
+    },
+    "19": {
+      "max_rss_kib": 346028,
+      "user_seconds": 45.22435,
+      "system_seconds": 0.631652,
+      "wall_seconds": 46.13176291200034
+    },
+    "21": {
+      "max_rss_kib": 348252,
+      "user_seconds": 25.426039,
+      "system_seconds": 0.360328,
+      "wall_seconds": 25.976477256999715
+    },
+    "eval": {
+      "max_rss_kib": 292036,
+      "user_seconds": 11.582177,
+      "system_seconds": 0.971961,
+      "wall_seconds": 14.94681088499965
+    },
+    "repeat-17": {
+      "max_rss_kib": 346092,
+      "user_seconds": 43.44195,
+      "system_seconds": 0.6380049999999999,
+      "wall_seconds": 48.031283778000216
+    },
+    "repeat-19": {
+      "max_rss_kib": 346684,
+      "user_seconds": 42.57247,
+      "system_seconds": 0.6993199999999999,
+      "wall_seconds": 47.00109680700007
+    },
+    "repeat-21": {
+      "max_rss_kib": 347832,
+      "user_seconds": 23.214836,
+      "system_seconds": 0.342163,
+      "wall_seconds": 27.08564822399967
+    },
+    "repeat-eval": {
+      "max_rss_kib": 291460,
+      "user_seconds": 11.504876,
+      "system_seconds": 0.9940239999999999,
+      "wall_seconds": 12.476582093999241
+    }
+  },
+  "new_fits": {
+    "original_sha256": "67eb6a986fc53002d5c43525ff007b51aac25298ef40888730a13d93cb32eebc",
+    "repeat_sha256": "67eb6a986fc53002d5c43525ff007b51aac25298ef40888730a13d93cb32eebc",
+    "equal": true,
+    "checkpoint_files": {
+      "total": 50,
+      "identical": 25
+    },
+    "model_weights": {
+      "total": 50,
+      "identical": 50
+    },
+    "prediction_hashes": {
+      "total": 0,
+      "identical": 0
+    }
+  },
+  "scores": {
+    "original_sha256": "c0075eba3304dad48e9b8b80384f5c64d06a1f72f7e5e531bebde580d3e86c98",
+    "repeat_sha256": "c0075eba3304dad48e9b8b80384f5c64d06a1f72f7e5e531bebde580d3e86c98",
+    "equal": true,
+    "checkpoint_files": {
+      "total": 0,
+      "identical": 0
+    },
+    "model_weights": {
+      "total": 0,
+      "identical": 0
+    },
+    "prediction_hashes": {
+      "total": 30,
+      "identical": 30
+    }
+  },
+  "note": "Only the 25 new readers count toward weights. All 30 scored readers include the five reused controls. Same-environment repeat, timings excluded."
+}

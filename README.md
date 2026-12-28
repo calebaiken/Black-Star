@@ -1,16 +1,31 @@
 # Black Star
 
-Black Star is a PyTorch research project for a future Polyloquy scientific agent.
-**Version 0.4.0 · Verification** checks mathematical steps, domain restrictions
-and physical claims locally on CPU. Try the [lost-root example](configs/verify_v3.json)
-or read the [verification study](VERIFICATION.md). It includes claims the checker
-could not decide and gaps found outside the benchmark.
+Black Star is a CPU-friendly PyTorch research project for a future Polyloquy
+scientific provider. **0.5.0 · Mathematical Transfer** tests how far small
+models carry a learned relationship beyond their training examples.
+The local tools work without a Polyloquy installation or an external service.
 
-The [Dynamics audit](AUDIT_V03.md) and [research report](RESEARCH.md) cover
-the experiments, including the failure of both Nano models to transfer to
-unseen powers. See also the
-[architecture notes](ARCHITECTURE.md), [physics protocols](BENCHMARKS.md),
-[development state](PROJECT_STATE.json) and [references](REFERENCES.md).
+**What transferred?** Across five seeds on the same 36 unseen-degree
+problems, a rotary decoder read all four input fields correctly in 174 of
+180 trials and generated zero correct derivatives. Feeding its fields
+to a separately supervised arithmetic network gave 166 correct answers.
+That pipeline failed all 180 trials when only the variable-name shift
+was tested. [Experiments and limitations](GENERALIZATION.md)
+
+**What could the verifier establish?** [SENTINEL v3](VERIFICATION.md)
+checks structured steps, roots, domains, physical balances and numerical
+evidence. In the full transfer study, its hybrid accepted 1,040 answers
+and abstained 2,380 times. A separate answer grader agreed with every
+acceptance in this sample. The hybrid includes an exact arithmetic fallback.
+
+| Start here | Contents |
+| --- | --- |
+| [Development report](DEVELOPMENT_REPORT.md) · [State](PROJECT_STATE.json) | Branches, evidence, gaps and next experiments |
+| [Reproduce on CPU](REPRODUCIBILITY.md) · [Experiment index](EXPERIMENTS.md) | Installation, checkpoint integrity, commands and measured costs |
+| [Dataset cards](DATASET_CARDS.md) · [Model cards](MODEL_CARDS.md) | Splits, leakage, provided operations and training budgets |
+| [Physics guidance](DYNAMICS_GUIDANCE.md) · [Benchmarks](BENCHMARKS.md) | Phase and energy, six mechanical systems, numerical references, calibration and synthetic pilots |
+| [Architecture](ARCHITECTURE.md) · [Research](RESEARCH.md) · [References](REFERENCES.md) | Methods, historical evidence and sources |
+| [Dynamics audit](AUDIT_V03.md) · [Verification](VERIFICATION.md) | Rechecked measurements, verification rules and counterexamples |
 
 ## Start with a CPU check
 
@@ -27,6 +42,10 @@ python -m blackstar request configs/verify.json
 python -m blackstar benchmark damped --steps 20
 ```
 
+In the stepwise example, dividing by x loses the solution x=0. The local
+report is `INCOMPLETE_SOLUTION`. To train and use the verified derivative
+route, follow the [two-checkpoint demo](REPRODUCIBILITY.md#small-checks-and-local-inference).
+
 The 12-step run is for pipeline testing. It can produce undecodable answers.
 Use a fresh folder, or append `--resume` with the same configuration and runtime.
 Use `python -m blackstar --help` for all commands. The example below retains the
@@ -34,7 +53,7 @@ v0.2 data and training procedure. Its checkpoint format belongs to `examples.ask
 
 [Architecture](ARCHITECTURE.md) · [Measured results](EXPERIMENTS.md) · [Roadmap](ROADMAP.md)
 
-## Try Black Star Nano
+## Historical Nano pilot (0.2)
 
 After installing the package below, train the staged curriculum and try a derivative.
 
@@ -43,8 +62,8 @@ python -m examples.nano --schedule curriculum --output runs/curriculum
 python -m examples.ask runs/curriculum/nano.pt "diff 3*x**4+5" --reference "12*x**3"
 ```
 
-With the separate checkpoint archive, extract the included runs folder into the
-repository root and skip training. The staged pilot got 208 of 225 held-out
+With the historical 0.2 checkpoint archive, use its original Nano weights
+and skip training. The 0.5 study archive contains a different format. The staged pilot got 208 of 225 held-out
 questions right in familiar formats and 10 of 243 in unfamiliar formats.
 All 78 distinct familiar-format target strings were present in training.
 Use it for experiments with short prompts. Verify its answers independently.
@@ -58,7 +77,7 @@ an isolated environment and install the CPU build.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-python -m pip install numpy -e ".[dev]"
+python -m pip install -e ".[dev,research]"
 python -m pytest -q
 python -m examples.pinn
 python -m examples.compare --steps 400 --seed 7 --output runs/seed7
@@ -88,7 +107,7 @@ enable differentiation of the inputs internally. Avoid `torch.inference_mode()` 
 those calls. Continuous conservation of learned H does not guarantee that H is
 the true energy or that a discrete integrator preserves it.
 
-## First experiment
+## Original oscillator experiment
 
 For the unit oscillator, q' = p and p' = -q. We sample the exact solution
 (q,p) = A (cos(t+φ), -sin(t+φ)) with a time step of 0.1.
@@ -154,5 +173,5 @@ with torch.no_grad():
 print(trajectory.shape)  # [1, 64, 2]
 ```
 
-Checkpoints contain inference weights. To reproduce training, rerun the seeded
+These original oscillator checkpoints contain inference weights. To reproduce training, rerun the seeded
 script. Floating-point results can vary across platforms and PyTorch versions.

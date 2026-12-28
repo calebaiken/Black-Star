@@ -11,6 +11,7 @@ import torch
 
 from blackstar.academy import problems
 from blackstar.benchmarks import CLASSICAL, reference
+from blackstar.guidance.reference import independent_rhs
 from blackstar.language import restore
 from blackstar.training import fingerprint
 from blackstar.transfer import audit, partitions
@@ -55,34 +56,6 @@ def rerun(root):
         ],
         check=True,
     )
-
-
-def independent_rhs(name):
-    """Independent NumPy implementations. Angles in radians and unit masses."""
-    import numpy as np
-
-    def rhs(t, y):
-        if name == "double":
-            q, r, u, v = y
-            # Solve M a = Q instead of eliminating one acceleration by hand.
-            c = np.cos(q - r)
-            b = [-2 * np.sin(q) - v * v * np.sin(q - r), -np.sin(r) + u * u * np.sin(q - r)]
-            return [u, v, *np.linalg.solve([[2, c], [c, 1]], b)]
-        if name == "gravity":
-            return [*y[2:], *(-y[:2] / np.linalg.norm(y[:2]) ** 3)]
-        q, v = y
-        return [
-            v,
-            {
-                "harmonic": -q,
-                "driven": 0.3 * np.cos(2 * t) - q,
-                "damped": -q - v / 5,
-                "duffing": -q * (1 + q * q),
-                "pendulum": -np.sin(q),
-            }[name],
-        ]
-
-    return rhs
 
 
 def independent_mechanics():

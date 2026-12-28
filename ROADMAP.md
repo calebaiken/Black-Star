@@ -24,16 +24,60 @@ balances, NEXUS v2 contracts and a procedurally blinded challenge are available.
 See [verification evidence](VERIFICATION.md) and the [baseline audit](AUDIT_V03.md).
 Independent authors and new expression structures are needed for stronger tests.
 
-## Next experiments
+## 0.5 · Mathematical Transfer (implemented and evaluated)
 
-1. **0.5 Transfer.** Freeze new families and larger magnitude ranges. Compare
-   learned coefficient extraction and products against explicit features. Use a
-   token-matched replay control, more paired seeds and blinded final evaluation.
-2. **0.6 Dynamics.** Add adaptive integration, spectral reference solvers,
-   parameter and resolution sweeps, calibrated posterior predictions and longer
-   chaotic ensembles. Compare learned field operators on unseen initial functions.
-3. **0.7 Integration.** Validate typed request payloads and checkpoint manifests
-   across versions. Benchmark specialist routing against fixed dispatch before
-   considering an independently authorized Polyloquy connection.
-4. **0.8–1.0 Evaluation.** Add experimental measurements, traceable scientific
-   sources and independent replication.
+[Five-seed transfer and curriculum studies](GENERALIZATION.md) separated
+input reading, multiplication, decrement, rendering and verification.
+[Matched mechanical studies](DYNAMICS_GUIDANCE.md) measured objective
+conflict and rollout error. [Numerical studies](BENCHMARKS.md) added
+adaptive and spectral references, parameter shifts and operator calibration.
+Local NEXUS can explain every attempt in a verified derivative request.
+These branch milestones remain subject to review.
+
+## Research priorities
+
+1. **Transfer.** Freeze a factorial test of digit widths, symbols, signs
+   and unseen trees. Hold out every token pattern produced by anonymizing
+   digits. Compare the previous tagger, a grammar-constrained reader and
+   an order-aware model. Include a rank-checked linear decrement, learned
+   sparse arithmetic and deterministic controls. Score success jointly
+   over extraction, numeric outputs, syntax and verification. Require
+   paired evidence on new families before increasing model size.
+2. **Verification.** Have an independent evaluator write and withhold
+   derivations. Specify the branch, variable dependencies, units, expected
+   directions of implication and proof obligations first. Include
+   underdetermined and unsupported claims. Compare decision errors and
+   coverage at the same resource limits. Preserve all first results.
+3. **Physics.** Test phase-sensitive multi-step losses against energy-only
+   guidance, matching true force evaluations as well as updates. Freeze
+   additional systems before fitting a diagnostic for harmful guidance.
+   Reserve separate frequency and noise regimes for calibration stress
+   tests and measure simultaneous coverage, interval width and abstentions.
+4. **Local provider.** Test schema negotiation and checkpoint compatibility
+   across subsequent versions. Evaluate routing cost and answer quality
+   against fixed dispatch. Any Polyloquy connection needs a separate project
+   decision. The current provider operates locally.
+
+## Physics applications
+
+These are proposed next tests unless a [pilot](PILOT_PROTOCOL.md) is named.
+Build classical references first. Refine time, space or quadrature until
+reference changes are small relative to the effect of interest. Separate
+fit, calibration and evaluation cases by physical parameters and random draws.
+
+| Application | Starting model and control | Next test and failure criterion |
+| --- | --- | --- |
+| Schwarzschild geodesics | Bound equatorial pilot in G=M=c=1. Orbit ODE and independent radial-cycle quadrature | Sweep distance from p=6+2e. Report pericenter error, invariant drift and nonclosing cycles separately. Require convergence near turning points. |
+| Relativistic particle dynamics | Massive charge in prescribed electric and magnetic fields. Use kinetic momentum and SI units | Check zero-field drift, uniform-field gyrofrequency, subluminal speed and signed electric work. Compare adaptive Lorentz integration and a relativistic Boris step under refinement. |
+| Effective gravitational potentials | Timelike Schwarzschild potential (1−2M/r)(1+L²/r²) and Newtonian weak-field limit | Locate circular orbits by stationary points. Verify the stability change at r=6M with radial perturbations and energy error. Distinguish proper time and coordinate time. |
+| Klein–Gordon fields | Periodic free field with c=ℏ=1. Compare Fourier evolution to a time-centered finite-difference solver | Check ω²=k²+m², massless limit, CFL stability, phase and integrated field energy under grid refinement. |
+| Quantum tunneling | One-dimensional finite square barrier with prescribed incident momentum distribution | Compare wave-packet flux to transfer-matrix transmission averaged over that distribution. Track reflected, transmitted and residual mass and boundary reflections before quoting transmission. |
+| Ising models | Periodic 2D ferromagnet at zero field, k_B=1. Enumerate a small lattice exactly | Check Boltzmann weights and detailed balance against sampled moments. Use autocorrelation-aware errors and multiple lattice sizes before any critical-temperature claim. |
+| Synthetic detector waveforms | Digitized pulse pilot with known charge, onset, baseline and noise | Add synthetic timing jitter and correlated baseline drift. Split by pulse shape. Report timing and charge bias and false alarms on displaced single pulses. |
+| Synthetic muon decay | Gated exponential plus uniform accidentals pilot, truth 2.2 μs | Vary background, dead time and timing resolution. Fit nuisance parameters and check profile-interval coverage and bias across independent batches. |
+| Synthetic scintillator and PMT response | Two-time-scale response pilot with a second-pulse stress test | Add Poisson photoelectrons, transit-time spread, gain fluctuations and saturation. Test recovery of deposited charge and pulse multiplicity against event truth. |
+
+All detector work here uses synthetic data. Record the response, trigger,
+selection cuts, noise units, ground truth and generator seed with each
+experiment. Treat resolution bias, model mismatch and statistical error
+separately. No unpublished measurements enter this plan.

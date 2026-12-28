@@ -1,3 +1,28 @@
+# Experiment index
+
+## 0.5 · Mathematical Transfer
+
+Every row has a CPU [reproduction path](REPRODUCIBILITY.md). See the
+[dataset](DATASET_CARDS.md) and [model](MODEL_CARDS.md) cards for the
+training inputs and the operations supplied by each control.
+
+| Study | Fits | Design | Evidence |
+| --- | ---: | --- | --- |
+| Power rule and eleven Small controls | 90 | [Registered protocol](TRANSFER_PROTOCOL.md) | [Transfer](GENERALIZATION.md), [per-seed results](results/v05/scores.json), [paired contrasts](results/v05/comparisons.json) |
+| Operand signs and token roles | 35 | [Exploratory follow-up](FOLLOWUP_PROTOCOL.md) | [New input degrees 16–21](results/v05/followup.json) |
+| Digit widths, masking and word order | 25 new | [Second follow-up](WIDTH_PROTOCOL.md) | [Degrees 22–24](results/v05/width.json), [input reuse](results/v05/width_overlap.json) |
+| Constraint and structure comparisons | 420 + 35 | [Six systems and original settings](GUIDANCE_PROTOCOL.md) | [RMSE and conflict](DYNAMICS_GUIDANCE.md), [angular contribution](results/v05/phase.json) |
+| Numerical controls, operators and PINNs | 20 + 15 | [Reference and calibration protocol](VALIDATION_PROTOCOL.md) | [Methods and errors](BENCHMARKS.md), [operators](results/v05/operators.json), [trajectories](results/v05/pinn.json) |
+| Orbital precession, gated decays, waveform reconstruction | Classical | [Pilot protocol](PILOT_PROTOCOL.md) | [Per-case measurements](results/v05/pilots.json) |
+
+The 640 count refers to neural fits, including 35 runs of the older
+oscillator settings. Reused readers, modular combinations, classical
+estimators and repeat runs are excluded. [Rerun audit](results/v05/complete_audit.json)
+compares 16 records after retraining all 640 on the same machine. It
+cannot establish reproducibility in an independent lab.
+
+## Earlier studies
+
 For the **0.4 Verification** challenge see the [frozen protocol](VERIFICATION_PROTOCOL.md),
 [results](VERIFICATION.md) and [Dynamics recheck](AUDIT_V03.md).
 

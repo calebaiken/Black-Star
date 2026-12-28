@@ -1,0 +1,60 @@
+{
+  "source_commit": "7e10542845626b0a991af8f7e8ecb60d567a77a5",
+  "scope": "Re-evaluate locked transfer weights with tightened SENTINEL domain handling. Exclude timings with examples.audit_v05.compare.",
+  "records": {
+    "scores": {
+      "original_sha256": "9ac5e22d9272dc522858e80b6fa8197ff9793886054cd4871498daa3768062d9",
+      "repeat_sha256": "9ac5e22d9272dc522858e80b6fa8197ff9793886054cd4871498daa3768062d9",
+      "equal": true,
+      "checkpoint_files": {
+        "total": 0,
+        "identical": 0
+      },
+      "model_weights": {
+        "total": 0,
+        "identical": 0
+      },
+      "prediction_hashes": {
+        "total": 125,
+        "identical": 125
+      }
+    },
+    "comparisons": {
+      "original_sha256": "bb05ffc1bd43e708a4d754d79df92f1f472bd40dc6583a1aa4b368275ec353c2",
+      "repeat_sha256": "bb05ffc1bd43e708a4d754d79df92f1f472bd40dc6583a1aa4b368275ec353c2",
+      "equal": true,
+      "checkpoint_files": {
+        "total": 0,
+        "identical": 0
+      },
+      "model_weights": {
+        "total": 0,
+        "identical": 0
+      },
+      "prediction_hashes": {
+        "total": 0,
+        "identical": 0
+      }
+    }
+  },
+  "profiles": [
+    {
+      "max_rss_kib": 453316,
+      "user_seconds": 176.877949,
+      "system_seconds": 2.109226,
+      "wall_seconds": 179.1657602589994
+    },
+    {
+      "max_rss_kib": 455700,
+      "user_seconds": 184.143793,
+      "system_seconds": 1.943406,
+      "wall_seconds": 186.28564231699966
+    },
+    {
+      "max_rss_kib": 422332,
+      "user_seconds": 98.116114,
+      "system_seconds": 1.6788919999999998,
+      "wall_seconds": 99.81586033300027
+    }
+  ]
+}

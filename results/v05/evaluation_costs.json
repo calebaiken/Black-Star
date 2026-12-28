@@ -1,0 +1,33 @@
+{
+  "17": {
+    "max_rss_kib": 451140,
+    "user_seconds": 183.945807,
+    "system_seconds": 1.534624,
+    "wall_seconds": 185.95666137699982
+  },
+  "19": {
+    "max_rss_kib": 452844,
+    "user_seconds": 192.38539,
+    "system_seconds": 1.697276,
+    "wall_seconds": 194.7302265000003
+  },
+  "21": {
+    "max_rss_kib": 419844,
+    "user_seconds": 102.278912,
+    "system_seconds": 1.368654,
+    "wall_seconds": 103.92543844900001
+  },
+  "assignments": {
+    "17": [
+      17,
+      18
+    ],
+    "19": [
+      19,
+      20
+    ],
+    "21": [
+      21
+    ]
+  }
+}
