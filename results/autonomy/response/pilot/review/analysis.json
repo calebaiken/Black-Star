@@ -1,0 +1,19 @@
+{
+  "analysis_cpu_s": 8.079837950999998,
+  "diagnostics": {
+    "initial_observations": 240,
+    "sparse9_estimates": 240,
+    "sparse_false_compatibilities": 0
+  },
+  "effects": 600,
+  "effects_sha256": "f2a41f2c8ca084d7dd9bec5ccdef931bc9bb4ea651b0bd90085ae1dd45befdce",
+  "group_cells": 4320,
+  "inference_cpu_s": 12.281397811999996,
+  "lock_sha256": "f1736bc5bf3a5675abd0d2bb39b8393f4652aef3fc8e63d89ec41a6116b07431",
+  "observations_sha256": "25f45d427ae66e7173ddc486d05f3aeb48e5988757e07097edf9bcc7895452a5",
+  "outputs_sha256": "37bde3b86ed944099a0cc76cfe4556271292bdd9a01cf14a0f18818c530f948a",
+  "peak_analysis_bytes": 373522432,
+  "peak_inference_bytes": 316538880,
+  "rows": 11520,
+  "test_sha256": "a1d02eb061fcf44262cfa9f0e53e4fa4ec9e814d2cae65430519ff0756025000"
+}

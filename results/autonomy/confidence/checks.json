@@ -1,0 +1,18 @@
+{
+  "group_means_sha256": "7125162e18e5d4cd3f5d0b8e6bdf7dbfe4995d1f45f3ab6c760a9ba854c2cd36",
+  "nominal_marginal_coverage": 0.95,
+  "predictions_sha256": {
+    "laws/confirm": "56ac2220a819c14408dc70e92c5ad3f5f46d6d9d51664f423e36a0f6d0a41503",
+    "laws/pilot": "bec29df572b6972c0323f94d622f00b5ca11fe546dfab37233596cec2d1fa5dd",
+    "response/confirm": "53edbd15c3cbae7a3d0a6f7fca693b91e143dab83a5c815db4951c93fd83084b",
+    "response/pilot": "38fdd6ad0897bd8836a7b86405524574c684656f4032a87edd46c58c8b44906b"
+  },
+  "prefixes": [
+    1,
+    2,
+    4,
+    9
+  ],
+  "rows": 5760,
+  "source": "released graph histories only, supplied noise standard deviation"
+}

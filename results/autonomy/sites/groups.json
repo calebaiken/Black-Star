@@ -1,0 +1,65 @@
+{
+  "confirm": {
+    "banks": 5,
+    "expressions": 324,
+    "layouts": 216,
+    "pairs": 54,
+    "points": 27,
+    "shapes": 108,
+    "sources": 108,
+    "strata": {
+      "**": 6,
+      "*+": 6,
+      "*-": 6,
+      "+*": 6,
+      "++": 6,
+      "+-": 6,
+      "-*": 6,
+      "-+": 6,
+      "--": 6
+    },
+    "targets": 108
+  },
+  "pilot": {
+    "banks": 3,
+    "expressions": 108,
+    "layouts": 72,
+    "pairs": 18,
+    "points": 27,
+    "shapes": 36,
+    "sources": 36,
+    "strata": {
+      "**": 2,
+      "*+": 2,
+      "*-": 2,
+      "+*": 2,
+      "++": 2,
+      "+-": 2,
+      "-*": 2,
+      "-+": 2,
+      "--": 2
+    },
+    "targets": 36
+  },
+  "smoke": {
+    "banks": 1,
+    "expressions": 54,
+    "layouts": 36,
+    "pairs": 9,
+    "points": 27,
+    "shapes": 18,
+    "sources": 18,
+    "strata": {
+      "**": 1,
+      "*+": 1,
+      "*-": 1,
+      "+*": 1,
+      "++": 1,
+      "+-": 1,
+      "-*": 1,
+      "-+": 1,
+      "--": 1
+    },
+    "targets": 18
+  }
+}

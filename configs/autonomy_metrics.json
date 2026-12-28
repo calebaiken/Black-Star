@@ -1,0 +1,21 @@
+{
+  "study": "metrics",
+  "version": "autonomy-metrics-1",
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "lr": 0.003, "validate_every": 30, "schedule": "constant", "device": "cpu", "precision": "float64"},
+  "models": ["ambient", "chart", "metric", "calibrated", "conformal"],
+  "radius": 2.5,
+  "duration": 0.8,
+  "steps": 16,
+  "width": 24,
+  "epsilon": 0.0001,
+  "max_coordinates": 8.0,
+  "max_condition": 1000000.0,
+  "penalty": 5.0,
+  "reference": 1e-9,
+  "bootstrap": {"draws": 4000, "seed": 813209},
+  "stages": {
+    "smoke": {"seeds": [1600], "draw": 553451, "train": 32, "validation": 4, "groups": 2, "steps": 4, "length": 4},
+    "pilot": {"seeds": [1601,1602,1603], "draw": 713763, "train": 320, "validation": 32, "groups": 10},
+    "confirm": {"seeds": [1611,1612,1613,1614,1615], "draw": 675431, "train": 320, "validation": 32, "groups": 24}
+  }
+}

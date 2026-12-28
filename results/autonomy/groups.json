@@ -1,0 +1,70 @@
+{
+  "historical": {
+    "radii": 2860,
+    "shapes": 4528
+  },
+  "laws": {
+    "clock_episodes": 1630,
+    "clock_gradient_max": 8.881784197001252e-16,
+    "clock_groups": 344,
+    "graph_episodes": 1704,
+    "graph_gradient_max": 3.552713678800501e-15,
+    "graph_groups": 426,
+    "probe_vectors": 13320,
+    "twins": 1196
+  },
+  "mathematics": {
+    "excluded_masks": [],
+    "prior_comparable_signatures": 18589,
+    "prior_layouts": 1499,
+    "prior_shapes": 160,
+    "programs": {
+      "annotations": 2268,
+      "dependent_views": 752,
+      "distinct_sources": 1516,
+      "matched_banks": 9,
+      "new_layouts": 1752,
+      "new_shapes": 534,
+      "new_signatures": 3098,
+      "quotients": 66
+    },
+    "reach": {
+      "anchors": 396,
+      "annotations": 1188,
+      "distant_pairs": 66,
+      "matched_banks": 9,
+      "new_layouts": 792,
+      "new_signatures": 792,
+      "paired_groups": 198,
+      "shallow_pairs": 66,
+      "sum_pairs": 66
+    },
+    "routes": {
+      "different": 72,
+      "recurring": 51,
+      "steps": 950
+    },
+    "search": {
+      "endpoint_shapes": 1580,
+      "identities": 790,
+      "witness_steps": 1679
+    },
+    "unisolvent_points": 27
+  },
+  "metrics": {
+    "groups": 812,
+    "reference_max": 1.7763568394002505e-15
+  },
+  "response": {
+    "graph_episodes": 2024,
+    "graph_gradient_max": 1.7763568394002505e-15,
+    "graph_groups": 506,
+    "probe_vectors": 11040,
+    "twins": 1012
+  },
+  "signals": {
+    "duhamel_max": 4.47545209131181e-16,
+    "paths": 1872,
+    "radii": 468
+  }
+}

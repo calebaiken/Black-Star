@@ -1,0 +1,18 @@
+{
+  "study": "signals",
+  "version": "autonomy-signals-1",
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "lr": 0.004, "validate_every": 30, "schedule": "constant", "device": "cpu", "precision": "float64"},
+  "models": ["base","reconstruct","predict","detached","joint","matched","shuffled","observable","near","far","propagate","extended","rotation"],
+  "window": 8,
+  "lags": [1,4,8],
+  "head": {"width": 16, "dimension": 8, "weight": 0.05, "ratio": 0.1, "cap": 100.0, "decay": 0.99},
+  "clock": {"dt": 0.1, "horizon": 192, "views": 4, "targets": [1,4,8,16,32]},
+  "panels": ["id","scale","frequency","joint","forced"],
+  "reference": {"rtol": 1e-12, "atol": 1e-14, "looser_factor": 100, "max": 1e-7},
+  "bootstrap": {"draws": 4000, "seed": 578931},
+  "stages": {
+    "smoke": {"seeds": [1500], "draw": 864479, "train": 32, "validation": 4, "clock": 4, "steps": 4, "horizon": 36},
+    "pilot": {"seeds": [1501,1502,1503], "draw": 1875199, "train": 320, "validation": 8, "clock": 16},
+    "confirm": {"seeds": [1511,1512,1513,1514,1515], "draw": 4888349, "train": 320, "validation": 8, "clock": 32}
+  }
+}

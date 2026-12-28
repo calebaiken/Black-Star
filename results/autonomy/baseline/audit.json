@@ -1,0 +1,314 @@
+{
+  "checkout": "## research/jepa-auxiliary...origin/research/jepa-auxiliary",
+  "checks": {
+    "format": [
+      "397 files already formatted"
+    ],
+    "pip": [
+      "No broken requirements found."
+    ],
+    "pr6": [
+      "Prior results and configurations unchanged 179",
+      "algebra \u00b7 10 design files and 24 first score files unchanged",
+      "physics \u00b7 10 design files and 18 first score files unchanged",
+      "manifold \u00b7 4 design files and 4 first score files unchanged",
+      "proof \u00b7 10 design files and 14 first score files unchanged",
+      "locality \u00b7 10 design files and 10 first score files unchanged",
+      "restoring \u00b7 10 design files and 14 first score files unchanged",
+      "First score files across all stages 84"
+    ],
+    "pr7": [
+      "Archived PR #6 files 370",
+      "harmonic 30 unchanged design, fit and evaluation files",
+      "transfer 31 unchanged design, fit and evaluation files",
+      "trees 32 unchanged design, fit and evaluation files",
+      "Replay records 4",
+      "Scoring and wheel source files 187",
+      "Exploratory phase plan, method and first record checked after scoring",
+      "CPU comparison code preceded the deployment records",
+      "Packaging and backward replay records 3"
+    ],
+    "pytest": {
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "924",
+      "time": "153.230",
+      "timestamp": "2026-12-22T22:47:58.920608+00:00"
+    },
+    "ruff": [
+      "All checks passed!"
+    ]
+  },
+  "cli_sha256": {
+    "historical.json": "7f348cbe0eb6b409e6203c744d2474880c1023e30b7796eb471bbe359998be93",
+    "nexus1.json": "120c98ee6403027068aa770c06fd445bd0e139e24bad28695f69597f1947d3f7",
+    "nexus2.json": "f305511aacb7cd0bf154b5eccd1b01aaa9a8479dcd0cddb8892e0815810acce0",
+    "schemas.json": "97f0d08d3526e0cdd1f9223305e544a7cb5903efba2d02b932f8462a1a9478ef"
+  },
+  "commits_ahead_of_main": 291,
+  "cpu_checks": [
+    {
+      "conclusion": "success",
+      "databaseId": 51016945841,
+      "event": "pull_request",
+      "headBranch": "research/jepa-auxiliary",
+      "headSha": "d01a37864dbb06544a4bf2aa1a34216db16a0263",
+      "status": "completed",
+      "updatedAt": "2026-12-22T09:04:40Z",
+      "url": "https://github.com/calebaiken/Black-Star/actions/runs/51016945841",
+      "workflowName": "CPU checks"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 51016935998,
+      "event": "push",
+      "headBranch": "research/jepa-auxiliary",
+      "headSha": "d01a37864dbb06544a4bf2aa1a34216db16a0263",
+      "status": "completed",
+      "updatedAt": "2026-12-22T09:05:39Z",
+      "url": "https://github.com/calebaiken/Black-Star/actions/runs/51016935998",
+      "workflowName": "CPU checks"
+    }
+  ],
+  "environment": {
+    "device": "cpu",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "numpy": "2.5.5",
+      "pytest": "9.2.0",
+      "ruff": "0.17.8",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "torch": "2.16.0+cpu"
+    },
+    "platform": "Linux x86_64",
+    "python": "3.12.14",
+    "pythonhashseed": "314159",
+    "threads": 1
+  },
+  "jepa_default": "disabled",
+  "originals": {
+    "jepa_archive_review": [
+      {
+        "checkpoints": 162,
+        "comparisons": 27,
+        "fits": 81,
+        "regraded": 19200,
+        "stage": "pilot",
+        "study": "harmonic",
+        "updates": 24300
+      },
+      {
+        "checkpoints": 300,
+        "comparisons": 30,
+        "fits": 105,
+        "regraded": 87040,
+        "stage": "confirm",
+        "study": "harmonic",
+        "updates": 31500
+      },
+      {
+        "checkpoints": 216,
+        "comparisons": 28,
+        "fits": 108,
+        "regraded": 13840,
+        "stage": "pilot",
+        "study": "transfer",
+        "updates": 32400
+      },
+      {
+        "checkpoints": 400,
+        "comparisons": 32,
+        "fits": 140,
+        "regraded": 62944,
+        "stage": "confirm",
+        "study": "transfer",
+        "updates": 42000
+      },
+      {
+        "checkpoints": 108,
+        "comparisons": 16,
+        "fits": 54,
+        "regraded": 8064,
+        "stage": "pilot",
+        "study": "trees",
+        "updates": 16200
+      },
+      {
+        "checkpoints": 200,
+        "comparisons": 18,
+        "fits": 70,
+        "regraded": 38016,
+        "stage": "confirm",
+        "study": "trees",
+        "updates": 21000
+      }
+    ],
+    "plain_deployment": {
+      "same_bytes_as": "results/jepa/plain_inference.json",
+      "sha256": "e05940914106ac565a5dfd9bdf3a3240fface0fae60472efbece66fc043ca887"
+    },
+    "restored_geometry_and_composition": {
+      "algebra/confirm": {
+        "checkpoints": 220,
+        "fits": 85
+      },
+      "algebra/pilot": {
+        "checkpoints": 132,
+        "fits": 51
+      },
+      "geometry/confirm": {
+        "checkpoints": 840,
+        "fits": 175
+      },
+      "geometry/pilot": {
+        "checkpoints": 420,
+        "fits": 105
+      },
+      "locality/confirm": {
+        "checkpoints": 30,
+        "fits": 15
+      },
+      "locality/pilot": {
+        "checkpoints": 18,
+        "fits": 9
+      },
+      "physics/confirm": {
+        "checkpoints": 395,
+        "fits": 130
+      },
+      "physics/pilot": {
+        "checkpoints": 171,
+        "fits": 78
+      },
+      "proof/confirm": {
+        "checkpoints": 10,
+        "fits": 5
+      },
+      "proof/pilot": {
+        "checkpoints": 6,
+        "fits": 3
+      },
+      "restoring/confirm": {
+        "checkpoints": 55,
+        "fits": 20
+      },
+      "restoring/pilot": {
+        "checkpoints": 24,
+        "fits": 12
+      }
+    }
+  },
+  "pull_requests": [
+    {
+      "baseRefName": "research/geometric-compositional-intelligence",
+      "headRefName": "research/jepa-auxiliary",
+      "headRefOid": "d01a37864dbb06544a4bf2aa1a34216db16a0263",
+      "isDraft": false,
+      "number": 7,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/7"
+    },
+    {
+      "baseRefName": "research/geometric-reasoning",
+      "headRefName": "research/geometric-compositional-intelligence",
+      "headRefOid": "7aefd982e76810c376974347f34254e2fd495bd7",
+      "isDraft": false,
+      "number": 6,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/6"
+    },
+    {
+      "baseRefName": "research/academy-ii-followup",
+      "headRefName": "research/geometric-reasoning",
+      "headRefOid": "096953f7919a5e28cdff254b69debf24798eb3a1",
+      "isDraft": false,
+      "number": 5,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/5"
+    },
+    {
+      "baseRefName": "research/academy-ii",
+      "headRefName": "research/academy-ii-followup",
+      "headRefOid": "50891cd6e19b987e50920cf1b3456f8da75c6381",
+      "isDraft": false,
+      "number": 4,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/4"
+    },
+    {
+      "baseRefName": "v0.5-mathematical-transfer",
+      "headRefName": "research/academy-ii",
+      "headRefOid": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
+      "isDraft": false,
+      "number": 3,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/3"
+    },
+    {
+      "baseRefName": "v0.4-verification",
+      "headRefName": "v0.5-mathematical-transfer",
+      "headRefOid": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3",
+      "isDraft": false,
+      "number": 2,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/2"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "v0.4-verification",
+      "headRefOid": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
+      "isDraft": false,
+      "number": 1,
+      "state": "OPEN",
+      "url": "https://github.com/calebaiken/Black-Star/pull/1"
+    }
+  ],
+  "remote_heads": {
+    "main": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+    "research/academy-ii": "99cc2ebec9d2070ab58cd16b9d6791f2ff2698a7",
+    "research/academy-ii-followup": "50891cd6e19b987e50920cf1b3456f8da75c6381",
+    "research/geometric-compositional-intelligence": "7aefd982e76810c376974347f34254e2fd495bd7",
+    "research/geometric-reasoning": "096953f7919a5e28cdff254b69debf24798eb3a1",
+    "research/jepa-auxiliary": "d01a37864dbb06544a4bf2aa1a34216db16a0263",
+    "v0.3-dynamics": "25f59765c1438da5c7d8ab6a025ea75d6e785f54",
+    "v0.4-verification": "a13f5966ed7528e06e2ae5a2569c9753bb89f576",
+    "v0.5-mathematical-transfer": "b642be80b066fcd89f5cd4d1c1f97b7af59096b3"
+  },
+  "retrained": {
+    "composition": {
+      "identical_checkpoint_files": 635,
+      "identical_fits_excluding_resources_resume_and_file_encoding": 408,
+      "identical_weight_digests": 1061,
+      "peak_bytes": 640360448,
+      "repeat_inference_cpu_s": 716.1461620879998,
+      "repeat_update_cpu_s": 468.875358579,
+      "restarted_fits": 102,
+      "tables": 54,
+      "updates": 139200
+    },
+    "composition_record_sha256": "82aa2027cc2d35a7274d0007645776842cdfb9d3be17f3bd97ad52c68fcfb7de",
+    "interpretation": "Local same-code repeatability from a git archive. No external replication.",
+    "jepa": {
+      "effects": 151,
+      "fits": 558,
+      "identical_files": 803,
+      "interrupted_or_resumed": 144,
+      "predictions": 602,
+      "updates": 167400,
+      "weight_digests": 1386
+    },
+    "jepa_record_sha256": "47690d59054e2fbd9843bbe5bacfc620ddc36eeb73994530234128835cf4ca9e",
+    "phase_audit": {
+      "same_bytes_as": "results/jepa/phase_exploratory.json.gz",
+      "sha256": "663553022c2d3c6cd7880e687103db1c89e34d7e28b1c5fa9b342773dc98580e"
+    },
+    "recount": {
+      "same_bytes_as": "results/jepa/baseline/recount.json",
+      "sha256": "417520185baa8d4b61a2ac59d949c6949dc6afa2b7d2ead80e0ceeafd6a78cfe"
+    }
+  },
+  "source": "d01a37864dbb06544a4bf2aa1a34216db16a0263",
+  "version": "0.5.0"
+}

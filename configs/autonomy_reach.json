@@ -1,0 +1,16 @@
+{
+  "study": "reach",
+  "version": "autonomy-reach-1",
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "validate_every": 20, "schedule": "constant", "device": "cpu", "precision": "float32", "lr": 0.002},
+  "rounds": {"pointer6": 6, "pointer10": 10, "upward6": 6, "upward10": 10},
+  "tree_width": 32,
+  "upward_width": 54,
+  "panels": ["shallow","distant","sum"],
+  "tiers": ["local","product","chain"],
+  "bootstrap": {"draws": 4000, "seed": 7819712},
+  "stages": {
+    "smoke": {"seeds": [1800], "draw": 144953, "train": 48, "pairs": 2, "practice": 3, "steps": 6},
+    "pilot": {"seeds": [1801,1802,1803], "draw": 258151, "train": 480, "pairs": 16, "practice": 60},
+    "confirm": {"seeds": [1811,1812,1813,1814,1815], "draw": 510758, "train": 480, "pairs": 48, "practice": 60}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "study": "sites",
+  "version": "autonomy-sites-1",
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "validate_every": 20, "schedule": "constant", "device": "cpu", "precision": "float32", "lr": 0.002},
+  "models": ["global", "indexed", "ordered", "context", "pointer", "upward", "weighted"],
+  "operators": ["+", "-", "*"],
+  "tree_width": 32,
+  "upward_width": 54,
+  "rounds": 6,
+  "stop_weight": 4.0,
+  "tiers": ["local", "product", "chain"],
+  "bootstrap": {"draws": 4000, "seed": 761339},
+  "stages": {
+    "smoke": {"seeds": [2100], "draw": 461945, "train": 48, "per_stratum": 1, "practice": 3, "steps": 6},
+    "pilot": {"seeds": [2101,2102,2103], "draw": 630214, "train": 480, "per_stratum": 2, "practice": 60},
+    "confirm": {"seeds": [2111,2112,2113,2114,2115], "draw": 604130, "train": 480, "per_stratum": 6, "practice": 60}
+  }
+}

@@ -1,0 +1,115 @@
+study,stage,arm,fits,parameters,steps,batch,lr,precision,presentations,supervision,labels_min,labels_max,auxiliary_vectors,update_cpu_mean_s,update_cpu_median_s,peak_process_bytes
+programs,pilot,attention,3,10791,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,2.1140082076666666,2.305540824,374026240
+programs,pilot,global,3,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,2.055860002333333,1.9311813480000002,374026240
+programs,pilot,iterative,3,10055,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,2.0132729813333334,1.9843828410000002,374026240
+programs,pilot,oracle,3,7751,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.6889379866666667,1.588427763,374026240
+programs,pilot,pointer,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.9209099816666668,1.8958215280000001,374026240
+programs,pilot,pointer1,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,2.077303217666667,2.117457817,374026240
+programs,pilot,pointer10,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.84654,1.9399358150000001,374026240
+programs,pilot,pointer2,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.8107361490000002,1.7450945720000002,374026240
+programs,pilot,pointer5,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.8683223773333335,1.8459270820000002,374026240
+programs,pilot,small,3,126336,300,16,0.0005515,float32,4800,answer + EOS,75190,75190,,8.860117898333334,8.701144023000001,374026240
+programs,confirm,attention,5,10791,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.8409402114000002,1.801723584,378957824
+programs,confirm,global,5,9799,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.6978951926,1.6416468080000002,378957824
+programs,confirm,iterative,5,10055,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.8447791364000001,1.8146680800000001,379035648
+programs,confirm,oracle,5,7751,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.6476843784,1.6067056190000002,378957824
+programs,confirm,pointer,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.5738922572,1.5886598870000002,379035648
+programs,confirm,pointer1,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.6218595216,1.603574469,378957824
+programs,confirm,pointer10,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.5775528,1.506381686,378957824
+programs,confirm,pointer2,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.5683773022,1.596469246,378957824
+programs,confirm,pointer5,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.6533680016,1.665211076,378957824
+programs,confirm,small,5,126336,300,16,0.0005515,float32,4800,answer + EOS,81040,81040,,7.5364051594,7.552861683000001,379035648
+reach,pilot,pointer10,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,2.268335425,2.219479821,350572544
+reach,pilot,pointer6,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.4985510966666666,1.495313257,350572544
+reach,pilot,upward10,3,7675,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,2.2593920593333334,2.327504464,350572544
+reach,pilot,upward6,3,7675,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.5806137016666668,1.5861500620000002,350572544
+reach,confirm,pointer10,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,2.2942931688000003,2.295827243,352059392
+reach,confirm,pointer6,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.5852422298,1.5705840930000001,352059392
+reach,confirm,upward10,5,7675,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,2.1961245640000002,2.189831932,352059392
+reach,confirm,upward6,5,7675,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.6483130236,1.645303371,352059392
+laws,pilot,clock_basis,3,2400,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.28705305166666667,0.25393849300000004,364568576
+laws,pilot,clock_direct,3,3949,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.3497442446666667,0.34092913900000005,364462080
+laws,pilot,clock_hybrid,3,3937,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.7132837476666668,0.6840771250000001,364462080
+laws,pilot,clock_initial,3,2400,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.27408420800000005,0.25235509300000003,364462080
+laws,pilot,clock_potential,3,3885,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.540223478,0.454416254,364462080
+laws,pilot,graph_basis,3,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.4894456296666667,0.47586172800000004,364462080
+laws,pilot,graph_direct,3,4302,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,2.3059011616666667,2.1394334010000002,364462080
+laws,pilot,graph_equivariant,3,4173,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,2.1399541526666668,1.9522691470000002,364462080
+laws,pilot,graph_hybrid,3,4212,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,5.130706348333334,5.534975162,364462080
+laws,pilot,graph_initial,3,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.52766475,0.5165358640000001,364568576
+laws,pilot,graph_potential,3,4173,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,3.8872272280000004,3.684995856,364568576
+laws,confirm,clock_basis,5,2400,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.31830608000000005,0.32502713,368504832
+laws,confirm,clock_direct,5,3949,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.42976682540000005,0.415983413,368504832
+laws,confirm,clock_hybrid,5,3937,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.7905162184000001,0.8076754300000001,368504832
+laws,confirm,clock_initial,5,2400,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.30832532500000004,0.308165652,368504832
+laws,confirm,clock_potential,5,3885,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,57600,57600,,0.6262981128,0.6201032000000001,368504832
+laws,confirm,graph_basis,5,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.5922986974000001,0.588328949,368504832
+laws,confirm,graph_direct,5,4302,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,2.3700388634000005,2.3923580660000003,368504832
+laws,confirm,graph_equivariant,5,4173,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,2.387188012,2.481772952,368504832
+laws,confirm,graph_hybrid,5,4212,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,4.586001681800001,4.695842202000001,368504832
+laws,confirm,graph_initial,5,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.6131965224,0.5978898060000001,368504832
+laws,confirm,graph_potential,5,4173,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,3.9692557880000003,3.996381334,368504832
+response,pilot,graph_anchor,3,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.6036195426666667,0.611891654,336433152
+response,pilot,graph_basis,3,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.5673439273333334,0.575188374,336433152
+response,pilot,graph_relative,3,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.5963081446666667,0.602893263,336433152
+response,pilot,graph_scaled,3,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.540741776,0.551342911,336433152
+response,pilot,graph_snapshot,3,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.616614367,0.596523856,336433152
+response,pilot,graph_trend,3,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.7469715956666668,0.7477712710000001,336433152
+response,pilot,graph_weighted,3,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.556899778,0.575477062,336433152
+response,confirm,graph_anchor,5,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.7351247286,0.6659123410000001,336556032
+response,confirm,graph_basis,5,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.6039424090000001,0.568316536,336556032
+response,confirm,graph_relative,5,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.710359956,0.678487539,336556032
+response,confirm,graph_scaled,5,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.6193587874,0.6080293240000001,336556032
+response,confirm,graph_snapshot,5,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.6577760602,0.631931632,336556032
+response,confirm,graph_trend,5,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.8733183692,0.8595703960000001,336556032
+response,confirm,graph_weighted,5,2675,300,16,0.003,float64,4800,scalar components of held-apart training probe forces,576000,576000,,0.620773872,0.607170701,336556032
+signals,pilot,base,3,1491,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,0,1.761311368,1.7646933150000002,334475264
+signals,pilot,detached,3,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,2.31070967,2.445579077,334475264
+signals,pilot,extended,3,1491,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",475200,475200,0,6.600260167333334,6.832517136000001,334475264
+signals,pilot,far,3,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,2.8630343603333337,2.9084235510000003,334475264
+signals,pilot,joint,3,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",244800,244800,14400,2.2740960033333333,2.27611177,334475264
+signals,pilot,matched,3,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,3.1519886200000005,3.0851171440000003,334475264
+signals,pilot,near,3,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,4800,2.777040261333333,2.753601239,334475264
+signals,pilot,observable,3,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,2.8177615953333337,2.962066665,334475264
+signals,pilot,predict,3,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,2.227349509666667,2.1719698920000003,334475264
+signals,pilot,propagate,3,1491,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,3.214538398666667,3.044014177,334475264
+signals,pilot,reconstruct,3,1491,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",244800,244800,0,2.055868259,2.010136623,334475264
+signals,pilot,rotation,3,697,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,0,0.3568244836666667,0.371944158,334475264
+signals,pilot,shuffled,3,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,3.0590016920000003,3.1091411620000002,334475264
+signals,confirm,base,5,1491,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,0,1.6986741995999999,1.664461427,334180352
+signals,confirm,detached,5,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,1.9260481296000003,1.9083548200000002,334180352
+signals,confirm,extended,5,1491,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",475200,475200,0,5.9552020500000005,5.69391169,334180352
+signals,confirm,far,5,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,2.7525268802,2.7333978290000003,334180352
+signals,confirm,joint,5,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",244800,244800,14400,2.3945103334000004,2.3552284030000004,334180352
+signals,confirm,matched,5,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,2.6083112136,2.562436115,334180352
+signals,confirm,near,5,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,4800,2.7194419868,2.770640783,334180352
+signals,confirm,observable,5,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,2.8343780056,2.640367344,334180352
+signals,confirm,predict,5,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,2.1069405536000003,2.032494466,334180352
+signals,confirm,propagate,5,1491,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,3.2184556138000007,3.1734525180000004,334180352
+signals,confirm,reconstruct,5,1491,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",244800,244800,0,1.9167519982,1.943507477,334180352
+signals,confirm,rotation,5,697,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,0,0.2960955998,0.291770138,334180352
+signals,confirm,shuffled,5,1787,300,16,0.004,float64,4800,"scalar observable terms, including the known k channel",129600,129600,14400,2.7836333664,2.802828292,334180352
+metrics,pilot,ambient,3,843,300,16,0.003,float64,4800,Cartesian acceleration,14400,14400,,0.22788182266666668,0.20111868200000002,330432512
+metrics,pilot,calibrated,3,747,300,16,0.003,float64,4800,Cartesian acceleration,19200,19200,,0.909289887,0.9089703520000001,330432512
+metrics,pilot,chart,3,770,300,16,0.003,float64,4800,Cartesian acceleration,14400,14400,,0.3481698753333333,0.369280365,330432512
+metrics,pilot,conformal,3,673,300,16,0.003,float64,4800,Cartesian acceleration,14400,14400,,0.7608219813333333,0.736076547,330432512
+metrics,pilot,metric,3,747,300,16,0.003,float64,4800,Cartesian acceleration,14400,14400,,0.8680920306666667,0.9169689660000001,330432512
+metrics,confirm,ambient,5,843,300,16,0.003,float64,4800,Cartesian acceleration,14400,14400,,0.22589286520000001,0.22312862200000003,330506240
+metrics,confirm,calibrated,5,747,300,16,0.003,float64,4800,Cartesian acceleration,19200,19200,,0.8663464996,0.8892693100000001,330506240
+metrics,confirm,chart,5,770,300,16,0.003,float64,4800,Cartesian acceleration,14400,14400,,0.2967745868,0.30415060800000004,330506240
+metrics,confirm,conformal,5,673,300,16,0.003,float64,4800,Cartesian acceleration,14400,14400,,0.6889802092,0.687016158,330506240
+metrics,confirm,metric,5,747,300,16,0.003,float64,4800,Cartesian acceleration,14400,14400,,0.791600643,0.791707257,330506240
+search,pilot,rank,3,2569,300,16,0.003,float32,4800,one action mask or distance per legal successor,31140,31140,,0.30202119666666666,0.30693448,331984896
+search,pilot,value,3,1273,300,16,0.003,float32,4800,one action mask or distance per legal successor,31140,31140,,0.27413993566666667,0.276973628,331984896
+search,confirm,rank,5,2569,300,16,0.003,float32,4800,one action mask or distance per legal successor,29625,29625,,0.3044594002,0.29007847400000003,332001280
+search,confirm,value,5,1273,300,16,0.003,float32,4800,one action mask or distance per legal successor,29625,29625,,0.3143659038,0.325100871,332001280
+routes,pilot,rank,3,2569,300,16,0.003,float32,4800,one action mask or distance per legal successor,31140,31140,,0.30296614433333335,0.302271748,331857920
+routes,pilot,value,3,1273,300,16,0.003,float32,4800,one action mask or distance per legal successor,31140,31140,,0.2891994583333333,0.293486801,331857920
+routes,confirm,rank,5,2569,300,16,0.003,float32,4800,one action mask or distance per legal successor,29625,29625,,0.289975265,0.283406284,332005376
+routes,confirm,value,5,1273,300,16,0.003,float32,4800,one action mask or distance per legal successor,29625,29625,,0.29067317680000004,0.294537598,332005376
+order,pilot,pointer,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.5596931516666668,1.574605491,349130752
+order,pilot,replay,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.4818279423333334,1.516627774,349130752
+order,pilot,strict,3,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",124800,124800,,1.6242882823333336,1.595298005,349130752
+order,confirm,pointer,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.4955409266,1.4659982120000001,349655040
+order,confirm,replay,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.5053986536000001,1.472071091,349655040
+order,confirm,strict,5,7719,300,16,0.002,float32,4800,"address, rule, two derivative edges",127120,127120,,1.5382449082,1.4877925760000001,349655040

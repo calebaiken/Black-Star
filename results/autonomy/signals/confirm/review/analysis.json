@@ -1,0 +1,20 @@
+{
+  "analysis_cpu_s": 43.263734025000005,
+  "diagnostics": {
+    "collapsed": 0,
+    "max_closure": 1.9984014443252818e-15,
+    "phase_blind": 0,
+    "spectra": 360
+  },
+  "effects": 630,
+  "effects_sha256": "2b429560f03267734ab3c10fe073373ce07a28548d86ebec6d32fc62d7e936f2",
+  "group_cells": 12864,
+  "inference_cpu_s": 28.83681389099999,
+  "lock_sha256": "a4945fe8814cf60a27398d0775ad352a8ceb0426da9986091fc2a1279f77b77c",
+  "observations_sha256": "04379df1c43a86a20bee91830829d0cdbf9cdca6dc3cd34a5b8220f82b7147bc",
+  "outputs_sha256": "be1a66b4b80ed0e0915ad526dbf4efcdec820169eedd83e8b7780736295016a3",
+  "peak_analysis_bytes": 849534976,
+  "peak_inference_bytes": 363966464,
+  "rows": 51456,
+  "test_sha256": "76f140a8dc29852b9e207d83c8b0f8d3d20706073e6f9ad064e1d5ac5aa36c5f"
+}

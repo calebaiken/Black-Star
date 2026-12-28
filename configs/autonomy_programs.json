@@ -1,0 +1,19 @@
+{
+  "study": "programs",
+  "version": "autonomy-programs-1",
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "validate_every": 20, "schedule": "constant", "device": "cpu", "precision": "float32", "lr": 0.002},
+  "models": ["global", "pointer", "oracle", "attention", "iterative", "small"],
+  "doses": [0, 1, 2, 5, 10],
+  "tree": {"width": 32, "rounds": 6},
+  "small": {"width": 64, "layers": 2, "heads": 4, "context": 128},
+  "small_rate": 0.0005515,
+  "decode_limit": 64,
+  "tiers": ["local", "product", "chain"],
+  "panels": ["separate", "combo", "nested", "rational"],
+  "bootstrap": {"draws": 4000, "seed": 8210163},
+  "stages": {
+    "smoke": {"seeds": [1300], "draw": 7834561, "tier": 16, "validation": 2, "groups": [2, 2, 2, 2], "variants": 1, "steps": 6, "practice": 3},
+    "pilot": {"seeds": [1301,1302,1303], "draw": 3762954, "tier": 160, "validation": 16, "groups": [12, 16, 10, 8], "variants": 2, "practice": 60},
+    "confirm": {"seeds": [1311,1312,1313,1314,1315], "draw": 9478305, "tier": 160, "validation": 16, "groups": [24, 32, 20, 16], "variants": 3, "practice": 60}
+  }
+}

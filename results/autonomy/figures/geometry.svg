@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660" role="img" aria-labelledby="title desc">
+<title id="title">Accuracy on one chart did not transfer to another</title><desc id="desc">The same 24 great circles appear in both coordinate views. All errors are rollout NRMSE at matched observation times.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<path d="M42.00 30.00L78.00 30.00" stroke="#007770" stroke-width="6" fill="none" />
+<text x="92" y="35" fill="#007770" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.4">BLACK STAR    /    STRUCTURE AND IDENTIFICATION</text>
+<text x="1198" y="35" fill="#425e70" font-size="15" text-anchor="end" font-weight="700" letter-spacing="1">E     /    INTRINSIC GEOMETRY</text>
+<text x="42" y="80" fill="#152e42" font-size="34" text-anchor="start" font-weight="700" letter-spacing="0">Accuracy on one chart did not transfer to another</text>
+<text x="42" y="111" fill="#425e70" font-size="19" text-anchor="start" font-weight="400" letter-spacing="0">The same 24 great circles appear in both coordinate views. All errors are rollout NRMSE at matched observation times.</text>
+<path d="M42.00 135.00L1198.00 135.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="177" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Training chart and reciprocal chart</text>
+<text x="670" y="177" fill="#152e42" font-size="20" text-anchor="start" font-weight="700" letter-spacing="0">Projection without learned acceleration</text>
+<path d="M630.00 162.00L630.00 565.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<circle cx="51.00" cy="212.00" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="66" y="218" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">Training side</text>
+<circle cx="275.00" cy="212.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="290" y="218" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">Overlap</text>
+<text x="42" y="301" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Chart MLP</text>
+<path d="M367.83 290.00L502.95 300.00" stroke="#c9d4db" stroke-width="3" fill="none" />
+<circle cx="367.83" cy="290.00" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="590" y="290" fill="#33629f" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.1800</text>
+<circle cx="502.95" cy="300.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="590" y="308" fill="#bc4c2e" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.3208</text>
+<text x="42" y="349" fill="#152e42" font-size="18" text-anchor="start" font-weight="700" letter-spacing="0">Learned metric</text>
+<path d="M204.09 338.00L329.01 348.00" stroke="#c9d4db" stroke-width="3" fill="none" />
+<circle cx="204.09" cy="338.00" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="590" y="338" fill="#33629f" font-size="16" text-anchor="end" font-weight="700" letter-spacing="0">0.0095</text>
+<circle cx="329.01" cy="348.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="590" y="356" fill="#bc4c2e" font-size="16" text-anchor="end" font-weight="700" letter-spacing="0">0.1396</text>
+<text x="42" y="397" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">With speeds</text>
+<path d="M207.73 386.00L344.12 396.00" stroke="#c9d4db" stroke-width="3" fill="none" />
+<circle cx="207.73" cy="386.00" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="590" y="386" fill="#33629f" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.0133</text>
+<circle cx="344.12" cy="396.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="590" y="404" fill="#bc4c2e" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.1553</text>
+<text x="42" y="445" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Conformal</text>
+<path d="M199.78 434.00L367.46 444.00" stroke="#c9d4db" stroke-width="3" fill="none" />
+<circle cx="199.78" cy="434.00" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="590" y="434" fill="#33629f" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.0050</text>
+<circle cx="367.46" cy="444.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="590" y="452" fill="#bc4c2e" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.1796</text>
+<text x="42" y="493" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Ambient MLP</text>
+<path d="M290.79 482.00L290.79 492.00" stroke="#c9d4db" stroke-width="3" fill="none" />
+<circle cx="290.79" cy="482.00" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="590" y="482" fill="#33629f" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.0998</text>
+<circle cx="290.79" cy="492.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="590" y="500" fill="#bc4c2e" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.0998</text>
+<text x="42" y="541" fill="#152e42" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Projected MLP</text>
+<path d="M208.48 530.00L208.48 540.00" stroke="#c9d4db" stroke-width="3" fill="none" />
+<circle cx="208.48" cy="530.00" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="590" y="530" fill="#33629f" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.0140</text>
+<circle cx="208.48" cy="540.00" r="6" fill="#bc4c2e" stroke="white" stroke-width="0.4"/>
+<text x="590" y="548" fill="#bc4c2e" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.0140</text>
+<text x="195" y="258" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0</text>
+<path d="M195.00 265.00L195.00 270.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="291" y="258" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0.1</text>
+<path d="M291.00 265.00L291.00 270.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="387" y="258" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0.2</text>
+<path d="M387.00 265.00L387.00 270.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="483" y="258" fill="#425e70" font-size="16" text-anchor="middle" font-weight="400" letter-spacing="0">0.3</text>
+<path d="M483.00 265.00L483.00 270.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<path d="M195.00 270.00L520.00 270.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="670" y="218" fill="#425e70" font-size="18" text-anchor="start" font-weight="400" letter-spacing="0">Zero-field controls, original speed range</text>
+<path d="M766.00 254.00L1175.00 254.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="751" y="260" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.1</text>
+<path d="M766.00 321.00L1175.00 321.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="751" y="327" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.01</text>
+<path d="M766.00 388.00L1175.00 388.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="751" y="394" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.001</text>
+<path d="M766.00 455.00L1175.00 455.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="751" y="461" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.0001</text>
+<path d="M766.00 522.00L1175.00 522.00" stroke="#dfe8ea" stroke-width="1" fill="none" />
+<text x="751" y="528" fill="#425e70" font-size="16" text-anchor="end" font-weight="400" letter-spacing="0">0.00001</text>
+<polyline points="786.00,341.26 969.00,361.24 1152.00,381.31" stroke-linejoin="round" stroke-width="3" stroke="#33629f" fill="none" />
+<circle cx="786.00" cy="341.26" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<circle cx="969.00" cy="361.24" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<circle cx="1152.00" cy="381.31" r="6" fill="#33629f" stroke="white" stroke-width="0.4"/>
+<text x="798" y="328.261" fill="#33629f" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">Position + tangent</text>
+<polyline points="786.00,434.08 969.00,474.39 1152.00,514.72" stroke-linejoin="round" stroke-width="3" stroke="#007770" fill="none" />
+<circle cx="786.00" cy="434.08" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="969.00" cy="474.39" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<circle cx="1152.00" cy="514.72" r="6" fill="#007770" stroke="white" stroke-width="0.4"/>
+<text x="798" y="421.077" fill="#007770" font-size="17" text-anchor="start" font-weight="700" letter-spacing="0">Also restore speed</text>
+<text x="786" y="553" fill="#425e70" font-size="17" text-anchor="middle" font-weight="400" letter-spacing="0">16 steps</text>
+<text x="969" y="553" fill="#425e70" font-size="17" text-anchor="middle" font-weight="400" letter-spacing="0">32 steps</text>
+<text x="1152" y="553" fill="#425e70" font-size="17" text-anchor="middle" font-weight="400" letter-spacing="0">64 steps</text>
+<text x="42" y="591" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">The projection controls use measured initial speed only for the extra rescaling. The refinement plot has logarithmic axes.</text>
+<path d="M42.00 608.00L1198.00 608.00" stroke="#c9d4db" stroke-width="1" fill="none" />
+<text x="42" y="635" fill="#425e70" font-size="17" text-anchor="start" font-weight="400" letter-spacing="0">The chart comparison uses five paired seeds. Projection and speed rescaling are supplied procedures. Both refinements use the same orbits.</text>
+</g></svg>

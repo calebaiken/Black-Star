@@ -1,0 +1,56 @@
+{
+  "confirm": {
+    "anchors": 180,
+    "expressions": 540,
+    "groups": 90,
+    "layouts": 360,
+    "points": 27,
+    "strata": {
+      "11/*/nonzero": 5,
+      "11/*/real": 5,
+      "11/+/nonzero": 5,
+      "11/+/real": 5,
+      "11/-/nonzero": 5,
+      "11/-/real": 5,
+      "12/*/nonzero": 5,
+      "12/*/real": 5,
+      "12/+/nonzero": 5,
+      "12/+/real": 5,
+      "12/-/nonzero": 5,
+      "12/-/real": 5,
+      "13/*/nonzero": 5,
+      "13/*/real": 5,
+      "13/+/nonzero": 5,
+      "13/+/real": 5,
+      "13/-/nonzero": 5,
+      "13/-/real": 5
+    }
+  },
+  "pilot": {
+    "anchors": 72,
+    "expressions": 216,
+    "groups": 36,
+    "layouts": 144,
+    "points": 27,
+    "strata": {
+      "11/*/nonzero": 2,
+      "11/*/real": 2,
+      "11/+/nonzero": 2,
+      "11/+/real": 2,
+      "11/-/nonzero": 2,
+      "11/-/real": 2,
+      "12/*/nonzero": 2,
+      "12/*/real": 2,
+      "12/+/nonzero": 2,
+      "12/+/real": 2,
+      "12/-/nonzero": 2,
+      "12/-/real": 2,
+      "13/*/nonzero": 2,
+      "13/*/real": 2,
+      "13/+/nonzero": 2,
+      "13/+/real": 2,
+      "13/-/nonzero": 2,
+      "13/-/real": 2
+    }
+  }
+}

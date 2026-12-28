@@ -6,6 +6,12 @@ wheel includes the Python library and CLI. It omits study scripts under
 `examples/`, settings, trained weights and recorded data. Do not write to
 `results/` when repeating an experiment.
 
+For **structure and identification**, the [CPU guide](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)
+covers public result checks, interrupted smoke runs, full paired replay,
+isolated wheels and portable model packs. Start with
+`python -m examples.review_autonomy` and the [evidence index](results/autonomy/README.md).
+Released groups are regression fixtures.
+
 For **auxiliary latent prediction**, [follow the JEPA guide](JEPA_REPRODUCTION.md).
 It includes Linux and PowerShell commands for public recounts, separate
 smoke cases, strict paired refits, deployment without the training head

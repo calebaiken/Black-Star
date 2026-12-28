@@ -1,0 +1,14 @@
+{
+  "study": "routes",
+  "version": "autonomy-routes-1",
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "lr": 0.003, "validate_every": 30, "schedule": "constant", "device": "cpu", "precision": "float32"},
+  "width": 24,
+  "budget": {"nodes": 12, "calls": 16},
+  "early": {"nodes": 5, "calls": 6},
+  "bootstrap": {"draws": 4000, "seed": 86235928},
+  "stages": {
+    "smoke": {"seeds": [2000], "draw": 795920, "train": 16, "validation": 4, "repeats": [1,1], "steps": 4},
+    "pilot": {"seeds": [2001,2002,2003], "draw": 373293, "train": 320, "validation": 24, "repeats": [4,2]},
+    "confirm": {"seeds": [2011,2012,2013,2014,2015], "draw": 675722, "train": 320, "validation": 24, "repeats": [12,6]}
+  }
+}

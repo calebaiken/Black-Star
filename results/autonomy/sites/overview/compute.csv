@@ -1,0 +1,3 @@
+study,stage,fits,updates,presentations,restarts,checkpoints,update_cpu_s,fit_elapsed_s,inference_cpu_s,analysis_cpu_s,peak_bytes,prediction_jobs,comparisons
+sites,pilot,21,6300,100800,7,63,41.144851811,45.850172628997825,1.4030022939999987,1.1057714620000003,358387712,22,72
+sites,confirm,35,10500,168000,7,105,59.44609130600001,66.49126726498798,5.927637974000001,4.679967028999998,358875136,36,72

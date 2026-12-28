@@ -1,0 +1,48 @@
+{
+  "cells": [
+    [
+      "rank",
+      1711
+    ],
+    [
+      "value",
+      1711
+    ],
+    [
+      "rank",
+      1712
+    ],
+    [
+      "value",
+      1712
+    ],
+    [
+      "rank",
+      1713
+    ],
+    [
+      "value",
+      1713
+    ],
+    [
+      "rank",
+      1714
+    ],
+    [
+      "value",
+      1714
+    ],
+    [
+      "rank",
+      1715
+    ],
+    [
+      "value",
+      1715
+    ]
+  ],
+  "confirmation_sha256": "01e6c717e9040c04ef73bc3d2654b122f411de9b8f1b0594019936262d62bb35",
+  "decision": "retain complete registered grid, last update",
+  "design_sha256": "edbbde97f384e7c5a5bd61d52c441871af5b06cb0033764648ae3c419f8c5a18",
+  "pilot_sha256": "d17343e7916a897e5b952a3b6d571278cd17cca17ccc5a6b296db88daa45b443"
+}

@@ -1,0 +1,391 @@
+{
+  "confirm": {
+    "actual_predictions_checked": 4140,
+    "panels": {
+      "combo": {
+        "example_conflicts": [
+          {
+            "conflicts": {
+              "address": [
+                "*",
+                "**"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": false,
+            "input": {
+              "domain": "real",
+              "text": "(((x+(x**3))*8)*((x-(7*x))**2))"
+            }
+          },
+          {
+            "conflicts": {
+              "address": [
+                "**"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": true,
+            "input": {
+              "domain": "real",
+              "text": "(((x+x)*((x*x)**3))-(x**3))"
+            }
+          }
+        ],
+        "groups": 32,
+        "possible_groups": {
+          "address": 1,
+          "binding": 22,
+          "equivalent": 2,
+          "joint": 1,
+          "rule": 22
+        },
+        "possible_views": {
+          "address": 9,
+          "binding": 198,
+          "equivalent": 18,
+          "joint": 9,
+          "rule": 198
+        },
+        "views_per_group": 9
+      },
+      "nested": {
+        "example_conflicts": [
+          {
+            "conflicts": {
+              "address": [
+                "*",
+                "**",
+                "+"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": false,
+            "input": {
+              "domain": "real",
+              "text": "(((((x*10)-x)**2)*(3+((x**3)+x)))+((2+x)**4))"
+            }
+          },
+          {
+            "conflicts": {
+              "address": [
+                "**"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": true,
+            "input": {
+              "domain": "real",
+              "text": "(((x**2)*(((x*x)-5)**2))+(((x*x)-9)**4))"
+            }
+          }
+        ],
+        "groups": 20,
+        "possible_groups": {
+          "address": 0,
+          "binding": 16,
+          "equivalent": 2,
+          "joint": 0,
+          "rule": 16
+        },
+        "possible_views": {
+          "address": 0,
+          "binding": 144,
+          "equivalent": 18,
+          "joint": 0,
+          "rule": 144
+        },
+        "views_per_group": 9
+      },
+      "rational": {
+        "example_conflicts": [
+          {
+            "conflicts": {
+              "address": [
+                "*",
+                "**"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": false,
+            "input": {
+              "domain": "nonzero",
+              "text": "((3-((13-(x**2))*(((x*(-13))+10)**3))))/x"
+            }
+          },
+          {
+            "conflicts": {
+              "address": [
+                "**"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": true,
+            "input": {
+              "domain": "nonzero",
+              "text": "((((((x**3)-(-12))**3)*(x**4))+3))/x"
+            }
+          }
+        ],
+        "groups": 16,
+        "possible_groups": {
+          "address": 1,
+          "binding": 13,
+          "equivalent": 4,
+          "joint": 1,
+          "rule": 13
+        },
+        "possible_views": {
+          "address": 9,
+          "binding": 117,
+          "equivalent": 36,
+          "joint": 9,
+          "rule": 117
+        },
+        "views_per_group": 9
+      },
+      "separate": {
+        "example_conflicts": [
+          {
+            "conflicts": {
+              "address": [
+                "**",
+                "-"
+              ],
+              "binding": [
+                "**"
+              ],
+              "rule": [
+                "**"
+              ]
+            },
+            "equivalent_possible": false,
+            "input": {
+              "domain": "real",
+              "text": "((((x-5)+x)**2)-(((-9)**4)*x))"
+            }
+          },
+          {
+            "conflicts": {
+              "address": [
+                "**"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": true,
+            "input": {
+              "domain": "real",
+              "text": "((((x**2)+(-12))**2)-(((-5)+x)*x))"
+            }
+          }
+        ],
+        "groups": 24,
+        "possible_groups": {
+          "address": 4,
+          "binding": 16,
+          "equivalent": 6,
+          "joint": 3,
+          "rule": 16
+        },
+        "possible_views": {
+          "address": 36,
+          "binding": 144,
+          "equivalent": 54,
+          "joint": 27,
+          "rule": 144
+        },
+        "views_per_group": 9
+      }
+    }
+  },
+  "pilot": {
+    "actual_predictions_checked": 828,
+    "panels": {
+      "combo": {
+        "example_conflicts": [
+          {
+            "conflicts": {
+              "address": [
+                "*"
+              ],
+              "binding": [
+                "*"
+              ],
+              "rule": [
+                "*"
+              ]
+            },
+            "equivalent_possible": false,
+            "input": {
+              "domain": "real",
+              "text": "((4*8)-(((x*x)+8)*((8-(x*3))**2)))"
+            }
+          }
+        ],
+        "groups": 16,
+        "possible_groups": {
+          "address": 1,
+          "binding": 10,
+          "equivalent": 1,
+          "joint": 1,
+          "rule": 9
+        },
+        "possible_views": {
+          "address": 6,
+          "binding": 60,
+          "equivalent": 6,
+          "joint": 6,
+          "rule": 54
+        },
+        "views_per_group": 6
+      },
+      "nested": {
+        "example_conflicts": [
+          {
+            "conflicts": {
+              "address": [
+                "*",
+                "+"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": false,
+            "input": {
+              "domain": "real",
+              "text": "((((10-x)**4)*((4+x)*10))+((x+x)**2))"
+            }
+          }
+        ],
+        "groups": 10,
+        "possible_groups": {
+          "address": 3,
+          "binding": 8,
+          "equivalent": 3,
+          "joint": 3,
+          "rule": 8
+        },
+        "possible_views": {
+          "address": 18,
+          "binding": 48,
+          "equivalent": 18,
+          "joint": 18,
+          "rule": 48
+        },
+        "views_per_group": 6
+      },
+      "rational": {
+        "example_conflicts": [
+          {
+            "conflicts": {
+              "address": [
+                "*",
+                "**"
+              ],
+              "binding": [
+                "*",
+                "**"
+              ],
+              "rule": [
+                "*",
+                "**"
+              ]
+            },
+            "equivalent_possible": false,
+            "input": {
+              "domain": "nonzero",
+              "text": "(((((12**2)+x)*((x+(2*10))**3))+(4-3)))/x"
+            }
+          },
+          {
+            "conflicts": {
+              "address": [
+                "**"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": true,
+            "input": {
+              "domain": "nonzero",
+              "text": "((((x*x)**2)*((x**3)-x)))/x"
+            }
+          }
+        ],
+        "groups": 8,
+        "possible_groups": {
+          "address": 0,
+          "binding": 4,
+          "equivalent": 1,
+          "joint": 0,
+          "rule": 4
+        },
+        "possible_views": {
+          "address": 0,
+          "binding": 24,
+          "equivalent": 6,
+          "joint": 0,
+          "rule": 24
+        },
+        "views_per_group": 6
+      },
+      "separate": {
+        "example_conflicts": [
+          {
+            "conflicts": {
+              "address": [
+                "*",
+                "+",
+                "-"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": false,
+            "input": {
+              "domain": "real",
+              "text": "(((7+(x+(x**2)))-5)*(x-((-9)*x)))"
+            }
+          },
+          {
+            "conflicts": {
+              "address": [
+                "*"
+              ],
+              "binding": [],
+              "rule": []
+            },
+            "equivalent_possible": true,
+            "input": {
+              "domain": "real",
+              "text": "((x*x)-(x-(x*7)))"
+            }
+          }
+        ],
+        "groups": 12,
+        "possible_groups": {
+          "address": 1,
+          "binding": 9,
+          "equivalent": 4,
+          "joint": 1,
+          "rule": 8
+        },
+        "possible_views": {
+          "address": 6,
+          "binding": 54,
+          "equivalent": 24,
+          "joint": 6,
+          "rule": 48
+        },
+        "views_per_group": 6
+      }
+    }
+  }
+}

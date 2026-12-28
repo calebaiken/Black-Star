@@ -1,0 +1,2726 @@
+{
+  "confirm": {
+    "examples": {
+      "context": {
+        "active_exact": {
+          "answer": "928*x**3+5220*x**2+8700*x+3625",
+          "index": 7,
+          "job": "context-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "((((5+(x+x))**3)*x)*(5+(6*4)))"
+        },
+        "canonical": {
+          "answer": "-48*x**2-256*x-246",
+          "index": 1,
+          "job": "context-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "text": "((5*((2*x)+4))-(x*(((x+4)*4)**2)))"
+        },
+        "inactive_only": {
+          "answer": "25*x**4-156*x**3-36*x**2+1376*x-1344",
+          "index": 83,
+          "job": "context-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "(((5*(5+x))-4)*(x*((x-(6-(4-2)))**3)))"
+        },
+        "wrong": {
+          "answer": "820*x**3-7872*x**2+23616*x-20992",
+          "index": 78,
+          "job": "context-2111-last",
+          "nonzero_at_root": [
+            3
+          ],
+          "nonzero_local": [
+            3
+          ],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "((((x-(6-(x-2)))**3)*x)*(((4+5)*5)-4))"
+        }
+      },
+      "exact": {
+        "canonical": {
+          "answer": "-192*x**2",
+          "index": 0,
+          "job": "exact",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "text": "((5*((2*4)+4))-(x*(((x+x)*4)**2)))"
+        }
+      },
+      "global": {
+        "active_exact": {
+          "answer": "5*x**4-16*x**3+32*x-16",
+          "index": 183,
+          "job": "global-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "text": "(((((x+3)-5)**3)*x)*(4-(2-x)))"
+        },
+        "wrong": {
+          "answer": "-x**4+10*x**3-12*x**2-2*x+5",
+          "index": 51,
+          "job": "global-2113-last",
+          "nonzero_at_root": [
+            5
+          ],
+          "nonzero_local": [
+            5
+          ],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "text": "((5-((x-2)+2))*(x*((5-(4+x))**3)))"
+        }
+      },
+      "indexed": {
+        "active_exact": {
+          "answer": "20*x**4+548*x**3+4851*x**2+14278*x+6655",
+          "index": 6,
+          "job": "indexed-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ]
+          ],
+          "text": "((((5+(6+x))**3)*x)*(5+(x*4)))"
+        },
+        "canonical": {
+          "answer": "-15360*x**4+110592*x**3-276480*x**2+270336*x-73728",
+          "index": 264,
+          "job": "indexed-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "text": "((((((x*2)-4)*4)**3)*x)*((3-x)*6))"
+        },
+        "wrong": {
+          "answer": "-13*x**6-39*x**5+234*x**4+468*x**3-1404*x**2-1404*x+2808",
+          "index": 15,
+          "job": "indexed-2111-last",
+          "nonzero_at_root": [
+            2
+          ],
+          "nonzero_local": [
+            2
+          ],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ]
+          ],
+          "text": "(((((x*x)-6)**3)*x)*(3-(4*4)))"
+        }
+      },
+      "ordered": {
+        "active_exact": {
+          "answer": "20*x**4+548*x**3+4851*x**2+14278*x+6655",
+          "index": 6,
+          "job": "ordered-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ]
+          ],
+          "text": "((((5+(6+x))**3)*x)*(5+(x*4)))"
+        },
+        "wrong": {
+          "answer": "8*x**2+24*x+17",
+          "index": 33,
+          "job": "ordered-2111-last",
+          "nonzero_at_root": [
+            2
+          ],
+          "nonzero_local": [
+            2
+          ],
+          "program": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ]
+          ],
+          "text": "((((((2*x)+2)+2)**2)*x)+(2+((x-5)-2)))"
+        }
+      },
+      "pointer": {
+        "active_exact": {
+          "answer": "-192*x**2",
+          "index": 0,
+          "job": "pointer-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "text": "((5*((2*4)+4))-(x*(((x+x)*4)**2)))"
+        },
+        "canonical": {
+          "answer": "-48*x**2-256*x-246",
+          "index": 1,
+          "job": "pointer-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "text": "((5*((2*x)+4))-(x*(((x+4)*4)**2)))"
+        },
+        "wrong": {
+          "answer": "-108*x**3+864*x**2-2160*x+1692",
+          "index": 104,
+          "job": "pointer-2111-last",
+          "nonzero_at_root": [
+            2
+          ],
+          "nonzero_local": [
+            2
+          ],
+          "program": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ]
+          ],
+          "text": "(((((4-(2+x))*6)**3)*x)+(6*(4-(x*6))))"
+        }
+      },
+      "upward": {
+        "canonical": {
+          "answer": "-192*x**2",
+          "index": 0,
+          "job": "upward-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "text": "((5*((2*4)+4))-(x*(((x+x)*4)**2)))"
+        },
+        "inactive_only": {
+          "answer": "-12*x**2+40*x-25",
+          "index": 3,
+          "job": "upward-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "text": "(((5*3)-5)-(((x-(5-x))**2)*x))"
+        }
+      },
+      "weighted": {
+        "canonical": {
+          "answer": "-192*x**2",
+          "index": 0,
+          "job": "weighted-2111-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "text": "((5*((2*4)+4))-(x*(((x+x)*4)**2)))"
+        },
+        "inactive_only": {
+          "answer": "-192*x**2",
+          "index": 0,
+          "job": "weighted-2113-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "text": "((5*((2*4)+4))-(x*(((x+x)*4)**2)))"
+        }
+      }
+    },
+    "jobs": {
+      "context-2111-last": {
+        "active_exact": 108,
+        "cancellation": 0,
+        "canonical": 136,
+        "dead_path": 0,
+        "equivalent": 247,
+        "expressions": 324,
+        "inactive_only": 3,
+        "no_answer": 76,
+        "root_insertions": 98,
+        "status_abstain": 76,
+        "wrong": 1
+      },
+      "context-2112-last": {
+        "active_exact": 84,
+        "cancellation": 0,
+        "canonical": 149,
+        "dead_path": 0,
+        "equivalent": 233,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 82,
+        "root_insertions": 78,
+        "status_abstain": 82,
+        "wrong": 9
+      },
+      "context-2113-last": {
+        "active_exact": 113,
+        "cancellation": 0,
+        "canonical": 129,
+        "dead_path": 0,
+        "equivalent": 242,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 60,
+        "root_insertions": 103,
+        "status_abstain": 60,
+        "wrong": 22
+      },
+      "context-2114-last": {
+        "active_exact": 71,
+        "cancellation": 0,
+        "canonical": 121,
+        "dead_path": 0,
+        "equivalent": 192,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 120,
+        "root_insertions": 66,
+        "status_abstain": 120,
+        "wrong": 12
+      },
+      "context-2115-last": {
+        "active_exact": 123,
+        "cancellation": 0,
+        "canonical": 117,
+        "dead_path": 0,
+        "equivalent": 240,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 82,
+        "root_insertions": 107,
+        "status_abstain": 82,
+        "wrong": 2
+      },
+      "exact": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 324,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "global-2111-last": {
+        "active_exact": 3,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 3,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 321,
+        "status_abstain": 321,
+        "wrong": 0
+      },
+      "global-2112-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 324,
+        "status_abstain": 324,
+        "wrong": 0
+      },
+      "global-2113-last": {
+        "active_exact": 6,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 6,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 312,
+        "status_abstain": 312,
+        "wrong": 6
+      },
+      "global-2114-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 321,
+        "status_abstain": 321,
+        "wrong": 3
+      },
+      "global-2115-last": {
+        "active_exact": 6,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 6,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 309,
+        "status_abstain": 309,
+        "wrong": 9
+      },
+      "indexed-2111-last": {
+        "active_exact": 6,
+        "cancellation": 0,
+        "canonical": 1,
+        "dead_path": 0,
+        "equivalent": 7,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 305,
+        "status_abstain": 305,
+        "wrong": 12
+      },
+      "indexed-2112-last": {
+        "active_exact": 1,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 1,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 320,
+        "root_insertions": 1,
+        "status_abstain": 320,
+        "wrong": 3
+      },
+      "indexed-2113-last": {
+        "active_exact": 5,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 5,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 308,
+        "status_abstain": 308,
+        "wrong": 11
+      },
+      "indexed-2114-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 322,
+        "status_abstain": 322,
+        "wrong": 2
+      },
+      "indexed-2115-last": {
+        "active_exact": 3,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 3,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 307,
+        "status_abstain": 307,
+        "wrong": 14
+      },
+      "ordered-2111-last": {
+        "active_exact": 6,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 6,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 309,
+        "status_abstain": 309,
+        "wrong": 9
+      },
+      "ordered-2112-last": {
+        "active_exact": 1,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 1,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 317,
+        "status_abstain": 317,
+        "wrong": 6
+      },
+      "ordered-2113-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 320,
+        "status_abstain": 320,
+        "wrong": 4
+      },
+      "ordered-2114-last": {
+        "active_exact": 3,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 3,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 305,
+        "root_insertions": 1,
+        "status_abstain": 305,
+        "wrong": 16
+      },
+      "ordered-2115-last": {
+        "active_exact": 1,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 1,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 313,
+        "status_abstain": 313,
+        "wrong": 10
+      },
+      "pointer-2111-last": {
+        "active_exact": 69,
+        "cancellation": 0,
+        "canonical": 129,
+        "dead_path": 0,
+        "equivalent": 198,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 123,
+        "root_insertions": 60,
+        "status_abstain": 123,
+        "wrong": 3
+      },
+      "pointer-2112-last": {
+        "active_exact": 117,
+        "cancellation": 0,
+        "canonical": 141,
+        "dead_path": 0,
+        "equivalent": 258,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 66,
+        "root_insertions": 108,
+        "status_abstain": 66,
+        "wrong": 0
+      },
+      "pointer-2113-last": {
+        "active_exact": 156,
+        "cancellation": 0,
+        "canonical": 132,
+        "dead_path": 0,
+        "equivalent": 288,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 33,
+        "root_insertions": 135,
+        "status_abstain": 33,
+        "wrong": 3
+      },
+      "pointer-2114-last": {
+        "active_exact": 87,
+        "cancellation": 0,
+        "canonical": 114,
+        "dead_path": 0,
+        "equivalent": 201,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 114,
+        "root_insertions": 78,
+        "status_abstain": 114,
+        "wrong": 9
+      },
+      "pointer-2115-last": {
+        "active_exact": 114,
+        "cancellation": 0,
+        "canonical": 123,
+        "dead_path": 0,
+        "equivalent": 237,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 75,
+        "root_insertions": 96,
+        "status_abstain": 75,
+        "wrong": 12
+      },
+      "upward-2111-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 228,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 96,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "upward-2112-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 324,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "upward-2113-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 243,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 81,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "upward-2114-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 324,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "upward-2115-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 324,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "weighted-2111-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 324,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "weighted-2112-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 324,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "weighted-2113-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 243,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 81,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "weighted-2114-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 324,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "weighted-2115-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 324,
+        "dead_path": 0,
+        "equivalent": 324,
+        "expressions": 324,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      }
+    },
+    "points": 27
+  },
+  "pilot": {
+    "examples": {
+      "context": {
+        "active_exact": {
+          "answer": "675*z**2+2",
+          "index": 2,
+          "job": "context-2101-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "(((6+z)*2)+(z*(((5+(2*5))*z)**2)))"
+        },
+        "canonical": {
+          "answer": "-1536*x**3+2304*x**2",
+          "index": 0,
+          "job": "context-2101-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "((2*(6-(3*x)))*(x*(((3+5)*x)**2)))"
+        },
+        "wrong": {
+          "answer": "17500*x**3-30375*x**2+17550*x-3377",
+          "index": 47,
+          "job": "context-2101-last",
+          "nonzero_at_root": [
+            5
+          ],
+          "nonzero_local": [
+            5
+          ],
+          "program": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0
+            ]
+          ],
+          "text": "((2*(3-(x+3)))+(x*((((x*5)-3)*5)**3)))"
+        }
+      },
+      "exact": {
+        "canonical": {
+          "answer": "-1536*x**3+2304*x**2",
+          "index": 0,
+          "job": "exact",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "((2*(6-(3*x)))*(x*(((3+5)*x)**2)))"
+        }
+      },
+      "global": {
+        "active_exact": {
+          "answer": "5*z**4+128*z**3+1152*z**2+4096*z+4096",
+          "index": 58,
+          "job": "global-2101-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "text": "(((z+6)+2)*(z*((2+(z+6))**3)))"
+        },
+        "wrong": {
+          "answer": "7*x**6+21*x**5+42*x**4+84*x**3+84*x**2+84*x+56",
+          "index": 21,
+          "job": "global-2101-last",
+          "nonzero_at_root": [
+            2
+          ],
+          "nonzero_local": [
+            2
+          ],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "text": "(((((x*x)+2)**3)*x)*(2+(5-(5-5))))"
+        }
+      },
+      "indexed": {
+        "active_exact": {
+          "answer": "5*z**4+128*z**3+1152*z**2+4096*z+4096",
+          "index": 58,
+          "job": "indexed-2101-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "text": "(((z+6)+2)*(z*((2+(z+6))**3)))"
+        },
+        "wrong": {
+          "answer": "7*x**6+21*x**5+42*x**4+84*x**3+84*x**2+84*x+56",
+          "index": 21,
+          "job": "indexed-2101-last",
+          "nonzero_at_root": [
+            2
+          ],
+          "nonzero_local": [
+            2
+          ],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "text": "(((((x*x)+2)**3)*x)*(2+(5-(5-5))))"
+        }
+      },
+      "ordered": {
+        "active_exact": {
+          "answer": "5*x**4+128*x**3+1152*x**2+4096*x+4096",
+          "index": 71,
+          "job": "ordered-2101-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "text": "(((((6+x)+2)**3)*x)*(2+(6+x)))"
+        },
+        "wrong": {
+          "answer": "x**4+2*x**3-8*x**2-8*x+16",
+          "index": 44,
+          "job": "ordered-2101-last",
+          "nonzero_at_root": [
+            2
+          ],
+          "nonzero_local": [
+            2
+          ],
+          "program": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "text": "(((((x*x)-4)**2)*x)+(2-(6-6)))"
+        }
+      },
+      "pointer": {
+        "active_exact": {
+          "answer": "-30*x**4-240*x**3-450*x**2",
+          "index": 1,
+          "job": "pointer-2101-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "text": "((2*(6-(3*3)))*(x*(((x+5)*x)**2)))"
+        },
+        "canonical": {
+          "answer": "-1536*x**3+2304*x**2",
+          "index": 0,
+          "job": "pointer-2101-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "((2*(6-(3*x)))*(x*(((3+5)*x)**2)))"
+        },
+        "wrong": {
+          "answer": "3*x**2+36*x+81",
+          "index": 7,
+          "job": "pointer-2102-last",
+          "nonzero_at_root": [
+            0
+          ],
+          "nonzero_local": [
+            0,
+            1
+          ],
+          "program": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "((3-(3+(2-x)))+(x*((((3-6)-6)-x)**2)))"
+        }
+      },
+      "upward": {
+        "canonical": {
+          "answer": "-1536*x**3+2304*x**2",
+          "index": 0,
+          "job": "upward-2101-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "((2*(6-(3*x)))*(x*(((3+5)*x)**2)))"
+        }
+      },
+      "weighted": {
+        "canonical": {
+          "answer": "-1536*x**3+2304*x**2",
+          "index": 0,
+          "job": "weighted-2101-last",
+          "nonzero_at_root": [],
+          "nonzero_local": [],
+          "program": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "text": "((2*(6-(3*x)))*(x*(((3+5)*x)**2)))"
+        }
+      }
+    },
+    "jobs": {
+      "context-2101-last": {
+        "active_exact": 23,
+        "cancellation": 0,
+        "canonical": 34,
+        "dead_path": 0,
+        "equivalent": 57,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 49,
+        "root_insertions": 20,
+        "status_abstain": 49,
+        "wrong": 2
+      },
+      "context-2102-last": {
+        "active_exact": 33,
+        "cancellation": 0,
+        "canonical": 46,
+        "dead_path": 0,
+        "equivalent": 79,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 29,
+        "root_insertions": 27,
+        "status_abstain": 29,
+        "wrong": 0
+      },
+      "context-2103-last": {
+        "active_exact": 37,
+        "cancellation": 0,
+        "canonical": 40,
+        "dead_path": 0,
+        "equivalent": 77,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 31,
+        "root_insertions": 32,
+        "status_abstain": 31,
+        "wrong": 0
+      },
+      "exact": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 108,
+        "dead_path": 0,
+        "equivalent": 108,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "global-2101-last": {
+        "active_exact": 3,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 3,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 102,
+        "status_abstain": 102,
+        "wrong": 3
+      },
+      "global-2102-last": {
+        "active_exact": 3,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 3,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 105,
+        "status_abstain": 105,
+        "wrong": 0
+      },
+      "global-2103-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 102,
+        "status_abstain": 102,
+        "wrong": 6
+      },
+      "indexed-2101-last": {
+        "active_exact": 3,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 3,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 101,
+        "status_abstain": 101,
+        "wrong": 4
+      },
+      "indexed-2102-last": {
+        "active_exact": 1,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 1,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 107,
+        "status_abstain": 107,
+        "wrong": 0
+      },
+      "indexed-2103-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 102,
+        "status_abstain": 102,
+        "wrong": 6
+      },
+      "ordered-2101-last": {
+        "active_exact": 1,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 1,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 100,
+        "status_abstain": 100,
+        "wrong": 7
+      },
+      "ordered-2102-last": {
+        "active_exact": 1,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "equivalent": 1,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 107,
+        "status_abstain": 107,
+        "wrong": 0
+      },
+      "ordered-2103-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 0,
+        "dead_path": 0,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 103,
+        "status_abstain": 103,
+        "wrong": 5
+      },
+      "pointer-2101-last": {
+        "active_exact": 39,
+        "cancellation": 0,
+        "canonical": 39,
+        "dead_path": 0,
+        "equivalent": 78,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 30,
+        "root_insertions": 33,
+        "status_abstain": 30,
+        "wrong": 0
+      },
+      "pointer-2102-last": {
+        "active_exact": 39,
+        "cancellation": 0,
+        "canonical": 36,
+        "dead_path": 0,
+        "equivalent": 75,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 30,
+        "root_insertions": 30,
+        "status_abstain": 30,
+        "wrong": 3
+      },
+      "pointer-2103-last": {
+        "active_exact": 51,
+        "cancellation": 0,
+        "canonical": 39,
+        "dead_path": 0,
+        "equivalent": 90,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 18,
+        "root_insertions": 45,
+        "status_abstain": 18,
+        "wrong": 0
+      },
+      "upward-2101-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 108,
+        "dead_path": 0,
+        "equivalent": 108,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "upward-2102-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 108,
+        "dead_path": 0,
+        "equivalent": 108,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "upward-2103-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 108,
+        "dead_path": 0,
+        "equivalent": 108,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "weighted-2101-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 108,
+        "dead_path": 0,
+        "equivalent": 108,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "weighted-2102-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 108,
+        "dead_path": 0,
+        "equivalent": 108,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      },
+      "weighted-2103-last": {
+        "active_exact": 0,
+        "cancellation": 0,
+        "canonical": 108,
+        "dead_path": 0,
+        "equivalent": 108,
+        "expressions": 108,
+        "inactive_only": 0,
+        "no_answer": 0,
+        "wrong": 0
+      }
+    },
+    "points": 27
+  }
+}

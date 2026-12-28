@@ -1,0 +1,26 @@
+{
+  "study": "laws",
+  "version": "autonomy-laws-1",
+  "training": {"steps": 300, "batch": 16, "clip": 1.0, "validate_every": 30, "schedule": "constant", "device": "cpu", "precision": "float64", "lr": 0.003},
+  "models": {
+    "clock": ["direct", "initial", "basis", "potential", "hybrid"],
+    "graph": ["direct", "initial", "basis", "equivariant", "potential", "hybrid"]
+  },
+  "codes": 12,
+  "width": 32,
+  "clock": {"window": 9, "spacing": 0.125, "dt": 0.05, "steps": 240, "panels": ["id","large","novel","noise"]},
+  "graph": {"window": 9, "spacing": 0.1, "dt": 0.04, "steps": 100, "panels": ["id","large","novel","noise","star"]},
+  "observations": [1,2,4,9],
+  "noise": 0.01,
+  "max_state": 64,
+  "cap": 10.0,
+  "jacobian_step": 0.00001,
+  "probes": 12,
+  "reference": {"rtol": 2e-12, "atol": 2e-14, "looser_factor": 100, "max": 0.000002},
+  "bootstrap": {"draws": 4000, "seed": 9873381},
+  "stages": {
+    "smoke": {"seeds": [1400], "draw": 193657, "train": 80, "valid_groups": 2, "groups": 2, "steps": 4, "length": 8},
+    "pilot": {"seeds": [1401,1402,1403], "draw": 774106, "train": 480, "valid_groups": 6, "groups": 8},
+    "confirm": {"seeds": [1411,1412,1413,1414,1415], "draw": 135798, "train": 480, "valid_groups": 8, "groups": 20}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "cases": 216,
+  "comparisons": 1296,
+  "mismatched_programs": {
+    "upward10_sweep-1801": 0,
+    "upward10_sweep-1802": 0,
+    "upward10_sweep-1803": 0,
+    "upward6_sweep-1801": 0,
+    "upward6_sweep-1802": 0,
+    "upward6_sweep-1803": 0
+  },
+  "occurrences": 10152,
+  "operators": 4968,
+  "padded_per_round": 11232,
+  "synchronous_dependency_rows": 168480
+}

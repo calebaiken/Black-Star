@@ -1,0 +1,44 @@
+{
+  "audit": {
+    "confirm": {
+      "expressions": 324,
+      "groups": 54,
+      "views": 162
+    },
+    "final_keys_shapes_layouts": [
+      24481,
+      3326,
+      6696
+    ],
+    "pilot": {
+      "expressions": 108,
+      "groups": 18,
+      "views": 54
+    },
+    "prior_keys_shapes_layouts": [
+      24157,
+      3164,
+      6372
+    ],
+    "smoke": {
+      "expressions": 54,
+      "groups": 9,
+      "views": 27
+    }
+  },
+  "config_sha256": "b09dac9ddf8ef79c2ff27dad4b119ee3d8168e36dad053472e2e608bd4f3c1d2",
+  "records": {
+    "confirm_banks": "5030a867054a2a7fece7e4ef04b266c4e8ba55a11b7be27f1b445a3b234eaa4e",
+    "confirm_development": "e50bee4fec769cd4482fce434136c1f4997a2bff09035c8871ab2b98feaf7518",
+    "confirm_reference": "1903bf0fde3ba5b3f3c99a2d232cc5cf3aa8887a31264d08a066e0fb9bc974a1",
+    "confirm_test": "635182d03598c925c37e6bb25cef7843376e052e169f0fef6e0b3b73eb2ca2a8",
+    "pilot_banks": "2c570992b015f7dba4f5a34dc23553bd3b6c0d0ab87a10f802815c5e5e1e903e",
+    "pilot_development": "18ad476fa4a06f93b4fea4319d78432f24594930b872188fd0b4e1b576be907c",
+    "pilot_reference": "fa7d18f2852df0842ab6464938bb69323a26c037704cb1d68b1f4e7e74504314",
+    "pilot_test": "6807fe8568c03c44ee90881d0ba1ecec53a0f3dd82d0116efbb055da43166b64",
+    "smoke_banks": "556427984f6c9aca2029c34ccb398261d2e62b4c48e2aa7ad104653c44d9ed94",
+    "smoke_development": "5822f521927e5936f064bac1d4c1aa101e55af3f29d894e452d5633e82488299",
+    "smoke_reference": "cd395ee0989dd79ee00d8310a58a35fedbce013b6b0ad22bc2c11205443a22d3",
+    "smoke_test": "6df5006510a1b3267a1e1b47fd1c473bb66712b61d8cb677cdde2309a8118c77"
+  }
+}

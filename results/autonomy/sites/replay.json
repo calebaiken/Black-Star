@@ -1,0 +1,82 @@
+{
+  "confirm": {
+    "analysis_cpu_s": 3.4460933489999945,
+    "effects": 72,
+    "file_matches": 70,
+    "first_restarts": 7,
+    "fits": 35,
+    "inference_cpu_s": 6.316532153999901,
+    "observations_sha256": "b2836e74c7e96f43eef793d0ca7fc799ef05eac4fc5eb7bfd936ad9727b96e11",
+    "outputs_sha256": "5d601eb9e07cf98725fb93f7f6c02b7751b44c1c99e0636b3b3eb7f83d2e5b35",
+    "peak_bytes": 451956736,
+    "prediction_matches": 36,
+    "repeat_restarts": 0,
+    "replay_files_sha256": "483bc627b4b534978feec47126059035cdbb685ba6346746bee34795b407251c",
+    "reports": {
+      "effects.json.gz": "9357aa51b42eda172ae855c2cd304920dfa849276a9c562dd99d76675b2d83b6",
+      "means.csv": "b121f8f78630e5e597b02cd4e72cc1c42f76d13f0897128803252281a7725c18",
+      "paired.csv": "87d3bcd86bec5973bbe14fe9fc4d323834b493dbc17a47e06c009d2fd58ee316",
+      "per_seed.csv": "43e1f27eda793a4dd1ae323e35b6e0187ed7ada7edd4385c908307ec0ad639ef"
+    },
+    "runtime": {
+      "device": "cpu",
+      "python": "3.12.14",
+      "threads": 1,
+      "torch": "2.16.0+cpu"
+    },
+    "strict": {
+      "analysis_sha256": "a99ab822757f53f69d5fcb54a2fdd12237376d3701425f344c4b456640f5b264",
+      "first_analysis_sha256": "e47db7cb58af269ac0caffc20ae6d16cbeeae267b103b291fb7c5b2b671a3a6e",
+      "fits": 35,
+      "predictions": 36,
+      "restarted": 0,
+      "steps": 10500,
+      "training_values_sha256": "ce9867f51ef0fc0058956504c3aac95f97221384350cedb53675ca177b744519",
+      "weights": 105
+    },
+    "tensor_matches": 105,
+    "training_values_sha256": "ce9867f51ef0fc0058956504c3aac95f97221384350cedb53675ca177b744519",
+    "update_cpu_s": 61.636278091,
+    "updates": 10500
+  },
+  "pilot": {
+    "analysis_cpu_s": 1.0515801419999917,
+    "effects": 72,
+    "file_matches": 42,
+    "first_restarts": 7,
+    "fits": 21,
+    "inference_cpu_s": 1.148446680000042,
+    "observations_sha256": "43c6b84948a93a9640c14fe54849b98e281f006625cf4b44d8240727316af4c2",
+    "outputs_sha256": "390d0591fb325494e8eee5b3823a51ec0786080812d45d25afd7742243e26c87",
+    "peak_bytes": 425103360,
+    "prediction_matches": 22,
+    "repeat_restarts": 0,
+    "replay_files_sha256": "335ae85be3b8b0fbd62dc06528d15330c4ec1aae661919562a1da3e1998cd5e9",
+    "reports": {
+      "effects.json.gz": "d7585c4cbd4ce8a2ebc1015afdbf6c76e3eeeb64f16055b8ccc6474204ac665f",
+      "means.csv": "5ccd71c5da04d40f27c2079c5ce8554880675810eb302b72b54ef3486e08fd1e",
+      "paired.csv": "2be0b7ded3a775825f99d421f98ebe2b8bd00de7dace1ac3efddf380a81433e3",
+      "per_seed.csv": "6d4336ffc6c16838c55479d07873ed3010889b79795a5f7c3cf90a7544b5e23c"
+    },
+    "runtime": {
+      "device": "cpu",
+      "python": "3.12.14",
+      "threads": 1,
+      "torch": "2.16.0+cpu"
+    },
+    "strict": {
+      "analysis_sha256": "597ba8a60a1f3ffd86a9f6773cbba98a5fb396ee302e7af1cadff4493f40607b",
+      "first_analysis_sha256": "07b4df36aac79ff562f7cdcb04d1cb373a85214a58f4b2681a184a192c4b7bf4",
+      "fits": 21,
+      "predictions": 22,
+      "restarted": 0,
+      "steps": 6300,
+      "training_values_sha256": "71e9fd03155dceae71b66da40aa6bf7d86434a4d030ae13804a72ae20e65eac1",
+      "weights": 63
+    },
+    "tensor_matches": 63,
+    "training_values_sha256": "71e9fd03155dceae71b66da40aa6bf7d86434a4d030ae13804a72ae20e65eac1",
+    "update_cpu_s": 37.762890227,
+    "updates": 6300
+  }
+}

@@ -5,6 +5,43 @@ scientific provider. **0.5.0 · Mathematical Transfer** tests how far small
 models carry a learned relationship beyond their training examples.
 The local tools work without a Polyloquy installation or an external service.
 
+## Can Black Star choose where to apply a rule?
+
+On 32 fresh tree groups, a local reader recognized the full derivative
+plan and verified the answer 99.375% of the time without training on the
+held-out combination. Moving a relevant leaf farther away broke that
+reader. Passing a learned dependency up the tree restored verification on
+90 new deep pairs, although only 84.44% had both canonical plans. The
+parser, formulas and arithmetic were supplied.
+
+![A learned differentiation plan and independent check](results/autonomy/figures/plan.svg)
+
+The [same research phase](AUTONOMOUS_INTELLIGENCE_REPORT.md) tested what
+force histories identify, why latent prediction can lower state error
+while worsening phase, and how learned metrics and proof policies compare
+with classical controls. The optional predictive loss stays off.
+
+In a [follow-up on repeated operators](AUTONOMOUS_OCCURRENCE_REPORT.md),
+a position code helped distinguish some sites. Reading local states
+raised paired verification from zero to 52.84% at equal parameter count.
+Complete plans still matched on only 0.25% of pairs.
+
+[First 72 comparisons](results/autonomy/overview/primary.md) ·
+[Eight further comparisons](results/autonomy/sites/overview/primary.csv) ·
+[Implementation](AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md) ·
+[Evidence](results/autonomy/README.md) ·
+[Linux and PowerShell commands](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)
+
+From the repository root with the research extra installed, review the
+public results or run the short CPU training and recovery suite in a new
+directory.
+
+```sh
+python -m examples.review_autonomy
+python -m examples.review_autonomy_sites
+python -m examples.replay_autonomy runs/autonomy-smoke --exercise-restart
+```
+
 ## Does predicting future hidden states help?
 
 **The optional JEPA head stays off by default.** In nine paired tests it

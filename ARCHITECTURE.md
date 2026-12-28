@@ -1,5 +1,17 @@
 # Black Star architecture
 
+The [structure and identification extension](AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md)
+adds research paths under [blackstar/autonomy](blackstar/autonomy).
+AXIOM parses bounded expressions. LOGOS predicts a plan at all operator
+occurrences. A typed executor and SENTINEL evaluate different properties
+of that plan. NOETHER fits history-conditioned forces. COSMOS measures
+the propagation and reconstruction components of trajectory error.
+[Local connections](blackstar/geometry/connection.py) preserve the
+distinction between changing charts and moving along a path. The
+research modules use existing CPU training and checkpoint contracts.
+The [small reader](blackstar/autonomy/trace.py) accepts a bounded local
+request and a trusted model. The NEXUS service surface is unchanged.
+
 The [opt-in JEPA head](JEPA_ARCHITECTURE.md) shares existing activations
 with a causal predictor. It adds a normalized latent loss while training
 and discards the teacher and predictor for deployment. Its disabled

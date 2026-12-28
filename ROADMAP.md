@@ -142,6 +142,34 @@ expanding this line of work.
    templates with several competing power nodes. Measure both switch
    decisions and independently checked derivative success.
 
+## Structure and identification · trained and evaluated
+
+The [new studies](AUTONOMOUS_INTELLIGENCE_REPORT.md) tested competing
+power sites, intermediate exposure counts, measured law histories,
+matched encoder gradients, reconstruction, horizon, geometric transport
+and longer checked proof paths. Preserve the [first outcomes](results/autonomy/overview/primary.md).
+The [occurrence study](AUTONOMOUS_OCCURRENCE_REPORT.md) then separated
+operator position from access to local states. Further experiments need
+fresh groups and commitments.
+
+1. Hold upward message passing fixed and vary which stored node states a
+   decoder may query. Test the STOP weight on independent training sets.
+   Measure syntactic inactivity and semantic cancellation separately.
+2. Choose a probe that separates still-compatible force laws. Compare
+   passive and active observations at fixed measurement and noise budgets.
+   Include errors in states as well as forces.
+3. Keep the predictive auxiliary disabled. Cross frozen and trainable
+   encoders with residual, rate-only and radius-preserving rollouts.
+   Require better phase with an explicit amplitude criterion and compare
+   with zero prediction.
+4. Measure chart consistency and independent scale recovery with nonzero
+   tangential acceleration. Include projection-only baselines before
+   exploring wider metric or curvature families. Keep indefinite signatures
+   separate from positive-definite Riemannian tests.
+5. Increase held-out proof motif diversity and teacher depth. Compare
+   verification calls and node expansions at matched ceilings, retaining
+   both edit-distance and common-subtree controls.
+
 ## Research priorities
 
 1. **Transfer.** Test learned locations and operation ordering on new

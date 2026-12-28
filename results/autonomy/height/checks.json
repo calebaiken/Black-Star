@@ -1,0 +1,190 @@
+{
+  "confirm": {
+    "effects": 40,
+    "jobs": 51,
+    "maximum_training_height": 6,
+    "paired_digest_matches": {
+      "best": 5,
+      "curve": 5,
+      "history_sha256": 5,
+      "initial_sha256": 5,
+      "last": 5,
+      "optimizer_sha256": 5,
+      "order_sha256": 5,
+      "rng_sha256": 5
+    },
+    "plan_diagnostic": {
+      "upward10_sweep-1811": {
+        "expressions": 540,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 0
+      },
+      "upward10_sweep-1812": {
+        "expressions": 540,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 0
+      },
+      "upward10_sweep-1813": {
+        "expressions": 540,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 0
+      },
+      "upward10_sweep-1814": {
+        "expressions": 540,
+        "inactive_nonstop": 396,
+        "inactive_only": 273,
+        "inner": 396,
+        "masked": 273,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 273
+      },
+      "upward10_sweep-1815": {
+        "expressions": 540,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 0
+      },
+      "upward6_sweep-1811": {
+        "expressions": 540,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 0
+      },
+      "upward6_sweep-1812": {
+        "expressions": 540,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 0
+      },
+      "upward6_sweep-1813": {
+        "expressions": 540,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 0
+      },
+      "upward6_sweep-1814": {
+        "expressions": 540,
+        "inactive_nonstop": 396,
+        "inactive_only": 273,
+        "inner": 396,
+        "masked": 273,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 273
+      },
+      "upward6_sweep-1815": {
+        "expressions": 540,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 12420,
+        "verified": 540,
+        "wrong_program": 0
+      }
+    },
+    "primary": 4,
+    "seeds": 5,
+    "tensor_digests": 15
+  },
+  "pilot": {
+    "effects": 40,
+    "jobs": 31,
+    "maximum_training_height": 6,
+    "paired_digest_matches": {
+      "best": 3,
+      "curve": 3,
+      "history_sha256": 3,
+      "initial_sha256": 3,
+      "last": 3,
+      "optimizer_sha256": 3,
+      "order_sha256": 3,
+      "rng_sha256": 3
+    },
+    "plan_diagnostic": {
+      "upward10_sweep-1801": {
+        "expressions": 216,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 4968,
+        "verified": 216,
+        "wrong_program": 0
+      },
+      "upward10_sweep-1802": {
+        "expressions": 216,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 4968,
+        "verified": 216,
+        "wrong_program": 0
+      },
+      "upward10_sweep-1803": {
+        "expressions": 216,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 4968,
+        "verified": 216,
+        "wrong_program": 0
+      },
+      "upward6_sweep-1801": {
+        "expressions": 216,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 4968,
+        "verified": 216,
+        "wrong_program": 0
+      },
+      "upward6_sweep-1802": {
+        "expressions": 216,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 4968,
+        "verified": 216,
+        "wrong_program": 0
+      },
+      "upward6_sweep-1803": {
+        "expressions": 216,
+        "inactive_only": 0,
+        "masked": 0,
+        "propagated": 0,
+        "sites": 4968,
+        "verified": 216,
+        "wrong_program": 0
+      }
+    },
+    "primary": 4,
+    "seeds": 3,
+    "tensor_digests": 9
+  }
+}

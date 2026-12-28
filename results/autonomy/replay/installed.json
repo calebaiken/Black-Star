@@ -1,0 +1,120 @@
+{
+  "additional_sources": {
+    "compact_readers": "234fcf72440d35acc44e2c6b6cd24b2ded16190b",
+    "post_fit_pooling_check": "4aafa0c7668b733e6424575c385774ee992704cb",
+    "wrapper_scripts": "9b16f5b413e65026f7eaac215ce99fb93923a818"
+  },
+  "byte_identical_packs_from_both_runs": [
+    "groups.zip",
+    "weights.zip"
+  ],
+  "dependencies": "Python 3.12.14, existing dependency distributions copied to fresh isolated virtual environments without a Black Star package, followed by pip installation from the built wheel. CPU, one thread.",
+  "diagnostics_and_weights": {
+    "inherited_cli_byte_matches": 4,
+    "library_source": "ebb537edb8f8eb6ab47ba6ad10efb76ef9dc5b0c",
+    "modules_from_install": 234,
+    "pip_check": true,
+    "wheel": "blackstar_physics-0.5.0-py3-none-any.whl",
+    "wheel_sha256": "a8f2a4ee25f83aa44c0057771de293895a444c6a93e35769ba99e556a489880b"
+  },
+  "example_sha256": "c35588eccd5072ee86bd5f9f2aa4e5ca6fc3d8fb5c78a5cc8744bbf741ab3c19",
+  "height": {
+    "confirm": {
+      "analysis_cpu_s": 10.772245542,
+      "diagnostics": {
+        "disagreements": 0
+      },
+      "effects": 40,
+      "effects_sha256": "8f42673b21374842e64cee6c661fb1e32763d5e844512ec245f534100d24a22b",
+      "group_cells": 18360,
+      "inference_cpu_s": 19.886926871999993,
+      "jobs": 51,
+      "lock_sha256": "011e85abce8dcdd8d959382113d8547e5756bd7a45182c981d9c9abeac634ad7",
+      "observations_sha256": "2b339b815d593f2e4650d1550bebda1669617aca9b7f1ded5efa67ba0e483d06",
+      "outputs_sha256": "4e3f6bdf97a9ff69bbaa42e8a720ce7eed1b83b513beabc2d9659ac2ce0f0cbb",
+      "peak_analysis_bytes": 532746240,
+      "peak_inference_bytes": 383070208,
+      "rows": 55080,
+      "table_sha256": {
+        "means.csv": "1595b3237156e94d5e5e81edbc4fb1e7a4e5d127e5a2cbd929992cd0d5392805",
+        "paired.csv": "9cbcafb7893cccdc39483205abc971859c27db0011926b6a03f6b41e39c29ede",
+        "per_seed.csv": "ecb7fdebf77890fb4759c249e4f59acecf341b036a5f7044cc8009b0d18e5ca5",
+        "schedules.json": "e9205de496ff7fc6825f57a9f0035872c93861be941dfee7096befb20539dc93"
+      },
+      "test_sha256": "981beb2e7fb5c2e048bd1e57a7a1b2ad713c0d1ddbc9e10de506c29d851190c2"
+    },
+    "pilot": {
+      "analysis_cpu_s": 3.513582293999999,
+      "diagnostics": {
+        "disagreements": 0
+      },
+      "effects": 40,
+      "effects_sha256": "5795509c3e21f0a4014da28fbc288c63e2423419423f35dbe1da97a4f6e0d4dc",
+      "group_cells": 4464,
+      "inference_cpu_s": 4.746280010999998,
+      "jobs": 31,
+      "lock_sha256": "2d3ebfd990e80386153ad2ad700acf094cf19929c2ae8b501c9cbf5dac0417ac",
+      "observations_sha256": "adbf4e52f80086d6ea265223f95456232dd9ea1391eaf19cea06b296c5cb3fa5",
+      "outputs_sha256": "69b3fba066ec296e24f466192b5215f29a09292312f867fa1108cf097a75df46",
+      "peak_analysis_bytes": 376438784,
+      "peak_inference_bytes": 342097920,
+      "rows": 13392,
+      "table_sha256": {
+        "means.csv": "83ea718853e65867d231853479b4d8027cf3a42664048b1595ff718ebe7fca27",
+        "paired.csv": "7d382cd8337e02e205945695f9233b341108def3e555f721b2970e82f2607068",
+        "per_seed.csv": "95e6c38136f6d11d77465cdbda2d6dcb52e8ec76a2ccbb12c85933e866558fff",
+        "schedules.json": "bb6626f93e62125bce4a5355cadd545177edc43268ea020009b65aa8a60ededd"
+      },
+      "test_sha256": "f5a87ec06fcc5a33e3045807a260182990f74f5591437b8b5a4eb772f6cee627"
+    }
+  },
+  "interpretation": "Local same-code repeat with the stated wheels on Linux. No native Windows run or external replication.",
+  "new_prediction_jobs": 580,
+  "packs": {
+    "groups.zip": {
+      "bytes": 43394279,
+      "members": 100,
+      "sha256": "5ddefd8604db1ccfe317b13c378135fff912b2d28bb230395deb121b565fa24d"
+    },
+    "readers.zip": {
+      "bytes": 154582,
+      "members": 5,
+      "sha256": "d55b082821ab9ad9ce8bc8f7eac7915c7d6d776a28e958507da06a2265bd6e61"
+    },
+    "weights.zip": {
+      "bytes": 13058934,
+      "members": 424,
+      "sha256": "509e2d6c9806c4fbdfb60d0792840b45cc362e1cb8523890357a93d802b9d987"
+    }
+  },
+  "post_fit_check_note": "The thirteenth check, the expressivity bound, ran separately after the timed checks against the same repeated predictions.",
+  "post_fit_records": 57,
+  "times": [
+    {
+      "elapsed_s": 1945,
+      "end": "2026-12-23T01:07:35Z",
+      "start": "2026-12-23T00:35:10Z",
+      "task": "training and scoring, eight studies plus order"
+    },
+    {
+      "elapsed_s": 653,
+      "end": "2026-12-23T01:18:35Z",
+      "start": "2026-12-23T01:07:42Z",
+      "task": "height, rechecking training, twelve diagnostics, regenerating both packs"
+    },
+    {
+      "elapsed_s": 578,
+      "end": "2026-12-23T01:28:13Z",
+      "start": "2026-12-23T01:18:35Z",
+      "task": "unpack, example, and all inference jobs"
+    }
+  ],
+  "training": {
+    "inherited_cli_byte_matches": 4,
+    "library_source": "ecbb0d96612f07104b009a02fee7c4ffa410e2cd",
+    "modules_from_install": 228,
+    "pip_check": true,
+    "wheel": "blackstar_physics-0.5.0-py3-none-any.whl",
+    "wheel_sha256": "1497ce662a97d18789c94f24886f5bdfee5400c6ada1d2f86faa3b0a44fa5c5d"
+  }
+}
