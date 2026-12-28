@@ -1,0 +1,14 @@
+{
+  "profile": "pilot",
+  "steps": 128,
+  "candidate_budget": 64,
+  "parents": 32,
+  "per_family": 3,
+  "seeds": [
+    17,
+    43,
+    71
+  ],
+  "width": 64,
+  "max_runtime": 2700
+}

@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "H1": false,
+    "H2": false,
+    "H3": false,
+    "H4": false,
+    "H5": false,
+    "H6": false
+  },
+  "elapsed_s": 394.4559562229997,
+  "logical_cpu": 0,
+  "logical_cpus_on_host": 5,
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "torch": "2.16.0+cpu"
+  },
+  "peak_process_mib": 473.015625,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "powershell_version": "7.4.7",
+  "process_cpu_s": 391.81,
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "registration": "e86bdfbf6dec8dff7a05d014d4c09c01008d0fe2bd619db6c28169772c964b81",
+  "sample_count": 792,
+  "sample_interval_s": 0.5,
+  "samples_file": "linux_memory.csv",
+  "started_utc": "2026-12-27T06:39:23.665197+00:00",
+  "study_revision": "73904c212e7a643cb0092600e5de084c032236ad",
+  "system_baseline_used_mib": 829.078125,
+  "system_end_used_mib": 877.50390625,
+  "system_min_available_mib": 16740.0234375,
+  "system_peak_above_baseline_mib": 438.78515625,
+  "system_peak_used_mib": 1267.86328125,
+  "system_total_mib": 18007.88671875
+}

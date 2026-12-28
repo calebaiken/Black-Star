@@ -1,0 +1,16 @@
+{
+  "profile": "qualification",
+  "steps": 640,
+  "candidate_budget": 256,
+  "parents": 32,
+  "per_family": 6,
+  "seeds": [
+    17,
+    43,
+    71,
+    101,
+    139
+  ],
+  "width": 64,
+  "max_runtime": 43200
+}

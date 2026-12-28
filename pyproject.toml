@@ -11,13 +11,17 @@ dependencies = ["torch>=2.2", "sympy>=1.12", "jsonschema>=4.18,<5"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.8", "numpy>=1.26"]
-research = ["numpy>=1.26", "scipy>=1.12"]
+research = ["numpy>=1.26", "scipy>=1.12", "psutil>=5.9", "matplotlib>=3.7"]
 
 [tool.setuptools]
-packages = ["blackstar", "blackstar.sentinel_v3", "blackstar.generalization", "blackstar.guidance", "blackstar.benchmarks_v2", "blackstar.academy_ii", "blackstar.academy_ii.followup", "blackstar.geometry", "blackstar.composition", "blackstar.jepa", "blackstar.autonomy"]
+packages = ["blackstar", "blackstar.sentinel_v3", "blackstar.generalization", "blackstar.guidance", "blackstar.benchmarks_v2", "blackstar.academy_ii", "blackstar.academy_ii.followup", "blackstar.geometry", "blackstar.composition", "blackstar.jepa", "blackstar.autonomy", "blackstar.conjecture", "blackstar.discovery"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"blackstar.conjecture" = ["design.json"]
+"blackstar.discovery" = ["prior_targets.json", "profiles/*.json"]
 
 [tool.ruff]
 line-length = 96

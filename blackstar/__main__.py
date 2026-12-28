@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from dataclasses import asdict
 from pathlib import Path
 
@@ -14,9 +15,14 @@ from .nexus import Problem, registry
 
 
 def main():
+    if sys.argv[1:2] == ["discovery"]:
+        from .discovery.cli import main as discovery
+
+        return discovery(sys.argv[2:])
     parser = argparse.ArgumentParser(prog="python -m blackstar")
     parser.add_argument("--threads", default=1, type=int)
     cmds = parser.add_subparsers(dest="command", required=True)
+    cmds.add_parser("discovery", help="bounded mathematical discovery profiles")
     train = cmds.add_parser("train")
     train.add_argument("config", type=Path)
     train.add_argument("directory", type=Path)

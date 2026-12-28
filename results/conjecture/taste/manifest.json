@@ -1,0 +1,74 @@
+{
+  "arms": {
+    "all": {
+      "alpha": 1,
+      "beta": 0.02,
+      "delta": 0.1,
+      "epsilon": 0.1,
+      "gamma": 1
+    },
+    "omit_alpha": {
+      "alpha": 0,
+      "beta": 0.02,
+      "delta": 0.1,
+      "epsilon": 0.1,
+      "gamma": 1
+    },
+    "omit_beta": {
+      "alpha": 1,
+      "beta": 0,
+      "delta": 0.1,
+      "epsilon": 0.1,
+      "gamma": 1
+    },
+    "omit_delta": {
+      "alpha": 1,
+      "beta": 0.02,
+      "delta": 0,
+      "epsilon": 0.1,
+      "gamma": 1
+    },
+    "omit_epsilon": {
+      "alpha": 1,
+      "beta": 0.02,
+      "delta": 0.1,
+      "epsilon": 0,
+      "gamma": 1
+    },
+    "omit_gamma": {
+      "alpha": 1,
+      "beta": 0.02,
+      "delta": 0.1,
+      "epsilon": 0.1,
+      "gamma": 0
+    }
+  },
+  "panel": "development",
+  "source_fit_manifest": {
+    "candidate_limit": 8,
+    "clock_limit_s": 0.05,
+    "cpu": "x86_64",
+    "environment_threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "revision": "7ac9379b9a6761024b02536678d3d69545da7d1f",
+    "sample": false,
+    "split_digest": "218bb5627c0fa6d98b8e720b224d57cb9d020cc0025174bb2e8cf640bae6db1f",
+    "stage": "final",
+    "threads": 1,
+    "tokenizer": "conjecture-actions-1",
+    "torch": "2.16.0+cpu",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.02,
+      "delta": 0.0,
+      "epsilon": 0.0,
+      "gamma": 0.0
+    }
+  }
+}

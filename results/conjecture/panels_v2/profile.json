@@ -1,0 +1,170 @@
+[
+  {
+    "domain": "A",
+    "id": "63c273eee83eba67efd3388087c5f55175b3cfc28c2bd86320c5d8e2ed85487f",
+    "method": "A0",
+    "raw": 1,
+    "wall_s": 0.00016703400024198345
+  },
+  {
+    "domain": "A",
+    "id": "7cd1701c3a9c3c9a903ecf29717337255acb7bca74d091d153f32521ed427681",
+    "method": "A0",
+    "raw": 1,
+    "wall_s": 0.00015642500011381344
+  },
+  {
+    "domain": "A",
+    "id": "f9c37112eb63c2fa4e173a242b5450518089a292d16936cc19155ded5ae5e44a",
+    "method": "A0",
+    "raw": 1,
+    "wall_s": 0.0001149990002886625
+  },
+  {
+    "domain": "A",
+    "id": "a899f3d08c25f2bec703075531ff882c845800bfac2d9b99fbe64d6adfee8897",
+    "method": "A0",
+    "raw": 1,
+    "wall_s": 8.292100028484128e-05
+  },
+  {
+    "domain": "A",
+    "id": "63c273eee83eba67efd3388087c5f55175b3cfc28c2bd86320c5d8e2ed85487f",
+    "method": "A8",
+    "raw": 16,
+    "wall_s": 0.02364984599989839
+  },
+  {
+    "domain": "A",
+    "id": "7cd1701c3a9c3c9a903ecf29717337255acb7bca74d091d153f32521ed427681",
+    "method": "A8",
+    "raw": 16,
+    "wall_s": 0.01306425200027661
+  },
+  {
+    "domain": "A",
+    "id": "f9c37112eb63c2fa4e173a242b5450518089a292d16936cc19155ded5ae5e44a",
+    "method": "A8",
+    "raw": 16,
+    "wall_s": 0.011066560000017489
+  },
+  {
+    "domain": "A",
+    "id": "a899f3d08c25f2bec703075531ff882c845800bfac2d9b99fbe64d6adfee8897",
+    "method": "A8",
+    "raw": 16,
+    "wall_s": 0.010220054000001255
+  },
+  {
+    "domain": "A",
+    "id": "63c273eee83eba67efd3388087c5f55175b3cfc28c2bd86320c5d8e2ed85487f",
+    "method": "A10",
+    "raw": 16,
+    "wall_s": 0.0027635390001705673
+  },
+  {
+    "domain": "A",
+    "id": "7cd1701c3a9c3c9a903ecf29717337255acb7bca74d091d153f32521ed427681",
+    "method": "A10",
+    "raw": 16,
+    "wall_s": 0.0031270210001821397
+  },
+  {
+    "domain": "A",
+    "id": "f9c37112eb63c2fa4e173a242b5450518089a292d16936cc19155ded5ae5e44a",
+    "method": "A10",
+    "raw": 16,
+    "wall_s": 0.005047600000125385
+  },
+  {
+    "domain": "A",
+    "id": "a899f3d08c25f2bec703075531ff882c845800bfac2d9b99fbe64d6adfee8897",
+    "method": "A10",
+    "raw": 16,
+    "wall_s": 0.002294017000167514
+  },
+  {
+    "domain": "B",
+    "id": "7e04d16c3814ae0b588efbd0d1d1e72afa67abe8a41911cd29c2718337e3c2ba",
+    "method": "A0",
+    "raw": 1,
+    "wall_s": 0.001426755000011326
+  },
+  {
+    "domain": "B",
+    "id": "6ff6039d8d205f675cdb0c4eaaf249ee660d690ba6f6b645fac9d1fbb1fe8c22",
+    "method": "A0",
+    "raw": 1,
+    "wall_s": 0.0020317769999564916
+  },
+  {
+    "domain": "B",
+    "id": "f4581d1315786cf492914160040572133d2e9453a736ad5fc08f4e78c83a441b",
+    "method": "A0",
+    "raw": 1,
+    "wall_s": 0.0009430840000277385
+  },
+  {
+    "domain": "B",
+    "id": "a08e36cf83571c63468f6fc6b139b2693b2a4e4a05c3b31cdfc4c4194180f4f0",
+    "method": "A0",
+    "raw": 1,
+    "wall_s": 0.000768439999774273
+  },
+  {
+    "domain": "B",
+    "id": "7e04d16c3814ae0b588efbd0d1d1e72afa67abe8a41911cd29c2718337e3c2ba",
+    "method": "A8",
+    "raw": 16,
+    "wall_s": 0.009105823000027158
+  },
+  {
+    "domain": "B",
+    "id": "6ff6039d8d205f675cdb0c4eaaf249ee660d690ba6f6b645fac9d1fbb1fe8c22",
+    "method": "A8",
+    "raw": 16,
+    "wall_s": 0.005674554000052012
+  },
+  {
+    "domain": "B",
+    "id": "f4581d1315786cf492914160040572133d2e9453a736ad5fc08f4e78c83a441b",
+    "method": "A8",
+    "raw": 16,
+    "wall_s": 0.008265185999789537
+  },
+  {
+    "domain": "B",
+    "id": "a08e36cf83571c63468f6fc6b139b2693b2a4e4a05c3b31cdfc4c4194180f4f0",
+    "method": "A8",
+    "raw": 16,
+    "wall_s": 0.006342102999951749
+  },
+  {
+    "domain": "B",
+    "id": "7e04d16c3814ae0b588efbd0d1d1e72afa67abe8a41911cd29c2718337e3c2ba",
+    "method": "A10",
+    "raw": 16,
+    "wall_s": 0.004056523000144807
+  },
+  {
+    "domain": "B",
+    "id": "6ff6039d8d205f675cdb0c4eaaf249ee660d690ba6f6b645fac9d1fbb1fe8c22",
+    "method": "A10",
+    "raw": 16,
+    "wall_s": 0.0041202180000254884
+  },
+  {
+    "domain": "B",
+    "id": "f4581d1315786cf492914160040572133d2e9453a736ad5fc08f4e78c83a441b",
+    "method": "A10",
+    "raw": 16,
+    "wall_s": 0.002099006000207737
+  },
+  {
+    "domain": "B",
+    "id": "a08e36cf83571c63468f6fc6b139b2693b2a4e4a05c3b31cdfc4c4194180f4f0",
+    "method": "A10",
+    "raw": 16,
+    "wall_s": 0.0027224959999330167
+  }
+]

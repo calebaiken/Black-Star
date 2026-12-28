@@ -1,0 +1,1613 @@
+{
+  "examples": [
+    {
+      "ancestry": [
+        "e5272f637e446da7f4c84f0c8900b43d86217bd5a2e5979b7079f0b748661b52"
+      ],
+      "complexity": {
+        "max_degree": 16,
+        "terms": 3
+      },
+      "construction": {
+        "operations": [
+          "restrict parts",
+          "apply caps",
+          "combine colors",
+          "extract coefficients"
+        ],
+        "parents": [
+          "e5272f637e446da7f4c84f0c8900b43d86217bd5a2e5979b7079f0b748661b52"
+        ],
+        "recipe": "free_plus_cap"
+      },
+      "decoy": [],
+      "domain": "A",
+      "draw": 0,
+      "external_review": "unreviewed",
+      "family": "composition",
+      "generator": "conjecture-panel-2",
+      "id": "ae0bbd87c382880ced746ab05cf19e634c32c317a2283adf816af71b56f2032a",
+      "novelty": "N2",
+      "observability": {
+        "channels": [
+          "coefficient"
+        ],
+        "exact": true,
+        "finite_differences": false,
+        "rows": 25
+      },
+      "observation": {
+        "domain": "A",
+        "rows": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "reachability": "reachable",
+      "seed": 117049,
+      "split": "S6",
+      "structure_id": "cd5729a34abd115c62797ece91db27583bb2224e0d8b6822695462e732ba4d90",
+      "synthetic_planted": true,
+      "system": [
+        {
+          "cap": null,
+          "high": 12,
+          "low": 12,
+          "modulus": 1,
+          "residues": [
+            0
+          ]
+        },
+        {
+          "cap": 3,
+          "high": 4,
+          "low": 4,
+          "modulus": 1,
+          "residues": [
+            0
+          ]
+        }
+      ],
+      "system_id": "e5272f637e446da7f4c84f0c8900b43d86217bd5a2e5979b7079f0b748661b52",
+      "target": [
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          12,
+          0,
+          1
+        ],
+        [
+          16,
+          0,
+          -1
+        ]
+      ],
+      "target_id": "e5272f637e446da7f4c84f0c8900b43d86217bd5a2e5979b7079f0b748661b52",
+      "template": "free_plus_cap",
+      "witness": [
+        2,
+        6,
+        -8
+      ]
+    },
+    {
+      "ancestry": [
+        "ee3b602fd1eb0a3cb8543bfa62d2b7e018fc883117cc98f18213ff0ebe0c2003"
+      ],
+      "complexity": {
+        "max_degree": 24,
+        "terms": 3
+      },
+      "construction": {
+        "operations": [
+          "restrict parts",
+          "apply caps",
+          "combine colors",
+          "extract coefficients"
+        ],
+        "parents": [
+          "ee3b602fd1eb0a3cb8543bfa62d2b7e018fc883117cc98f18213ff0ebe0c2003"
+        ],
+        "recipe": "free_plus_cap"
+      },
+      "decoy": [],
+      "domain": "A",
+      "draw": 1,
+      "external_review": "unreviewed",
+      "family": "composition",
+      "generator": "conjecture-panel-2",
+      "id": "4c4ec8b0f7018b4083b9f44c76df5b9f783887ef52e6075de6fbc74248d6cdd2",
+      "novelty": "N2",
+      "observability": {
+        "channels": [
+          "coefficient"
+        ],
+        "exact": true,
+        "finite_differences": false,
+        "rows": 25
+      },
+      "observation": {
+        "domain": "A",
+        "rows": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "reachability": "reachable",
+      "seed": 117049,
+      "split": "S6",
+      "structure_id": "8d74af7357f195ff836e3b05844b5a66c99b6c789c2cae8b3b14b0cfbdf468e8",
+      "synthetic_planted": true,
+      "system": [
+        {
+          "cap": null,
+          "high": 6,
+          "low": 6,
+          "modulus": 1,
+          "residues": [
+            0
+          ]
+        },
+        {
+          "cap": 1,
+          "high": 12,
+          "low": 12,
+          "modulus": 1,
+          "residues": [
+            0
+          ]
+        }
+      ],
+      "system_id": "ee3b602fd1eb0a3cb8543bfa62d2b7e018fc883117cc98f18213ff0ebe0c2003",
+      "target": [
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          12,
+          0,
+          1
+        ],
+        [
+          24,
+          0,
+          -1
+        ]
+      ],
+      "target_id": "ee3b602fd1eb0a3cb8543bfa62d2b7e018fc883117cc98f18213ff0ebe0c2003",
+      "template": "free_plus_cap",
+      "witness": [
+        3,
+        6,
+        -12
+      ]
+    },
+    {
+      "ancestry": [
+        "7695771c1fda86d8336622480b8db8b8feda4739fad1dc13a91099c63717a503"
+      ],
+      "complexity": {
+        "max_degree": 24,
+        "terms": 3
+      },
+      "construction": {
+        "operations": [
+          "restrict parts",
+          "apply caps",
+          "combine colors",
+          "extract coefficients"
+        ],
+        "parents": [
+          "7695771c1fda86d8336622480b8db8b8feda4739fad1dc13a91099c63717a503"
+        ],
+        "recipe": "free_plus_cap"
+      },
+      "decoy": [],
+      "domain": "A",
+      "draw": 3,
+      "external_review": "unreviewed",
+      "family": "composition",
+      "generator": "conjecture-panel-2",
+      "id": "a2e5bd3eb40341222fc35475ee1d46c1bb7b90563e8bd7c276a61604222b4625",
+      "novelty": "N2",
+      "observability": {
+        "channels": [
+          "coefficient"
+        ],
+        "exact": true,
+        "finite_differences": false,
+        "rows": 25
+      },
+      "observation": {
+        "domain": "A",
+        "rows": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "reachability": "reachable",
+      "seed": 117049,
+      "split": "S6",
+      "structure_id": "9bfcc3f9e70db7d9c88d71819523b380d6c082bd812c11d7781f241f735c35c1",
+      "synthetic_planted": true,
+      "system": [
+        {
+          "cap": null,
+          "high": 10,
+          "low": 10,
+          "modulus": 1,
+          "residues": [
+            0
+          ]
+        },
+        {
+          "cap": 3,
+          "high": 6,
+          "low": 6,
+          "modulus": 1,
+          "residues": [
+            0
+          ]
+        }
+      ],
+      "system_id": "7695771c1fda86d8336622480b8db8b8feda4739fad1dc13a91099c63717a503",
+      "target": [
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          10,
+          0,
+          1
+        ],
+        [
+          24,
+          0,
+          -1
+        ]
+      ],
+      "target_id": "7695771c1fda86d8336622480b8db8b8feda4739fad1dc13a91099c63717a503",
+      "template": "free_plus_cap",
+      "witness": [
+        3,
+        5,
+        -12
+      ]
+    },
+    {
+      "ancestry": [
+        "b36264da3554d5fb883d89b4e596ba5d72fc795d5c197a7d60430d03d8a249e8"
+      ],
+      "complexity": {
+        "max_degree": 20,
+        "terms": 3
+      },
+      "construction": {
+        "operations": [
+          "restrict parts",
+          "apply caps",
+          "combine colors",
+          "extract coefficients"
+        ],
+        "parents": [
+          "b36264da3554d5fb883d89b4e596ba5d72fc795d5c197a7d60430d03d8a249e8"
+        ],
+        "recipe": "free_plus_cap"
+      },
+      "decoy": [],
+      "domain": "A",
+      "draw": 4,
+      "external_review": "unreviewed",
+      "family": "composition",
+      "generator": "conjecture-panel-2",
+      "id": "576fab5d20d530d0ed28ebfbec170fe1f0cee8ac0cf3d55f1186ffb026df79c4",
+      "novelty": "N2",
+      "observability": {
+        "channels": [
+          "coefficient"
+        ],
+        "exact": true,
+        "finite_differences": false,
+        "rows": 25
+      },
+      "observation": {
+        "domain": "A",
+        "rows": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "reachability": "reachable",
+      "seed": 117049,
+      "split": "S6",
+      "structure_id": "3cc3ac84e8efd974ecff223b417d6a1795a48f2d3989af74a5c862f97b0dd352",
+      "synthetic_planted": true,
+      "system": [
+        {
+          "cap": null,
+          "high": 20,
+          "low": 20,
+          "modulus": 1,
+          "residues": [
+            0
+          ]
+        },
+        {
+          "cap": 2,
+          "high": 6,
+          "low": 6,
+          "modulus": 1,
+          "residues": [
+            0
+          ]
+        }
+      ],
+      "system_id": "b36264da3554d5fb883d89b4e596ba5d72fc795d5c197a7d60430d03d8a249e8",
+      "target": [
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          18,
+          0,
+          -1
+        ],
+        [
+          20,
+          0,
+          1
+        ]
+      ],
+      "target_id": "b36264da3554d5fb883d89b4e596ba5d72fc795d5c197a7d60430d03d8a249e8",
+      "template": "free_plus_cap",
+      "witness": [
+        3,
+        -9,
+        10
+      ]
+    },
+    {
+      "ancestry": [
+        "3554a6d1610d40edcb77766f4485122ba0b569b273522700d1f49cb97a9781a4"
+      ],
+      "complexity": {
+        "max_degree": 5,
+        "terms": 3
+      },
+      "construction": {
+        "operations": [
+          "plant polynomial",
+          "take Hamiltonian gradient",
+          "multiply by positive speed",
+          "sample fixed grid"
+        ],
+        "parents": [
+          "3554a6d1610d40edcb77766f4485122ba0b569b273522700d1f49cb97a9781a4"
+        ],
+        "recipe": "two_axes_mixed"
+      },
+      "decoy": [],
+      "domain": "B",
+      "draw": 0,
+      "external_review": "unreviewed",
+      "family": "composition",
+      "generator": "conjecture-panel-2",
+      "id": "b69337a1a3973090c0be1f8d0ebbb5897be543f322a8cf2caf607e2f591e57fa",
+      "novelty": "N2",
+      "observability": {
+        "channels": [
+          "x",
+          "y",
+          "dx",
+          "dy"
+        ],
+        "exact": true,
+        "finite_differences": false,
+        "rows": 16
+      },
+      "observation": {
+        "domain": "B",
+        "rows": [
+          [
+            -2,
+            -2,
+            -960,
+            1440
+          ],
+          [
+            -2,
+            -1,
+            -147,
+            784
+          ],
+          [
+            -2,
+            1,
+            -147,
+            336
+          ],
+          [
+            -2,
+            2,
+            -960,
+            160
+          ],
+          [
+            -1,
+            -2,
+            -567,
+            91
+          ],
+          [
+            -1,
+            -1,
+            -24,
+            36
+          ],
+          [
+            -1,
+            1,
+            -24,
+            4
+          ],
+          [
+            -1,
+            2,
+            -567,
+            -21
+          ],
+          [
+            1,
+            -2,
+            -567,
+            -21
+          ],
+          [
+            1,
+            -1,
+            -24,
+            4
+          ],
+          [
+            1,
+            1,
+            -24,
+            36
+          ],
+          [
+            1,
+            2,
+            -567,
+            91
+          ],
+          [
+            2,
+            -2,
+            -960,
+            160
+          ],
+          [
+            2,
+            -1,
+            -147,
+            336
+          ],
+          [
+            2,
+            1,
+            -147,
+            784
+          ],
+          [
+            2,
+            2,
+            -960,
+            1440
+          ]
+        ]
+      },
+      "reachability": "reachable",
+      "seed": 117049,
+      "split": "S6",
+      "structure_id": "8724edd780370e0ab4d6ef425560233d8791eaaa97fa232088b4d11779a55f38",
+      "synthetic_planted": true,
+      "system": {
+        "dx": [
+          [
+            0,
+            4,
+            -10
+          ],
+          [
+            0,
+            6,
+            -5
+          ],
+          [
+            2,
+            4,
+            -5
+          ],
+          [
+            4,
+            0,
+            -2
+          ],
+          [
+            4,
+            2,
+            -1
+          ],
+          [
+            6,
+            0,
+            -1
+          ]
+        ],
+        "dy": [
+          [
+            3,
+            1,
+            8
+          ],
+          [
+            3,
+            3,
+            4
+          ],
+          [
+            4,
+            0,
+            10
+          ],
+          [
+            4,
+            2,
+            5
+          ],
+          [
+            5,
+            1,
+            4
+          ],
+          [
+            6,
+            0,
+            5
+          ]
+        ]
+      },
+      "system_id": "54ffcf3d28b5da9294904405c2438064eac8d25a32a5477923da4ffabad1c268",
+      "target": [
+        [
+          0,
+          5,
+          -1
+        ],
+        [
+          4,
+          1,
+          -1
+        ],
+        [
+          5,
+          0,
+          -1
+        ]
+      ],
+      "target_id": "3554a6d1610d40edcb77766f4485122ba0b569b273522700d1f49cb97a9781a4",
+      "template": "two_axes_mixed",
+      "witness": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "ancestry": [
+        "748a65d19d4bfda4c6067d4d51af046e46c43bed867c08572529ae77e6f32efa"
+      ],
+      "complexity": {
+        "max_degree": 6,
+        "terms": 3
+      },
+      "construction": {
+        "operations": [
+          "plant polynomial",
+          "take Hamiltonian gradient",
+          "multiply by positive speed",
+          "sample fixed grid"
+        ],
+        "parents": [
+          "748a65d19d4bfda4c6067d4d51af046e46c43bed867c08572529ae77e6f32efa"
+        ],
+        "recipe": "two_axes_mixed"
+      },
+      "decoy": [],
+      "domain": "B",
+      "draw": 1,
+      "external_review": "unreviewed",
+      "family": "composition",
+      "generator": "conjecture-panel-2",
+      "id": "cc60ec44660233f029427a4ceeeb89e2be10c76375fbbe479555d295751e5c32",
+      "novelty": "N2",
+      "observability": {
+        "channels": [
+          "x",
+          "y",
+          "dx",
+          "dy"
+        ],
+        "exact": true,
+        "finite_differences": false,
+        "rows": 16
+      },
+      "observation": {
+        "domain": "B",
+        "rows": [
+          [
+            -2,
+            -2,
+            3200,
+            -2560
+          ],
+          [
+            -2,
+            -1,
+            154,
+            -1372
+          ],
+          [
+            -2,
+            1,
+            -154,
+            -1372
+          ],
+          [
+            -2,
+            2,
+            -3200,
+            -2560
+          ],
+          [
+            -1,
+            -2,
+            1568,
+            -266
+          ],
+          [
+            -1,
+            -1,
+            40,
+            -32
+          ],
+          [
+            -1,
+            1,
+            -40,
+            -32
+          ],
+          [
+            -1,
+            2,
+            -1568,
+            -266
+          ],
+          [
+            1,
+            -2,
+            1568,
+            266
+          ],
+          [
+            1,
+            -1,
+            40,
+            32
+          ],
+          [
+            1,
+            1,
+            -40,
+            32
+          ],
+          [
+            1,
+            2,
+            -1568,
+            266
+          ],
+          [
+            2,
+            -2,
+            3200,
+            2560
+          ],
+          [
+            2,
+            -1,
+            154,
+            1372
+          ],
+          [
+            2,
+            1,
+            -154,
+            1372
+          ],
+          [
+            2,
+            2,
+            -3200,
+            2560
+          ]
+        ]
+      },
+      "reachability": "reachable",
+      "seed": 117049,
+      "split": "S6",
+      "structure_id": "0af666c0850ddea04394f3c262b9dfe3b4141ac360c31b5f3bc48bf1b4dd5da0",
+      "synthetic_planted": true,
+      "system": {
+        "dx": [
+          [
+            0,
+            5,
+            -12
+          ],
+          [
+            0,
+            7,
+            -6
+          ],
+          [
+            2,
+            3,
+            -8
+          ],
+          [
+            2,
+            5,
+            -10
+          ],
+          [
+            4,
+            3,
+            -4
+          ]
+        ],
+        "dy": [
+          [
+            1,
+            4,
+            4
+          ],
+          [
+            1,
+            6,
+            2
+          ],
+          [
+            3,
+            4,
+            2
+          ],
+          [
+            5,
+            0,
+            12
+          ],
+          [
+            5,
+            2,
+            6
+          ],
+          [
+            7,
+            0,
+            6
+          ]
+        ]
+      },
+      "system_id": "7ec177e02df1d1903212b59fcbc5c1c412aba38cc9f07b0bb83c2a60f3f77cd3",
+      "target": [
+        [
+          0,
+          6,
+          -1
+        ],
+        [
+          2,
+          4,
+          -1
+        ],
+        [
+          6,
+          0,
+          -1
+        ]
+      ],
+      "target_id": "748a65d19d4bfda4c6067d4d51af046e46c43bed867c08572529ae77e6f32efa",
+      "template": "two_axes_mixed",
+      "witness": [
+        2,
+        5,
+        9
+      ]
+    },
+    {
+      "ancestry": [
+        "71e71717c7936a163525b5067ee9fdca6c2ef9ef319b7b21a2c144c289520c9d"
+      ],
+      "complexity": {
+        "max_degree": 6,
+        "terms": 3
+      },
+      "construction": {
+        "operations": [
+          "plant polynomial",
+          "take Hamiltonian gradient",
+          "multiply by positive speed",
+          "sample fixed grid"
+        ],
+        "parents": [
+          "71e71717c7936a163525b5067ee9fdca6c2ef9ef319b7b21a2c144c289520c9d"
+        ],
+        "recipe": "two_axes_mixed"
+      },
+      "decoy": [],
+      "domain": "B",
+      "draw": 2,
+      "external_review": "unreviewed",
+      "family": "composition",
+      "generator": "conjecture-panel-2",
+      "id": "734b407da066f1860226638c9af6d9cc34b7fd26163ba8a6d540a9bea9d6bd74",
+      "novelty": "N2",
+      "observability": {
+        "channels": [
+          "x",
+          "y",
+          "dx",
+          "dy"
+        ],
+        "exact": true,
+        "finite_differences": false,
+        "rows": 16
+      },
+      "observation": {
+        "domain": "B",
+        "rows": [
+          [
+            -2,
+            -2,
+            2304,
+            576
+          ],
+          [
+            -2,
+            -1,
+            228,
+            960
+          ],
+          [
+            -2,
+            1,
+            -228,
+            960
+          ],
+          [
+            -2,
+            2,
+            -2304,
+            576
+          ],
+          [
+            -1,
+            -2,
+            1176,
+            -60
+          ],
+          [
+            -1,
+            -1,
+            24,
+            6
+          ],
+          [
+            -1,
+            1,
+            -24,
+            6
+          ],
+          [
+            -1,
+            2,
+            -1176,
+            -60
+          ],
+          [
+            1,
+            -2,
+            1176,
+            60
+          ],
+          [
+            1,
+            -1,
+            24,
+            -6
+          ],
+          [
+            1,
+            1,
+            -24,
+            -6
+          ],
+          [
+            1,
+            2,
+            -1176,
+            60
+          ],
+          [
+            2,
+            -2,
+            2304,
+            -576
+          ],
+          [
+            2,
+            -1,
+            228,
+            -960
+          ],
+          [
+            2,
+            1,
+            -228,
+            -960
+          ],
+          [
+            2,
+            2,
+            -2304,
+            -576
+          ]
+        ]
+      },
+      "reachability": "reachable",
+      "seed": 117049,
+      "split": "S6",
+      "structure_id": "0af666c0850ddea04394f3c262b9dfe3b4141ac360c31b5f3bc48bf1b4dd5da0",
+      "synthetic_planted": true,
+      "system": {
+        "dx": [
+          [
+            0,
+            5,
+            -6
+          ],
+          [
+            0,
+            7,
+            -6
+          ],
+          [
+            2,
+            5,
+            -6
+          ],
+          [
+            4,
+            1,
+            -2
+          ],
+          [
+            4,
+            3,
+            -2
+          ],
+          [
+            6,
+            1,
+            -2
+          ]
+        ],
+        "dy": [
+          [
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            4,
+            4
+          ],
+          [
+            5,
+            0,
+            -6
+          ],
+          [
+            5,
+            2,
+            -2
+          ],
+          [
+            7,
+            0,
+            -6
+          ]
+        ]
+      },
+      "system_id": "71652b639da331f571ea694a78d5be1e9c3ba866d62567f4970684a18038d293",
+      "target": [
+        [
+          0,
+          6,
+          -1
+        ],
+        [
+          4,
+          2,
+          -1
+        ],
+        [
+          6,
+          0,
+          1
+        ]
+      ],
+      "target_id": "71e71717c7936a163525b5067ee9fdca6c2ef9ef319b7b21a2c144c289520c9d",
+      "template": "two_axes_mixed",
+      "witness": [
+        2,
+        -5,
+        -8
+      ]
+    },
+    {
+      "ancestry": [
+        "d58adef1e608614e1da6fa3186133a8827ac52ed29d9423a051429f1e7066bd5"
+      ],
+      "complexity": {
+        "max_degree": 7,
+        "terms": 3
+      },
+      "construction": {
+        "operations": [
+          "plant polynomial",
+          "take Hamiltonian gradient",
+          "multiply by positive speed",
+          "sample fixed grid"
+        ],
+        "parents": [
+          "d58adef1e608614e1da6fa3186133a8827ac52ed29d9423a051429f1e7066bd5"
+        ],
+        "recipe": "two_axes_mixed"
+      },
+      "decoy": [],
+      "domain": "B",
+      "draw": 3,
+      "external_review": "unreviewed",
+      "family": "composition",
+      "generator": "conjecture-panel-2",
+      "id": "1bad1c004bafe997fb74b8b2bfd515d0eddc3bc615f361a546efb2ec9712d43a",
+      "novelty": "N2",
+      "observability": {
+        "channels": [
+          "x",
+          "y",
+          "dx",
+          "dy"
+        ],
+        "exact": true,
+        "finite_differences": false,
+        "rows": 16
+      },
+      "observation": {
+        "domain": "B",
+        "rows": [
+          [
+            -2,
+            -2,
+            5760,
+            -5120
+          ],
+          [
+            -2,
+            -1,
+            161,
+            -3164
+          ],
+          [
+            -2,
+            1,
+            -63,
+            -3164
+          ],
+          [
+            -2,
+            2,
+            3200,
+            -5120
+          ],
+          [
+            -1,
+            -2,
+            3360,
+            -273
+          ],
+          [
+            -1,
+            -1,
+            44,
+            -36
+          ],
+          [
+            -1,
+            1,
+            12,
+            -36
+          ],
+          [
+            -1,
+            2,
+            2912,
+            -273
+          ],
+          [
+            1,
+            -2,
+            3360,
+            175
+          ],
+          [
+            1,
+            -1,
+            44,
+            -20
+          ],
+          [
+            1,
+            1,
+            12,
+            -20
+          ],
+          [
+            1,
+            2,
+            2912,
+            175
+          ],
+          [
+            2,
+            -2,
+            5760,
+            -3840
+          ],
+          [
+            2,
+            -1,
+            161,
+            -3108
+          ],
+          [
+            2,
+            1,
+            -63,
+            -3108
+          ],
+          [
+            2,
+            2,
+            3200,
+            -3840
+          ]
+        ]
+      },
+      "reachability": "reachable",
+      "seed": 117049,
+      "split": "S6",
+      "structure_id": "21fda3acf5a8be1340a54475c12100ea5cac51fef9bd7d5680bb9ec28c53d71d",
+      "synthetic_planted": true,
+      "system": {
+        "dx": [
+          [
+            0,
+            6,
+            14
+          ],
+          [
+            0,
+            8,
+            7
+          ],
+          [
+            2,
+            3,
+            -8
+          ],
+          [
+            2,
+            5,
+            -4
+          ],
+          [
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            3,
+            -4
+          ]
+        ],
+        "dy": [
+          [
+            1,
+            4,
+            4
+          ],
+          [
+            1,
+            6,
+            2
+          ],
+          [
+            3,
+            4,
+            2
+          ],
+          [
+            6,
+            0,
+            -14
+          ],
+          [
+            6,
+            2,
+            -7
+          ],
+          [
+            8,
+            0,
+            -7
+          ]
+        ]
+      },
+      "system_id": "e50b8661b33782fb86015b06c9b694a8ba0777f4058daf7bf3819d0d82b457fd",
+      "target": [
+        [
+          0,
+          7,
+          1
+        ],
+        [
+          2,
+          4,
+          -1
+        ],
+        [
+          7,
+          0,
+          1
+        ]
+      ],
+      "target_id": "d58adef1e608614e1da6fa3186133a8827ac52ed29d9423a051429f1e7066bd5",
+      "template": "two_axes_mixed",
+      "witness": [
+        3,
+        6,
+        -9
+      ]
+    }
+  ],
+  "examples_sha256": "904dc2931116e435b76b3ea359e0ad84d4ea1cb4aa2a8c80bb1ff76ca10bf766",
+  "fit_lock": "4805200060f8ea0672c9ce5d1aef64520d2bb1a381b7c86effac505a78166926",
+  "registration": "e86bdfbf6dec8dff7a05d014d4c09c01008d0fe2bd619db6c28169772c964b81"
+}

@@ -1,0 +1,542 @@
+{
+  "decisions": {
+    "H1": {
+      "contrasts": [
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": -0.875,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        }
+      ],
+      "passes": false
+    },
+    "H2": {
+      "contrasts": [
+        {
+          "domain": "A",
+          "margin": 0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": 0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": 0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "A",
+          "margin": 0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": 0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": 0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": 0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": 1,
+          "mode": "construct",
+          "passes": true,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": 0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": 0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": 0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": 0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        }
+      ],
+      "passes": false
+    },
+    "H3": {
+      "contrasts": [
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        }
+      ],
+      "passes": false
+    },
+    "H4": {
+      "contrasts": [
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": 0.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        }
+      ],
+      "passes": false
+    },
+    "H5": {
+      "contrasts": [
+        {
+          "domain": "A",
+          "margin": -8.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": -8.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": -8.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "A",
+          "margin": -8.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": -8.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": -8.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": -8.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": -7.875,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": -8.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": -8.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": -8.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": -8.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        }
+      ],
+      "passes": false
+    },
+    "H6": {
+      "contrasts": [
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "A",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": -0.875,
+          "mode": "construct",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "construct",
+          "passes": false,
+          "seed": 71
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 17
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 43
+        },
+        {
+          "domain": "B",
+          "margin": -1.0,
+          "mode": "rank",
+          "passes": false,
+          "seed": 71
+        }
+      ],
+      "passes": false
+    }
+  },
+  "elapsed_s": 82.46442226600004,
+  "peak_process_mib": 396.828125,
+  "rows": 3072,
+  "stage": "final"
+}

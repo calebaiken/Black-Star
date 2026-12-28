@@ -1,0 +1,12 @@
+{
+  "profile": "smoke",
+  "steps": 8,
+  "candidate_budget": 16,
+  "parents": 32,
+  "per_family": 1,
+  "seeds": [
+    17
+  ],
+  "width": 32,
+  "max_runtime": 120
+}

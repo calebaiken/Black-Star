@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "observation_refutation": 433794,
+    "verified": 1586
+  },
+  "distinct_programs_by_relationship": {
+    "A_planted": 18,
+    "B_dependent_alternative": 12,
+    "B_planted": 16
+  },
+  "field_reference": "SymPy monomial derivatives and exact polynomial coefficient sums",
+  "partition_reference": "exact finite Euler exponents",
+  "sessions": 1870
+}

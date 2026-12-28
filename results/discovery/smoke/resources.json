@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "smoke",
+      "--output",
+      "runs/discovery/smoke-first"
+    ],
+    "elapsed_s": 8.554911400000037,
+    "host_total_mib": 18007.88671875,
+    "interval_s": 0.05,
+    "memory_limit_mib": 2560,
+    "platform": "linux",
+    "sample_count": 163,
+    "sampled_cpu_s": 12.37,
+    "sampled_peak_host_used_mib": 1316.46484375,
+    "sampled_peak_process_mib": 319.37890625,
+    "sampled_peak_tree_mib": 828.1171875,
+    "status": "complete"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "native_windows_run": false,
+  "packages": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.5.5",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0",
+    "ruff": "0.17.8",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "torch": "2.16.0+cpu"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "qualification_affinity": [
+    0,
+    1
+  ],
+  "registration_id": "bbc3ac7d78d5bc2215353ff61e8b41495f7d96a3a6a003a3287bef179187dd14",
+  "sampled_host_total_mib": 18007.88671875,
+  "scientific_commit": "4e2e294"
+}

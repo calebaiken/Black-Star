@@ -1,0 +1,206 @@
+{
+  "comparisons": [
+    {
+      "arm": "C4",
+      "catastrophic_forgetting": null,
+      "control": "C1",
+      "direction": "tie",
+      "families": 2,
+      "group_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "holm_p": 1.0,
+      "mean_effect": 0.0,
+      "median_family_effect": 0.0,
+      "paired_seed_parent_records": 60,
+      "parents": 12,
+      "per_seed_parent_mean": {
+        "101": 0.0,
+        "139": 0.0,
+        "17": 0.0,
+        "43": 0.0,
+        "71": 0.0
+      },
+      "sign_test_p": 1.0,
+      "target": "A"
+    },
+    {
+      "arm": "C4",
+      "catastrophic_forgetting": null,
+      "control": "C6",
+      "direction": "tie",
+      "families": 2,
+      "group_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "holm_p": 1.0,
+      "mean_effect": 0.0,
+      "median_family_effect": 0.0,
+      "paired_seed_parent_records": 60,
+      "parents": 12,
+      "per_seed_parent_mean": {
+        "101": 0.0,
+        "139": 0.0,
+        "17": 0.0,
+        "43": 0.0,
+        "71": 0.0
+      },
+      "sign_test_p": 1.0,
+      "target": "A"
+    },
+    {
+      "arm": "C4",
+      "catastrophic_forgetting": null,
+      "control": "C8",
+      "direction": "tie",
+      "families": 2,
+      "group_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "holm_p": 1.0,
+      "mean_effect": 0.0,
+      "median_family_effect": 0.0,
+      "paired_seed_parent_records": 60,
+      "parents": 12,
+      "per_seed_parent_mean": {
+        "101": 0.0,
+        "139": 0.0,
+        "17": 0.0,
+        "43": 0.0,
+        "71": 0.0
+      },
+      "sign_test_p": 1.0,
+      "target": "A"
+    },
+    {
+      "arm": "C4",
+      "catastrophic_forgetting": false,
+      "control": "source_before",
+      "direction": "negative",
+      "families": 2,
+      "group_bootstrap_95": [
+        -0.18333333333333332,
+        0.06666666666666667
+      ],
+      "mean_effect": -0.03333333333333333,
+      "median_family_effect": -0.03333333333333333,
+      "paired_seed_parent_records": 50,
+      "parents": 10,
+      "per_seed_parent_mean": {
+        "101": -0.1,
+        "139": 0.1,
+        "17": -0.1,
+        "43": -0.1,
+        "71": 0.0
+      },
+      "sign_test_p": 1.0,
+      "target": "A"
+    },
+    {
+      "arm": "C3",
+      "catastrophic_forgetting": null,
+      "control": "C2",
+      "direction": "negative",
+      "families": 2,
+      "group_bootstrap_95": [
+        -0.31666666666666665,
+        0.0
+      ],
+      "holm_p": 1.0,
+      "mean_effect": -0.08333333333333333,
+      "median_family_effect": -0.08333333333333333,
+      "paired_seed_parent_records": 50,
+      "parents": 10,
+      "per_seed_parent_mean": {
+        "101": 0.0,
+        "139": -0.2,
+        "17": -0.2,
+        "43": -0.1,
+        "71": 0.0
+      },
+      "sign_test_p": 1.0,
+      "target": "B"
+    },
+    {
+      "arm": "C3",
+      "catastrophic_forgetting": null,
+      "control": "C6",
+      "direction": "negative",
+      "families": 2,
+      "group_bootstrap_95": [
+        -0.25,
+        0.06666666666666667
+      ],
+      "holm_p": 1.0,
+      "mean_effect": -0.05,
+      "median_family_effect": -0.05,
+      "paired_seed_parent_records": 50,
+      "parents": 10,
+      "per_seed_parent_mean": {
+        "101": 0.1,
+        "139": -0.2,
+        "17": -0.1,
+        "43": -0.2,
+        "71": 0.1
+      },
+      "sign_test_p": 1.0,
+      "target": "B"
+    },
+    {
+      "arm": "C3",
+      "catastrophic_forgetting": null,
+      "control": "C8",
+      "direction": "negative",
+      "families": 2,
+      "group_bootstrap_95": [
+        -0.2,
+        0.05
+      ],
+      "holm_p": 1.0,
+      "mean_effect": -0.03333333333333333,
+      "median_family_effect": -0.03333333333333333,
+      "paired_seed_parent_records": 50,
+      "parents": 10,
+      "per_seed_parent_mean": {
+        "101": 0.1,
+        "139": -0.1,
+        "17": -0.2,
+        "43": 0.0,
+        "71": 0.0
+      },
+      "sign_test_p": 1.0,
+      "target": "B"
+    },
+    {
+      "arm": "C3",
+      "catastrophic_forgetting": false,
+      "control": "source_before",
+      "direction": "tie",
+      "families": 2,
+      "group_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "mean_effect": 0.0,
+      "median_family_effect": 0.0,
+      "paired_seed_parent_records": 60,
+      "parents": 12,
+      "per_seed_parent_mean": {
+        "101": 0.0,
+        "139": 0.0,
+        "17": 0.0,
+        "43": 0.0,
+        "71": 0.0
+      },
+      "sign_test_p": 1.0,
+      "target": "B"
+    }
+  ],
+  "complete_fits": 60,
+  "history_records": 1200,
+  "profile": "qualification",
+  "trials": 1870
+}

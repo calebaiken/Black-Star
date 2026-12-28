@@ -1,0 +1,32 @@
+{
+  "clock": {
+    "first_sha256": "263eb22e38b41cf9bbda24189e7a695d13966a61c5b952cc471f245392d4c91d",
+    "matches": 1530,
+    "records": 1536,
+    "repeat_sha256": "5d30da499c03d4706803d3445b1e47d284493b3254cfaf8957d96065e4ec4b94"
+  },
+  "clock_comparison": "Per-case hit booleans only. Deadlines and durations are machine-dependent.",
+  "count": {
+    "first_sha256": "f8811ee93ad7dab88fc352fa6c4b258a15a29f3705648a3433bcbe656c23c031",
+    "matches": 1536,
+    "records": 1536,
+    "repeat_sha256": "f8811ee93ad7dab88fc352fa6c4b258a15a29f3705648a3433bcbe656c23c031"
+  },
+  "count_comparison": "Every per-trial and per-candidate field except elapsed_s and proposal_s. Sorted by record filename; source order within files.",
+  "diagnostics": {
+    "first_sha256": "703563c8919e9925d3371161d458e91f2d247f0f4f980e00e18b514e9c6b6378",
+    "matches": 30,
+    "records": 30,
+    "repeat_sha256": "703563c8919e9925d3371161d458e91f2d247f0f4f980e00e18b514e9c6b6378"
+  },
+  "measured_commit": "7ac9379b9a6761024b02536678d3d69545da7d1f",
+  "repeat_peak_mib": 398.3984375,
+  "repeat_seconds": 93.51806748699994,
+  "weights": {
+    "first_sha256": "c0da820b1143bedbfae61bfad2d1f0d158a9681a80ad432759fb25d3e1f39c5c",
+    "matches": 30,
+    "records": 30,
+    "repeat_sha256": "c0da820b1143bedbfae61bfad2d1f0d158a9681a80ad432759fb25d3e1f39c5c"
+  },
+  "wheel_sha256": "efbf48a0aa0b8416de11987c9b9d4bbe34f2f90aed20eb7e78898f74b3f00697"
+}
