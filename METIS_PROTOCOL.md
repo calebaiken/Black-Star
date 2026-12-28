@@ -69,3 +69,25 @@ H8 is optional training-only prediction. H4–H8, alternative routers, specialis
 comparisons, calibration, interventions and all C results are descriptive.
 No integration based on these alone. Use one CPU thread, sequential fits and
 local checkpoints. Freeze evaluation code in Git before first confirmation.
+
+## Implementation lock
+
+The first development census precedes any METIS fit. No confirmation strategy
+outcomes have been generated at registration. Budget estimate for qualification
+on one contemporary CPU thread, based on the pilot, is 5–12 minutes, 1 GiB
+working memory and under 500 MiB local study artifacts excluding dependencies.
+Use a new directory per profile. No grid sweep. Run the optional four JEPA
+interventions in this assessment. Primary supervised training uses the full
+training block per update with Adam at .006 for 100 updates, beta .25 and
+gradient norm clip 2. All decisions use action order in the corresponding
+task module. Evaluate cost penalties 0, .25 and 1. The selective variant uses
+the development median maximum uncalibrated probability. One temperature per
+domain and seed minimizes all-action binary NLL on calibration only over
+.5, .75, 1, 1.5, 2, 3, 5. No threshold tuning on calibration or confirmation.
+Use ten equal-width ECE bins closed on the left, including 1 in the last bin.
+Measure fixed, cheapest by development mean CPU, hand, uniform, tree, five-neighbor,
+logistic, MLP, primary, calibration, cost and selective policies by fresh one-action
+execution. Use paired exhaustive lookup only for secondary interventions.
+The confirmation command saves selected decisions before the separate census.
+No adaptive changes after first inspection. Block inference is conditional on
+these fixed specialists, synthetic motifs and law choices.
