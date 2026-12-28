@@ -6,6 +6,11 @@ wheel includes the Python library and CLI. It omits study scripts under
 `examples/`, settings, trained weights and recorded data. Do not write to
 `results/` when repeating an experiment.
 
+For **auxiliary latent prediction**, [follow the JEPA guide](JEPA_REPRODUCTION.md).
+It includes Linux and PowerShell commands for public recounts, separate
+smoke cases, strict paired refits, deployment without the training head
+and an offline visualization. Full runs require the research extra.
+
 For **geometric and compositional research**, use the [Linux and
 PowerShell instructions](COMPOSITION_REPRODUCTION.md). Check public
 tables with `python -m examples.review_composition`. To test every

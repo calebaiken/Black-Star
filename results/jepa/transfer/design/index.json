@@ -1,0 +1,974 @@
+{
+  "audit": {
+    "fresh_radii": 876,
+    "fresh_shapes": 968,
+    "min_trajectory_separation": {
+      "damped": 9.476154660958969e-07,
+      "driven": 2.0985894799707694e-07
+    },
+    "prior_radii": 1984,
+    "prior_shapes": 3560,
+    "sections": {
+      "confirm": {
+        "damped": {
+          "id": {
+            "groups": 32,
+            "k_counts": {
+              "100": 32
+            },
+            "radii_sha256": "7b20d69460ac3bfbb80ac0d6794eb69854cc1bb75f0626325f4c9f2904b4b22c",
+            "reference": {
+              "analytic_max": 1.2034817586936697e-12,
+              "initial_max": 0.0,
+              "tightening_max": 1.2919287861734574e-10
+            }
+          },
+          "scale": {
+            "groups": 32,
+            "k_counts": {
+              "100": 32
+            },
+            "radii_sha256": "27ef14341e5843cc5ec898f5f188f4ffbb1646e65ecf5e76969bb0ecb73ea5a8",
+            "reference": {
+              "analytic_max": 2.5779378631796135e-12,
+              "initial_max": 0.0,
+              "tightening_max": 2.7234525745711835e-10
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "100": 80
+            },
+            "radii_sha256": "cacb8d6fff7590e339f7a1a51e85d13a27217a155dac95b5e979189da802174a",
+            "reference": {
+              "analytic_max": 6.724620860154573e-13,
+              "initial_max": 0.0,
+              "tightening_max": 1.0853440368663314e-10
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "7e0de951db7fbc279678c13dd15fc481e43db8a66db072e8b45d760f08ce44f3",
+            "reference": {
+              "analytic_max": 6.48925357893404e-13,
+              "initial_max": 0.0,
+              "tightening_max": 1.0194955990527887e-10
+            }
+          }
+        },
+        "driven": {
+          "id": {
+            "groups": 32,
+            "k_counts": {
+              "100": 32
+            },
+            "radii_sha256": "52539e84af5d7d6263355e6b14c73a77f1d32449c2092b82e65f84cb29743d18",
+            "reference": {
+              "analytic_max": 1.9262369477246466e-12,
+              "initial_max": 1.1102230246251565e-16,
+              "tightening_max": 1.7677526109594055e-10
+            }
+          },
+          "scale": {
+            "groups": 32,
+            "k_counts": {
+              "100": 32
+            },
+            "radii_sha256": "95ad192c5b04fd63a3b89d097306260b733db91cddd18f74513b5d0af4f48a4e",
+            "reference": {
+              "analytic_max": 4.4497738826976274e-12,
+              "initial_max": 2.220446049250313e-16,
+              "tightening_max": 3.71351394079511e-10
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "100": 80
+            },
+            "radii_sha256": "0518af17c4b947645078c124f9d6854665bd03c0c59368fa466856442dd8fb1e",
+            "reference": {
+              "analytic_max": 6.622480341889059e-13,
+              "initial_max": 1.1102230246251565e-16,
+              "tightening_max": 7.254374878584713e-11
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "f17126babcdb386d984b23db337a5adf892bdcce6d3d8e5f835ffe2138bc093e",
+            "reference": {
+              "analytic_max": 3.6348701826227625e-13,
+              "initial_max": 1.1102230246251565e-16,
+              "tightening_max": 5.973543881765409e-11
+            }
+          }
+        },
+        "duffing": {
+          "id": {
+            "groups": 32,
+            "k_counts": {
+              "100": 32
+            },
+            "radii_sha256": "cf4c5c46520ac50e3d44a516489d5a14a47a096bca13c9f27b7708cb67d6b391",
+            "reference": {
+              "analytic_max": 7.171374605263736e-12,
+              "calls": 3437,
+              "energy_max": 4.618527782440651e-14,
+              "initial_max": 2.220446049250313e-16,
+              "loose_calls": 1997,
+              "paths": 128,
+              "tightening_max": 1.017306017203623e-09
+            }
+          },
+          "scale": {
+            "groups": 32,
+            "k_counts": {
+              "100": 32
+            },
+            "radii_sha256": "a09d4fec4c9b1e3aa0e6b922307d3bb464c4a00e7b387245ea717b14fd7d3267",
+            "reference": {
+              "analytic_max": 4.104983020170039e-11,
+              "calls": 6005,
+              "energy_max": 8.544276397515205e-13,
+              "initial_max": 4.440892098500626e-16,
+              "loose_calls": 3593,
+              "paths": 128,
+              "tightening_max": 6.742839619988672e-09
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "100": 80
+            },
+            "radii_sha256": "b538a0a9f1929f5146d88d2810cfe6e23c9b509bb1c6847f6e2dac99955fbebc",
+            "reference": {
+              "analytic_max": 7.840950111415168e-13,
+              "calls": 89,
+              "energy_max": 2.55351295663786e-15,
+              "force_starts": {
+                "analytic_max": 6.061817714453355e-14,
+                "calls": 59,
+                "energy_max": 1.7763568394002505e-15,
+                "initial_max": 2.220446049250313e-16,
+                "loose_calls": 47,
+                "paths": 320,
+                "tightening_max": 7.489353581746627e-11
+              },
+              "initial_max": 2.220446049250313e-16,
+              "loose_calls": 62,
+              "paths": 320,
+              "tightening_max": 1.802659133076645e-10
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "25ffc8e38ee9daa8867413df5045bb320ad36dc9a79bb688fdee4695d60a51a3",
+            "reference": {
+              "analytic_max": 1.0236256287043943e-13,
+              "calls": 89,
+              "energy_max": 6.661338147750939e-16,
+              "force_starts": {
+                "analytic_max": 3.8968828164342995e-14,
+                "calls": 59,
+                "energy_max": 6.661338147750939e-16,
+                "initial_max": 0.0,
+                "loose_calls": 47,
+                "paths": 32,
+                "tightening_max": 7.08801906057488e-11
+              },
+              "initial_max": 0.0,
+              "loose_calls": 62,
+              "paths": 32,
+              "tightening_max": 1.0628226077002978e-10
+            }
+          }
+        },
+        "graph": {
+          "id": {
+            "alpha2": {
+              "1": 16,
+              "2": 16
+            },
+            "groups": 32,
+            "reference": {
+              "calls": 779,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 467,
+              "paths": 32,
+              "tightening_max": 1.3684318123097228e-09
+            },
+            "shapes": "7808714713c5d9b05d64543558b8f867590ea13ade5d8008e74f8e15057a013a",
+            "topologies": {
+              "path": 32
+            }
+          },
+          "law": {
+            "alpha2": {
+              "3": 32
+            },
+            "groups": 32,
+            "reference": {
+              "calls": 734,
+              "force_max": 3.3306690738754696e-16,
+              "loose_calls": 443,
+              "paths": 32,
+              "tightening_max": 1.1924098375359904e-09
+            },
+            "shapes": "5a3a6f3e0245da15361f9393aad6d5797451b4fecc1efeffa41852fded01cc5c",
+            "topologies": {
+              "path": 32
+            }
+          },
+          "scale": {
+            "alpha2": {
+              "1": 16,
+              "2": 16
+            },
+            "groups": 32,
+            "reference": {
+              "calls": 983,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 608,
+              "paths": 32,
+              "tightening_max": 3.919818247766216e-09
+            },
+            "shapes": "44bf214eb5ef76613b0efc5580015c54d589bf1d61371cfb71299bc40976ca46",
+            "topologies": {
+              "path": 32
+            }
+          },
+          "size": {
+            "alpha2": {
+              "1": 16,
+              "2": 16
+            },
+            "groups": 32,
+            "reference": {
+              "calls": 830,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 524,
+              "paths": 32,
+              "tightening_max": 1.1982301817425878e-09
+            },
+            "shapes": "18419e73b5673a1eef0139d7b4dc4e51ff694973622337366f5625e18816b299",
+            "topologies": {
+              "path": 32
+            }
+          },
+          "star": {
+            "alpha2": {
+              "1": 16,
+              "2": 16
+            },
+            "groups": 32,
+            "reference": {
+              "calls": 842,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 497,
+              "paths": 32,
+              "tightening_max": 7.012384006799266e-10
+            },
+            "shapes": "e6ca567bbfe588c741e4163bcac5b61ab7230f81e5168ba8433a4311fdd0a40c",
+            "topologies": {
+              "star": 32
+            }
+          },
+          "train": {
+            "alpha2": {
+              "1": 160,
+              "2": 160
+            },
+            "force_max": 4.440892098500626e-16,
+            "groups": 320,
+            "reference": {
+              "calls": 89,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 47,
+              "paths": 320,
+              "tightening_max": 3.6551633941783734e-10
+            },
+            "shapes": "12a05fac79887e8e6b71473f74efe545899867af62273fa6bff05457e17979b2",
+            "topologies": {
+              "path": 320
+            }
+          },
+          "validation": {
+            "alpha2": {
+              "1": 8,
+              "2": 8
+            },
+            "force_max": 4.440892098500626e-16,
+            "groups": 16,
+            "reference": {
+              "calls": 77,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 47,
+              "paths": 16,
+              "tightening_max": 3.0138641582411196e-11
+            },
+            "shapes": "9e7c1390a6f8d4a7e3bd8c402950fd405dd0d9392fe9d1b42b7206dc13feaef0",
+            "topologies": {
+              "path": 16
+            }
+          }
+        }
+      },
+      "pilot": {
+        "damped": {
+          "id": {
+            "groups": 16,
+            "k_counts": {
+              "100": 16
+            },
+            "radii_sha256": "a41329f5bc05d394b24c6122283c0dcfa90d7e3cf82f0a3b23eced7a958cee0e",
+            "reference": {
+              "analytic_max": 1.181388320503629e-12,
+              "initial_max": 0.0,
+              "tightening_max": 1.1841971847559307e-10
+            }
+          },
+          "scale": {
+            "groups": 16,
+            "k_counts": {
+              "100": 16
+            },
+            "radii_sha256": "0c0ca841eee76b24ac3eb774df32eacb20411a671574e7609f608a5b487879ed",
+            "reference": {
+              "analytic_max": 2.496225448567202e-12,
+              "initial_max": 0.0,
+              "tightening_max": 2.707447599448187e-10
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "100": 80
+            },
+            "radii_sha256": "507ae17f3b27d71d2d17af9c7b30d8a7719aeaf4a9d173134910ffab7da50d23",
+            "reference": {
+              "analytic_max": 6.229461391171753e-13,
+              "initial_max": 0.0,
+              "tightening_max": 9.98859883694081e-11
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "20c352cad94c14e3d484d601ff4f7876a389275fe875e3dcf722c61b1217ab45",
+            "reference": {
+              "analytic_max": 6.897815651996098e-13,
+              "initial_max": 0.0,
+              "tightening_max": 1.131454929748088e-10
+            }
+          }
+        },
+        "driven": {
+          "id": {
+            "groups": 16,
+            "k_counts": {
+              "100": 16
+            },
+            "radii_sha256": "985ff7e5f607d8e83ce78a09c6c3abaf02c16c202e99b6a80272003e6bd29f8d",
+            "reference": {
+              "analytic_max": 1.7391643680753077e-12,
+              "initial_max": 1.1102230246251565e-16,
+              "tightening_max": 1.39597000625713e-10
+            }
+          },
+          "scale": {
+            "groups": 16,
+            "k_counts": {
+              "100": 16
+            },
+            "radii_sha256": "1416cd136b187f7e1cad82b93374d6c73627828464b37d475df03c8eedb8b264",
+            "reference": {
+              "analytic_max": 3.5222935679257716e-12,
+              "initial_max": 2.220446049250313e-16,
+              "tightening_max": 3.64185237522463e-10
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "100": 80
+            },
+            "radii_sha256": "b1e58a319387e26cd241d37e4cdd2eb36ae55e21b94824302d031238c37f804e",
+            "reference": {
+              "analytic_max": 5.708766792622555e-13,
+              "initial_max": 1.1102230246251565e-16,
+              "tightening_max": 7.441203209168634e-11
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "a37cc39894768079a70ea074665a65e3eb168f6f6cdded5363f8f4fa5d6af728",
+            "reference": {
+              "analytic_max": 3.567146578120628e-13,
+              "initial_max": 1.1102230246251565e-16,
+              "tightening_max": 6.055311807529051e-11
+            }
+          }
+        },
+        "duffing": {
+          "id": {
+            "groups": 16,
+            "k_counts": {
+              "100": 16
+            },
+            "radii_sha256": "7d9b18ecaa654718ebf92b1507b3ec8155292b83233919136b5a778ac97e77da",
+            "reference": {
+              "analytic_max": 8.015255126281318e-12,
+              "calls": 3509,
+              "energy_max": 5.3290705182007514e-14,
+              "initial_max": 0.0,
+              "loose_calls": 2051,
+              "paths": 64,
+              "tightening_max": 1.1060006244179021e-09
+            }
+          },
+          "scale": {
+            "groups": 16,
+            "k_counts": {
+              "100": 16
+            },
+            "radii_sha256": "559e0968e4e4b82efc7d5d41f58e19316b1805cfc1fdae6ac63c77eede421995",
+            "reference": {
+              "analytic_max": 3.223710187683082e-11,
+              "calls": 6113,
+              "energy_max": 9.556799795973347e-13,
+              "initial_max": 8.881784197001252e-16,
+              "loose_calls": 3653,
+              "paths": 64,
+              "tightening_max": 5.339391262459969e-09
+            }
+          },
+          "train": {
+            "groups": 80,
+            "k_counts": {
+              "100": 80
+            },
+            "radii_sha256": "90fd969a88aa8840a05472f0c53b8949a5917cb31b576efc8ecca6d42873df62",
+            "reference": {
+              "analytic_max": 5.876965580853266e-13,
+              "calls": 89,
+              "energy_max": 2.4424906541753444e-15,
+              "force_starts": {
+                "analytic_max": 4.9182879990894435e-14,
+                "calls": 59,
+                "energy_max": 2.3314683517128287e-15,
+                "initial_max": 2.220446049250313e-16,
+                "loose_calls": 47,
+                "paths": 320,
+                "tightening_max": 7.021744297119881e-11
+              },
+              "initial_max": 2.220446049250313e-16,
+              "loose_calls": 62,
+              "paths": 320,
+              "tightening_max": 7.021744297119881e-11
+            }
+          },
+          "validation": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "224a9378e8900e92e5957c3fa3cc8b0cf5a26cf48ddc3640de344bd4dfe56d19",
+            "reference": {
+              "analytic_max": 4.084510507595951e-13,
+              "calls": 89,
+              "energy_max": 9.992007221626409e-16,
+              "force_starts": {
+                "analytic_max": 2.2537527399890678e-14,
+                "calls": 59,
+                "energy_max": 9.992007221626409e-16,
+                "initial_max": 0.0,
+                "loose_calls": 47,
+                "paths": 32,
+                "tightening_max": 3.2049807252576556e-11
+              },
+              "initial_max": 0.0,
+              "loose_calls": 62,
+              "paths": 32,
+              "tightening_max": 3.2049807252576556e-11
+            }
+          }
+        },
+        "graph": {
+          "id": {
+            "alpha2": {
+              "1": 8,
+              "2": 8
+            },
+            "groups": 16,
+            "reference": {
+              "calls": 662,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 464,
+              "paths": 16,
+              "tightening_max": 3.348625821075757e-10
+            },
+            "shapes": "c5a8ff0237634b1211070b04077226265f755245f43d6f94aaf5ed560fbcf946",
+            "topologies": {
+              "path": 16
+            }
+          },
+          "law": {
+            "alpha2": {
+              "3": 16
+            },
+            "groups": 16,
+            "reference": {
+              "calls": 812,
+              "force_max": 3.3306690738754696e-16,
+              "loose_calls": 458,
+              "paths": 16,
+              "tightening_max": 1.9813489737785517e-10
+            },
+            "shapes": "1710997f2664d74723751e17daa67dd56531720229e6529a268c6cacc0d0ea08",
+            "topologies": {
+              "path": 16
+            }
+          },
+          "scale": {
+            "alpha2": {
+              "1": 8,
+              "2": 8
+            },
+            "groups": 16,
+            "reference": {
+              "calls": 1151,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 695,
+              "paths": 16,
+              "tightening_max": 8.259737893645536e-10
+            },
+            "shapes": "b56eb8196a34e3e68c5b72a0e3e6234bfcb46687e4f9fcda0a10ac95600ea218",
+            "topologies": {
+              "path": 16
+            }
+          },
+          "size": {
+            "alpha2": {
+              "1": 8,
+              "2": 8
+            },
+            "groups": 16,
+            "reference": {
+              "calls": 713,
+              "force_max": 2.220446049250313e-16,
+              "loose_calls": 476,
+              "paths": 16,
+              "tightening_max": 1.0858496324317457e-09
+            },
+            "shapes": "0a4df90aa1af0e2392f9818a911c13ad7e9f4435040e30a9af8f80e94c96e7e9",
+            "topologies": {
+              "path": 16
+            }
+          },
+          "star": {
+            "alpha2": {
+              "1": 8,
+              "2": 8
+            },
+            "groups": 16,
+            "reference": {
+              "calls": 749,
+              "force_max": 2.220446049250313e-16,
+              "loose_calls": 434,
+              "paths": 16,
+              "tightening_max": 3.831212014304697e-10
+            },
+            "shapes": "b80c192d087f2125a9479b4160820419f69fce01d5ab23fd9a4049bbfe84ce9e",
+            "topologies": {
+              "star": 16
+            }
+          },
+          "train": {
+            "alpha2": {
+              "1": 160,
+              "2": 160
+            },
+            "force_max": 4.440892098500626e-16,
+            "groups": 320,
+            "reference": {
+              "calls": 77,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 47,
+              "paths": 320,
+              "tightening_max": 2.7326518825532276e-10
+            },
+            "shapes": "7357c383e276ed36bc884615c0c2a7cff09eb9965d4d4c067ad92bca5bb8b431",
+            "topologies": {
+              "path": 320
+            }
+          },
+          "validation": {
+            "alpha2": {
+              "1": 8,
+              "2": 8
+            },
+            "force_max": 4.440892098500626e-16,
+            "groups": 16,
+            "reference": {
+              "calls": 101,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 47,
+              "paths": 16,
+              "tightening_max": 2.957472045039822e-10
+            },
+            "shapes": "e7a7af5a5adc6b40ed333c1289be621c572e528129ef48413159360d288ae398",
+            "topologies": {
+              "path": 16
+            }
+          }
+        }
+      },
+      "smoke": {
+        "damped": {
+          "id": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "41ce851d2a7f9d06ce8cb5379f53321e9f8d32d7b2bb3a6bb833ad82883ea9e6",
+            "reference": {
+              "analytic_max": 7.114864253310316e-13,
+              "initial_max": 0.0,
+              "tightening_max": 7.730732720645506e-11
+            }
+          },
+          "scale": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "82df5f24a612ce50644eb49f17b1a6c8ba64aba94f373b859c09f659182d6a28",
+            "reference": {
+              "analytic_max": 1.432631790976302e-12,
+              "initial_max": 0.0,
+              "tightening_max": 1.6429679838836364e-10
+            }
+          },
+          "train": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "d84345e5884b247f3edb104d8ade729ac98c7776eb253b3235caae65de362b64",
+            "reference": {
+              "analytic_max": 4.2865710980777294e-13,
+              "initial_max": 0.0,
+              "tightening_max": 5.510703005029427e-11
+            }
+          },
+          "validation": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "de17b71179763083adee118a2c2a180e3edda55487915ba9bb20e4498c7df67d",
+            "reference": {
+              "analytic_max": 5.853095785823825e-13,
+              "initial_max": 0.0,
+              "tightening_max": 9.725553695716371e-11
+            }
+          }
+        },
+        "driven": {
+          "id": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "45783954eb48954f955314fab90e1c9a445367a77bd4e41066667f2c54c80efe",
+            "reference": {
+              "analytic_max": 8.139044993527023e-13,
+              "initial_max": 2.7755575615628914e-17,
+              "tightening_max": 8.856626543263246e-11
+            }
+          },
+          "scale": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "768df591d0b3c45201171eb0be475160f9999804092f7b692c69d14e8d048ebc",
+            "reference": {
+              "analytic_max": 3.1261659927395158e-12,
+              "initial_max": 2.220446049250313e-16,
+              "tightening_max": 2.0615642526422562e-10
+            }
+          },
+          "train": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "1d11bb559e88766f72081b23768f2115ff1d724b90326d7683503d84c7ba769f",
+            "reference": {
+              "analytic_max": 4.805045250577678e-13,
+              "initial_max": 1.1102230246251565e-16,
+              "tightening_max": 6.56931176123976e-11
+            }
+          },
+          "validation": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "c2f66de5a08f4fd15bdd3c4533cdd282da2c32a53e8d415224fca03def0330e0",
+            "reference": {
+              "analytic_max": 3.5060843117662444e-13,
+              "initial_max": 5.551115123125783e-17,
+              "tightening_max": 5.78807002327153e-11
+            }
+          }
+        },
+        "duffing": {
+          "id": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "1883084ca4906b6e2b981fbfb02fb2ad78e9312b09f22fd93f75b584a51f18aa",
+            "reference": {
+              "analytic_max": 1.6592283103022964e-12,
+              "calls": 203,
+              "energy_max": 1.6653345369377348e-15,
+              "initial_max": 0.0,
+              "loose_calls": 122,
+              "paths": 16,
+              "tightening_max": 6.130887464372847e-11
+            }
+          },
+          "scale": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "c52f20a97ceaa7f4e619c9c18d4987f928364429a93cdb49436d9aaa386bb8f8",
+            "reference": {
+              "analytic_max": 3.071765064532883e-12,
+              "calls": 335,
+              "energy_max": 3.730349362740526e-14,
+              "initial_max": 0.0,
+              "loose_calls": 203,
+              "paths": 16,
+              "tightening_max": 7.325480222419856e-10
+            }
+          },
+          "train": {
+            "groups": 8,
+            "k_counts": {
+              "100": 8
+            },
+            "radii_sha256": "00b0155e3fa4f1b43bf7177f766245d4b008662f7f97ac55bf5a702df4773100",
+            "reference": {
+              "analytic_max": 5.978550987606468e-14,
+              "calls": 89,
+              "energy_max": 1.0547118733938987e-15,
+              "force_starts": {
+                "analytic_max": 4.9404924595819466e-14,
+                "calls": 59,
+                "energy_max": 1.0547118733938987e-15,
+                "initial_max": 0.0,
+                "loose_calls": 47,
+                "paths": 32,
+                "tightening_max": 2.967698309319644e-11
+              },
+              "initial_max": 0.0,
+              "loose_calls": 62,
+              "paths": 32,
+              "tightening_max": 1.1244921660491514e-10
+            }
+          },
+          "validation": {
+            "groups": 4,
+            "k_counts": {
+              "100": 4
+            },
+            "radii_sha256": "1422cfc5ccd3b9682591bc86cbe14ec7ae3c9ce6b134002a653a5fa5e48ccc4c",
+            "reference": {
+              "analytic_max": 1.2573275753879898e-13,
+              "calls": 89,
+              "energy_max": 9.992007221626409e-16,
+              "force_starts": {
+                "analytic_max": 2.55351295663786e-14,
+                "calls": 59,
+                "energy_max": 3.3306690738754696e-16,
+                "initial_max": 0.0,
+                "loose_calls": 47,
+                "paths": 16,
+                "tightening_max": 4.334688163964984e-11
+              },
+              "initial_max": 0.0,
+              "loose_calls": 62,
+              "paths": 16,
+              "tightening_max": 2.7618551889929677e-10
+            }
+          }
+        },
+        "graph": {
+          "id": {
+            "alpha2": {
+              "1": 2,
+              "2": 2
+            },
+            "groups": 4,
+            "reference": {
+              "calls": 92,
+              "force_max": 2.220446049250313e-16,
+              "loose_calls": 62,
+              "paths": 4,
+              "tightening_max": 6.29729601797635e-11
+            },
+            "shapes": "9be488f9293161cad2a9163e3b0afb5a02bb2ea79737eb8b6f215e26a1e2e239",
+            "topologies": {
+              "path": 4
+            }
+          },
+          "law": {
+            "alpha2": {
+              "3": 4
+            },
+            "groups": 4,
+            "reference": {
+              "calls": 92,
+              "force_max": 2.220446049250313e-16,
+              "loose_calls": 74,
+              "paths": 4,
+              "tightening_max": 4.9514031763564503e-11
+            },
+            "shapes": "2f80a3a603a65090e1db6d5108e8d2c77519d69c8ff9273dca5b112d7a2684cb",
+            "topologies": {
+              "path": 4
+            }
+          },
+          "scale": {
+            "alpha2": {
+              "1": 2,
+              "2": 2
+            },
+            "groups": 4,
+            "reference": {
+              "calls": 116,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 74,
+              "paths": 4,
+              "tightening_max": 6.767508775595843e-11
+            },
+            "shapes": "3f001405279443b26ab61a835670d6bd2f395c2fe62f74108827dca92155f645",
+            "topologies": {
+              "path": 4
+            }
+          },
+          "size": {
+            "alpha2": {
+              "1": 2,
+              "2": 2
+            },
+            "groups": 4,
+            "reference": {
+              "calls": 77,
+              "force_max": 2.220446049250313e-16,
+              "loose_calls": 47,
+              "paths": 4,
+              "tightening_max": 1.4072776277629373e-10
+            },
+            "shapes": "7425a9a5c513c600e430eb847d6becb8f0799b701723c31406a9db54409124f7",
+            "topologies": {
+              "path": 4
+            }
+          },
+          "star": {
+            "alpha2": {
+              "1": 2,
+              "2": 2
+            },
+            "groups": 4,
+            "reference": {
+              "calls": 107,
+              "force_max": 2.220446049250313e-16,
+              "loose_calls": 74,
+              "paths": 4,
+              "tightening_max": 4.109945717090113e-11
+            },
+            "shapes": "8c15d1385e9e4b2bb4f4ae3655483e7323fbd51dfac93edc6710105f73da999a",
+            "topologies": {
+              "star": 4
+            }
+          },
+          "train": {
+            "alpha2": {
+              "1": 16,
+              "2": 16
+            },
+            "force_max": 4.440892098500626e-16,
+            "groups": 32,
+            "reference": {
+              "calls": 62,
+              "force_max": 4.440892098500626e-16,
+              "loose_calls": 47,
+              "paths": 32,
+              "tightening_max": 6.106518068982325e-11
+            },
+            "shapes": "fc2eecc3936bd07a49900eef97cb2971a531b8bc604f9e06a95417279c29af46",
+            "topologies": {
+              "path": 32
+            }
+          },
+          "validation": {
+            "alpha2": {
+              "1": 2,
+              "2": 2
+            },
+            "force_max": 2.220446049250313e-16,
+            "groups": 4,
+            "reference": {
+              "calls": 62,
+              "force_max": 2.220446049250313e-16,
+              "loose_calls": 47,
+              "paths": 4,
+              "tightening_max": 8.928985328893191e-11
+            },
+            "shapes": "935d493f15b7c7a1fe74805a59b502de0236739d9e06ed62b7eeca4dbf77429b",
+            "topologies": {
+              "path": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "config_sha256": "598a377a6697df1bdfcdeb6ebfc864ebe5f594caa95921aa4608eb65d3c4b5dd",
+  "records": {
+    "confirm_banks": "22544a937d208d9656a0184f88f092d78bac0c70be7cdd2655b3359066ac6d9e",
+    "confirm_development": "b4c318f2435a249328d8cd946e33e0c73ac0ba0874bd139639e8c70c4709a6ca",
+    "confirm_inputs": "6ef389479c214d63bea5fa6dfc92c11fddbf3bce1ad286d60c3f25e5498a95a5",
+    "confirm_reference": "a2bc7e792f7599ee70f9beaa27a3f0eb9459ae40d2562f0dd8a535ee8be72d91",
+    "pilot_banks": "0a04e3a11281fbace428bb9656292facf19604da1df09470d7de8549ea2d029d",
+    "pilot_development": "daec4506ba3e68f23912a0d1a87e1ea3f0e85579abf99afbd7ebc75155bec958",
+    "pilot_inputs": "c1c2a0eebdd72556abadaf648c9466a7815b295c5af82a4a111032ab71e027c6",
+    "pilot_reference": "c072081365be8721e95f90ec69028b652c81e4431d2aa13a58207b3a31f2f892",
+    "smoke_banks": "d0665b7e3fea5eed131f3d6138c1ba54c727876afe31c8e4bd275fd438dfcf1e",
+    "smoke_development": "aae4ab979448e2baa46094489c7a62bb398a91fcc068c7aee881174fbb92dab3",
+    "smoke_inputs": "b4ce00b7881c034e35c4f0d7be85170a1d657a51b71525586c4e6b4edd389196",
+    "smoke_reference": "52cd5b1386c89dcb642c0334198895a3e2652d3250833e6eec9827a4a9d61f58"
+  }
+}

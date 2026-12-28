@@ -1,0 +1,17 @@
+{
+  "version":"jepa-trees-1",
+  "study":"trees",
+  "threads":1,
+  "systems":{
+    "strict":{"code":"X1","dimension":64,"observed":12,"primary":"combo","endpoint":"joint","horizons":[1,2],"input":"strict","views":1,"rounds":6},
+    "bridge":{"code":"X2","dimension":64,"observed":12,"primary":"combo","endpoint":"joint","horizons":[1,2],"input":"bridge","views":1,"rounds":6}
+  },
+  "training":{"steps":300,"batch":16,"clip":1.0,"lr":0.002,"validate_every":30,"schedule":"constant","precision":"float32","device":"cpu"},
+  "head":{"width":16,"decay":0.99,"weights":[0.001,0.01,0.05]},
+  "bootstrap":{"seed":804173,"draws":4000},
+  "stages":{
+    "smoke":{"seeds":[1299],"draw":12207749,"steps":3,"train":48,"validation_per_template":1,"test":2,"combo":[0],"novel":8},
+    "pilot":{"seeds":[1201,1202,1203],"draw":12373729,"train":480,"validation_per_template":2,"test":12,"combo":[1,2],"novel":6},
+    "confirm":{"seeds":[1211,1212,1213,1214,1215],"draw":12533929,"train":480,"validation_per_template":2,"test":24,"combo":[3,4],"novel":7}
+  }
+}

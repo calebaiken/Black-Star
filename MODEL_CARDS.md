@@ -224,3 +224,56 @@ scores. Auxiliary snapshots measure exposure and CPU sensitivity.
 Use the study restoration function with trusted local weights. Never
 interpret repeated seeds on the same finite panel as independent
 measurements of a population of physical systems.
+
+## Optional auxiliary prediction
+
+[Implementation](blackstar/jepa/auxiliary.py) · [Derivation](JEPA_ARCHITECTURE.md)
+· [Protocol](JEPA_PROTOCOL.md)
+
+The training wrapper is off by default. Every fitted joint arm adds a
+16-hidden-unit predictor at training time. The EMA target is a frozen
+copy of the encoder only. Ordinary inference needs just the observable
+weights under `model.backbone`. The library ships without weights.
+[Plain exports](results/jepa/deployment.json) can be checked with
+[public inputs alone](JEPA_REPRODUCTION.md#check-only-the-ordinary-models).
+These models were trained on finite synthetic tasks.
+
+| Arm family | Visible data | Observable loss and supplied structure | Learned code |
+| --- | --- | --- | --- |
+| H1 | Q,P | Four-step residual rollout plus the existing true energy-balance penalty | Second tanh, 24 channels |
+| H2 | Q,P,κ | LatentFlow RK4 and decoder, MSE on start plus eight successors including κ | Latent state, 8 channels |
+| H3 | I,κ and a Cartesian rotation using Q,P | Hamiltonian action derivative and unit-chord losses at four lags | Second tanh, 24 channels |
+
+The phase label for a probe comes from the observable training state.
+It does not enter H1 or H2 fitting. H3 has a supplied phase objective
+and rotation. Its invariant code cannot determine the initial phase.
+Probe fitting uses frozen training encoders and no held-out labels.
+The [post-hoc inverse test](JEPA_PHASE_AUDIT.md) concerns the raw H1
+and H3 codes. Its supplied algebraic inverse is never part of a learner.
+
+### Other auxiliary targets
+
+[Transfer registration](JEPA_TRANSFER_PROTOCOL.md) ·
+[Composition registration](JEPA_COMPOSITION_PROTOCOL.md)
+
+| Family | Backbone | Training labels and supplied operations | Predictor input in addition to lag |
+| --- | --- | --- | --- |
+| T1 | PR #6 hybrid, 674 weights | Duffing force, positive polynomial basis, bounded correction, Verlet | 24 features of position, momentum |
+| T2 | Balance transition, 722 | Four future states, damping work | 24 features of position and velocity |
+| T3 | Balance transition, 770 | Four future states, drive work | 24 features of position, velocity and drive phase |
+| T4 | PR #6 positive radial graph, 1,010 | Planar force, mass and time step, symmetric attractive central forces | 19 edge features and four pair scalars |
+| X1, X2 | PR #6 global tree reader, 8,303 | Token roles, shift and product bits, supplied AXIOM syntax, arithmetic and derivative rendering | 64 pooled features, no selected node |
+
+The T1 and T4 auxiliaries see **additional training trajectories**.
+Their non-JEPA observation control also sees those trajectories.
+The supplied central-force sign and symmetry in T4 already determine
+which forces are admissible in this isolated domain. It has no learned total energy. Activation
+sensitivity to α need not give accurate forces. T2 and T3 do not
+assert an ordinary symplectic map or conservation of mechanical energy.
+
+X's training-only transforms are differentiation and multiplication by
+the variable. An exact structural reader supplies the deterministic
+control. Its coefficient checks never select tags in the learned paths.
+A tagger can copy entire literal spans without learning arithmetic.
+After a failed read there is no repair or symbolic fallback. Treat the
+private checkpoint archive as trusted input only after checking hashes.

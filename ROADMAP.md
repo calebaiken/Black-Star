@@ -122,6 +122,26 @@ known-geometry control separate from any learned metric.
 | Lorentzian and GR checks | Introduce signature, causal class, time orientation and units before extending the Schwarzschild pilot. | Check Minkowski boosts, proper time, null limits, and pericenter advance against independent quadrature. Separate coordinate singularities from curvature. Refuse Euclidean norm assumptions on indefinite metrics. |
 | Optional research clients | Design versioned, local adapters for Clanker-Research and Polyloquy through NEXUS, once separately authorized. | Return model or algorithm identity, frame, units, assumptions, certificate status, residuals and unsupported cases. Require contract and malformed-input tests before any deployment decision. |
 
+## Latent prediction · implemented and evaluated
+
+[Three registered studies](JEPA_REPORT.md) compared a training-only
+predictor with parameter, gradient and target-alignment controls.
+No setting met the full benefit criterion. Keep the optional weight at
+zero by default. Resolve the following questions on fresh groups before
+expanding this line of work.
+
+1. Compare amplitude retention and phase readability at matched encoder
+   gradient norms. Include shuffling and the original work or energy loss.
+2. Use the [frozen-encoder diagnostics](JEPA_PHASE_AUDIT.md) on new
+   groups. Test whether reducing COSMOS reconstruction error under
+   matched decoder updates also reduces the free trajectory gap.
+   Record radius attenuation and missing winding.
+3. Evaluate predictor horizons against persistence on development orbits.
+   Vary neighboring particles while fixing local edge features.
+4. Change the number of joint examples on new, balanced expression
+   templates with several competing power nodes. Measure both switch
+   decisions and independently checked derivative success.
+
 ## Research priorities
 
 1. **Transfer.** Test learned locations and operation ordering on new

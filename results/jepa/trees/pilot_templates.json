@@ -1,0 +1,890 @@
+{
+  "bridge_minus_strict": {
+    "base.joint": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    },
+    "base.operands": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "per_template": {
+          "1.1.1": 0.0,
+          "1.2.1": 0.0,
+          "2.1.1": 0.0,
+          "2.2.1": 0.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 0.0,
+          "1202": 0.0,
+          "1203": 0.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "per_template": {
+          "1.1.1": 0.0,
+          "1.2.1": 0.0,
+          "2.1.1": 0.0,
+          "2.2.1": 0.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 0.0,
+          "1202": 0.0,
+          "1203": 0.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    },
+    "base.product": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "per_template": {
+          "1.1.1": 0.0,
+          "1.2.1": 0.0,
+          "2.1.1": 0.0,
+          "2.2.1": 0.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 0.0,
+          "1202": 0.0,
+          "1203": 0.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "per_template": {
+          "1.1.1": 0.0,
+          "1.2.1": 0.0,
+          "2.1.1": 0.0,
+          "2.2.1": 0.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 0.0,
+          "1202": 0.0,
+          "1203": 0.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    },
+    "base.shift": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    },
+    "base.verified": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    },
+    "joint.joint": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    },
+    "joint.operands": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "per_template": {
+          "1.1.1": 0.0,
+          "1.2.1": 0.0,
+          "2.1.1": 0.0,
+          "2.2.1": 0.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 0.0,
+          "1202": 0.0,
+          "1203": 0.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "per_template": {
+          "1.1.1": 0.0,
+          "1.2.1": 0.0,
+          "2.1.1": 0.0,
+          "2.2.1": 0.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 0.0,
+          "1202": 0.0,
+          "1203": 0.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    },
+    "joint.product": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "per_template": {
+          "1.1.1": 0.0,
+          "1.2.1": 0.0,
+          "2.1.1": 0.0,
+          "2.2.1": 0.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 0.0,
+          "1202": 0.0,
+          "1203": 0.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "per_template": {
+          "1.1.1": 0.0,
+          "1.2.1": 0.0,
+          "2.1.1": 0.0,
+          "2.2.1": 0.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 0.0,
+          "1202": 0.0,
+          "1203": 0.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    },
+    "joint.shift": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    },
+    "joint.verified": {
+      "conditional": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "whole_template": {
+        "direction": "higher",
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "per_template": {
+          "1.1.1": 1.0,
+          "1.2.1": 1.0,
+          "2.1.1": 1.0,
+          "2.2.1": 1.0
+        },
+        "sd": 0.0,
+        "seed_differences": {
+          "1201": 1.0,
+          "1202": 1.0,
+          "1203": 1.0
+        },
+        "shape": [
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "registered_by_template": {
+    "X1.joint.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X1.joint.detached.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X1.joint.observable.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X1.joint.shuffled.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X1.operands.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X1.product.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X1.shift.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X1.verified.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X2.joint.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X2.joint.detached.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X2.joint.observable.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X2.joint.shuffled.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X2.operands.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X2.product.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X2.shift.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    },
+    "X2.verified.base.last": {
+      "direction": "higher",
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "per_template": {
+        "1.1.1": 0.0,
+        "1.2.1": 0.0,
+        "2.1.1": 0.0,
+        "2.2.1": 0.0
+      },
+      "sd": 0.0,
+      "seed_differences": {
+        "1201": 0.0,
+        "1202": 0.0,
+        "1203": 0.0
+      },
+      "shape": [
+        3,
+        4
+      ]
+    }
+  }
+}

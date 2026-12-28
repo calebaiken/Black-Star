@@ -1,5 +1,28 @@
 # Black Star development report
 
+## Physics-guided JEPA · research branch
+
+[Full report](JEPA_REPORT.md) · [Per-seed comparisons](results/jepa/CONFIRMATION.md) ·
+[Architecture](JEPA_ARCHITECTURE.md) · [Reproduction](JEPA_REPRODUCTION.md)
+
+The branch `research/jepa-auxiliary` descends from PR #6 at
+`7aefd982e76810c376974347f34254e2fd495bd7`. Its optional predictive
+loss uses existing physical and mathematical activations without a
+new physics engine. The first six stages comprise 558 CPU fits,
+167,400 optimizer updates and 1,386 checkpoint snapshots. The
+[parent replay](results/jepa/baseline/strict_replay.json) is separate.
+
+The joint loss showed no consistent advantage over the original fit,
+an equally sized observation head, a detached predictor and shuffled
+targets. Fixed harmonic drift worsened by 0.352 radians. A model with an
+invariant input preserved true energy to about 10⁻¹⁴ yet drifted by
+18.11 radians. Giving the tree reader ten joint examples changed both
+arms from 0% to 100% on four masked structures. We retain the original
+deployment and disabled training default. These are limited negative
+findings on synthetic tasks and carry no release or deployment claim.
+
+The sections below describe earlier work at its original review bases.
+
 ## Geometric and compositional intelligence · research branch
 
 **A supplied structure made learning easier on some shifts. Its

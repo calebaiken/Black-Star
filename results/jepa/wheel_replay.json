@@ -1,0 +1,73 @@
+{
+  "last_invocation_s": 1673.532608859001,
+  "peak_bytes": 727633920,
+  "strict": true,
+  "studies": {
+    "harmonic/confirm": {
+      "effects": 30,
+      "fits": 105,
+      "identical_files": 183,
+      "interrupted_or_resumed": 21,
+      "observation_sha256": "37a29f7fcb05be0c6dd7925b3d41a61573862fc41e113ff78e09505540001071",
+      "outputs_sha256": "1b7441efd62d7d95d386b777a48a2ee5e5c096a310f925c7d957532bd906935b",
+      "predictions": 114,
+      "updates": 31500,
+      "weight_digests": 300
+    },
+    "harmonic/pilot": {
+      "effects": 27,
+      "fits": 81,
+      "identical_files": 81,
+      "interrupted_or_resumed": 27,
+      "observation_sha256": "1862349b499cca5362c6370279a5cb96195ce04fb8719bdc48f7be48b0848a41",
+      "outputs_sha256": "4d74727111df786628cc34bc81b5f71a54d419a06a70f6cf8accad54986465cf",
+      "predictions": 90,
+      "updates": 24300,
+      "weight_digests": 162
+    },
+    "transfer/confirm": {
+      "effects": 32,
+      "fits": 140,
+      "identical_files": 248,
+      "interrupted_or_resumed": 28,
+      "observation_sha256": "9c6ddf9b248155a911f55a4ffa2533a800cae6dbdf599bc97f742f6f51112e20",
+      "outputs_sha256": "81c6c62466ae732150460c1efc396c0ac6023a026af5e0e914bcc1f5a326eac8",
+      "predictions": 151,
+      "updates": 42000,
+      "weight_digests": 400
+    },
+    "transfer/pilot": {
+      "effects": 28,
+      "fits": 108,
+      "identical_files": 108,
+      "interrupted_or_resumed": 36,
+      "observation_sha256": "7367fd18e4bebba695e70964a673ad93209d4b774a9fc342fbf47d6bddbf9c7c",
+      "outputs_sha256": "53269785d12180af7ae82e9b5008225805a25f5e4aaf942e52ff03101314dde1",
+      "predictions": 119,
+      "updates": 32400,
+      "weight_digests": 216
+    },
+    "trees/confirm": {
+      "effects": 18,
+      "fits": 70,
+      "identical_files": 129,
+      "interrupted_or_resumed": 14,
+      "observation_sha256": "a79cdd9bc8c6e476c4301782ede2829febaa16dd453432101d56cf56ea82692f",
+      "outputs_sha256": "387e0bdccd2e5706889afc5fcdb9c57a2771bb338e34610ced9171c6c9941197",
+      "predictions": 72,
+      "updates": 21000,
+      "weight_digests": 200
+    },
+    "trees/pilot": {
+      "effects": 16,
+      "fits": 54,
+      "identical_files": 54,
+      "interrupted_or_resumed": 18,
+      "observation_sha256": "fd72b136a17d617b70d34727d1b3ed1fa7c92fe2c7873d4bf8ac4aefef7e67c7",
+      "outputs_sha256": "ae4f21cf45eba6d2d9c2768243c26faf6832c1ee1b126a2f78fa984c5606c515",
+      "predictions": 56,
+      "updates": 16200,
+      "weight_digests": 108
+    }
+  }
+}

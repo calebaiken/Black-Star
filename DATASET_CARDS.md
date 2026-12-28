@@ -278,3 +278,83 @@ keys. Existing historical studies have different generators. The new study
 makes no claim of changing the physical law between training and test.
 These public configurations become regression inputs after release. New
 transfer claims require fresh commitments and a new protocol.
+
+## JEPA · harmonic motion
+
+[Settings](configs/jepa_harmonic.json) ·
+[Committed populations](results/jepa/harmonic/design/index.json) ·
+[Source](blackstar/jepa/harmonic_data.py)
+
+All data are synthetic dimensionless trajectories. Radius, start-phase
+fraction and stiffness use fixed integer units of 1/10000, 1/1000000
+of a turn and 1/100 respectively. The complete catalogue has 688 radius
+groups across smoke, pilot and confirmation after excluding 1,296 prior
+radii. The generator produces four related phases per radius. One
+training window per start prevents reuse of trajectory segments.
+Training groups and minibatch positions are shared across methods
+within each system. H2 and H3 use the same variable-stiffness groups.
+A repeated observation through a second method or different random
+seed adds no physical group.
+
+A stage supplies separate files for banks, development, evaluation
+inputs and evaluation reference arrays. Each ordered JSON document
+has a canonical SHA-256 digest. Binary64 arrays use the existing
+little-endian encoding. The input reader reconstructs the initial
+state from integer descriptors, never from an evaluation target path.
+Withheld κ and radius ranges test extrapolation within the harmonic
+law. They supply no evidence of transfer to arbitrary force fields.
+
+## JEPA · transfer across dynamical models
+
+[Settings](configs/jepa_transfer.json) ·
+[Populations and checks](results/jepa/transfer/design/index.json) ·
+[Generator](blackstar/jepa/transfer_data.py)
+
+876 new amplitudes and 968 planar shapes across all stages. Exclusions
+start with 1,984 amplitudes and 3,560 shapes. Oscillator panels use four
+views, grouped by initial amplitude. These are phase views on a single
+energy surface for Duffing. For the other two systems the views share
+an initial radius but can yield distinct trajectories. The generator
+also compares open-system time-shift invariants. Quantities are
+dimensionless. T1 uses canonical position and momentum with unit mass.
+T2 and T3 use position and velocity.
+
+Graphs use grouped positions, then canonical momenta, two coordinates
+per particle. Positions, momenta, edge weights and masses have integer
+units of 1/10000 and the exponent of 1/2. There is no source or
+boundary. The force on an edge uses the PR #6 algebraic law. Test
+changes to its exponent are parameter extrapolation within that law.
+Scale is RMS pair separation. The additional size and star panels
+change count or connectivity. Earlier configurations are excluded
+using sorted squared distances up to proportionality. Rollouts and
+their transformed copies never add independent groups. The secondary
+zero-update experiment reuses the same oscillator panels for H
+encoders with κ fixed at 1 and no drive or law input.
+
+## JEPA · unmarked expressions
+
+[Settings](configs/jepa_trees.json) ·
+[Committed splits](results/jepa/trees/design/index.json) ·
+[Generator](blackstar/jepa/trees_data.py)
+
+1,738 distinct sources and 5,214 distinct polynomials including both
+transforms across all stages. The generator checks coefficient maps
+against 13,508 prior keys. All 420 prior masked layouts are compared
+as strings. One does not parse as an abstract AXIOM polynomial.
+Canonical polynomial checks are separate from this secondary layout
+test. For each confirmation arm use 480 training prompts, 96 validation
+prompts, and 96 test prompts in each of three panels. The same evaluation
+cases are used for both training distributions. Signed a,b use absolute
+magnitudes 100–999. Degrees are 2 and 3. Repetition of individual
+literals is allowed. Degree covaries with the presentation order. The
+reader lacks an operand order signal at commutative operations.
+
+In confirmation the unmarked network sees only four distinct input
+templates per panel under commutation and association. There is one
+anonymized derivative structure in the primary panel. Scores on the
+96 inputs cannot support claims about 96 independent structures. In
+the shuffled arm, different source templates always receive different
+masked multiple-by-variable targets. The derivative shapes coincide
+on 8,338/24,000 and 7,834/24,000 shuffled presentations across X1 and
+X2 respectively. Count-vector collisions can make the C target easier.
+All published cases now serve as regression data.

@@ -1,0 +1,55 @@
+{
+  "config_sha256": "8a6d12f22b9000df349d14a5941844e64c2cd4c59a0215d84c0da3f18aef1386",
+  "pilot_cpu_s": {
+    "bridge": {
+      "base": 1.963334579,
+      "detached": 4.343145863,
+      "joint": 5.411295305,
+      "observable": 3.9043934210000004,
+      "short": 4.690647779,
+      "shuffled": 5.6216504050000005,
+      "stop": 5.310913471
+    },
+    "strict": {
+      "base": 2.171783317,
+      "detached": 4.502751025,
+      "joint": 5.0667960050000005,
+      "observable": 3.7641275060000003,
+      "short": 5.051550847000001,
+      "shuffled": 5.513817927000001,
+      "stop": 5.628178876000001
+    }
+  },
+  "pilot_means": {
+    "bridge": {
+      "heavy": 1.0,
+      "joint": 1.0,
+      "light": 1.0
+    },
+    "strict": {
+      "heavy": 0.0,
+      "joint": 0.0,
+      "light": 0.0
+    }
+  },
+  "prefixes": {
+    "bridge-base": 300,
+    "bridge-detached": 136,
+    "bridge-joint": 109,
+    "bridge-observable": 151,
+    "bridge-short": 126,
+    "bridge-shuffled": 105,
+    "bridge-stop": 111,
+    "strict-base": 300,
+    "strict-detached": 145,
+    "strict-joint": 129,
+    "strict-observable": 173,
+    "strict-short": 129,
+    "strict-shuffled": 118,
+    "strict-stop": 116
+  },
+  "weights": {
+    "bridge": 0.001,
+    "strict": 0.001
+  }
+}

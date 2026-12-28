@@ -5,6 +5,33 @@ scientific provider. **0.5.0 · Mathematical Transfer** tests how far small
 models carry a learned relationship beyond their training examples.
 The local tools work without a Polyloquy installation or an external service.
 
+## Does predicting future hidden states help?
+
+**The optional JEPA head stays off by default.** In nine paired tests it
+did not beat all controls on fresh groups. Fixed harmonic phase drift
+increased from 3.92 to 4.28 radians. On four withheld tree structures
+the original and joint readers both scored 0%. Ten joint examples in
+training took both to 100%. The experiment separates reading, supplied
+arithmetic, verification and the cost of extra training.
+
+A [follow-up on the frozen models](JEPA_REPORT.md#what-the-encoders-retain)
+recovered the initial position and momentum from every saved H1 code
+in the 300-update confirmation comparison. A large drop in the linear
+probe's accuracy coexisted with an invertible representation.
+
+[Research report](JEPA_REPORT.md) · [All paired effects](results/jepa/CONFIRMATION.md) ·
+[Implementation](JEPA_ARCHITECTURE.md) · [Evidence](results/jepa/README.md) ·
+[CPU setup, replay and visualizations](JEPA_REPRODUCTION.md)
+
+Check the public results, then run a short interruption and recovery
+test on separate smoke data. Use the research extra and a fresh output
+directory. Full sweeps stay outside routine CI.
+
+```sh
+python -m examples.review_jepa
+python -m examples.replay_jepa runs/jepa-smoke --exercise-restart
+```
+
 ## Geometric and compositional research
 
 **What helped models transfer?** A tree reader recovered every operand on

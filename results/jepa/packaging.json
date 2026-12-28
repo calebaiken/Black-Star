@@ -1,0 +1,85 @@
+{
+  "backward": {
+    "geodesic_path_stages": 2,
+    "historical_checkpoint_restorations": 2321,
+    "original_record": "results/jepa/baseline/strict_replay.json",
+    "record": "results/jepa/backward_replay.json",
+    "same_baseline_recount": true,
+    "strict_training_stages": 10,
+    "unchanged_cli_against_parent": [
+      "historical.json",
+      "nexus1.json",
+      "nexus2.json",
+      "schemas.json"
+    ]
+  },
+  "delivery_checks": {
+    "analysis_from_extracted_original_archive": 229104,
+    "inference_without_training_and_reference_data": true,
+    "original_figures_and_polar_table_recreated": true,
+    "separate_plain_weight_files": 45,
+    "small_bundle": {
+      "alternate_cpu_exact_check_failed_as_expected": true,
+      "alternate_cpu_record_reproduced": true,
+      "bash_output_verified": true,
+      "powershell_linux_output_verified": true,
+      "scipy_installed": false
+    },
+    "standalone": "results/jepa/plain_inference.json"
+  },
+  "first_combined_check": {
+    "cause": "The inherited external archive check used the imported package location or Git metadata. Both missed a separate, extracted study when Python imported the installed wheel first.",
+    "checkout": {
+      "failed": [],
+      "passed": 906,
+      "tests": 906
+    },
+    "fixtures": "Dummy test paths and invalid checkpoint bytes only. No real blind files opened or written by the failures.",
+    "installed_wheel_with_source_zip": {
+      "failed": [
+        "tests/test_academy_ii_analysis.py::test_prediction_and_checkpoint_guards",
+        "tests/test_academy_ii_analysis.py::test_eval_stops_before_unblinding_on_mismatched_artifact"
+      ],
+      "passed": 904,
+      "tests": 906
+    },
+    "source_zip": "f0aae446b7ce04976f250d6647ba75917741dd47",
+    "wheel_sha256": "616215c0319154340905dd2d44f400edf35e5876ba95201c43183aafc19603e5"
+  },
+  "fix": {
+    "archive_tests_in_checkout": 25,
+    "behavior": "Share one resolved-path check for the reader and evaluator. Check Git worktrees and exported studies containing pyproject.toml and the Academy II configuration.",
+    "files": [
+      "blackstar/academy_ii/audit.py",
+      "blackstar/academy_ii/evaluate.py"
+    ],
+    "installed_archive_tests": 7,
+    "source_commit": "6a976394237213bf32ebc2ee4a6c128babe17303"
+  },
+  "replay": {
+    "byte_identical_ordinary_weights": 45,
+    "identical_prediction_containers": 0,
+    "matched_head_free_panels": 135,
+    "numerically_matching_prediction_jobs": 602,
+    "original_decoded_counts_reproduced": "results/jepa/decoded_state.json",
+    "record": "results/jepa/packaging_replay.json",
+    "reproduced_frozen_encoders": 105
+  },
+  "scope": "Additional local packaging and backward-compatibility checks. Same CPU stack. Original scoring, selection and first replay records unchanged.",
+  "wheel": {
+    "changed_members": [
+      "blackstar/academy_ii/audit.py",
+      "blackstar/academy_ii/evaluate.py",
+      "blackstar_physics-0.5.0.dist-info/RECORD"
+    ],
+    "entries": 190,
+    "imported_modules": 185,
+    "pip_check": true,
+    "platform": "Linux x86_64 CPU",
+    "sha256": "f5e72b392ded65d28642f3421c9a68ca1477cb4a994b41ff1d4297db15362f7c",
+    "source_commit": "6a976394237213bf32ebc2ee4a6c128babe17303",
+    "source_date_epoch": 1704067200,
+    "version": "0.5.0",
+    "windows_executed": false
+  }
+}

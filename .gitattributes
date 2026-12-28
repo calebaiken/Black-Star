@@ -2,3 +2,9 @@
 results/**/*.json text eol=lf
 results/**/*.csv text eol=lf
 results/**/*.gz binary
+results/jepa/*.md text eol=lf
+results/jepa/figures/*.svg text eol=lf
+# Collapse generated tables in the research diff. They remain viewable on GitHub.
+results/jepa/**/*.csv linguist-generated=true
+results/jepa/**/evaluation/*.json linguist-generated=true
+results/jepa/figures/*.svg linguist-generated=true

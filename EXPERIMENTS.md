@@ -1,5 +1,22 @@
 # Experiment index
 
+## Auxiliary latent prediction
+
+[Findings](JEPA_REPORT.md) · [Mechanism](JEPA_ARCHITECTURE.md) ·
+[Manifest guide](results/jepa/README.md) · [CPU replay](JEPA_REPRODUCTION.md)
+
+| Registration | Settings | Pilot + confirmation fits | Confirmation comparisons |
+| --- | --- | ---: | ---: |
+| [H](JEPA_PROTOCOL.md) | Balance transition, COSMOS latent flow, action derivative | 81 + 105 | 30 |
+| [T](JEPA_TRANSFER_PROTOCOL.md) | Duffing, damped, driven and interacting particles | 108 + 140 | 32 |
+| [X](JEPA_COMPOSITION_PROTOCOL.md) | Unmarked trees with zero or ten joint examples | 54 + 70 | 18 |
+
+[First results](results/jepa/CONFIRMATION.md) include every registered
+comparison, the incomplete latent-flow winding comparison and the
+actual optimizer time ratios. The later [polar decomposition](JEPA_REPORT.md#exploratory-error-decomposition)
+and [frozen-encoder analysis](JEPA_PHASE_AUDIT.md) are exploratory. Use
+fresh groups and a new protocol for subsequent claims.
+
 ## Geometric and compositional studies
 
 [Results](COMPOSITION_REPORT.md) · [Protocol](COMPOSITION_PROTOCOL.md) ·

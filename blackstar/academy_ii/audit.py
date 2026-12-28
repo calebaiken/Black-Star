@@ -8,6 +8,7 @@ from pathlib import Path
 from ..generalization.partition import sha
 from ..training import fingerprint
 from . import VERSION
+from .config import CONFIG
 from .data import DEGREES, FAMILIAR, development
 from .holdout import PUBLIC, VIEWS, held_out
 from .problems import FAMILIES, capacity, row, validate
@@ -34,10 +35,23 @@ COUNTS = {
 }
 
 
+def inside_checkout(resolved: Path) -> bool:
+    """Reject private data under package sources, Git trees and unpacked studies."""
+    if resolved.is_relative_to(Path(__file__).resolve().parents[2]):
+        return True
+    # A wheel may live elsewhere and a source ZIP has no .git directory.
+    return any(
+        (root / ".git" / "HEAD").is_file()
+        or (root / ".git").is_file()
+        or ((root / "pyproject.toml").is_file() and (root / CONFIG).is_file())
+        for root in (resolved, *resolved.parents)
+    )
+
+
 def blind_rows(directory, commitment):
     """This entry point is for the independent evaluation process alone."""
     directory = Path(directory).resolve()
-    if directory.is_relative_to(Path(__file__).resolve().parents[2]):
+    if inside_checkout(directory):
         raise ValueError("use an external blind archive")
     raw = (directory / "blind.jsonl").read_bytes()
     key = (directory / "blind.seed").read_bytes()

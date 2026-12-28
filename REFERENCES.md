@@ -89,3 +89,14 @@ identify the works. The study did not rerun the authors' original experiments.
   and [incomplete elliptic integral of the first kind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.ellipkinc.html).
   Both use the parameter m, equal to the squared elliptic modulus. The
   Duffing and pendulum solutions are cross-checked with DOP853.
+
+## Predictive representations
+
+- Assran et al. (2023), [Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture](https://arxiv.org/abs/2301.08243).
+  The [authors’ training loop](https://github.com/facebookresearch/ijepa/blob/52c1ae95d05f743e000e8f10a1f3a79b10cff048/src/train.py#L295-L338)
+  uses a stopped, normalized target, masked regions, smooth L1 and momentum updates.
+- Bardes et al. (2024), [Revisiting Feature Prediction for Learning Visual Representations from Video](https://arxiv.org/abs/2404.08471).
+  The [official implementation](https://github.com/facebookresearch/jepa/blob/51c59d518fc63c08464af6de585f78ac0c7ed4d5/app/vjepa/train.py#L419-L488)
+  separates target and context passes and a momentum teacher.
+  Black Star's normalized auxiliary forecast, observations, data and
+  supervision are specific to this work.

@@ -93,6 +93,24 @@ def encode(prompts, reader):
     )
 
 
+def tree_nodes(embedding, mix, norm, rounds, kinds, links):
+    """Shared PR #6 node activations. No spans, tags or special locations."""
+    b, n = kinds.shape
+    hidden = embedding(kinds)
+    for _ in range(rounds):
+        incoming = torch.bmm(links.reshape(b, 6 * n, n).to(hidden), hidden)
+        grouped = incoming.view(b, 6, n, -1).transpose(1, 2).flatten(2)
+        residual = mix(torch.cat([hidden, grouped], -1)).tanh()
+        hidden = norm(hidden + residual)
+    return hidden
+
+
+def tree_summary(kinds, hidden):
+    """Exact input to the existing route classifier."""
+    pool = hidden.masked_fill((kinds == 0).unsqueeze(-1), -torch.inf).amax(1)
+    return torch.cat((hidden[:, 1], pool), -1)
+
+
 class TreeReader(nn.Module):
     """Recurrent message passing on an exact AST. No literal identity or name feature."""
 
@@ -106,17 +124,11 @@ class TreeReader(nn.Module):
         self.routes = nn.Linear(2 * width, 10)
 
     def forward(self, kinds, span, end, links):
-        b, n = kinds.shape
-        hidden = self.input(kinds)
-        for _ in range(self.rounds):
-            incoming = torch.bmm(links.reshape(b, 6 * n, n).to(hidden), hidden)
-            grouped = incoming.view(b, 6, n, -1).transpose(1, 2).flatten(2)
-            residual = self.mix(torch.cat([hidden, grouped], -1)).tanh()
-            hidden = self.norm(hidden + residual)
+        hidden = tree_nodes(self.input, self.mix, self.norm, self.rounds, kinds, links)
+        b = kinds.size(0)
         batch = torch.arange(b, device=span.device)
         logits = self.tags(hidden)[batch[:, None], span]
-        pool = hidden.masked_fill((kinds == 0).unsqueeze(-1), -torch.inf).amax(1)
-        routes = self.routes(torch.cat((hidden[:, 1], pool), -1))
+        routes = self.routes(tree_summary(kinds, hidden))
         logits[:, 0], logits[batch, end] = routes.chunk(2, -1)
         return logits
 

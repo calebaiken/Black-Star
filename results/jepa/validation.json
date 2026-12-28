@@ -1,0 +1,97 @@
+{
+  "baseline": {
+    "historical_checkpoints_restored": 2321,
+    "pr6_matching_checkpoint_weight_digests": 1061,
+    "pr6_repeated_fits": 408,
+    "source": "7aefd982e76810c376974347f34254e2fd495bd7"
+  },
+  "cli_against_pr6": {
+    "historical.json": "7f348cbe0eb6b409e6203c744d2474880c1023e30b7796eb471bbe359998be93",
+    "nexus1.json": "120c98ee6403027068aa770c06fd445bd0e139e24bad28695f69597f1947d3f7",
+    "nexus2.json": "f305511aacb7cd0bf154b5eccd1b01aaa9a8479dcd0cddb8892e0815810acce0",
+    "schemas.json": "97f0d08d3526e0cdd1f9223305e544a7cb5903efba2d02b932f8462a1a9478ef"
+  },
+  "deployments": {
+    "byte_identical_exports": true,
+    "ordinary_models": 45,
+    "record": "results/jepa/deployment.json",
+    "verified_panels": 135
+  },
+  "first_and_strict_figure_sha256": {
+    "harmonic.svg": "30ca239a637b534a7826d7bb94343bf451e70808cdcf7fb6ad7a59d33d19c1f0",
+    "index.html": "cdcb48ee86630de6608470209b5a83c2fa8c8a8a471954e4b9e30d84e12be42a",
+    "paired.svg": "1e8cedeeb20559d2fa01cdf3a6b358a08cef4b3afcd257dcd523575342f87577",
+    "transfer.svg": "b1b424a97994952e2145b8c5ae8c7ebcd580f36c94d61e69d98ffd2c9008a3ff"
+  },
+  "linux": "x86_64",
+  "modules_imported_from_installation": 185,
+  "power_shell": {
+    "platform": "Linux",
+    "scope": "Parsed documented commands. Ran the public review, summary regeneration and byte checks with the existing CPU environment.",
+    "version": "7.4.19"
+  },
+  "purpose": "Local CPU evidence from the first full replay using a clean wheel install. Distinct from external replication.",
+  "regenerated_design_assets": {
+    "harmonic": 13,
+    "transfer": 13,
+    "trees": 13
+  },
+  "regraded_outputs": {
+    "harmonic": {
+      "confirm": 87040,
+      "pilot": 19200
+    },
+    "transfer": {
+      "confirm": 62944,
+      "pilot": 13840
+    },
+    "trees": {
+      "confirm": 38016,
+      "pilot": 8064
+    }
+  },
+  "runtime": {
+    "device": "cpu",
+    "experiment_threads": 1,
+    "jsonschema": "4.26.0",
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "torch": "2.16.0+cpu"
+  },
+  "same_stack": {
+    "decoded": "results/jepa/decoded_state.json",
+    "differing_prefix_archive_entries": [
+      "data.pkl",
+      "serialization_id"
+    ],
+    "effects": 151,
+    "fits": 558,
+    "identical_files": 803,
+    "interrupted_or_resumed": 144,
+    "jobs": {
+      "identical_gzip_bytes": 0,
+      "jobs": 602,
+      "numerically_identical": 602
+    },
+    "last_checkpoints_with_timer_changes": 558,
+    "predictions": 602,
+    "predictions_include": [
+      "observable outputs",
+      "current codes for learned fits",
+      "head predictions where applicable",
+      "numerical and symbolic controls"
+    ],
+    "prefix_checkpoints_with_reencoded_equal_values": 25,
+    "record": "results/jepa/wheel_replay.json",
+    "scope": "Per-fit optimizer, RNG and history digests, saved tensor values, observed outputs, per-seed tables, metric arrays and intervals. Pilot times are reused to freeze comparison steps.",
+    "updates": 167400,
+    "weight_digests": 1386
+  },
+  "source_commit": "6735f4a91dbe317d4825db038583290ea2e25e10",
+  "source_date_epoch": 1704067200,
+  "version": "0.5.0",
+  "wheel_sha256": "616215c0319154340905dd2d44f400edf35e5876ba95201c43183aafc19603e5",
+  "windows_executed": false
+}

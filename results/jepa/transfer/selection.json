@@ -1,0 +1,99 @@
+{
+  "config_sha256": "598a377a6697df1bdfcdeb6ebfc864ebe5f594caa95921aa4608eb65d3c4b5dd",
+  "pilot_cpu_s": {
+    "damped": {
+      "base": 0.41161778800000004,
+      "detached": 0.627959775,
+      "joint": 0.7556698430000001,
+      "observable": 0.705425111,
+      "short": 0.681767322,
+      "shuffled": 0.7242730390000001,
+      "stop": 0.6780918610000001
+    },
+    "driven": {
+      "base": 0.420207657,
+      "detached": 0.668676441,
+      "joint": 0.695874522,
+      "observable": 0.702453529,
+      "short": 0.70411247,
+      "shuffled": 0.718796062,
+      "stop": 0.743586764
+    },
+    "duffing": {
+      "base": 0.323209576,
+      "detached": 0.6026853200000001,
+      "joint": 0.626735378,
+      "observable": 0.6578289380000001,
+      "short": 0.605327068,
+      "shuffled": 0.629207116,
+      "stop": 0.644124665
+    },
+    "graph": {
+      "base": 0.501594659,
+      "detached": 0.8634640100000001,
+      "joint": 0.991112894,
+      "observable": 0.822868597,
+      "short": 0.8919663240000001,
+      "shuffled": 0.913740371,
+      "stop": 0.857300244
+    }
+  },
+  "pilot_means": {
+    "damped": {
+      "heavy": 0.8593221957288976,
+      "joint": 0.8129908363106799,
+      "light": 0.822848542105055
+    },
+    "driven": {
+      "heavy": 1.3585291546541176,
+      "joint": 1.32237945912296,
+      "light": 1.315510265010079
+    },
+    "duffing": {
+      "heavy": 0.6708474770669963,
+      "joint": 0.5566928799979501,
+      "light": 0.4767992264702945
+    },
+    "graph": {
+      "heavy": 0.3411446460478896,
+      "joint": 0.3431766823421815,
+      "light": 0.34374454405842386
+    }
+  },
+  "prefixes": {
+    "damped-base": 300,
+    "damped-detached": 197,
+    "damped-joint": 163,
+    "damped-observable": 175,
+    "damped-short": 181,
+    "damped-shuffled": 170,
+    "damped-stop": 182,
+    "driven-base": 300,
+    "driven-detached": 189,
+    "driven-joint": 181,
+    "driven-observable": 179,
+    "driven-short": 179,
+    "driven-shuffled": 175,
+    "driven-stop": 170,
+    "duffing-base": 300,
+    "duffing-detached": 161,
+    "duffing-joint": 155,
+    "duffing-observable": 147,
+    "duffing-short": 160,
+    "duffing-shuffled": 154,
+    "duffing-stop": 151,
+    "graph-base": 300,
+    "graph-detached": 174,
+    "graph-joint": 152,
+    "graph-observable": 183,
+    "graph-short": 169,
+    "graph-shuffled": 165,
+    "graph-stop": 176
+  },
+  "weights": {
+    "damped": 0.01,
+    "driven": 0.001,
+    "duffing": 0.001,
+    "graph": 0.05
+  }
+}
