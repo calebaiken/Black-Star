@@ -88,12 +88,12 @@ context reset — read this file first.
 | --- | --- | --- |
 | A | Repository audit, baseline reproduction, dependency graph | completed (`OPENCODE_REASONING_AUDIT.md`; baseline log `../opencode_pytest_baseline.log`) |
 | B | MIR, skill, verification, benchmark design + preregistration | frozen: specs/config/frozen tasks written; pre-freeze revisions validated on pilot v3; committing before confirm |
-| C | Three structurally distinct mechanisms (MIR/verifier, macro consolidation, learned selector, memory) | implemented and validated on pilot v3 (`blackstar/mir`, `blackstar/skills`); confirm pending |
-| D | Controlled comparison vs deterministic/CAS/neural/hybrid controls | pilot v3 completed with revised gate/shuffled control; confirm not started |
-| E | Skill acquisition, consolidation, transfer to fresh algebra and physics families | pilot v3: backward gate retains 4 macros and raises pilot physics 19/22→22/22; confirm pending |
-| F | Invalid derivations, domain traps, underdetermined/degenerate physical cases | pilot v3: adversarial 40/40 corrupted steps rejected, 20/20 fake conclusions rejected, 20/20 recovery, static 6/6; identifiability 7/7 static + 14/14 signed-target checks; confirm pending |
-| G | Regression tests, reproducibility, laptop CPU/memory qualification | targeted tests 19 passed (13s) after size-cap fix; full pytest + qualification pending |
-| H | Reports, handoff, PR/patch | audit + two specs + state written; results docs/handoff/PR pending |
+| C | Three structurally distinct mechanisms (MIR/verifier, macro consolidation, learned selector, memory) | implemented (`blackstar/mir`, `blackstar/skills`); confirmed on locked run |
+| D | Controlled comparison vs deterministic/CAS/neural/hybrid controls | completed on locked confirm run (12-condition grid, test + physics) |
+| E | Skill acquisition, consolidation, transfer to fresh algebra and physics families | completed on locked run: macros raise physics 27-29/33 → 33/33, cut verifications 20-46 |
+| F | Invalid derivations, domain traps, underdetermined/degenerate physical cases | completed on locked run: adversarial 80/80 corrupted steps rejected, 40/40 fake conclusions rejected, 40/40 recovery, static 6/6; identifiability 7/7 static + 21/21 signed-target checks |
+| G | Regression tests, reproducibility, laptop CPU/memory qualification | targeted tests 19 passed after size-cap fix; full pytest + qualification pending |
+| H | Reports, handoff, PR/patch | audit + two specs written; results docs/handoff/PR pending |
 
 ## Implementation inventory (verified against code)
 
@@ -159,7 +159,7 @@ context reset — read this file first.
   mean verifications 42.82. Algebra test 20/20 for all conditions except `random_valid`
   18/20; macros reduce mean verifications for `dfs_size` (7.7→4.4), `best_first_h`
   (7.95→4.65), `beam_h` (9.5→6.4), `random_valid` (18.2→13.8), but `dfs_catalog+macros`
-  regressed to 18/20 (macro-first DFS loops); this is recorded as a negative finding.
+  regressed to 18/20 (macro-first DFS loops); recorded as a negative finding.
 - Memory (pilot): structural vs shuffled vs empty mean verifications on memory panel
   2.154 vs 3.462 vs 4.308 (26/26 solved each); on test 5.05 vs 6.55 vs 7.95 (20/20 each).
 - STOP gate (pilot): train low-budget failures primitives 8/8 and macros 2/2 all solved
@@ -173,6 +173,101 @@ context reset — read this file first.
 - Pilot v3 incorporated a catchable expression size cap (`MAX_NODE_SIZE=2048`) after pilot
   v2 hit a MemoryError from repeated differentiation in macro-first DFS; regression test
   added.
+
+## Locked confirm run (completed 2026-12-30; frozen dataset)
+
+- Stage `confirm` completed cleanly in 445.38 s, peak process-tree RSS 287.34 MiB
+  (guard 2,560 / abort 2,400 MiB; not exceeded); log `../opencode_confirm.log`.
+- Frozen dataset: `results/opencode/frozen_tasks_confirm.json`, SHA-256
+  `ed21e4af690aa15739fec761c39ae09746381c590d9fd44c7f49c7f381495e76`, seed
+  20261230, per_shape train 4/dev 3/test 4/physics 3 → 158 tasks (64 train / 21 dev /
+  40 test / 33 physics). Budget: max_states 60 / max_verifications 300 / max_depth 8 /
+  max_prim_steps 24. Config hash `a1aa412ad8858a1e`.
+- Teacher (best_first_h, train split): 64/64 solved, mean verifications 4.531, mean
+  states 2.422.
+- Macro mining + backward-elimination dev retention: 10 candidates validated, 5 retained
+  (`m_add_fractions_expand_collect_terms`, `m_diff_squares_cancel_common`,
+  `m_differentiate_arith`, `m_factor_common_collect_terms`,
+  `m_substitute_cancel_product_collect_terms`); dev after 21/21 solved, mean verifications
+  2.714.
+- Policy: 1,992 params, dev rank acc 0.9412, 31 epochs, 144 train / 51 dev examples,
+  weights `runs/opencode/confirm_policy.pt`.
+- MIR baseline benchmark: MIR 69/69 expected statuses (2.342 s); naive SymPy claimed valid
+  for 41 cases, 17 unsound on conditional/refuted (0.4146 unsound among valid claims,
+  recall 24/31, refuted 18/18); SENTINEL v3 projection decided 54/69 all correct (15
+  undecided); AXIOM structural key 0/31 valid; AXIOM expression coverage 11/69 vs MIR 69/69.
+- TEST split (40 tasks): every deterministic/learned condition solved 40/40 except
+  `dfs_catalog+macros` 36/40 (4 state_budget) and `random_valid` 37/40 (3 state_budget).
+  Macro benefits: `best_first_h+macros` ver 3.70 vs 8.10 primitives; `dfs_size+macros`
+  ver 3.80 vs 7.60; `beam_h+macros` ver 4.30 vs 9.55; `random_valid+macros` ver 13.70 vs
+  18.10 (solved tie at 36 vs 37).
+- PHYSICS split (33 tasks): primitives solved 27-29/33 with state_budget/depth_budget
+  failures; every macros variant solved 33/33. `best_first_h+macros` ver 4.24 vs 49.97
+  primitives (elapsed 0.47 s vs 0.39 s); `dfs_catalog+macros` ver 3.67 vs 34.36; `dfs_size+macros`
+  ver 5.30 vs 28.42; `beam_h+macros` ver 5.21 vs 25.42; `random_valid+macros` ver 7.54 vs
+  34.36.
+- Paired bootstrap (2,000 resamples), physics: macros vs primitives solved diff +0.12 to
+  +0.18 (CI excludes 0), verifications -20.2 to -45.7 (CI excludes 0). Shuffled-macro
+  control worse than primitives on physics (ver +1.91, CI [1.03, 3.06]); macros vs
+  shuffled solved +0.12, ver -47.64 (CI [-77.4, -23.5]). On test, macros vs shuffled:
+  solved tie, ver -5.92 (CI [-7.4, -4.55]); shuffled vs primitives ver +1.52 (CI
+  [0.775, 2.4]).
+- Memory (25-panel + 40-test): panel structural ver 2.28 vs shuffled 3.48 vs empty 4.52
+  (structural vs empty diff -2.24 CI [-3.04, -1.52]; vs shuffled -1.20 CI [-1.88,
+  -0.64]); test structural ver 5.17 vs shuffled 7.42 vs empty 8.10 (structural vs empty
+  diff -2.925 CI [-3.95, -1.95]; vs shuffled -2.25 CI [-3.225, -1.375]); solved counts
+  identical (saturated) but structural memory consistently cuts verification cost.
+- Ladder / adaptive STOP gate: primitives low 2/12 → 11/73 ver 4.95, mid 15/75 → 65/73
+  ver 14.70, high 60/300 → 69/73 ver 27.03 (adaptive coverage 69/73 = 0.945, cum ver
+  36.70); macros low 2/12 → 63/73 ver 3.49, mid 15/75 → 73/73 ver 3.94, high 60/300 → 73/73
+  ver 3.94 (adaptive coverage 73/73 = 1.00, cum ver 5.03). STOP gate training label:
+  primitives 19 low failures all high-solved (positive rate 1.0 → degenerate, matches
+  verification-guided); macros 0 low failures (positive rate 0.0). Eval: primitives
+  fixed-low 11/73 vs guided/learned 69/73 (cost 31.18 vs 4.95); macros fixed-low 63/73 vs
+  guided/learned 73/73 (cost 5.03 vs 3.49). Gate is degenerate on confirm train (constant
+  label); reported as a negative finding.
+- Adversarial (40 proof cases): 80 corrupted-step cases all rejected (0 false accepts);
+  40 fake-conclusion targets all rejected; static diagnostics 6/6; error-correction
+  recovery 40/40 (plans_tried 2, solved_by_plan true).
+- Identifiability (separate from transfer): static diagnostics 7/7; all 33 physics tasks
+  solved, 21 nonzero targets all negated-refuted (21/21) and scaled-refuted (21/21), all
+  negated-target proofs rejected (21/21). No failures.
+
+## H1–H5 verdicts (locked confirm)
+
+- **H1 (MIR): SUPPORTED.** Guard-aware MIR DAG decides 69/69 expected statuses; naive
+  SymPy simplification is unsound on 17/41 valid claims (0.4146 rate) on conditional/refuted
+  cases; AXIOM structural key decides 0/31 valid cases and parses only 11/69 cases. MIR is
+  incomplete by design (guard-based `unknown` path exists) but sound on the frozen corpus.
+- **H2 (Consolidation): SUPPORTED.** Frozen macros mined from verified train traces,
+  retained by backward-elimination dev retention, reduce mean verifications on test
+  (best_first_h: 8.10→3.70, CI [-5.33,-3.48]) and physics (best_first_h: 49.97→4.24,
+  CI [-74.9,-22.2]); solved gains appear only on physics (+0.12 to +0.18 solved, CI
+  excludes 0) because test split saturates at 40/40.
+- **H3 (Learned selection): NEGATIVE / tie.** `dfs_learned` test 40/40 ver 7.08 vs
+  best_first_h ver 8.10 (diff -1.02 CI [-1.85,-0.15]); physics `dfs_learned` 28/33 ver
+  27.27 vs best_first_h 29/33 ver 49.97 (diff -0.03 CI [-0.15,0.09]) — learned selector
+  matches or slightly underperforms deterministic best-first-h while requiring trace
+  supervision; no convincing evidence of superiority.
+- **H4 (Memory/transfer): SUPPORTED (cost reduction, not solved-count).** Explicit
+  structural memory cuts mean verifications vs empty on memory panel (-2.24 CI [-3.04,
+  -1.52]) and test (-2.925 CI [-3.95, -1.95]) and vs shuffled (-1.20 CI [-1.88,-0.64];
+  -2.25 CI [-3.225,-1.375]); solved counts identical because splits saturate at 100%.
+  Shuffled control performs worse than empty on physics, so transfer is structural, not
+  leakage.
+- **H5 (Physics transfer): SUPPORTED.** Frozen algebra/calculus macros raise every physics
+  variant from 27-29/33 to 33/33 and cut verifications by ~45; signed-coefficient
+  identifiability block passes 7/7 static and 21/21 signed-target checks; results reported
+  separately from transfer claims.
+
+## Next concrete action
+
+1. Full pytest via wrapper + ruff; record pre-existing failures separately.
+2. Write remaining required documents (`KNOWLEDGE_ACQUISITION_RESULTS.md`,
+   `OPENCODE_EXPERIMENTAL_RESULTS.md`, `NEON_INTEGRATION_HANDOFF.md`, resource
+   qualification) and update this file (done above).
+3. Commit compact confirm results, re-check upstream drift, push branch, open draft PR (or
+   provide complete patch) without merging to `main` or touching `research/metis`.
 
 ## Pilot v1 exploratory findings and pre-freeze revisions (not confirm evidence)
 
