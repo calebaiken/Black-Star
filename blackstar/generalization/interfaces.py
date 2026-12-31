@@ -138,6 +138,32 @@ def exact_arithmetic(fields):
     return emit(fields.coefficient * fields.degree, fields.degree - 1, fields.variable)
 
 
+def differentiate_exact(query):
+    """Exact term-by-term differentiation of the source power series.
+
+    Expands the source expression, differentiates each term c*x**n -> c*n*x**(n-1),
+    and re-emits the combined answer. Unlike exact_parse (single-term only), this
+    handles multi-term polynomials, products, compositions and nested powers.
+    """
+    from fractions import Fraction as Q
+
+    import sympy as sp
+
+    name, x, expr = expression(query)
+    expr = sp.expand(expr)
+    diff = sp.diff(expr, x)
+    terms = []
+    for term in sp.Add.make_args(diff):
+        c, n = term.as_coeff_exponent(x)
+        if not c.is_Rational or not n.is_Rational:
+            return None
+        terms.append((Q(int(n.p), int(n.q)), Q(int(c.p), int(c.q))))
+    terms = [(n, c) for n, c in terms if c != 0]
+    if not terms:
+        return "0"
+    return "+".join(emit(c, n, name) for n, c in sorted(terms, reverse=True)).replace("+-", "-")
+
+
 def symbolic(query):
     """External reference. Differentiate the parsed function with SymPy."""
     name, x, expr = expression(query)

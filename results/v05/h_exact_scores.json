@@ -1,0 +1,112 @@
+{
+ "17": {
+  "H_exact": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "I_symbolic": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "H_product": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  },
+  "E_exact_arithmetic": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  }
+ },
+ "18": {
+  "H_exact": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "I_symbolic": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "H_product": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  },
+  "E_exact_arithmetic": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  }
+ },
+ "19": {
+  "H_exact": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "I_symbolic": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "H_product": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  },
+  "E_exact_arithmetic": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  }
+ },
+ "20": {
+  "H_exact": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "I_symbolic": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "H_product": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  },
+  "E_exact_arithmetic": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  }
+ },
+ "21": {
+  "H_exact": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "I_symbolic": {
+   "n": 684,
+   "exact": 684,
+   "valid": 684
+  },
+  "H_product": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  },
+  "E_exact_arithmetic": {
+   "n": 504,
+   "exact": 504,
+   "valid": 504
+  }
+ }
+}
