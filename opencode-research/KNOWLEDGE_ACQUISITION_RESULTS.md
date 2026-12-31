@@ -2,9 +2,9 @@
 
 Branch: `research/opencode-compositional-intelligence` (baseline `main` `f0c64ca`)
 Protocol: `opencode-compositional-intelligence-v1`
-Frozen dataset: `results/opencode/frozen_tasks_confirm.json` (SHA-256
+Frozen dataset: `opencode-research/results/frozen_tasks_confirm.json` (SHA-256
 `ed21e4af690aa15739fec761c39ae09746381c590d9fd44c7f49c7f381495e76`)
-Locked confirm stage: `results/opencode/confirm/results.json` +
+Locked confirm stage: `opencode-research/results/confirm/results.json` +
 `task_results.csv` (158 tasks: 64 train / 21 dev / 40 test / 33 physics; budget
 max_states 60 / max_verifications 300 / max_depth 8 / max_prim_steps 24).
 
@@ -306,8 +306,8 @@ controls.
 
 ```powershell
 # Two-thread wrapper (recommended)
-.\scripts\run_opencode_research.ps1 -Stage confirm -Config configs/opencode_confirm.json
-    -Frozen results/opencode/frozen_tasks_confirm.json
+.\opencode-research\scripts\run_opencode_research.ps1 -Stage confirm -Config opencode-research/configs/opencode_confirm.json
+    -Frozen opencode-research/results/frozen_tasks_confirm.json
 
 # Equivalent raw command
 $env:OMP_NUM_THREADS='2'; $env:MKL_NUM_THREADS='2'; $env:OPENBLAS_NUM_THREADS='2'
@@ -315,7 +315,8 @@ $env:OMP_NUM_THREADS='2'; $env:MKL_NUM_THREADS='2'; $env:OPENBLAS_NUM_THREADS='2
 ```
 
 - Checkpoints under ignored `runs/opencode/checkpoints/confirm/` (keyed by config +
-  tasks SHA); compact results only under `results/opencode/confirm/`.
+  tasks SHA); compact results only under `opencode-research/results/confirm/`.
 - Peak process-tree RSS 287.34 MiB (guard 2,560 MiB, abort 2,400 MiB); elapsed 445.38 s.
 - Torch import causes a Windows access violation at interpreter shutdown; every
   invocation flushes output and ends with `os._exit(0)` (wrapped `pytest.main` for tests).
+

@@ -6,7 +6,7 @@ Stages:
   confirm  -- locked evaluation using the frozen task file
 
 All evaluations share task assumptions, budgets and the same independent
-verifier.  Heavy blocks are checkpointed under ``results/opencode`` keyed by a
+verifier.  Heavy blocks are checkpointed under ``opencode-research/results`` keyed by a
 config + task-set hash, so an interrupted run resumes at block granularity.
 """
 # ruff: noqa: BLE001
@@ -58,8 +58,8 @@ from .tasks import TaskSpec, generate_dataset, generate_pilot
 from .verify import ProofStep, verify_trace
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = ROOT / "configs" / "opencode_confirm.json"
-RESULTS = ROOT / "results" / "opencode"
+DEFAULT_CONFIG = ROOT / "opencode-research" / "configs" / "opencode_confirm.json"
+RESULTS = ROOT / "opencode-research" / "results"
 BASE_METHODS = ("dfs_catalog", "dfs_size", "best_first_h", "beam_h", "random_valid")
 
 

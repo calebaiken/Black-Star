@@ -1,8 +1,8 @@
 param(
     [ValidateSet("prepare", "pilot", "confirm")]
     [string]$Stage = "confirm",
-    [string]$Config = "configs/opencode_confirm.json",
-    [string]$Frozen = "results/opencode/frozen_tasks_confirm.json",
+    [string]$Config = "opencode-research/configs/opencode_confirm.json",
+    [string]$Frozen = "opencode-research/results/frozen_tasks_confirm.json",
     [string]$OutDir = ""
 )
 
@@ -12,7 +12,7 @@ $env:MKL_NUM_THREADS = "2"
 $env:OPENBLAS_NUM_THREADS = "2"
 $env:NUMEXPR_NUM_THREADS = "2"
 
-$repo = Split-Path -Parent $PSScriptRoot
+$repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Set-Location $repo
 $python = Join-Path $repo ".venv\Scripts\python.exe"
 

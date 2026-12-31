@@ -135,15 +135,15 @@ context reset — read this file first.
   rollouts, macro mining, backward-elimination dev retention, shuffled-macro control,
   policy training, MIR benchmark, main 12-condition grid, memory, ladder/STOP,
   adversarial, and separate signed-coefficient/identifiability block.
-- `configs/opencode_confirm.json`: confirm protocol config (seed 20261230, per_shape
+- `opencode-research/configs/opencode_confirm.json`: confirm protocol config (seed 20261230, per_shape
   train 4/dev 3/test 4/physics 3 → 158 tasks).
-- `results/opencode/frozen_tasks_confirm.json`: frozen confirm dataset, SHA-256
+- `opencode-research/results/frozen_tasks_confirm.json`: frozen confirm dataset, SHA-256
   `ed21e4af690aa15739fec761c39ae09746381c590d9fd44c7f49c7f381495e76` (train 64, dev 21,
   test 40, physics 33; 158 tasks).
 - `tests/test_opencode_mir.py`, `tests/test_opencode_skills.py`: targeted run 19 passed
   (12.99 s) after size-cap fix; full suite pending.
-- `scripts/run_opencode_research.ps1`: two-thread wrapper for prepare/pilot/confirm.
-- `results/opencode/pilot/`: compact exploratory pilot v3 records (`results.json`,
+- `opencode-research/scripts/run_opencode_research.ps1`: two-thread wrapper for prepare/pilot/confirm.
+- `opencode-research/results/pilot/`: compact exploratory pilot v3 records (`results.json`,
   `task_results.csv`); checkpoint caches and policy weights are under ignored
   `runs/opencode/`.
 
@@ -178,7 +178,7 @@ context reset — read this file first.
 
 - Stage `confirm` completed cleanly in 445.38 s, peak process-tree RSS 287.34 MiB
   (guard 2,560 / abort 2,400 MiB; not exceeded); log `../opencode_confirm.log`.
-- Frozen dataset: `results/opencode/frozen_tasks_confirm.json`, SHA-256
+- Frozen dataset: `opencode-research/results/frozen_tasks_confirm.json`, SHA-256
   `ed21e4af690aa15739fec761c39ae09746381c590d9fd44c7f49c7f381495e76`, seed
   20261230, per_shape train 4/dev 3/test 4/physics 3 → 158 tasks (64 train / 21 dev /
   40 test / 33 physics). Budget: max_states 60 / max_verifications 300 / max_depth 8 /
@@ -274,7 +274,7 @@ context reset — read this file first.
 - Pilot v1 (`pilot_seed=123`, 88 tasks: 32 train / 14 dev / 20 test / 22 physics):
   202.08 s, peak process-tree RSS 587.19 MiB; teacher 32/32; 7 validated macros; policy
   1,992 params, dev rank acc 0.9143; test 20/20 for every condition except `random_valid`
-  18/20; MIR corpus 69/69. Full exploratory records in `results/opencode/pilot/`.
+  18/20; MIR corpus 69/69. Full exploratory records in `opencode-research/results/pilot/`.
 - Found and fixed three preregistered-design problems using pilot only (confirm test
   never inspected): (1) forward greedy dev retention dropped `m_differentiate_arith`, so
   physics stayed at 19/22; replaced by backward elimination from all validated macros on a
@@ -313,7 +313,7 @@ context reset — read this file first.
 1. Commit code/protocols/config/frozen confirm dataset on the research branch before the
    locked confirm run.
 2. Run the single locked confirm stage (2 threads, process-tree memory guard) on the
-   frozen 158-task dataset; record results under `results/opencode/confirm/` and log
+   frozen 158-task dataset; record results under `opencode-research/results/confirm/` and log
    `../opencode_confirm.log`.
 3. Inspect confirm results and write the remaining required documents
    (`KNOWLEDGE_ACQUISITION_RESULTS.md`, `OPENCODE_EXPERIMENTAL_RESULTS.md`,
@@ -323,3 +323,5 @@ context reset — read this file first.
 4. Run full pytest via wrapper + ruff, commit compact results, re-check upstream drift,
    push branch, and open a draft PR (or provide the complete patch) without merging to
    `main` or touching `research/metis`.
+
+

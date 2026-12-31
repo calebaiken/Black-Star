@@ -113,7 +113,7 @@ known environment issue; all new scripts therefore flush and terminate with `os.
 
 MIR representation: `Store` hashing makes repeated subexpressions share one node; the
 logical tree size can be much larger than the unique node count for iterated reuse
-(diagnostic DAG table in `results/opencode/*/results.json`).
+(diagnostic DAG table in `opencode-research/results/*/results.json`).
 
 ### 4.2 Existing solver/SENTINEL/primitive baselines
 
@@ -131,9 +131,11 @@ logical tree size can be much larger than the unique node count for iterated reu
 
 - No external LLM or vector-database APIs; no network calls in experiments.
 - Weights and transient checkpoints only under ignored `runs/`; compact results committed
-  under `results/opencode/`.
+  under `opencode-research/results/`.
 - No changes to `main`, `research/metis`, or any other branch/PR.
 - All preregistered protocols, frozen configs and dataset hashes are committed before the
   locked confirm run; the pilot is explicitly separate and never counted as confirm.
 - Negative results, ties, pre-existing failures, resource peaks and failure reasons are
   reported as measured.
+
+

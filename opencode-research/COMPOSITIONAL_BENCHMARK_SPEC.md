@@ -48,7 +48,7 @@ rollouts, macro mining, policy training, or memory construction.
 
 ## 4. Splits, seeds and sizes
 
-Frozen confirm dataset (`configs/opencode_confirm.json`):
+Frozen confirm dataset (`opencode-research/configs/opencode_confirm.json`):
 - `seed_tasks = 20261230`; `per_shape = {train: 4, dev: 3, test: 4, physics: 3}`.
 - Counts: train 16x4 = 64; dev 7x3 = 21; test 10x4 = 40; physics 11x3 = 33;
   total 158 tasks (plus frozen metadata and SHA-256).
@@ -149,7 +149,7 @@ confusion counts at threshold 0.5.
   peak/current recorded in results.
 - Checkpoints, caches and model weights under ignored `runs/opencode/` (evaluation
   checkpoints in `runs/opencode/checkpoints/<stage>/`, policy weights in `runs/opencode/`);
-  only compact measurement JSON/CSV and the frozen task file under `results/opencode/` are
+  only compact measurement JSON/CSV and the frozen task file under `opencode-research/results/` are
   committed on the research branch.
 - Fixed seeds: frozen confirm dataset `20261230`, pilot `123`, memory panel `20261231`,
   policy seed 7, memory shuffle seed 0, random_valid seed fixed in engine (default 0),
@@ -171,3 +171,5 @@ confusion counts at threshold 0.5.
 - Adversarial: corruption/recovery/static diagnostics.
 - Identifiability: static signed/degenerate probes + per-task signed-target checks on
   physics; reported separately from physics transfer.
+
+

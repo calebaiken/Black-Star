@@ -15,7 +15,7 @@ what was built, what was measured, what can be reused, and the explicit interfac
 - PR #10 (`research/metis`, head `4ee3645`) is Neon's and remains untouched.
 - All new work is committed on `research/opencode-compositional-intelligence` only.
 - Checkpoints, policy weights, and logs live under ignored `runs/`; compact results and
-  the frozen dataset are committed under `results/opencode/`.
+  the frozen dataset are committed under `opencode-research/results/`.
 - CPU-only, 2 threads, ~2,560 MiB guard; single process.
 
 ---
@@ -89,7 +89,7 @@ keyed by config+tasks SHA; 10 pipeline blocks (teacher, macro mining, backward-e
 retention, shuffled-macro control, policy, MIR benchmark, 12-condition grid, memory,
 ladder/STOP, adversarial, identifiability). Writes `results.json` + `task_results.csv`.
 
-### `configs/opencode_confirm.json` — Frozen confirm config
+### `opencode-research/configs/opencode_confirm.json` — Frozen confirm config
 
 Seed 20261230, per_shape train4/dev3/test4/physics3 (158 tasks), budget 60/300/8/24,
 teacher best_first_h, beam width 3, macro mining 2–4/1/3/24/24, policy hidden24/epochs180/
@@ -173,14 +173,14 @@ patience30/lr0.003/wd0.0001/seed7, memory k4/panel_seed20261231/shuffle_seed0, l
 |---|---|
 | MIR package | `blackstar/mir/` |
 | Skills package | `blackstar/skills/` |
-| Confirm config | `configs/opencode_confirm.json` |
-| Frozen dataset | `results/opencode/frozen_tasks_confirm.json` |
-| Locked confirm results | `results/opencode/confirm/results.json` + `task_results.csv` |
-| Exploratory pilot results | `results/opencode/pilot/results.json` + `task_results.csv` |
+| Confirm config | `opencode-research/configs/opencode_confirm.json` |
+| Frozen dataset | `opencode-research/results/frozen_tasks_confirm.json` |
+| Locked confirm results | `opencode-research/results/confirm/results.json` + `task_results.csv` |
+| Exploratory pilot results | `opencode-research/results/pilot/results.json` + `task_results.csv` |
 | Specs | `MATHEMATICAL_REASONING_SPEC.md`, `COMPOSITIONAL_BENCHMARK_SPEC.md` |
 | Audit | `OPENCODE_REASONING_AUDIT.md` |
 | Research state | `OPENCODE_RESEARCH_STATE.md` |
-| Test wrapper | `scripts/run_opencode_research.ps1` |
+| Test wrapper | `opencode-research/scripts/run_opencode_research.ps1` |
 | Tests | `tests/test_opencode_mir.py`, `tests/test_opencode_skills.py` |
 
 ---
@@ -188,11 +188,13 @@ patience30/lr0.003/wd0.0001/seed7, memory k4/panel_seed20261231/shuffle_seed0, l
 ## 7. Reproduction
 
 ```powershell
-.\scripts\run_opencode_research.ps1 -Stage confirm -Config configs/opencode_confirm.json
-    -Frozen results/opencode/frozen_tasks_confirm.json
+.\opencode-research\scripts\run_opencode_research.ps1 -Stage confirm -Config opencode-research/configs/opencode_confirm.json
+    -Frozen opencode-research/results/frozen_tasks_confirm.json
 ```
 
 Equivalent raw command sets `OMP_NUM_THREADS=2`, `MKL_NUM_THREADS=2`,
 `OPENBLAS_NUM_THREADS=2`, then runs `.venv\Scripts\python.exe -u -m
 blackstar.skills.experiments --stage confirm`. Checkpoints under ignored
-`runs/opencode/checkpoints/confirm/`; compact results under `results/opencode/confirm/`.
+`runs/opencode/checkpoints/confirm/`; compact results under `opencode-research/results/confirm/`.
+
+

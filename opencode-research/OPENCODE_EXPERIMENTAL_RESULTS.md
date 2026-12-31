@@ -2,9 +2,9 @@
 
 Branch: `research/opencode-compositional-intelligence` (baseline `main` `f0c64ca`)
 Protocol: `opencode-compositional-intelligence-v1`
-Locked confirm stage: `results/opencode/confirm/results.json` +
+Locked confirm stage: `opencode-research/results/confirm/results.json` +
 `task_results.csv`
-Exploratory pilot v3: `results/opencode/pilot/results.json` +
+Exploratory pilot v3: `opencode-research/results/pilot/results.json` +
 `task_results.csv` (labeled exploratory; not confirm evidence)
 
 This report presents the full experimental matrix: the locked confirm run (158 frozen
@@ -58,7 +58,7 @@ canonical sexp equality, never semantic equivalence.
 
 Process-tree RSS limit 2,560 MiB / abort 2,400 MiB; 2 CPU threads
 (`OMP_NUM_THREADS=2`, `MKL_NUM_THREADS=2`); single process; checkpoints under ignored
-`runs/opencode/checkpoints/<stage>/`; compact results under `results/opencode/<stage>/`.
+`runs/opencode/checkpoints/<stage>/`; compact results under `opencode-research/results/<stage>/`.
 
 ---
 
@@ -264,8 +264,8 @@ collapsing `differentiate,arith` into a single verified composite step.
 
 ```powershell
 # Two-thread wrapper (recommended)
-.\scripts\run_opencode_research.ps1 -Stage confirm -Config configs/opencode_confirm.json
-    -Frozen results/opencode/frozen_tasks_confirm.json
+.\opencode-research\scripts\run_opencode_research.ps1 -Stage confirm -Config opencode-research/configs/opencode_confirm.json
+    -Frozen opencode-research/results/frozen_tasks_confirm.json
 
 # Equivalent raw command
 $env:OMP_NUM_THREADS='2'; $env:MKL_NUM_THREADS='2'; $env:OPENBLAS_NUM_THREADS='2'
@@ -273,8 +273,9 @@ $env:OMP_NUM_THREADS='2'; $env:MKL_NUM_THREADS='2'; $env:OPENBLAS_NUM_THREADS='2
 ```
 
 - Checkpoints under ignored `runs/opencode/checkpoints/confirm/` (keyed by config +
-  tasks SHA); compact results only under `results/opencode/confirm/`.
+  tasks SHA); compact results only under `opencode-research/results/confirm/`.
 - Torch import causes a Windows access violation at interpreter shutdown; every invocation
   flushes output and ends with `os._exit(0)` (wrapped `pytest.main` for tests).
 - Full pytest baseline: `7 failed, 1227 passed, 1 skipped in 368.21 s`; 4 pre-existing
   test failures unrelated to this investigation (recorded separately).
+

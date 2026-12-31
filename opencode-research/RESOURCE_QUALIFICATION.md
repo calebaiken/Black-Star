@@ -29,7 +29,7 @@ resource usage for the locked confirm run and pilot v3 run on a CPU-only Windows
   samples process + child RSS each task; raises `MemoryError` above the abort threshold.
 - Checkpoints and policy weights under ignored `runs/opencode/` (excluded from git via
   `.gitignore`).
-- Compact results only under `results/opencode/<stage>/`.
+- Compact results only under `opencode-research/results/<stage>/`.
 - Torch import causes a Windows access violation at interpreter shutdown (exit code
   -1073741819); every Python invocation flushes output and ends with `os._exit(0)`;
   pytest is run via a wrapper calling `pytest.main` then `os._exit(code)`.
@@ -98,10 +98,12 @@ Added `test_size_cap_keeps_derivative_macro_search_bounded` in
 ## 5. Reproduction of resource measurement
 
 ```powershell
-.\scripts\run_opencode_research.ps1 -Stage confirm -Config configs/opencode_confirm.json
-    -Frozen results/opencode/frozen_tasks_confirm.json
+.\opencode-research\scripts\run_opencode_research.ps1 -Stage confirm -Config opencode-research/configs/opencode_confirm.json
+    -Frozen opencode-research/results/frozen_tasks_confirm.json
 ```
 
-Resource summary is written to `results/opencode/confirm/results.json` under `resource`
+Resource summary is written to `opencode-research/results/confirm/results.json` under `resource`
 (`peak_process_tree_rss_mib`, `samples`, `limit_mib`, `abort_mib`, `exceeded`,
 `elapsed_s`).
+
+

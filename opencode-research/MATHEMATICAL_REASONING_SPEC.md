@@ -249,7 +249,7 @@ symbolic procedures; they are fixed inputs to search, not learned policies.
 
 ## 11. Acceptance and reporting rules
 
-- Freeze `configs/opencode_confirm.json` and `results/opencode/frozen_tasks_confirm.json`
+- Freeze `opencode-research/configs/opencode_confirm.json` and `opencode-research/results/frozen_tasks_confirm.json`
   (SHA-256 recorded) before the single locked confirm run; evaluation code is committed
   before scoring. Pilot runs are exploratory and separate.
 - Report all conditions, budgets, seeds, n, paired bootstrap 95% CIs (2,000 resamples) for
@@ -257,3 +257,5 @@ symbolic procedures; they are fixed inputs to search, not learned policies.
 - No tuning on the locked test split. If a bug is found after the confirm run, it is
   reported, fixed, and both runs are disclosed; the first result is retained.
 - Deterministic solver performance is never attributed to learned intelligence.
+
+
