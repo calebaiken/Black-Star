@@ -173,10 +173,12 @@ def materialize_task(
         actions.append(action)
         current = action.result
     target = store.render(current)
-    if parse(Store(), target) is None:  # pragma: no cover - defensive
-        raise ValueError("empty target")
+    if parse(store, target) != current:
+        raise ValueError("target failed MIR round trip")
     steps = _trace_steps(store, source_nid, actions)
-    check = verify_trace(source, target, steps, assumptions)
+    check = verify_trace(
+        source, target, steps, assumptions, variable=variable, substitutions=substitutions
+    )
     if not check.ok or not check.total:
         raise ValueError(
             f"intended derivation failed independent validation for {task_id}: "

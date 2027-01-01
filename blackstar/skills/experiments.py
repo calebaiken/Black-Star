@@ -6,10 +6,9 @@ Stages:
   confirm  -- locked evaluation using the frozen task file
 
 All evaluations share task assumptions, budgets and the same independent
-verifier.  Heavy blocks are checkpointed under ``opencode-research/results`` keyed by a
+verifier.  Heavy blocks are checkpointed under ``runs/opencode`` keyed by a
 config + task-set hash, so an interrupted run resumes at block granularity.
 """
-# ruff: noqa: BLE001
 
 from __future__ import annotations
 
@@ -21,7 +20,8 @@ for _thread_var in (
     "OPENBLAS_NUM_THREADS",
     "NUMEXPR_NUM_THREADS",
 ):
-    os.environ.setdefault(_thread_var, "2")
+    if os.environ.get(_thread_var) != "1":
+        os.environ[_thread_var] = "2"
 
 import argparse
 import csv
@@ -96,21 +96,20 @@ class ResourceGuard:
     def __init__(self, limit_mib: float = 2560.0, abort_mib: float = 2400.0) -> None:
         self.limit_mib = float(limit_mib)
         self.abort_mib = float(abort_mib)
+        if not 0 < self.abort_mib <= self.limit_mib <= 2560:
+            raise ValueError("require 0 < abort <= limit <= 2560 MiB")
         self.peak_mib = 0.0
         self.samples = 0
 
     def rss_mib(self) -> float:
-        try:
-            me = psutil.Process()
-            total = me.memory_info().rss
-            for child in me.children(recursive=True):
-                try:
-                    total += child.memory_info().rss
-                except (psutil.NoSuchProcess, psutil.AccessDenied):
-                    continue
-            return total / 1048576.0
-        except Exception:
-            return 0.0
+        me = psutil.Process()
+        total = me.memory_info().rss
+        for child in me.children(recursive=True):
+            try:
+                total += child.memory_info().rss
+            except psutil.NoSuchProcess:
+                continue
+        return total / 1048576.0
 
     def check(self) -> None:
         current = self.rss_mib()
@@ -131,9 +130,22 @@ class ResourceGuard:
         }
 
 
+def run_key(outdir: Path) -> str:
+    return outdir.name + "-" + hashlib.sha256(str(outdir.resolve()).encode()).hexdigest()[:16]
+
+
+def source_hash() -> str:
+    digest = hashlib.sha256()
+    root = ROOT / "blackstar"
+    for path in sorted(root.rglob("*.py")):
+        digest.update(path.relative_to(root).as_posix().encode())
+        digest.update(bytes.fromhex(file_sha256(path)))
+    return digest.hexdigest()
+
+
 def checkpoint_dir(outdir: Path) -> Path:
-    """Checkpoint directory under ignored ``runs/``, keyed by stage directory name."""
-    path = ROOT / "runs" / "opencode" / "checkpoints" / outdir.name
+    """Checkpoint directory under ignored ``runs/``, keyed by resolved output path."""
+    path = ROOT / "runs" / "opencode" / "checkpoints" / run_key(outdir)
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -159,20 +171,29 @@ def shuffled_macros(macros: tuple[Macro, ...]) -> tuple[Macro, ...]:
     return tuple(out)
 
 
+def payload_hash(payload) -> str:
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, allow_nan=False).encode()
+    ).hexdigest()
+
+
 def compute_or_load(path: Path, meta: dict, fn, force: bool = False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if not force and path.exists():
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            if data.get("meta") == meta:
+            if data["meta"] == meta and data["sha256"] == payload_hash(data["payload"]):
                 return data["payload"], True
-        except (json.JSONDecodeError, KeyError):
+        except (ValueError, TypeError, KeyError):
             pass
     payload = fn()
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(
-        json.dumps({"meta": meta, "payload": payload}, ensure_ascii=False),
+        json.dumps(
+            {"meta": meta, "payload": payload, "sha256": payload_hash(payload)},
+            ensure_ascii=False,
+        ),
         encoding="utf-8",
     )
     tmp.replace(path)
@@ -200,7 +221,8 @@ def prepare_frozen(cfg: dict, outpath: Path) -> dict:
     }
     outpath.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, indent=1, ensure_ascii=False)
-    outpath.write_text(text, encoding="utf-8")
+    with outpath.open("x", encoding="utf-8") as handle:
+        handle.write(text)
     return {"path": str(outpath), "sha256": file_sha256(outpath), **payload["meta"]}
 
 
@@ -209,10 +231,52 @@ def load_tasks(path: Path) -> tuple[list[TaskSpec], dict]:
     return [TaskSpec.from_dict(record) for record in data["tasks"]], data["meta"]
 
 
+def training_overlap(splits: dict[str, list[TaskSpec]]) -> dict:
+    """Conservative source audit. Retain names and powers, mask literal coefficients.
+
+    Compare inputs only. This catches copied templates even under different
+    group names, but cannot certify the absence of algebraic equivalences.
+    """
+
+    def key(t, mask):
+        s = Store()
+
+        def visit(nid):
+            node = s.get(nid)
+            if node.op == "num" and mask:
+                return ("num", "constant", ())
+            args = [visit(i) for i in node.args]
+            if node.op in ("mul", "add"):
+                args.sort()
+            return (node.op, str(node.value), tuple(args))
+
+        return (
+            visit(parse(s, t.source)),
+            t.variable,
+            tuple((k, visit(parse(s, v))) for k, v in t.substitutions),
+            t.assumptions,
+        )
+
+    result = {}
+    for mask, label in [(False, "exact"), (True, "template")]:
+        train = {key(t, mask) for t in splits["train"]}
+        result[label] = {
+            k: [t.id for t in splits[k] if key(t, mask) in train]
+            for k in ("dev", "test", "physics")
+        }
+    return result
+
+
 def tasks_by_split(tasks: list[TaskSpec]) -> dict[str, list[TaskSpec]]:
     out: dict[str, list[TaskSpec]] = {}
+    seen = set()
+    owners = {}
     for task in tasks:
-        out.setdefault(split_key(task), []).append(task)
+        split = split_key(task)
+        if task.id in seen or owners.setdefault(task.group, split) != split:
+            raise ValueError(f"duplicate id or group crossing splits: {task.id}")
+        seen.add(task.id)
+        out.setdefault(split, []).append(task)
     return out
 
 
@@ -428,7 +492,7 @@ def policy_block(
     )
     weights_dir = ROOT / "runs" / "opencode"
     weights_dir.mkdir(parents=True, exist_ok=True)
-    weight_path = weights_dir / f"{stage_out.name}_policy.pt"
+    weight_path = weights_dir / f"{run_key(stage_out)}_policy.pt"
     torch.save(model.state_dict(), weight_path)
     payload = {
         **info,
@@ -735,7 +799,6 @@ def ladder_block(
                 "accepted": stat["solved"],
                 "coverage": round(stat["solved"] / max(1, n), 4),
                 "abstain": n - stat["solved"],
-                "accuracy_among_accepted": 1.0 if stat["solved"] else None,
                 "mean_verifications_all": round(stat["cost"] / max(1, n), 3),
             }
         gate_eval[key]["gate_confusion_low_unsolved"] = {
@@ -757,6 +820,19 @@ def ladder_block(
             "eval": gate_eval,
         },
     }
+
+
+def _rejected(check, expected_status: str) -> bool:
+    """Only a mathematical mismatch counts as rejection, never a replay error."""
+    if check.ok:
+        return False
+    if (
+        check.status != expected_status
+        or not check.step_reports
+        or check.step_reports[-1]["status"] not in {"refuted", "invalid"}
+    ):
+        raise RuntimeError(f"inconclusive corruption check: {check.status} {check.detail}")
+    return True
 
 
 def adversarial_block(
@@ -797,17 +873,31 @@ def adversarial_block(
                 step = steps[index]
                 corrupted = list(steps)
                 corrupted[index] = replace(step, after="987654321")
-                check = verify_trace(task.source, task.target, corrupted, task.assumptions)
+                check = verify_trace(
+                    task.source,
+                    task.target,
+                    corrupted,
+                    task.assumptions,
+                    variable=task.variable,
+                    substitutions=task.substitutions,
+                )
                 corrupted_step_cases += 1
-                if not check.ok:
+                if _rejected(check, "step_invalid"):
                     corrupted_step_rejected += 1
                 else:
                     corrupted_step_false_accepts.append(
                         {"task_id": task.id, "step": index, "status": check.status}
                     )
-            fake_conclusion = verify_trace(task.source, "987654321", steps, task.assumptions)
+            fake_conclusion = verify_trace(
+                task.source,
+                "987654321",
+                steps,
+                task.assumptions,
+                variable=task.variable,
+                substitutions=task.substitutions,
+            )
             conclusion_cases += 1
-            if not (fake_conclusion.ok and fake_conclusion.total):
+            if _rejected(fake_conclusion, "conclusion_invalid"):
                 conclusion_rejected += 1
             good_plan = tuple(step.rule for step in steps)
             bad_plan = (
@@ -882,7 +972,9 @@ def adversarial_block(
             target="u",
             replacement="-(p*q)/w",
         )
-        check = verify_trace(src, "0", [step], Assumptions())
+        check = verify_trace(
+            src, "0", [step], Assumptions(), substitutions=(("u", "-(p*q)/w"),)
+        )
         got = {
             "ok": check.ok,
             "total": check.total,
@@ -995,7 +1087,7 @@ def identifiability_block(
             solved += 1
             s = Store()
             target = parse(s, task.target)
-            if target == s.num(0):
+            if equivalence(s, target, s.num(0), task.assumptions).status == "valid":
                 details.append({"task_id": task.id, "solved": True, "zero_target": True})
                 continue
             nonzero += 1
@@ -1022,9 +1114,14 @@ def identifiability_block(
                     }
                 )
             bad = verify_trace(
-                task.source, neg_text, list(result.proof_steps), task.assumptions
+                task.source,
+                neg_text,
+                list(result.proof_steps),
+                task.assumptions,
+                variable=task.variable,
+                substitutions=task.substitutions,
             )
-            rejected = not (bad.ok and bad.total)
+            rejected = _rejected(bad, "conclusion_invalid")
             if rejected:
                 proof_rejected += 1
             else:
@@ -1129,15 +1226,23 @@ def run_pipeline(
     stage_name: str = "confirm",
     frozen_meta: dict | None = None,
 ) -> dict:
+    if not 1 <= cfg["threads"] <= 2:
+        raise ValueError("require one or two CPU threads")
+    if (outdir / "results.json").exists() or (outdir / "task_results.csv").exists():
+        raise FileExistsError("select a fresh output directory")
+    guard.check()
+    torch.set_num_threads(int(cfg["threads"]))
     cfg_hash = config_hash(cfg)
     meta_base = {
         "config_hash": cfg_hash,
+        "source_sha256": source_hash(),
+        "runtime": environment_info(),
         "tasks_sha": tasks_sha,
         "protocol": cfg["protocol"],
     }
     splits = tasks_by_split(tasks)
     budget = budget_from(cfg)
-    torch.set_num_threads(int(cfg.get("threads", 2)))
+
     t_start = time.perf_counter()
 
     print("[1/10] teacher rollouts on train split", flush=True)
@@ -1188,6 +1293,10 @@ def run_pipeline(
         flush=True,
     )
 
+    meta_base["policy_sha256"] = payload_hash(
+        {k: v.tolist() for k, v in policy.model.state_dict().items()}
+    )
+    guard.check()
     print("[5/10] MIR vs alternative representation baseline benchmark", flush=True)
     mir_path = checkpoint_dir(outdir) / "mir_benchmark.json"
     mir_result, mir_loaded = compute_or_load(
@@ -1268,6 +1377,21 @@ def run_pipeline(
         cfg, tasks, kept, budget, guard, outdir, meta_base, force
     )
 
+    overlap = training_overlap(splits)
+    sensitivity = {}
+    for split, conditions in eval_conditions.items():
+        expected = {t.id for t in splits[split]}
+        excluded = set(overlap["template"][split])
+        for rows in conditions.values():
+            if len(rows) != len(expected) or {r["task_id"] for r in rows} != expected:
+                raise ValueError("incomplete or duplicated evaluation panel")
+        if excluded:
+            sensitivity[split] = summarize_eval_conditions(
+                {
+                    name: [r for r in rows if r["task_id"] not in excluded]
+                    for name, rows in conditions.items()
+                }
+            )
     eval_summary = {
         split: summarize_eval_conditions(conds) for split, conds in eval_conditions.items()
     }
@@ -1287,6 +1411,7 @@ def run_pipeline(
                         for metric in ("solved", "verifications", "states_expanded")
                     }
 
+    guard.check()
     summary = {
         "meta": {
             **meta_base,
@@ -1310,6 +1435,8 @@ def run_pipeline(
         "policy": policy_info,
         "mir": mir_result,
         "eval": {
+            "training_overlap": overlap,
+            "exploratory_without_training_templates": sensitivity,
             "summaries": eval_summary,
             "paired": paired,
         },
@@ -1323,9 +1450,6 @@ def run_pipeline(
         },
     }
     outdir.mkdir(parents=True, exist_ok=True)
-    (outdir / "results.json").write_text(
-        json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8"
-    )
     # Flat task-level CSV for the primary condition sweep.
     csv_path = outdir / "task_results.csv"
     fields = [
@@ -1338,6 +1462,8 @@ def run_pipeline(
         "reason",
         "states_expanded",
         "verifications",
+        "goal_checks",
+        "replay_calls",
         "prim_steps",
         "depth",
         "macro_applications",
@@ -1363,6 +1489,8 @@ def run_pipeline(
                             },
                         }
                     )
+    with (outdir / "results.json").open("x", encoding="utf-8") as handle:
+        json.dump(summary, handle, indent=1, ensure_ascii=False, allow_nan=False)
     print(f"wrote {outdir / 'results.json'}", flush=True)
     return summary
 
@@ -1391,7 +1519,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.stage == "pilot":
         tasks = generate_pilot(int(cfg.get("pilot_seed", 123)))
-        outdir = Path(args.outdir) if args.outdir else RESULTS / "pilot"
+        outdir = Path(args.outdir) if args.outdir else ROOT / "runs" / "opencode" / "pilot"
         tasks_sha = hashlib.sha256(
             json.dumps([t.to_dict() for t in tasks], sort_keys=True).encode("utf-8")
         ).hexdigest()
@@ -1413,8 +1541,15 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 2
+    # Bind to the Windows archive across native newline conventions.
+    normalized = hashlib.sha256(frozen_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    if (
+        normalized != "217ed6aa3be4bf191e70bae6dd9af1403715bc31585ec8d2cc7787e915addc44"
+        or config_hash(cfg) != "a1aa412ad8858a1e"
+    ):
+        raise ValueError("frozen confirm dataset/config commitment mismatch")
     tasks, frozen_meta = load_tasks(frozen_path)
-    outdir = Path(args.outdir) if args.outdir else RESULTS / "confirm"
+    outdir = Path(args.outdir) if args.outdir else ROOT / "runs" / "opencode" / "confirm"
     tasks_sha = file_sha256(frozen_path)
     print(f"confirm tasks={len(tasks)} outdir={outdir}", flush=True)
     run_pipeline(
@@ -1431,7 +1566,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    code = main()
-    sys.stdout.flush()
-    sys.stderr.flush()
-    os._exit(code)
+    raise SystemExit(main())

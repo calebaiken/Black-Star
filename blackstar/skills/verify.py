@@ -17,13 +17,14 @@ residual (conditional) assumptions.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, replace
 
 import sympy as sp
 
 from ..mir import Assumptions, Guard, Store, equivalence, guard_implied, parse
 from ..mir.guards import guard_label, sympy_symbol, to_sympy, undischarged_guards
-from .rules import PURE_RULES, substitute_variable
+from .rules import PURE_RULES
 
 
 @dataclass(frozen=True)
@@ -62,6 +63,9 @@ def _add_guards(store: Store, assumptions: Assumptions, guards: tuple[str, ...])
             nid = parse(store, label)
         except Exception:
             return None, (), f"malformed guard expression {label!r}"
+        value = to_sympy(store, nid, assumptions=assumptions)
+        if value.is_zero is True or value.has(sp.nan, sp.zoo, sp.oo, -sp.oo):
+            return None, (), f"impossible nonzero guard {label!r}"
         canonical = store.render(nid)
         if canonical not in excluded:
             excluded.add(canonical)
@@ -152,8 +156,18 @@ def verify_primitive(
             )
         try:
             repl_nid = parse(store, replacement)
-            expected = substitute_variable(store, before, target, repl_nid)
-            und = undischarged_guards(store, after, a2)
+            # Independent of the search engine's recursive substitution. Match
+            # complete MIR identifiers and preserve the replacement's precedence.
+            store.var(target)
+            text = re.sub(
+                rf"\b{re.escape(target)}\b", f"({store.render(repl_nid)})", store.render(before)
+            )
+            expected = parse(store, text)
+            und = [
+                g
+                for nid in (before, repl_nid, after)
+                for g in undischarged_guards(store, nid, a2)
+            ]
         except Exception as exc:
             return Verification(False, "substitute", "error", str(exc), a2)
         ok = expected == after and not und
@@ -177,6 +191,9 @@ def verify_trace(
     target: str,
     steps: tuple[ProofStep, ...] | list[ProofStep],
     assumptions: Assumptions | None = None,
+    *,
+    variable: str | None = None,
+    substitutions: tuple[tuple[str, str], ...] = (),
 ) -> Verification:
     """Replay a complete proof-carrying derivation from explicit strings."""
     assumptions = assumptions or Assumptions()
@@ -184,6 +201,7 @@ def verify_trace(
     try:
         current = parse(store, source)
         goal = parse(store, target)
+        pending = [(name, parse(store, expr)) for name, expr in substitutions]
     except Exception as exc:
         return Verification(False, "replay", "malformed", str(exc), assumptions)
     active = assumptions
@@ -193,6 +211,21 @@ def verify_trace(
         try:
             before = parse(store, step.before)
             after = parse(store, step.after)
+            # A certificate cannot choose its own differentiation variable or
+            # supply an arbitrary assignment that makes the goal true.
+            if step.rule == "differentiate":
+                if variable is None or step.var != variable:
+                    return Verification(
+                        False, "replay", "unauthorized", "unexpected derivative", active
+                    )
+                variable = None
+            if step.rule == "substitute":
+                pair = (step.target, parse(store, step.replacement or ""))
+                if pair not in pending:
+                    return Verification(
+                        False, "replay", "unauthorized", "unexpected substitution", active
+                    )
+                pending.remove(pair)
         except Exception as exc:
             return Verification(False, "replay", "malformed", f"step {index}: {exc}", active)
         if before != current:
@@ -241,6 +274,8 @@ def verify_trace(
         active = check.assumptions
         added_guards.extend(g for g in check.guards_added if g not in added_guards)
         current = after
+    if variable is not None or pending:
+        return Verification(False, "replay", "incomplete", "required operation missing", active)
     goal_report = equivalence(store, current, goal, active)
     goal_ok = goal_report.status == "valid"
     reports.append(

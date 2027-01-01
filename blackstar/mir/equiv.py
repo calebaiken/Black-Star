@@ -210,7 +210,8 @@ def _candidate_points(
         simple = [Fraction(-3), Fraction(-1), Fraction(0), Fraction(1), Fraction(2)]
         for combo in itertools.product(simple, repeat=len(symbols)):
             vals_all.append(dict(zip(symbols, combo)))
-            if len(vals_all) >= limit:
+            # Reserve half the budget for variation in the leading coordinates.
+            if len(vals_all) >= max(1, limit // 2):
                 break
         for _ in range(max(0, limit - len(vals_all))):
             vals_all.append({s: rng.choice(base) for s in symbols})
@@ -402,7 +403,7 @@ def equivalence(
 
 
 def key_equivalence(store: Store, lhs: int, rhs: int) -> bool:
-    """Sound but incomplete baseline: identical canonical syntax only."""
+    """Identical canonical syntax only. Does not certify domain totality."""
     return store.get(lhs).sexp == store.get(rhs).sexp
 
 

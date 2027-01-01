@@ -74,7 +74,11 @@ def paired_stats(
     """Paired bootstrap comparison A - B over identical task ids."""
     a = {r["task_id"]: r for r in rows_a}
     b = {r["task_id"]: r for r in rows_b}
-    ids = sorted(set(a) & set(b))
+    if not a or len(a) != len(rows_a) or len(b) != len(rows_b) or a.keys() != b.keys():
+        raise ValueError("paired samples require identical nonempty unique task ids")
+    if n_boot < 1:
+        raise ValueError("positive bootstrap count required")
+    ids = sorted(a)
     if metric == "solved":
         values = [int(bool(a[i]["solved"])) - int(bool(b[i]["solved"])) for i in ids]
         a_only = sum(1 for i in ids if a[i]["solved"] and not b[i]["solved"])
@@ -95,8 +99,6 @@ def paired_stats(
         a_only = sum(1 for x in values if x > 0)
         b_only = sum(1 for x in values if x < 0)
     n = len(values)
-    if n == 0:
-        return {"metric": metric, "n": 0, "diff": 0.0, "ci95": [0.0, 0.0]}
     diff = statistics.mean(values)
     rng = random.Random(seed)
     means = []
@@ -124,7 +126,7 @@ def condition_summary(rows: list[dict]) -> dict:
 def mir_benchmark() -> dict:
     from .. import sentinel_v3
 
-    t0 = time.perf_counter()
+    mir_seconds = naive_seconds = 0.0
     mir_rows = []
     key_rows = []
     naive_rows = []
@@ -132,7 +134,9 @@ def mir_benchmark() -> dict:
         store = Store()
         lhs = parse(store, case.lhs)
         rhs = parse(store, case.rhs)
+        t0 = time.perf_counter()
         report = equivalence(store, lhs, rhs, case.assumptions)
+        mir_seconds += time.perf_counter() - t0
         mir_rows.append(
             {
                 "id": case.id,
@@ -153,6 +157,7 @@ def mir_benchmark() -> dict:
                 "sound_valid": not (key_status == "valid" and case.expected != "valid"),
             }
         )
+        t0 = time.perf_counter()
         naive_rows.append(
             {
                 "id": case.id,
@@ -160,9 +165,9 @@ def mir_benchmark() -> dict:
                 "claimed_valid": sympy_naive_equivalence(store, lhs, rhs),
             }
         )
-    mir_seconds = time.perf_counter() - t0
+        naive_seconds += time.perf_counter() - t0
 
-    t0 = time.perf_counter()
+    sentinel_seconds = 0.0
     sentinel_rows = []
     for case in CASES:
         store = Store()
@@ -180,6 +185,7 @@ def mir_benchmark() -> dict:
             "nonzero": sorted(set(A.nonzero) | set(A.excluded)),
             "integers": sorted(A.integer),
         }
+        t0 = time.perf_counter()
         report = sentinel_v3.check(
             {
                 "check": "identity",
@@ -188,12 +194,12 @@ def mir_benchmark() -> dict:
                 "context": context,
             }
         )
+        sentinel_seconds += time.perf_counter() - t0
         outcome = getattr(report.outcome, "value", str(report.outcome))
         mapping = {
             "VERIFIED": "valid",
             "ASSUMPTION_DEPENDENT": "conditional",
             "CONTRADICTED": "refuted",
-            "DOMAIN_VIOLATION": "refuted",
         }
         mapped = mapping.get(outcome, "undecided")
         sentinel_rows.append(
@@ -207,18 +213,6 @@ def mir_benchmark() -> dict:
                 "sound": mapped == "undecided" or mapped == case.expected,
             }
         )
-    sentinel_seconds = time.perf_counter() - t0
-
-    # Naive SymPy timing was included in mir_seconds (recomputed inside loop),
-    # so time it separately for an apples-to-apples baseline number.
-    t0 = time.perf_counter()
-    for case in CASES:
-        store = Store()
-        lhs = parse(store, case.lhs)
-        rhs = parse(store, case.rhs)
-        sympy_naive_equivalence(store, lhs, rhs)
-    naive_seconds = time.perf_counter() - t0
-
     # Representation coverage: can the AXIOM polynomial Expr represent both
     # sides of each corpus case?
     from ..composition.expressions import Invalid, Unsupported
@@ -341,7 +335,6 @@ def ladder_analysis(rows_by_mode_budget: dict) -> dict:
                     "n": s["n"],
                     "solved": s["solved"],
                     "coverage": s["solved_rate"],
-                    "accuracy_among_accepted": 1.0 if s["solved"] else None,
                     "abstain_rate": _f(1.0 - s["solved_rate"]),
                     "mean_verifications_all": s["mean_verifications"],
                     "mean_verifications_accepted": _f(
@@ -381,7 +374,6 @@ def ladder_analysis(rows_by_mode_budget: dict) -> dict:
                     "solved": solved,
                     "coverage": _f(solved / max(1, len(ids))),
                     "abstain": len(ids) - solved,
-                    "accuracy_among_accepted": 1.0 if solved else None,
                     "mean_cumulative_verifications": _f(cumulative_ver / max(1, len(ids)), 3),
                     "mean_cumulative_states": _f(cumulative_states / max(1, len(ids)), 3),
                 },
@@ -450,7 +442,7 @@ def fit_logistic(
 
 
 def predict_logistic(w: list[float], x: list[float]) -> float:
-    z = sum(a * b for a, b in zip(w[:-1], x)) + w[-1]
+    z = sum(a * b for a, b in zip(w[:-1], x, strict=True)) + w[-1]
     z = max(-30.0, min(30.0, z))
     return 1.0 / (1.0 + math.exp(-z))
 

@@ -123,7 +123,7 @@ def test_sympy_naive_baseline_is_unsound_on_domain_cases():
     store = Store()
     lhs = parse(store, "sqrt(x**2)")
     rhs = parse(store, "x")
-    assert sympy_naive_equivalence(store, lhs, rhs) in (True, False)
+    assert sympy_naive_equivalence(store, lhs, rhs) is False
     # SymPy simplify does not claim sqrt(x**2) == x for real x, but it does claim x/x == 1.
     x = store.var("x")
     assert sympy_naive_equivalence(store, store.div(x, x), store.num(1)) is True

@@ -418,12 +418,20 @@ class Engine:
             # Structural canonical-form goal: rewriting searches reach the
             # requested canonical target; semantic equivalence alone is not a
             # goal test (every identity task starts equivalent to its target).
+            self.goal_checks += 1
             return store.get(node.nid).sexp == target_sexp
 
         def finish(node: _Node | None, why: str) -> SearchResult:
             chosen = node
             if chosen is not None:
-                check = verify_trace(task.source, task.target, chosen.steps, task.assumptions)
+                check = verify_trace(
+                    task.source,
+                    task.target,
+                    chosen.steps,
+                    task.assumptions,
+                    variable=task.variable,
+                    substitutions=task.substitutions,
+                )
                 self.replay_calls += 1
                 if check.ok and check.total:
                     solved, conditional, replay_status = True, False, "verified"

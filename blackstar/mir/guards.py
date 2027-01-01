@@ -151,6 +151,10 @@ def possible_signs(store: Store, nid: int, assumptions: Assumptions) -> frozense
                 nxt = set()
                 for s in cur:
                     for t in aa:
+                        if {s, t} == {"+", "-"}:
+                            # Opposite signs give no information about magnitudes.
+                            nxt.update(("-", "0", "+"))
+                            continue
                         total = {"-": -1, "0": 0, "+": 1}[s] + {"-": -1, "0": 0, "+": 1}[t]
                         nxt.add("+" if total > 0 else ("-" if total < 0 else "0"))
                 cur = nxt
@@ -312,7 +316,7 @@ def _factored_nonzero(store: Store, nid: int, assumptions: Assumptions) -> bool:
     try:
         expr = to_sympy(store, nid, assumptions=assumptions)
         if not expr.free_symbols:
-            return bool(expr != 0)
+            return expr.is_finite is True and expr.is_zero is False
         factored = sp.factor(expr)
         if factored == 0:
             return False
@@ -326,7 +330,7 @@ def _factored_nonzero(store: Store, nid: int, assumptions: Assumptions) -> bool:
             excluded.append(prior)
             try:
                 ratio = sp.cancel(prior / expr)
-                if ratio.is_number and ratio != 0:
+                if ratio.is_number and ratio.is_finite is True and ratio.is_zero is False:
                     return True
             except Exception:
                 continue
@@ -502,11 +506,11 @@ def guard_status_at(
     if guard.kind == ">0":
         return bool(num > eps) if abs(num) > eps else None
     if guard.kind == ">=0":
-        return bool(num >= -eps) if abs(num) > eps else True
+        return bool(num >= -eps) if abs(num) > eps else None
     if guard.kind == "!=0":
         return bool(abs(num) > eps) if abs(num) > eps else None
     if guard.kind == "<0":
         return bool(num < -eps) if abs(num) > eps else None
     if guard.kind == "<=0":
-        return bool(num <= eps) if abs(num) > eps else True
+        return bool(num <= eps) if abs(num) > eps else None
     return None

@@ -233,6 +233,8 @@ def train_ranknet(
     verbose: bool = False,
 ):
     """Train a listwise cross-entropy selector with early stopping on dev."""
+    if not train_examples or not dev_examples or epochs < 1:
+        raise ValueError("training and dev examples and positive epochs required")
     torch.manual_seed(seed)
     model = RankNet(FEATURE_DIM, hidden)
     opt = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
@@ -275,7 +277,7 @@ def train_ranknet(
             opt.step()
             total += float(loss.detach()) * len(batch)
         train_loss = total / max(1, len(train_examples))
-        dev_acc = accuracy(dev_examples) if dev_examples else accuracy(train_examples)
+        dev_acc = accuracy(dev_examples)
         history.append({"epoch": epoch, "train_loss": train_loss, "dev_rank_acc": dev_acc})
         if dev_acc > best_acc + 1e-9:
             best_acc = dev_acc

@@ -224,7 +224,9 @@ class Store:
         op = node.op
         if op == "num":
             f: Fraction = node.value  # type: ignore[assignment]
-            return str(f.numerator) if f.denominator == 1 else f"{f.numerator}/{f.denominator}"
+            return (
+                str(f.numerator) if f.denominator == 1 else f"({f.numerator}/{f.denominator})"
+            )
         if op == "var":
             return str(node.value)
         if op == "add":
@@ -236,7 +238,10 @@ class Store:
         if op == "div":
             return f"({self.render(node.args[0])} / {self.render(node.args[1])})"
         if op == "pow":
-            return f"({self.render(node.args[0])} ** {node.value})"
+            base = self.render(node.args[0])
+            if base.startswith("-"):
+                base = f"({base})"
+            return f"({base} ** {node.value})"
         return f"{op}({self.render(node.args[0])})"
 
     def parse_sexp(self, text: str) -> int:

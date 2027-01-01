@@ -1,5 +1,7 @@
 """Tests for deterministic skills, verified search, macros and explicit memory."""
 
+import math
+
 from blackstar.mir import Assumptions, Store, parse
 from blackstar.skills.engine import Budget, Engine
 from blackstar.skills.macro import Macro, macro_action, mine_macros
@@ -75,7 +77,14 @@ def test_derivative_task_and_invalid_step_rejection():
     assert result.solved
     assert result.trace_rules == ("differentiate", "arith")
     steps = list(result.proof_steps)
-    assert verify_trace(task.source, task.target, steps, task.assumptions).ok
+    assert verify_trace(
+        task.source,
+        task.target,
+        steps,
+        task.assumptions,
+        variable=task.variable,
+        substitutions=task.substitutions,
+    ).ok
     bad = list(steps)
     bad[0] = ProofStep(
         rule=steps[0].rule,
@@ -86,8 +95,22 @@ def test_derivative_task_and_invalid_step_rejection():
         target=steps[0].target,
         replacement=steps[0].replacement,
     )
-    assert not verify_trace(task.source, task.target, bad, task.assumptions).ok
-    wrong_goal = verify_trace(task.source, "42", steps, task.assumptions)
+    assert not verify_trace(
+        task.source,
+        task.target,
+        bad,
+        task.assumptions,
+        variable=task.variable,
+        substitutions=task.substitutions,
+    ).ok
+    wrong_goal = verify_trace(
+        task.source,
+        "42",
+        steps,
+        task.assumptions,
+        variable=task.variable,
+        substitutions=task.substitutions,
+    )
     assert not (wrong_goal.ok and wrong_goal.total)
 
 
@@ -214,7 +237,7 @@ def test_compact_policy_ranks_actions_and_trains():
     action = apply_rule(store, trace.states[0], "differentiate", var="x")
     assert action is not None
     scores = policy.scores(store, trace.states[0], [action], target)
-    assert len(scores) == 1 and scores[0] == scores[0]
+    assert len(scores) == 1 and math.isfinite(scores[0])
 
 
 def test_split_assignment_is_group_disjoint():

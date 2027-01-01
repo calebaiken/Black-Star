@@ -73,6 +73,7 @@ class MemoryRecord:
     variable_count: int
     rules: tuple[str, ...]
     prim_steps: int
+    plan_origin: str | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -142,7 +143,7 @@ class StructuralMemory:
         scored = [
             (self.score(task, record), record)
             for record in self.records
-            if record.task_id not in excluded
+            if record.task_id not in excluded and record.plan_origin not in excluded
         ]
         scored.sort(
             key=lambda item: (
@@ -166,17 +167,18 @@ class StructuralMemory:
     def shuffled(self, seed: int = 0) -> StructuralMemory:
         """Control memory with rule sequences permuted across signatures."""
         rng = random.Random(seed)
-        rules = [record.rules for record in self.records]
-        rng.shuffle(rules)
+        plans = list(self.records)
+        rng.shuffle(plans)
         return StructuralMemory(
             [
                 MemoryRecord(
-                    task_id=record.task_id + "-shuffled",
+                    task_id=record.task_id,
+                    plan_origin=plans[i].plan_origin or plans[i].task_id,
                     signature=record.signature,
                     root_op=record.root_op,
                     variable_count=record.variable_count,
-                    rules=rules[i],
-                    prim_steps=len(rules[i]),
+                    rules=plans[i].rules,
+                    prim_steps=len(plans[i].rules),
                 )
                 for i, record in enumerate(self.records)
             ]
