@@ -139,16 +139,12 @@ def exact_arithmetic(fields):
 
 
 def differentiate_exact(query):
-    """Exact term-by-term differentiation of the source power series.
+    """SymPy differentiation after expansion with rational output formatting.
 
     Expands the source expression, differentiates each term c*x**n -> c*n*x**(n-1),
     and re-emits the combined answer. Unlike exact_parse (single-term only), this
     handles multi-term polynomials, products, compositions and nested powers.
     """
-    from fractions import Fraction as Q
-
-    import sympy as sp
-
     name, x, expr = expression(query)
     expr = sp.expand(expr)
     diff = sp.diff(expr, x)
@@ -173,8 +169,6 @@ def differentiate_terms_exact(query):
     single-term arithmetic methods (which parse one term perfectly) and full
     symbolic differentiation (which expands and differentiates everything).
     """
-    import sympy as sp
-
     _name, x, expr = expression(query)
     expr = sp.expand(expr)
     if expr == 0:

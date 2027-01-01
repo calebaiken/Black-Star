@@ -25,6 +25,7 @@ from ..language import losses, predict
 from ..nano import T, prompt_ids
 from ..training import Settings, fit
 from ..transformer import TokenTransformer
+from .grading import coefficients
 
 X = sp.Symbol("x")
 
@@ -36,7 +37,7 @@ def _coeff_exponent(term):
     return Q(int(n.p), int(n.q)), Q(int(c.p), int(c.q))
 
 
-def emit_derivative(expr) -> str:
+def emit_derivative(expr) -> str | None:
     """Canonical rational rendering of a differentiated expression.
 
     Descending powers, explicit coefficients/exponents, ``+-`` collapsed to
@@ -193,47 +194,91 @@ def generate(seed=7, train=288, validation=72, test=144):
     return rows["train"][:train], rows["validation"][:validation], rows["test"][:test]
 
 
-class MultitermStudy:
-    """Fit-compatible task: tokenized causal next-token on multi-term derivatives.
+def _partition(train, validation, test):
+    """Keep all test rows. Remove matching prompts from earlier splits only."""
+    test_prompts = {p.prompt for p in test}
+    held_out = test_prompts | {p.prompt for p in validation}
+    filtered = [p for p in train if p.prompt not in held_out]
+    dev = [p for p in validation if p.prompt not in test_prompts]
+    if not filtered or not dev or not test:
+        raise ValueError("empty partition after removing repeated prompts")
+    return (
+        filtered,
+        dev,
+        {
+            "train": len(train) - len(filtered),
+            "validation": len(validation) - len(dev),
+        },
+    )
 
-    When ``derive`` is True the target appends per-term arithmetic steps
-    (``c*n=n-1``) after the answer, giving the model explicit supervision for
-    the product and decrement it must recover.
-    """
+
+def _predict(model, rows, derive):
+    # Answer-only decoding requires EOS. Derivation decoding requires the
+    # separator. An overlong prompt is a missing prediction in the denominator.
+    context = len(model.decoder.position)
+    indices = [i for i, p in enumerate(rows) if len(prompt_ids(p.prompt)) <= context]
+    out = [None] * len(rows)
+    values = predict(
+        model, [rows[i].prompt for i in indices], limit=60 if derive else 25, derive=derive
+    )
+    for i, value in zip(indices, values, strict=True):
+        out[i] = value
+    return out
+
+
+def _score(answers, rows):
+    if not rows:
+        raise ValueError("empty evaluation")
+    exact = verified = 0
+    for answer, row in zip(answers, rows, strict=True):
+        truth = coefficients(row.answer, "x", "real")
+        if truth is None:
+            raise ValueError("invalid derivative reference")
+        exact += answer == row.answer
+        verified += coefficients(answer, "x", "real") == truth
+    return exact / len(rows), verified / len(rows)
+
+
+class MultitermStudy:
+    """Fit a causal decoder and disclose any context-window exclusions."""
 
     def __init__(self, train, validation, shape, derive=False):
-        self.train = train
-        self.validation = validation
         self.derive = derive
-        self.x, self.y = self._tensors(train)
-        self.valid_x, self.valid_y = self._tensors(validation)
-        self.probe = train[:8]
+        self.context = shape["context"]
+        self.train, self.x, self.y = self._tensors(train)
+        self.validation = validation
+        val_fit, self.valid_x, self.valid_y = self._tensors(validation)
+        self.probe = self.train[:8]
         self.metadata = {
             "task": "multiterm",
             "shape": shape,
-            "train": len(train),
-            "validation": len(validation),
             "derive": derive,
+            "train": len(self.train),
+            "validation": len(validation),
+            "train_over_context": len(train) - len(self.train),
+            "validation_loss_over_context": len(validation) - len(val_fit),
         }
 
     def _tensors(self, problems):
-        xs, ys = [], []
+        rows, xs, ys = [], [], []
         for p in problems:
             prefix = prompt_ids(p.prompt)
-            tail = [T.encode(p.answer)]
+            target = T.encode(p.answer)
             if self.derive:
-                tail.append(T.encode("|" + ";".join(p.steps)))
-            tail.append([T.EOS])
-            target = [token for part in tail for token in part]
-            if len(prefix) + len(target) - 1 > 96:
-                continue  # skip examples that exceed context
+                target += T.encode("|" + ";".join(p.steps))
+            target += [T.EOS]
+            if len(prefix) + len(target) - 1 > self.context:
+                continue
+            rows.append(p)
             xs.append(torch.tensor((prefix + target)[:-1]))
             ys.append(torch.tensor([-100] * (len(prefix) - 1) + target))
-        if not xs:
+        if not rows:
             raise ValueError("no examples fit the context window")
         pad = nn.utils.rnn.pad_sequence
-        return pad(xs, batch_first=True, padding_value=T.PAD), pad(
-            ys, batch_first=True, padding_value=-100
+        return (
+            rows,
+            pad(xs, batch_first=True, padding_value=T.PAD),
+            pad(ys, batch_first=True, padding_value=-100),
         )
 
     def sample(self, step, cfg, log):
@@ -249,12 +294,10 @@ class MultitermStudy:
     def validate(self, model):
         val_loss = losses(model, (self.valid_x, self.valid_y))
         result = {"loss": val_loss.mean().item()}
-        answers = predict(model, [p.prompt for p in self.validation])
-        ok = [int(a == p.answer) for a, p in zip(answers, self.validation)]
-        result["exact"] = sum(ok) / max(1, len(ok))
-        probe_answers = predict(model, [p.prompt for p in self.probe])
-        probe_ok = [int(a == p.answer) for a, p in zip(probe_answers, self.probe)]
-        result["probe_exact"] = sum(probe_ok) / max(1, len(probe_ok))
+        result["exact"], _ = _score(
+            _predict(model, self.validation, self.derive), self.validation
+        )
+        result["probe_exact"], _ = _score(_predict(model, self.probe, self.derive), self.probe)
         return result
 
 
@@ -276,6 +319,7 @@ def train_and_evaluate(
     """Train a TokenTransformer on multi-term derivatives and evaluate on test."""
     outdir = Path(outdir)
     train_rows, val_rows, test_rows = generate(seed, train, validation, test)
+    train_rows, val_rows, removed = _partition(train_rows, val_rows, test_rows)
     study = MultitermStudy(
         train_rows,
         val_rows,
@@ -297,37 +341,21 @@ def train_and_evaluate(
     model.load_state_dict(state["model"])
     model.eval()
 
-    answers = predict(
-        model,
-        [p.prompt for p in test_rows],
-        limit=60 if derive else 25,
-    )
-    # Strip any derivation suffix after "|" before scoring the answer.
-    clean_answers = [a.split("|", 1)[0] if a else None for a in answers]
-    exact = sum(int(a == p.answer) for a, p in zip(clean_answers, test_rows)) / max(
-        1, len(test_rows)
-    )
-    verified = 0
-    from ..generalization.grading import coefficients
-
-    for a, p in zip(clean_answers, test_rows):
-        if a is None:
-            continue
-        try:
-            if coefficients(a, "x", "real") == coefficients(p.answer, "x", "real"):
-                verified += 1
-        except ValueError:
-            pass
+    answers = _predict(model, test_rows, derive)
+    exact, verified = _score(answers, test_rows)
     report = {
         "seed": seed,
         "derive": derive,
-        "n_train": len(train_rows),
+        "n_train": len(study.train),
+        "overlap_removed": removed,
+        "train_over_context": study.metadata["train_over_context"],
+        "validation_loss_over_context": study.metadata["validation_loss_over_context"],
         "n_validation": len(val_rows),
         "n_test": len(test_rows),
         "steps": steps,
         "parameters": sum(p.numel() for p in model.parameters()),
         "test_exact": exact,
-        "test_verified": verified / max(1, len(test_rows)),
+        "test_verified": verified,
         "best_step": log["best_step"],
         "best_loss": log["best_loss"],
     }
@@ -348,97 +376,21 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 
 
-class CurriculumMultitermStudy:
-    """Curriculum task: sample problems by difficulty stage.
-
-    Stages:
-      1 -- level 1 only (simple monomials / low-degree polynomials)
-      2 -- levels 1-2 (add multi-term polynomials, products)
-      3 -- all levels including complex (compositions, nested, tree)
-
-    Advances to the next stage when validation loss stops improving for
-    ``patience`` validations, or when ``min_steps`` at the current stage
-    have elapsed.  Exposes per-level validation metrics so progress can be
-    tracked.
-    """
+class CurriculumMultitermStudy(MultitermStudy):
+    """Cumulative levels. The generator currently supplies levels 2 and 3."""
 
     def __init__(self, train, validation, shape, derive=False):
-        self.train = train
-        self.validation = validation
-        self.derive = derive
-        self.shape = shape
-        self.stage = 1
-        self.max_stage = 3
-        # Build full train tensors, tracking which level each position belongs to.
-        xs, ys, levels = [], [], []
-        for p in train:
-            prefix = prompt_ids(p.prompt)
-            tail = [T.encode(p.answer)]
-            if self.derive:
-                tail.append(T.encode("|" + ";".join(p.steps)))
-            tail.append([T.EOS])
-            target = [token for part in tail for token in part]
-            if len(prefix) + len(target) - 1 > 96:
-                continue
-            xs.append(torch.tensor((prefix + target)[:-1]))
-            ys.append(torch.tensor([-100] * (len(prefix) - 1) + target))
-            levels.append(p.level)
-        if not xs:
-            raise ValueError("no examples fit the context window")
-        pad = nn.utils.rnn.pad_sequence
-        self.x = pad(xs, batch_first=True, padding_value=T.PAD)
-        self.y = pad(ys, batch_first=True, padding_value=-100)
-        # Map level -> indices into self.x/self.y.
-        self.level_indices = {1: [], 2: [], 3: []}
-        for pos, lvl in enumerate(levels):
-            self.level_indices[lvl].append(pos)
-        # Build tensors for each level's validation subset (for per-level metrics).
-        val_by_level = {1: [], 2: [], 3: []}
-        for p in validation:
-            val_by_level[p.level].append(p)
-        self.val_tensors = {}
-        for lvl in (1, 2, 3):
-            if val_by_level[lvl]:
-                _, ty = self._tensors(val_by_level[lvl])
-                self.val_tensors[lvl] = ty
-            else:
-                self.val_tensors[lvl] = None
-        self.valid_x, self.valid_y = self._tensors(validation)
-        self.probe = train[:8]
-        self.metadata = {
-            "task": "multiterm_curriculum",
-            "shape": shape,
-            "train": len(train),
-            "validation": len(validation),
-            "derive": derive,
-        }
+        super().__init__(train, validation, shape, derive)
+        self.metadata["task"] = "multiterm_curriculum"
+        self.level_indices = {}
+        for i, p in enumerate(self.train):
+            self.level_indices.setdefault(p.level, []).append(i)
+        self.stages = sorted(self.level_indices)
+        self.stage = self.stages[0]
+        self.max_stage = self.stages[-1]
 
     def _stage_levels(self):
-        if self.stage == 1:
-            return (1,)
-        if self.stage == 2:
-            return (1, 2)
-        return (1, 2, 3)
-
-    def _tensors(self, problems):
-        xs, ys = [], []
-        for p in problems:
-            prefix = prompt_ids(p.prompt)
-            tail = [T.encode(p.answer)]
-            if self.derive:
-                tail.append(T.encode("|" + ";".join(p.steps)))
-            tail.append([T.EOS])
-            target = [token for part in tail for token in part]
-            if len(prefix) + len(target) - 1 > 96:
-                continue
-            xs.append(torch.tensor((prefix + target)[:-1]))
-            ys.append(torch.tensor([-100] * (len(prefix) - 1) + target))
-        if not xs:
-            raise ValueError("no examples fit the context window")
-        pad = nn.utils.rnn.pad_sequence
-        return pad(xs, batch_first=True, padding_value=T.PAD), pad(
-            ys, batch_first=True, padding_value=-100
-        )
+        return tuple(level for level in self.stages if level <= self.stage)
 
     def sample(self, step, cfg, log):
         levels = self._stage_levels()
@@ -459,34 +411,19 @@ class CurriculumMultitermStudy:
             batch.extend(all_idx[i] for i in extra)
         return batch[: cfg.batch]
 
-    def loss(self, model, indices):
-        x, y = self.x[indices], self.y[indices]
-        return losses(model, (x, y)).mean(), int((y != -100).sum())
-
     def validate(self, model):
-        val_loss = losses(model, (self.valid_x, self.valid_y))
-        result = {"loss": val_loss.mean().item(), "stage": self.stage}
-        # Per-level validation exact rates.
-        for lvl in (1, 2, 3):
-            ty = self.val_tensors[lvl]
-            if ty is None:
-                continue
-            lvl_rows = [p for p in self.validation if p.level == lvl]
-            answers = predict(model, [p.prompt for p in lvl_rows])
-            ok = [int(a == p.answer) for a, p in zip(answers, lvl_rows)]
-            result[f"level_{lvl}_exact"] = sum(ok) / max(1, len(ok))
-        # Overall validation exact.
-        answers = predict(model, [p.prompt for p in self.validation])
-        ok = [int(a == p.answer) for a, p in zip(answers, self.validation)]
-        result["exact"] = sum(ok) / max(1, len(ok))
+        result = super().validate(model)
+        result["stage"] = self.stage
+        for level in sorted({p.level for p in self.validation}):
+            rows = [p for p in self.validation if p.level == level]
+            result[f"level_{level}_exact"], _ = _score(_predict(model, rows, self.derive), rows)
         return result
 
     def advance(self):
-        """Move to the next curriculum stage if not already at the max."""
-        if self.stage < self.max_stage:
-            self.stage += 1
-            return True
-        return False
+        if self.stage == self.max_stage:
+            return False
+        self.stage = self.stages[self.stages.index(self.stage) + 1]
+        return True
 
 
 def train_curriculum(
@@ -505,7 +442,7 @@ def train_curriculum(
     derive=True,
     stage_patience=3,
 ):
-    """Train with curriculum: stage 1 -> stage 2 -> stage 3.
+    """Warm-start each populated stage from the preceding best checkpoint.
 
     Returns the final report dict (test metrics on the held-out test set).
     """
@@ -513,6 +450,7 @@ def train_curriculum(
 
     outdir = Path(outdir)
     train_rows, val_rows, test_rows = generate(seed, train, validation, test)
+    train_rows, val_rows, removed = _partition(train_rows, val_rows, test_rows)
     study = CurriculumMultitermStudy(
         train_rows,
         val_rows,
@@ -520,19 +458,25 @@ def train_curriculum(
         derive=derive,
     )
 
+    previous = None
+
     def factory():
-        return TokenTransformer(
+        model = TokenTransformer(
             T.vocab_size, width=width, heads=heads, layers=layers, context=context
         )
+        if previous is not None:
+            model.load_state_dict(previous)
+        return model
 
-    best_overall = {"loss": float("inf"), "step": 0}
     total_steps = 0
-    for stage in range(1, study.max_stage + 1):
+    for stage in study.stages:
         study.stage = stage
+        study.metadata["stage"] = stage
         print(f"[curriculum] stage {stage}: levels {study._stage_levels()}", flush=True)
         cfg = Settings(
             seed=seed,
             steps=steps_per_stage,
+            patience=stage_patience,
             batch=batch,
             lr=lr,
             validate_every=max(1, steps_per_stage // 10),
@@ -541,11 +485,10 @@ def train_curriculum(
         stage_dir = outdir / f"stage_{stage}"
         log = fit(factory, study, cfg, stage_dir)
         total_steps += log["step"]
-        # Track best validation across stages.
+        previous = torch.load(stage_dir / "best.pt", map_location="cpu", weights_only=True)[
+            "model"
+        ]
         stage_best_loss = log["best_loss"]
-        if stage_best_loss < best_overall["loss"]:
-            best_overall["loss"] = stage_best_loss
-            best_overall["step"] = total_steps
         print(
             f"[curriculum] stage {stage} done: step={log['step']} "
             f"best_loss={stage_best_loss:.4f} val_exact={log['history'][-1].get('validation', {}).get('exact', 0):.3f}",
@@ -554,32 +497,15 @@ def train_curriculum(
 
     # Final evaluation on the held-out test set.
     model = factory().to(dtype=torch.float32)
-    state = torch.load(outdir / "stage_3" / "best.pt", map_location="cpu", weights_only=True)
-    model.load_state_dict(state["model"])
     model.eval()
-
-    answers = predict(model, [p.prompt for p in test_rows], limit=60 if derive else 25)
-    clean_answers = [a.split("|", 1)[0] if a else None for a in answers]
-    exact = sum(int(a == p.answer) for a, p in zip(clean_answers, test_rows)) / max(
-        1, len(test_rows)
-    )
-    verified = 0
-    from ..generalization.grading import coefficients
-
-    for a, p in zip(clean_answers, test_rows):
-        if a is None:
-            continue
-        try:
-            if coefficients(a, "x", "real") == coefficients(p.answer, "x", "real"):
-                verified += 1
-        except ValueError:
-            pass
+    clean_answers = _predict(model, test_rows, derive)
+    exact, verified = _score(clean_answers, test_rows)
     # Per-family test breakdown.
     from collections import Counter
 
     fam_total = Counter()
     fam_ok = Counter()
-    for a, p in zip(clean_answers, test_rows):
+    for a, p in zip(clean_answers, test_rows, strict=True):
         fam_total[p.family] += 1
         if a == p.answer:
             fam_ok[p.family] += 1
@@ -592,14 +518,18 @@ def train_curriculum(
         "seed": seed,
         "derive": derive,
         "curriculum": True,
-        "n_train": len(train_rows),
+        "stages": study.stages,
+        "n_train": len(study.train),
+        "overlap_removed": removed,
+        "train_over_context": study.metadata["train_over_context"],
+        "validation_loss_over_context": study.metadata["validation_loss_over_context"],
         "n_validation": len(val_rows),
         "n_test": len(test_rows),
         "total_steps": total_steps,
         "parameters": sum(p.numel() for p in model.parameters()),
         "test_exact": exact,
-        "test_verified": verified / max(1, len(test_rows)),
-        "best_loss": best_overall["loss"],
+        "test_verified": verified,
+        "best_loss": log["best_loss"],
         "family_breakdown": family_breakdown,
     }
     return report, model, test_rows
