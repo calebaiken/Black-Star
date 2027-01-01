@@ -1,5 +1,7 @@
 # Knowledge Acquisition Results — OpenCode Compositional Intelligence
 
+> Historical record at `25c2b60`. See the [PR 11 audit](PR11_AUDIT.md) for split overlap, corrected grading, current execution instructions and Windows limitations.
+
 Branch: `research/opencode-compositional-intelligence` (baseline `main` `f0c64ca`)
 Protocol: `opencode-compositional-intelligence-v1`
 Frozen dataset: `opencode-research/results/frozen_tasks_confirm.json` (SHA-256

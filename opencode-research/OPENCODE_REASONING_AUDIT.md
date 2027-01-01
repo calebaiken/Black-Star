@@ -1,5 +1,7 @@
 # OpenCode Reasoning Audit
 
+> Historical record at `25c2b60`. See the [PR 11 audit](PR11_AUDIT.md) for split overlap, corrected grading, current execution instructions and Windows limitations.
+
 Branch: `research/opencode-compositional-intelligence`, baseline `main`
 `f0c64caeff799dd39bf9781b1689ef0a298d783e` (v0.5.0 "Mathematical Transfer").
 Audit performed before implementation; all claims below cite files or measured baselines

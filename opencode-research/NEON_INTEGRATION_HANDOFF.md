@@ -1,5 +1,7 @@
 # Neon Integration Handoff — OpenCode Compositional Intelligence
 
+> Historical record at `25c2b60`. See the [PR 11 audit](PR11_AUDIT.md) for split overlap, corrected grading, current execution instructions and Windows limitations.
+
 Branch: `research/opencode-compositional-intelligence` (baseline `main` `f0c64ca`)
 Parallel work: PR #10, branch `research/metis` head `4ee3645685f8dc393b7e62bc222a1863d0eea23f`
 (untouched by this investigation; do not merge to main; do not touch `research/metis`).

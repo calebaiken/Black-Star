@@ -103,21 +103,24 @@ version, tokenizer, local NEXUS contracts and Polyloquy remain unchanged.
 
 ## OpenCode compositional-intelligence research
 
-A guard-aware mathematical intermediate representation (MIR) with
-compositional reasoning skills, explicit structural memory, learned policy
-selection and adaptive STOP gating, experimentally validated on frozen
-train/dev/test/physics splits (whole shapes never shared across splits). It
-complements the Neon METIS work (PR #10, branch `research/metis`, untouched).
+[Read the PR 11 audit](opencode-research/PR11_AUDIT.md) and the
+[corrected power-transfer grades](results/v05/BENCHMARK_PROGRESS.md).
+The engine searches for a derivation of a supplied target. It verifies
+intermediate expressions and replays the final proof.
 
-Key results on the locked 158-task confirm run: MIR 69/69 expected statuses
-(naive SymPy 17/41 unsound valid claims); all macros variants solve physics
-33/33 vs primitives 27–29/33; macros cut physics verification cost −20 to −46
-(CI excludes 0); structural memory beats empty/shuffled (ver −2.24 CI[−3.04,−1.52]);
-80/80 corrupted proof steps and 40/40 fake conclusions rejected; H1–H5 verdicts:
-SUPPORTED, SUPPORTED, NEGATIVE/tie, SUPPORTED, SUPPORTED. Peak RSS 287.34 MiB
-(guard 2,560 MiB), 445 s single-process CPU with 2 threads.
+In the 158-task frozen study, best-first search solved 29/33 physics tasks
+with primitives and 33/33 with macros. The learned selector tied best-first
+on algebra and solved 28/33 physics tasks. All 19 STOP training labels were
+positive. Three algebra test inputs repeat training inputs exactly, and the
+broader template check flags seven of 40. Treat this as regression evidence.
+The independent math regrade supports the two symbolic controls at 684/684
+each on the released test set. These scores measure symbolic differentiation.
 
-All OpenCode artifacts live under `opencode-research/`:
+The original records below are historical. The audit documents the Linux
+reruns and the unresolved Windows shutdown issue. Install the research extra
+to run the experiment and use fresh output directories.
+
+OpenCode sources and records
 
 | What | Where |
 | --- | --- |
@@ -131,7 +134,7 @@ All OpenCode artifacts live under `opencode-research/`:
 | Resource qualification | `opencode-research/RESOURCE_QUALIFICATION.md` |
 | Config + frozen tasks | `opencode-research/configs/opencode_confirm.json`, `opencode-research/results/frozen_tasks_confirm.json` |
 | Compact results | `opencode-research/results/confirm/`, `opencode-research/results/pilot/` |
-| Test wrapper (2 threads) | `.\opencode-research\scripts\run_opencode_research.ps1` |
+| Supervised worker (2 threads) | `.\opencode-research\scripts\run_opencode_research.ps1` |
 | Targeted tests | `tests/test_opencode_mir.py`, `tests/test_opencode_skills.py` |
 
 The work lives on branch `research/opencode-compositional-intelligence` (baseline
@@ -141,7 +144,7 @@ checkpoints and logs stay under the ignored `runs/` directory.
 ```powershell
 .\opencode-research\scripts\run_opencode_research.ps1 -Stage confirm
 .\opencode-research\scripts\run_opencode_research.ps1 -Stage pilot
-pytest tests/test_opencode_mir.py tests/test_opencode_skills.py -q
+python -m pytest -q -k "opencode or math_coverage or multiterm_audit"
 ```
 
 ## Earlier experiments

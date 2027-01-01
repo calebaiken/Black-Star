@@ -1,5 +1,7 @@
 # OpenCode compositional intelligence — research state
 
+> Historical record at `25c2b60`. See the [PR 11 audit](PR11_AUDIT.md) for split overlap, corrected grading, current execution instructions and Windows limitations.
+
 Persistent continuation record for branch `research/opencode-compositional-intelligence`.
 Updated at every phase boundary; do not restart the investigation from scratch after a
 context reset — read this file first.

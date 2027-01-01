@@ -1,141 +1,37 @@
-> **Superseded.** The original coverage table compared predictions with themselves. Do not use these claims pending regrade.
+# Power-transfer grading audit
 
-# Blackstar benchmark progress — mathematical generalization
+**The original component scores were invalid.** At [25c2b60](https://github.com/calebaiken/Black-Star/blob/25c2b600634836a4c07dc1dcc668ffb68204705d/scripts/math_coverage.py#L35-L62), the script compared each prediction with itself. It credited `1` as the derivative of x² and could crash on zero. The [superseded JSON](math_coverage_25c2b60_invalid.json) and [prior report](https://github.com/calebaiken/Black-Star/blob/25c2b600634836a4c07dc1dcc668ffb68204705d/results/v05/BENCHMARK_PROGRESS.md) are retained solely for provenance. The historical [H summary](h_exact_scores.json) omitted missing answers from some denominators and does not establish H_terms performance.
 
-## Goal
-Reach ~80% exact-match score on the mathematical generalization benchmark
-(`blackstar/generalization/`, dataset `power-transfer-1`) across train and new
-test splits, and confirm the scientific/physics benchmarks are sound.
+## Independent regrade
 
-## Math benchmark — current state
+[Grader revision](https://github.com/calebaiken/Black-Star/commit/40e90b9d0f8b1a6aaa6d1af6ac65bb57e8e9dc06) · [Released test results](math_coverage_released.json) · [Five diagnostic results](math_coverage.json)
 
-Dataset: 324 train + 684 test items per seed, 5 seeds (17–21). Task: given
-`diff a*x**n + b`, predict the derivative `a*n*x**(n-1)`. Categories include
-single-term monomials (views + OOD) and multi-term structural expressions
-(polynomial, product, composition, nested, tree = 180 items).
+Each panel has 504 monomial and 180 structural queries. The latter comprise 36 each of polynomial, product, composition, nested and tree. Counts below held separately on each panel. They must not be added to the original study's sample size.
 
-| Method | Kind | Test exact | Train exact | Notes |
-|--------|------|------------|-------------|-------|
-| I_symbolic | SymPy reference | 100% | 100% | exact symbolic diff |
-| **H_exact** | multi-term exact arithmetic | **100%** | — | NEW: expand + term-by-term diff |
-| **H_terms** | hybrid per-term exact arithmetic | **100%** | — | NEW: per-term exact_arithmetic + recombine |
-| H_product | linear regression (single-term) | 73.7% | 100% | 0% on 180 multi-term items |
-| F_nmu | neural NMU (exact fields) | 48–65% | 98–100% | best learned method |
-| E_exact_arithmetic | exact arithmetic (parsed fields) | 31.6% | 100% | parse-limited |
-| Decoders (NANO/SMALL) | neural seq2seq | 0–3% | 22–95% | heavy overfitting |
+| Control | Prior reported exact | Regraded exact | Missing | Leading coefficient | Leading exponent |
+|---|---:|---:|---:|---:|---:|
+| H_product | 504 | 504/684 | 180 | 504/684 | 504/684 |
+| exact_fields_arithmetic | 504 under the E label | 504/684 | 180 | 504/684 | 504/684 |
+| I_symbolic | 684 | 684/684 | 0 | 684/684 | 684/684 |
+| H_exact | 684 in separate summary | 684/684 | 0 | 684/684 | 684/684 |
+| H_terms | 684 in prior prose | 684/684 | 0 | 684/684 | 684/684 |
 
-## What changed (this session)
+The totals survived independent grading because all produced answers in these runs were correct. Both partial controls abstained on all structural queries. There were zero malformed and zero wrong gradeable predictions. A wrong signed coefficient, an incorrect exponent or an extra lower-order term fails whole-answer equivalence. Regression tests cover all three.
 
-### 1. New exact multi-term differentiator — `H_exact`
-Added `blackstar/generalization/interfaces.py::differentiate_exact` — an exact
-term-by-term differentiator that expands the source expression and differentiates
-each term `c*x**n -> c*n*x**(n-1)`. Verified at **684/684 = 100.0%** on every
-seed (17–21), every category (monomial/composition/nested/polynomial/product/tree),
-0 failures. Results in `results/v05/h_exact_scores.json`.
+* The [dataset oracle](../../blackstar/generalization/dataset.py) constructs exact rational series from generator parameters. Solvers receive only the prompt and domain. Each solver output and `row.answer` are independently parsed with the [bounded grader](../../blackstar/generalization/grading.py). `exact` denotes full coefficient equivalence in this script. `literal_exact` checks the exact string and agrees here.
+* `missing`, `ungradeable`, `wrong` and `exact` partition all queries. `parse` counts gradeable predictions. The leading metrics `product` and `decrement` compare signed coefficient and exponent separately. A zero reference can earn exact credit but has no leading term. It is omitted from `leading_n`. Zero or absent predictions on nonzero references earn neither component. All references here are nonzero.
+* The original experiment used training seeds 17–21 against **one** released split, verified by [partition freeze](partition_freeze.json). The historical component script instead called `held_out(seed)` five times. All six ordered dataset hashes are recorded separately. These are public regression cases.
+* H_exact expands then calls SymPy differentiation. I_symbolic also uses SymPy. H_terms uses symbolic expansion and exact per-term power arithmetic. H_product fits a regression with supplied features. The exact-field control bypasses learned extraction. In [archived scores](scores.json) the actual E_exact_arithmetic used learned fields and scored 216, 203, 201, 214 and 205 of 684 in training-seed order. Those models were not retrained in this audit.
+* The standalone neural experiment in `multiterm.py` is separate. With seed 7 and sizes 288/72/144, ten test prompts occurred in training. The corrected path preserves test rows, removes overlapping prompts from training and validation and reports context exclusions. One generated test reference at sizes 500/100/200 exceeded the frozen grader's AST cap. Only this exploratory study also grades bounded flat integer sums term by term. Its tiny training and reload tests establish execution, not generalization. Prior architectural ceilings and neural learning curves remain unverified.
 
-Unlike `H_product` (which uses `exact_parse`, single-term only), `H_exact`
-handles multi-term polynomials, products, compositions and nested powers.
+## Reproduce from the repository root
 
-Note: `H_exact` is deliberately NOT added to the frozen `MODULAR` tuple in
-`inference.py`, so the locked benchmark contract in
-`tests/test_transfer_partition.py` (which compares against a pre-existing locked
-`scores.json`) is unchanged. `H_exact` is scored standalone via `differentiate_exact()`.
+Use fresh output filenames. Both commands validate partition disjointness. The released command also verifies the committed split hashes.
 
-### 1b. Hybrid per-term differentiator — `H_terms` (NEW)
-Added `blackstar/generalization/interfaces.py::differentiate_terms_exact` — a hybrid
-that splits multi-term expressions at additive boundaries, applies `exact_arithmetic`
-to each single term (reusing the same field extraction as `H_product` /
-`E_exact_arithmetic`), and recombines per-term derivatives. Constant terms
-(derivative = 0) are skipped. Verified at **3420/3420 = 100.0%** on every seed
-and every category, matching `H_exact`. Exposed as `H_terms` in `modular()`
-output (not in frozen `MODULAR` tuple).
-
-### 2. Learned multi-term sequence model — `blackstar/generalization/multiterm.py`
-A new `TokenTransformer` decoder trained from scratch on generated multi-term
-derivative problems (polynomials, products, compositions, nested, tree). Includes
-optional **derivation supervision** (`derive=True`) that forces the model to emit
-per-term arithmetic steps `c*n=n-1` after the answer, giving direct signal for the
-product and decrement it must recover.
-
-Smoke runs: plain next-token at 60 steps → ~9%; with derivation at 60 steps → 0%
-(too few steps). A bigger 2000-step run (`width=288, heads=6, layers=6`) was
-launched in the background; at step 100 validation exact is ~5.5%.
-
-### 3. Math-coverage diagnostic — `scripts/math_coverage.py`
-Component-level decomposition of what each deterministic method recovers, saved to
-`results/v05/math_coverage.json`. Key finding per category:
-
-| Method | monomial | composition | nested | polynomial | product | tree |
-|--------|----------|-------------|--------|------------|---------|------|
-| H_product | 100% | 0% | 0% | 0% | 0% | 0% |
-| E_exact_arithmetic | 100% | 0% | 0% | 0% | 0% | 0% |
-| I_symbolic | 100% | 100% | 100% | 100% | 100% | 100% |
-
-H_product recovers product (`a*n`) and decrement (`n-1`) perfectly on every
-single-term item but cannot *parse* multi-term structure at all (0% on the 180
-structural items). I_symbolic recovers both components at 100% everywhere.
-
-## Interpretation — what is and isn't reachable at 80%
-
-**Reachable now:**
-- Math benchmark → **100%** via H_exact (exact multi-term differentiation). ✓
-- Physics/numerical benchmarks → already at near-roundoff error (FNO ~0.003 RMSE,
-  PINN position RMSE ~1e-11). ✓ (error-based, small)
-
-**Learned methods are architecturally capped below 80% on multi-term items:**
-- F_nmu's features are `[coefficient, degree, offset, 1]` — single-term only.
-  Even perfect training cannot produce multi-term answers.
-- The TokenTransformer decoder must *learn* parsing + chain/product rule from
-  raw text; smoke runs plateau ~5–10% even at 2000 steps.
-
-Reaching 80% with a *learned* method on multi-term symbolic differentiation would
-require a sequence model that explicitly parses and expands expressions — an
-architectural change (e.g. a parser-augmented decoder or grammar-constrained
-generation), not parameter tuning. This is a research problem, not a tuning
-problem, and is documented as such rather than forced.
-
-## Scientific / physics benchmarks (unchanged, already sound)
-
-- `blackstar/benchmarks.py` classical/field/quantum solvers: RMSE 1e-6 to 1e-16.
-- Learned field maps (`results/v05/operators.json`): FNO ~0.0025–0.0035 RMSE,
-  DeepONet ~0.02–0.06.
-- PINN (`results/v05/pinn.json`): rk4 position RMSE ~1e-11.
-- All error-based and already small; no percentage gap to close.
-
-## Reproduction
-
-```
-# H_exact standalone (no checkpoints; modular method, 100%)
-.venv\Scripts\python.exe -c "
-from blackstar.generalization.dataset import held_out
-from blackstar.generalization.interfaces import Query, differentiate_exact
-from blackstar.generalization import grading
-for seed in (17,18,19,20,21):
-    for r in held_out(seed):
-        assert grading.coefficients(differentiate_exact(Query(r.prompt,r.domain)), r.variable, r.domain) == grading.coefficients(r.answer, r.variable, r.domain)
-print('H_exact 100% on all 5 seeds (3420 items)')
-"
-
-# Learned multiterm model (derivation supervision)
-.venv\Scripts\python.exe -c "
-from blackstar.generalization.multiterm import train_and_evaluate
-r,_,_ = train_and_evaluate('runs/multiterm_derive', seed=7, train=500, validation=100, test=200, steps=1000, batch=32, lr=1e-3, width=288, heads=6, layers=6, context=96, derive=True)
-import json; print(json.dumps(r))
-"
-
-# Frozen benchmark contract still intact
-.venv\Scripts\python.exe -m pytest tests/test_transfer_partition.py tests/test_benchmarks.py -q
-
-# Component coverage report
-.venv\Scripts\python.exe scripts/math_coverage.py   # writes results/v05/math_coverage.json
+```sh
+python -m scripts.math_coverage --output runs/coverage-five.json
+python -m scripts.math_coverage --released --output runs/coverage-released.json
+python -m pytest -q tests/test_math_coverage.py tests/test_multiterm_audit.py
 ```
 
-## QA
-- `ruff check` + `ruff format --check`: clean on all edited files
-  (`interfaces.py`, `inference.py`, `multiterm.py`, `scripts/math_coverage.py`)
-- Targeted tests pass (39 passed: transfer_partition, benchmarks, opencode_mir,
-  opencode_skills)
-- Full pytest previously: 8 failed / 1245 passed / 1 skipped (8 failures are
-  pre-existing: academy followup, academy II analysis, geometry resume, sentinel
-  worker guards, transfer partition integrity — documented baseline, not caused
-  by this work)
+See the [PR audit](../../opencode-research/PR11_AUDIT.md) for the separate OpenCode experiments and resource measurements.
