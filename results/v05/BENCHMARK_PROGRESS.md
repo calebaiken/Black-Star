@@ -1,3 +1,5 @@
+> **Superseded.** The original coverage table compared predictions with themselves. Do not use these claims pending regrade.
+
 # Blackstar benchmark progress — mathematical generalization
 
 ## Goal
