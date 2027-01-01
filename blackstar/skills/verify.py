@@ -160,7 +160,9 @@ def verify_primitive(
             # complete MIR identifiers and preserve the replacement's precedence.
             store.var(target)
             text = re.sub(
-                rf"\b{re.escape(target)}\b", f"({store.render(repl_nid)})", store.render(before)
+                rf"\b{re.escape(target)}\b(?!\()",
+                f"({store.render(repl_nid)})",
+                store.render(before),
             )
             expected = parse(store, text)
             und = [

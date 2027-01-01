@@ -1,8 +1,8 @@
 """Frozen task generators for algebraic/calculus skill acquisition and physics.
 
-Shape groups are the unit of splitting: every concrete structure shape belongs
-to exactly one split (train, dev, test, or physics), so no shape can leak across
-train/dev/final.  Instances within a group vary coefficients only.
+Group names are split-disjoint. Two frozen groups share a generator
+(scaled and scaled_three). See experiments.training_overlap for the
+separate template audit. Do not infer structural novelty from group names.
 
 Targets are constructed by executing the manifest ``intended`` sequence of
 primitive rules and are then independently validated with ``verify_trace``

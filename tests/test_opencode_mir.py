@@ -25,7 +25,7 @@ def test_parse_canonical_order_and_roundtrip():
     b = parse(store, "(1 + x) + x")
     assert a == b
     assert store.render(a) == "(1 + x + x)"
-    assert parse(Store(), store.render(a)) is not None
+    assert parse(store, store.render(a)) == a
     assert parse(Store(), "2*3") == parse(Store(), "3*2")
 
 

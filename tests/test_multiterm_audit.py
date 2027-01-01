@@ -68,3 +68,11 @@ def test_cpu_smoke_and_reload(tmp_path, curriculum, monkeypatch):
     )
     state = torch.load(path / "best.pt", weights_only=True)
     assert all(torch.equal(t, state["model"][k]) for k, t in model.state_dict().items())
+
+
+def test_degree_twelve_derivative_exceeds_frozen_node_cap():
+    text = "+".join(f"{i + 1}*x**{i}" for i in reversed(range(1, 12))) + "+1"
+    assert mt.coefficients(text, "x", "real") is None
+    assert mt._coefficients(text) == tuple((i, i + 1) for i in reversed(range(12)))
+    assert mt._coefficients(text + "+") is None
+    assert mt._coefficients(text + "|anything") is None

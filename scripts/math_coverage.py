@@ -11,7 +11,7 @@ from pathlib import Path
 
 from blackstar.generalization import grading
 from blackstar.generalization.arithmetic import ProductControl, compute
-from blackstar.generalization.dataset import development, held_out
+from blackstar.generalization.dataset import held_out
 from blackstar.generalization.interfaces import (
     Query,
     differentiate_exact,
@@ -20,7 +20,9 @@ from blackstar.generalization.interfaces import (
     exact_parse,
     symbolic,
 )
+from blackstar.generalization.partition import public_rows, release, verify_partitions
 from blackstar.geometry.records import publish
+from blackstar.training import fingerprint
 
 
 @dataclass(frozen=True)
@@ -36,6 +38,7 @@ def component_scores(preds, test_rows):
             "ungradeable",
             "wrong",
             "exact",
+            "literal_exact",
             "parse",
             "leading_n",
             "product",
@@ -62,6 +65,7 @@ def component_scores(preds, test_rows):
         if truth and answer:
             counts["product"] += truth[0][1] == answer[0][1]
             counts["decrement"] += truth[0][0] == answer[0][0]
+        counts["literal_exact"] += pred.text == row.answer
         if answer == truth:
             counts["exact"] += 1
             correct[row.family] += 1
@@ -84,19 +88,28 @@ def predictions(queries, control):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("runs/math_coverage.json"))
-    path = parser.parse_args().output
-    control = ProductControl([r for r in development() if r.split == "train"])
+    parser.add_argument(
+        "--released", action="store_true", help="check only the committed v0.5 final split"
+    )
+    args = parser.parse_args()
+    public = public_rows()
+    control = ProductControl([r for r in public if r.split == "train"])
     out = {}
-    for seed in range(17, 22):
-        rows = held_out(seed)
+    sets = (
+        {"released": release("results/v05/final.seed")}
+        if args.released
+        else {str(i): held_out(i) for i in range(17, 22)}
+    )
+    for seed, rows in sets.items():
+        verify_partitions(public + rows)
         answers = predictions([Query(r.prompt, r.domain) for r in rows], control)
         scores = {
             name: component_scores(map(_Pred, values), rows) for name, values in answers.items()
         }
-        out[str(seed)] = scores
+        out[seed] = {**scores, "dataset_sha256": fingerprint(rows)}
         for name, r in scores.items():
             print(seed, name, r["exact"], "/", r["n"], "gradeable", r["parse"], flush=True)
-    publish(path, out)
+    publish(args.output, out)
 
 
 if __name__ == "__main__":

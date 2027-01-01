@@ -13,6 +13,7 @@ generalization benchmark (``c*x**n + ...``) so they grade with
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import dataclass
 from fractions import Fraction as Q
 from pathlib import Path
@@ -226,16 +227,38 @@ def _predict(model, rows, derive):
     return out
 
 
+def _coefficients(text):
+    """Long generated integer polynomials can exceed the frozen AST node cap.
+
+    Only in this exploratory study, split flat integer sums into at most
+    twelve separately graded terms. No grammar changes to power-transfer-1.
+    """
+    parsed = coefficients(text, "x", "real")
+    if parsed is not None or not isinstance(text, str) or len(text) > 256:
+        return parsed
+    term = r"[0-9]+(?:\*x\*\*[0-9]+)?"
+    if not re.fullmatch(rf"-?{term}(?:[+-]{term}){{1,11}}", text):
+        return None
+    result = {}
+    for part in re.findall(rf"[+-]?{term}", text):
+        piece = coefficients(part, "x", "real")
+        if piece is None:
+            return None
+        for n, c in piece:
+            result[n] = result.get(n, 0) + c
+    return tuple(sorted(((n, c) for n, c in result.items() if c), reverse=True))
+
+
 def _score(answers, rows):
     if not rows:
         raise ValueError("empty evaluation")
     exact = verified = 0
     for answer, row in zip(answers, rows, strict=True):
-        truth = coefficients(row.answer, "x", "real")
+        truth = _coefficients(row.answer)
         if truth is None:
             raise ValueError("invalid derivative reference")
         exact += answer == row.answer
-        verified += coefficients(answer, "x", "real") == truth
+        verified += _coefficients(answer) == truth
     return exact / len(rows), verified / len(rows)
 
 

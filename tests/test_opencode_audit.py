@@ -34,6 +34,7 @@ def test_round_trip_precedence():
         (s.div(s.num(1), half), 2),
         (s.pow(half, 2), Fraction(1, 4)),
     ]:
+        assert parse(s, s.render(nid)) == nid
         assert to_sympy(s, parse(s, s.render(nid))) == expected
 
 
@@ -53,8 +54,8 @@ def test_replay_binds_operations_and_domain():
     assert not verify_trace("x", "0", [derivative], variable="x").ok
     assert not verify_trace("x", "x", [], variable="x").ok
     assert not verify_trace("x", "x", [ProofStep("arith", "x", "x", guards=("x-x",))]).ok
-    bad = ProofStep("substitute", "1/x", "1", target="x", replacement="1")
-    assert not verify_trace("1/x", "1", [bad], substitutions=(("x", "1"),)).ok
+    bad = ProofStep("substitute", "1/x", "1/1", target="x", replacement="1")
+    assert not verify_trace("1/x", "1/1", [bad], substitutions=(("x", "1"),)).ok
 
 
 def test_checkpoint_detects_corruption_and_stale_code(tmp_path):
@@ -163,3 +164,16 @@ def test_witness_covers_symbols_eliminated_by_cancellation():
     result = equivalence(s, s.num(0), s.num(987654321), Assumptions(excluded=frozenset({"w"})))
     assert result.status == "refuted"
     assert Fraction(result.counterexample["w"]) != 0
+
+
+def test_folded_literal_and_division_are_different_structural_goals():
+    from blackstar.mir import MIRError
+    from blackstar.skills.tasks import materialize_task
+
+    s = Store()
+    assert parse(s, "1/2") != s.num(Fraction(1, 2))
+    with pytest.raises(MIRError):
+        parse(s, "Rational(1,0)")
+    task = materialize_task("fold", "g", "f", "s", "test", "algebra", "1/2+x", ("arith",))
+    result = Engine().solve(task)
+    assert result.solved and result.trace_rules == ("arith",)

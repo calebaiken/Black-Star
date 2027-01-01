@@ -255,7 +255,8 @@ def training_overlap(splits: dict[str, list[TaskSpec]]) -> dict:
             visit(parse(s, t.source)),
             t.variable,
             tuple((k, visit(parse(s, v))) for k, v in t.substitutions),
-            t.assumptions,
+            replace(t.assumptions, excluded=frozenset()),
+            tuple(sorted(visit(parse(s, v)) for v in t.assumptions.excluded)),
         )
 
     result = {}
@@ -325,8 +326,11 @@ def rollout(
                 label = next(
                     (i for i, action in enumerate(choices) if action.rule == rule), None
                 )
-                if label is not None:
-                    decisions.append({"state": state, "choices": choices, "label": label})
+                if label is None or choices[label].result != trace.states[index + 1]:
+                    raise ValueError(
+                        f"cannot reconstruct teacher action for {task.id} at {index}"
+                    )
+                decisions.append({"state": state, "choices": choices, "label": label})
             records.append(TraceRecord(task, trace, store, target_nid, decisions))
     return rows, records
 

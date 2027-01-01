@@ -225,7 +225,9 @@ class Store:
         if op == "num":
             f: Fraction = node.value  # type: ignore[assignment]
             return (
-                str(f.numerator) if f.denominator == 1 else f"({f.numerator}/{f.denominator})"
+                str(f.numerator)
+                if f.denominator == 1
+                else f"Rational({f.numerator},{f.denominator})"
             )
         if op == "var":
             return str(node.value)
@@ -327,10 +329,10 @@ def _parse_sexp(store: Store, text: str, limit: int = 4096) -> int:
 
 
 class Parser:
-    """Strict surface parser: + - * / **, functions, integers, symbols."""
+    """Strict parser for arithmetic, functions, integers, Rational(p,q) and symbols."""
 
     TOKEN = __import__("re").compile(
-        r"\s*(?:(\d+)|([A-Za-z_][A-Za-z0-9_]*)|(\*\*)|([+\-*/()]))"
+        r"\s*(?:(Rational\(-?\d+,\d+\)|\d+)|([A-Za-z_][A-Za-z0-9_]*)|(\*\*)|([+\-*/()]))"
     )
 
     def __init__(self, store: Store, text: str) -> None:
@@ -429,6 +431,14 @@ class Parser:
         tok = self.peek()
         if tok is None:
             raise MIRError("unexpected end of expression")
+        if tok.startswith("Rational("):
+            # Keep a folded coefficient distinct from an unevaluated division.
+            # Plain p/q must still be a division in the frozen search grammar.
+            self.take()
+            num, den = tok[9:-1].split(",")
+            if int(den) == 0:
+                raise MIRError("zero rational denominator")
+            return self.store.num(Fraction(int(num), int(den)))
         if tok.isdigit():
             self.take()
             return self.store.num(int(tok))

@@ -150,7 +150,7 @@ def _macro_specs(macros) -> list[tuple[str, tuple[str, ...]]]:
             name, rules = macro.name, tuple(macro.rules)
         elif isinstance(macro, str):
             # Primitive identifiers themselves contain underscores.
-            rest = macro.removeprefix("m_").removeprefix("s_")
+            rest = macro.removeprefix("s_").removeprefix("m_")
             parts = []
             while rest:
                 rule = next(

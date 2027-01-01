@@ -14,6 +14,7 @@ def row(answer="2*x"):
 @pytest.mark.parametrize(
     "text, status, coeff, power",
     [
+        ("2*x", "exact", 1, 1),
         ("x+x", "exact", 1, 1),
         ("1", "wrong", 0, 0),
         ("3*x", "wrong", 0, 1),
@@ -30,6 +31,7 @@ def test_coverage(text, status, coeff, power):
     s = component_scores([_Pred(text)], [row()])
     assert s["exact"] == int(status == "exact")
     assert (s["product"], s["decrement"]) == (coeff, power)
+    assert s["literal_exact"] == int(text == "2*x")
     assert s["parse"] == int(status in ("wrong", "exact"))
     assert s[status] == 1
     assert sum(s[k] for k in ("wrong", "exact", "missing", "ungradeable")) == s["n"] == 1
