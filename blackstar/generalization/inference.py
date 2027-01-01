@@ -12,6 +12,7 @@ from .arithmetic import METHODS, compute
 from .interfaces import (
     Fields,
     differentiate_exact,
+    differentiate_terms_exact,
     exact_arithmetic,
     exact_parse,
     hybrid,
@@ -128,6 +129,7 @@ def modular(queries, d_predictions, models, control):
         Prediction(s, f, raw) for (raw, s), f in zip(compute(control, exact), exact)
     ]
     result["H_exact"] = [Prediction(differentiate_exact(q), None) for q in queries]
+    result["H_terms"] = [Prediction(differentiate_terms_exact(q), None) for q in queries]
     chosen = []
     for q, d, g, e in zip(
         queries, d_predictions, result["G_nmu"], result["E_exact_arithmetic"]
