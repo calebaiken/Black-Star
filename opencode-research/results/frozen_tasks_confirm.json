@@ -1,0 +1,4659 @@
+{
+ "meta": {
+  "protocol": "opencode-compositional-intelligence-v1",
+  "seed": 20261230,
+  "per_shape": {
+   "train": 4,
+   "dev": 3,
+   "test": 4,
+   "physics": 3
+  },
+  "counts": {
+   "dev": 21,
+   "physics": 33,
+   "test": 40,
+   "train": 64
+  },
+  "shape_counts": {
+   "central_gravity": 3,
+   "chain_exp": 3,
+   "coefficient_two_term": 3,
+   "const_num_den_coeff": 3,
+   "const_num_den_plus": 4,
+   "coupled": 3,
+   "different_sub": 4,
+   "div_quotient": 4,
+   "double_well": 3,
+   "double_well_conserve": 3,
+   "driven": 3,
+   "harmonic": 3,
+   "ho_conserve": 3,
+   "lin_C": 4,
+   "lin_basic": 4,
+   "lin_coeff": 4,
+   "lin_shift": 4,
+   "mixed_poly": 4,
+   "monic_shift": 4,
+   "neg_power": 4,
+   "neg_term": 3,
+   "pendulum": 3,
+   "pendulum_conserve": 3,
+   "poly_C": 4,
+   "product_rule": 4,
+   "quad_C": 4,
+   "quad_base": 4,
+   "quad_lin": 4,
+   "quad_monomial": 3,
+   "quartic": 3,
+   "quartic_conserve": 3,
+   "scaled": 4,
+   "scaled_const": 4,
+   "scaled_three": 4,
+   "single_diff_C": 4,
+   "three_term": 4,
+   "three_unit_fracs": 4,
+   "trig_linear": 3,
+   "two_factor_C": 4,
+   "two_term": 4,
+   "unit_den_coeff": 4,
+   "unit_den_plus": 4,
+   "unit_mixed_num": 4,
+   "with_num": 3
+  },
+  "n_tasks": 158
+ },
+ "tasks": [
+  {
+   "id": "train-common_factor-lin_C-000",
+   "group": "common_factor/lin_C",
+   "family": "common_factor",
+   "shape": "lin_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(x + 5)*(x - 2) + (x + 5)*(x + 4)",
+   "target": "(((2 * x) + 2) * (5 + x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-lin_C-001",
+   "group": "common_factor/lin_C",
+   "family": "common_factor",
+   "shape": "lin_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(x - 2)*(x - 3) + (x - 2)*(x + 3)",
+   "target": "((-2 + x) * 2 * x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-lin_C-002",
+   "group": "common_factor/lin_C",
+   "family": "common_factor",
+   "shape": "lin_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(x - 2)*(x + 4) + (x - 2)*(x - 4)",
+   "target": "((-2 + x) * 2 * x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-lin_C-003",
+   "group": "common_factor/lin_C",
+   "family": "common_factor",
+   "shape": "lin_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(x + 3)*(x + 1) + (x + 3)*(x + 4)",
+   "target": "(((2 * x) + 5) * (3 + x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-common_factor-neg_term-000",
+   "group": "common_factor/neg_term",
+   "family": "common_factor",
+   "shape": "neg_term",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "(x + 5)*(2*x - 1) - (x + 5)*(3*x + 1)",
+   "target": "(((2 * x) + (-((3 * x) + 1)) + -1) * (5 + x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-common_factor-neg_term-001",
+   "group": "common_factor/neg_term",
+   "family": "common_factor",
+   "shape": "neg_term",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "(x + 3)*(2*x - 1) - (x + 3)*(3*x + 2)",
+   "target": "(((2 * x) + (-((3 * x) + 2)) + -1) * (3 + x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-common_factor-neg_term-002",
+   "group": "common_factor/neg_term",
+   "family": "common_factor",
+   "shape": "neg_term",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "(x + 4)*(2*x + 1) - (x + 4)*(3*x + 2)",
+   "target": "(((2 * x) + (-((3 * x) + 2)) + 1) * (4 + x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-poly_C-000",
+   "group": "common_factor/poly_C",
+   "family": "common_factor",
+   "shape": "poly_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(2*x + 4)*(2*x - 2) + (2*x + 4)*(3*x - 5)",
+   "target": "(((2 * x) + 4) * ((5 * x) + -7))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-poly_C-001",
+   "group": "common_factor/poly_C",
+   "family": "common_factor",
+   "shape": "poly_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(2*x + 5)*(2*x + 2) + (2*x + 5)*(3*x - 1)",
+   "target": "(((2 * x) + 5) * ((5 * x) + 1))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-poly_C-002",
+   "group": "common_factor/poly_C",
+   "family": "common_factor",
+   "shape": "poly_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(2*x + 5)*(4*x - 4) + (2*x + 5)*(2*x + 1)",
+   "target": "(((2 * x) + 5) * ((6 * x) + -3))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-poly_C-003",
+   "group": "common_factor/poly_C",
+   "family": "common_factor",
+   "shape": "poly_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(2*x - 2)*(4*x - 5) + (2*x - 2)*(3*x - 4)",
+   "target": "(((2 * x) + -2) * ((7 * x) + -9))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-quad_C-000",
+   "group": "common_factor/quad_C",
+   "family": "common_factor",
+   "shape": "quad_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(x**2 - 1)*(x - 2) + (x**2 - 1)*(x + 3)",
+   "target": "(((2 * x) + 1) * (-1 + (x ** 2)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-quad_C-001",
+   "group": "common_factor/quad_C",
+   "family": "common_factor",
+   "shape": "quad_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(x**2 - 2)*(x - 5) + (x**2 - 2)*(x - 3)",
+   "target": "(((2 * x) + -8) * (-2 + (x ** 2)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-quad_C-002",
+   "group": "common_factor/quad_C",
+   "family": "common_factor",
+   "shape": "quad_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(x**2 + 5)*(x + 2) + (x**2 + 5)*(x - 3)",
+   "target": "(((2 * x) + -1) * (5 + (x ** 2)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-common_factor-quad_C-003",
+   "group": "common_factor/quad_C",
+   "family": "common_factor",
+   "shape": "quad_C",
+   "split": "train",
+   "domain": "algebra",
+   "source": "(x**2 - 3)*(x - 1) + (x**2 - 3)*(x + 3)",
+   "target": "(((2 * x) + 2) * (-3 + (x ** 2)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-common_factor-single_diff_C-000",
+   "group": "common_factor/single_diff_C",
+   "family": "common_factor",
+   "shape": "single_diff_C",
+   "split": "test",
+   "domain": "algebra",
+   "source": "(x + 2)*2*x - (x + 2)*4*x",
+   "target": "((2 + x) * -1 * 2 * x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-common_factor-single_diff_C-001",
+   "group": "common_factor/single_diff_C",
+   "family": "common_factor",
+   "shape": "single_diff_C",
+   "split": "test",
+   "domain": "algebra",
+   "source": "(x + 1)*5*x - (x + 1)*4*x",
+   "target": "((1 + x) * 1 * x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-common_factor-single_diff_C-002",
+   "group": "common_factor/single_diff_C",
+   "family": "common_factor",
+   "shape": "single_diff_C",
+   "split": "test",
+   "domain": "algebra",
+   "source": "(x + 1)*4*x - (x + 1)*5*x",
+   "target": "((1 + x) * -1 * x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-common_factor-single_diff_C-003",
+   "group": "common_factor/single_diff_C",
+   "family": "common_factor",
+   "shape": "single_diff_C",
+   "split": "test",
+   "domain": "algebra",
+   "source": "(x + 4)*4*x - (x + 4)*5*x",
+   "target": "((4 + x) * -1 * x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-common_factor-two_factor_C-000",
+   "group": "common_factor/two_factor_C",
+   "family": "common_factor",
+   "shape": "two_factor_C",
+   "split": "test",
+   "domain": "algebra",
+   "source": "(x + 5)*(x - 3)*(x + 3) + (x + 5)*(x - 3)*(x - 5)",
+   "target": "(((2 * x) + -2) * (-3 + x) * (5 + x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-common_factor-two_factor_C-001",
+   "group": "common_factor/two_factor_C",
+   "family": "common_factor",
+   "shape": "two_factor_C",
+   "split": "test",
+   "domain": "algebra",
+   "source": "(x - 2)*(x + 5)*(x + 3) + (x - 2)*(x + 5)*(x + 2)",
+   "target": "(((2 * x) + 5) * (-2 + x) * (5 + x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-common_factor-two_factor_C-002",
+   "group": "common_factor/two_factor_C",
+   "family": "common_factor",
+   "shape": "two_factor_C",
+   "split": "test",
+   "domain": "algebra",
+   "source": "(x - 2)*(x - 4)*(x + 5) + (x - 2)*(x - 4)*(x + 2)",
+   "target": "(((2 * x) + 7) * (-2 + x) * (-4 + x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-common_factor-two_factor_C-003",
+   "group": "common_factor/two_factor_C",
+   "family": "common_factor",
+   "shape": "two_factor_C",
+   "split": "test",
+   "domain": "algebra",
+   "source": "(x + 4)*(x - 5)*(x - 2) + (x + 4)*(x - 5)*(x - 4)",
+   "target": "(((2 * x) + -6) * (-5 + x) * (4 + x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-common_factor-with_num-000",
+   "group": "common_factor/with_num",
+   "family": "common_factor",
+   "shape": "with_num",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "2*(x - 3)*(x + 5) + 2*(x - 3)*(x - 4)",
+   "target": "(((2 * x) + 1) * (-3 + x) * 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-common_factor-with_num-001",
+   "group": "common_factor/with_num",
+   "family": "common_factor",
+   "shape": "with_num",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "2*(x + 5)*(x + 4) + 2*(x + 5)*(x + 3)",
+   "target": "(((2 * x) + 7) * (5 + x) * 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-common_factor-with_num-002",
+   "group": "common_factor/with_num",
+   "family": "common_factor",
+   "shape": "with_num",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "2*(x - 5)*(x - 2) + 2*(x - 5)*(x + 1)",
+   "target": "(((2 * x) + -1) * (-5 + x) * 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "factor_common",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-derivative_power-chain_exp-000",
+   "group": "derivative_power/chain_exp",
+   "family": "derivative_power",
+   "shape": "chain_exp",
+   "split": "dev",
+   "domain": "calculus",
+   "source": "exp((4*x + 4))",
+   "target": "(exp(((4 * x) + 4)) * 4)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-derivative_power-chain_exp-001",
+   "group": "derivative_power/chain_exp",
+   "family": "derivative_power",
+   "shape": "chain_exp",
+   "split": "dev",
+   "domain": "calculus",
+   "source": "exp((4*x - 4))",
+   "target": "(exp(((4 * x) + -4)) * 4)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-derivative_power-chain_exp-002",
+   "group": "derivative_power/chain_exp",
+   "family": "derivative_power",
+   "shape": "chain_exp",
+   "split": "dev",
+   "domain": "calculus",
+   "source": "exp((2*x - 2))",
+   "target": "(exp(((2 * x) + -2)) * 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-derivative_power-div_quotient-000",
+   "group": "derivative_power/div_quotient",
+   "family": "derivative_power",
+   "shape": "div_quotient",
+   "split": "test",
+   "domain": "calculus",
+   "source": "(x**2 + 3)/(x + 3)",
+   "target": "(((2 * x * x) + (6 * x) + (-(x ** 2)) + -3) / ((6 * x) + (x * x) + 9))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(3 + x)"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-derivative_power-div_quotient-001",
+   "group": "derivative_power/div_quotient",
+   "family": "derivative_power",
+   "shape": "div_quotient",
+   "split": "test",
+   "domain": "calculus",
+   "source": "(x**2 + 4)/(x + 1)",
+   "target": "(((2 * x * x) + (2 * x) + (-(x ** 2)) + -4) / ((2 * x) + (x * x) + 1))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(1 + x)"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-derivative_power-div_quotient-002",
+   "group": "derivative_power/div_quotient",
+   "family": "derivative_power",
+   "shape": "div_quotient",
+   "split": "test",
+   "domain": "calculus",
+   "source": "(x**2 - 4)/(x - 2)",
+   "target": "(((2 * x * x) + (-(4 * x)) + (-(x ** 2)) + 4) / ((x * x) + (-(4 * x)) + 4))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-2 + x)"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-derivative_power-div_quotient-003",
+   "group": "derivative_power/div_quotient",
+   "family": "derivative_power",
+   "shape": "div_quotient",
+   "split": "test",
+   "domain": "calculus",
+   "source": "(x**2 + 1)/(x - 5)",
+   "target": "(((2 * x * x) + (-(10 * x)) + (-(x ** 2)) + -1) / ((x * x) + (-(10 * x)) + 25))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-5 + x)"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-monic_shift-000",
+   "group": "derivative_power/monic_shift",
+   "family": "derivative_power",
+   "shape": "monic_shift",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x + 1)**2",
+   "target": "((1 + x) * 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-monic_shift-001",
+   "group": "derivative_power/monic_shift",
+   "family": "derivative_power",
+   "shape": "monic_shift",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x - 3)**4",
+   "target": "(4 * ((-3 + x) ** 3))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-monic_shift-002",
+   "group": "derivative_power/monic_shift",
+   "family": "derivative_power",
+   "shape": "monic_shift",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x + 3)**4",
+   "target": "(4 * ((3 + x) ** 3))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-monic_shift-003",
+   "group": "derivative_power/monic_shift",
+   "family": "derivative_power",
+   "shape": "monic_shift",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x - 1)**3",
+   "target": "(3 * ((-1 + x) ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-neg_power-000",
+   "group": "derivative_power/neg_power",
+   "family": "derivative_power",
+   "shape": "neg_power",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x + 4)**-3",
+   "target": "(-3 * ((4 + x) ** -4))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(4 + x)"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-neg_power-001",
+   "group": "derivative_power/neg_power",
+   "family": "derivative_power",
+   "shape": "neg_power",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x + 2)**-3",
+   "target": "(-3 * ((2 + x) ** -4))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(2 + x)"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-neg_power-002",
+   "group": "derivative_power/neg_power",
+   "family": "derivative_power",
+   "shape": "neg_power",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x - 1)**-3",
+   "target": "(-3 * ((-1 + x) ** -4))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-1 + x)"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-neg_power-003",
+   "group": "derivative_power/neg_power",
+   "family": "derivative_power",
+   "shape": "neg_power",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x - 2)**-3",
+   "target": "(-3 * ((-2 + x) ** -4))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-2 + x)"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-derivative_power-product_rule-000",
+   "group": "derivative_power/product_rule",
+   "family": "derivative_power",
+   "shape": "product_rule",
+   "split": "test",
+   "domain": "calculus",
+   "source": "(x - 3)*(x - 1)",
+   "target": "((2 * x) + -4)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-derivative_power-product_rule-001",
+   "group": "derivative_power/product_rule",
+   "family": "derivative_power",
+   "shape": "product_rule",
+   "split": "test",
+   "domain": "calculus",
+   "source": "(x + 4)*(x + 5)",
+   "target": "((2 * x) + 9)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-derivative_power-product_rule-002",
+   "group": "derivative_power/product_rule",
+   "family": "derivative_power",
+   "shape": "product_rule",
+   "split": "test",
+   "domain": "calculus",
+   "source": "(x - 5)*(x + 3)",
+   "target": "((2 * x) + -2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-derivative_power-product_rule-003",
+   "group": "derivative_power/product_rule",
+   "family": "derivative_power",
+   "shape": "product_rule",
+   "split": "test",
+   "domain": "calculus",
+   "source": "(x - 4)*(x - 1)",
+   "target": "((2 * x) + -5)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-quad_base-000",
+   "group": "derivative_power/quad_base",
+   "family": "derivative_power",
+   "shape": "quad_base",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x**2 + 2*x + 5)**2",
+   "target": "(((2 * x) + 2) * ((2 * x) + 5 + (x ** 2)) * 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-quad_base-001",
+   "group": "derivative_power/quad_base",
+   "family": "derivative_power",
+   "shape": "quad_base",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x**2 - 2*x - 5)**2",
+   "target": "(((2 * x) + -2) * ((-(2 * x)) + -5 + (x ** 2)) * 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-quad_base-002",
+   "group": "derivative_power/quad_base",
+   "family": "derivative_power",
+   "shape": "quad_base",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x**2 + 4*x + 3)**3",
+   "target": "(((2 * x) + 4) * 3 * (((4 * x) + 3 + (x ** 2)) ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-quad_base-003",
+   "group": "derivative_power/quad_base",
+   "family": "derivative_power",
+   "shape": "quad_base",
+   "split": "train",
+   "domain": "calculus",
+   "source": "(x**2 - x + 4)**2",
+   "target": "(((2 * x) + -1) * ((-x) + 4 + (x ** 2)) * 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-scaled_const-000",
+   "group": "derivative_power/scaled_const",
+   "family": "derivative_power",
+   "shape": "scaled_const",
+   "split": "train",
+   "domain": "calculus",
+   "source": "5*(x - 1)**3",
+   "target": "(15 * ((-1 + x) ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-scaled_const-001",
+   "group": "derivative_power/scaled_const",
+   "family": "derivative_power",
+   "shape": "scaled_const",
+   "split": "train",
+   "domain": "calculus",
+   "source": "5*(x + 3)**2",
+   "target": "((3 + x) * 10)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-scaled_const-002",
+   "group": "derivative_power/scaled_const",
+   "family": "derivative_power",
+   "shape": "scaled_const",
+   "split": "train",
+   "domain": "calculus",
+   "source": "5*(x - 4)**3",
+   "target": "(15 * ((-4 + x) ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-derivative_power-scaled_const-003",
+   "group": "derivative_power/scaled_const",
+   "family": "derivative_power",
+   "shape": "scaled_const",
+   "split": "train",
+   "domain": "calculus",
+   "source": "3*(x - 1)**4",
+   "target": "(12 * ((-1 + x) ** 3))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-derivative_power-trig_linear-000",
+   "group": "derivative_power/trig_linear",
+   "family": "derivative_power",
+   "shape": "trig_linear",
+   "split": "dev",
+   "domain": "calculus",
+   "source": "5*sin(x) + 4*cos(x)",
+   "target": "((cos(x) * 5) + (-(4 * sin(x))))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-derivative_power-trig_linear-001",
+   "group": "derivative_power/trig_linear",
+   "family": "derivative_power",
+   "shape": "trig_linear",
+   "split": "dev",
+   "domain": "calculus",
+   "source": "5*sin(x) + 3*cos(x)",
+   "target": "((cos(x) * 5) + (-(3 * sin(x))))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-derivative_power-trig_linear-002",
+   "group": "derivative_power/trig_linear",
+   "family": "derivative_power",
+   "shape": "trig_linear",
+   "split": "dev",
+   "domain": "calculus",
+   "source": "2*sin(x) + 5*cos(x)",
+   "target": "((cos(x) * 2) + (-(5 * sin(x))))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-fraction_add-const_num_den_coeff-000",
+   "group": "fraction_add/const_num_den_coeff",
+   "family": "fraction_add",
+   "shape": "const_num_den_coeff",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "5/(4*x - 5) + 4/(2*x - 1)",
+   "target": "(((26 * x) + -25) / ((8 * x * x) + (-(14 * x)) + 5))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((2 * x) + -1)",
+     "((4 * x) + -5)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-fraction_add-const_num_den_coeff-001",
+   "group": "fraction_add/const_num_den_coeff",
+   "family": "fraction_add",
+   "shape": "const_num_den_coeff",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "2/(3*x + 2) + 5/(4*x - 3)",
+   "target": "(((23 * x) + 4) / ((12 * x * x) + (-x) + -6))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((3 * x) + 2)",
+     "((4 * x) + -3)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-fraction_add-const_num_den_coeff-002",
+   "group": "fraction_add/const_num_den_coeff",
+   "family": "fraction_add",
+   "shape": "const_num_den_coeff",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "4/(4*x + 5) + 2/(3*x + 5)",
+   "target": "(((20 * x) + 30) / ((12 * x * x) + (35 * x) + 25))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((3 * x) + 5)",
+     "((4 * x) + 5)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-const_num_den_plus-000",
+   "group": "fraction_add/const_num_den_plus",
+   "family": "fraction_add",
+   "shape": "const_num_den_plus",
+   "split": "train",
+   "domain": "algebra",
+   "source": "6/(x - 2) + 2/(x + 4)",
+   "target": "(((8 * x) + 20) / ((2 * x) + (x * x) + -8))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-2 + x)",
+     "(4 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-const_num_den_plus-001",
+   "group": "fraction_add/const_num_den_plus",
+   "family": "fraction_add",
+   "shape": "const_num_den_plus",
+   "split": "train",
+   "domain": "algebra",
+   "source": "3/(x + 5) + 2/(x - 3)",
+   "target": "(((5 * x) + 1) / ((2 * x) + (x * x) + -15))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-3 + x)",
+     "(5 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-const_num_den_plus-002",
+   "group": "fraction_add/const_num_den_plus",
+   "family": "fraction_add",
+   "shape": "const_num_den_plus",
+   "split": "train",
+   "domain": "algebra",
+   "source": "4/(x - 2) + 2/(x - 4)",
+   "target": "(((6 * x) + -20) / ((x * x) + (-(6 * x)) + 8))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-2 + x)",
+     "(-4 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-const_num_den_plus-003",
+   "group": "fraction_add/const_num_den_plus",
+   "family": "fraction_add",
+   "shape": "const_num_den_plus",
+   "split": "train",
+   "domain": "algebra",
+   "source": "5/(x + 4) + 4/(x + 2)",
+   "target": "(((9 * x) + 26) / ((6 * x) + (x * x) + 8))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(2 + x)",
+     "(4 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-fraction_add-three_unit_fracs-000",
+   "group": "fraction_add/three_unit_fracs",
+   "family": "fraction_add",
+   "shape": "three_unit_fracs",
+   "split": "test",
+   "domain": "algebra",
+   "source": "1/(x + 5) + 1/(x - 6) + 1/(x - 4)",
+   "target": "(((3 * x * x) + (-(10 * x)) + -26) / ((x * x * x) + (-(26 * x)) + (-(5 * x * x)) + 120))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-4 + x)",
+     "(-6 + x)",
+     "(5 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-fraction_add-three_unit_fracs-001",
+   "group": "fraction_add/three_unit_fracs",
+   "family": "fraction_add",
+   "shape": "three_unit_fracs",
+   "split": "test",
+   "domain": "algebra",
+   "source": "1/(x - 5) + 1/(x - 2) + 1/(x - 4)",
+   "target": "(((3 * x * x) + (-(22 * x)) + 38) / ((38 * x) + (x * x * x) + (-(11 * x * x)) + -40))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-2 + x)",
+     "(-4 + x)",
+     "(-5 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-fraction_add-three_unit_fracs-002",
+   "group": "fraction_add/three_unit_fracs",
+   "family": "fraction_add",
+   "shape": "three_unit_fracs",
+   "split": "test",
+   "domain": "algebra",
+   "source": "1/(x - 6) + 1/(x - 4) + 1/(x - 2)",
+   "target": "(((3 * x * x) + (-(24 * x)) + 44) / ((44 * x) + (x * x * x) + (-(12 * x * x)) + -48))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-2 + x)",
+     "(-4 + x)",
+     "(-6 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-fraction_add-three_unit_fracs-003",
+   "group": "fraction_add/three_unit_fracs",
+   "family": "fraction_add",
+   "shape": "three_unit_fracs",
+   "split": "test",
+   "domain": "algebra",
+   "source": "1/(x - 1) + 1/(x - 2) + 1/(x - 5)",
+   "target": "(((3 * x * x) + (-(16 * x)) + 17) / ((17 * x) + (x * x * x) + (-(8 * x * x)) + -10))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-1 + x)",
+     "(-2 + x)",
+     "(-5 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-unit_den_coeff-000",
+   "group": "fraction_add/unit_den_coeff",
+   "family": "fraction_add",
+   "shape": "unit_den_coeff",
+   "split": "train",
+   "domain": "algebra",
+   "source": "1/(2*x + 3) + 1/(3*x + 5)",
+   "target": "(((5 * x) + 8) / (((2 * x) + 3) * ((3 * x) + 5)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((2 * x) + 3)",
+     "((3 * x) + 5)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-unit_den_coeff-001",
+   "group": "fraction_add/unit_den_coeff",
+   "family": "fraction_add",
+   "shape": "unit_den_coeff",
+   "split": "train",
+   "domain": "algebra",
+   "source": "1/(2*x + 2) + 1/(4*x + 4)",
+   "target": "(((6 * x) + 6) / (((2 * x) + 2) * ((4 * x) + 4)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((2 * x) + 2)",
+     "((4 * x) + 4)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-unit_den_coeff-002",
+   "group": "fraction_add/unit_den_coeff",
+   "family": "fraction_add",
+   "shape": "unit_den_coeff",
+   "split": "train",
+   "domain": "algebra",
+   "source": "1/(2*x + 4) + 1/(3*x + 2)",
+   "target": "(((5 * x) + 6) / (((2 * x) + 4) * ((3 * x) + 2)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((2 * x) + 4)",
+     "((3 * x) + 2)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-unit_den_coeff-003",
+   "group": "fraction_add/unit_den_coeff",
+   "family": "fraction_add",
+   "shape": "unit_den_coeff",
+   "split": "train",
+   "domain": "algebra",
+   "source": "1/(4*x + 4) + 1/(3*x + 3)",
+   "target": "(((7 * x) + 7) / (((3 * x) + 3) * ((4 * x) + 4)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((3 * x) + 3)",
+     "((4 * x) + 4)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-unit_den_plus-000",
+   "group": "fraction_add/unit_den_plus",
+   "family": "fraction_add",
+   "shape": "unit_den_plus",
+   "split": "train",
+   "domain": "algebra",
+   "source": "1/(x - 3) + 1/(x - 4)",
+   "target": "(((2 * x) + -7) / ((-3 + x) * (-4 + x)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-3 + x)",
+     "(-4 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-unit_den_plus-001",
+   "group": "fraction_add/unit_den_plus",
+   "family": "fraction_add",
+   "shape": "unit_den_plus",
+   "split": "train",
+   "domain": "algebra",
+   "source": "1/(x - 5) + 1/(x - 1)",
+   "target": "(((2 * x) + -6) / ((-1 + x) * (-5 + x)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-1 + x)",
+     "(-5 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-unit_den_plus-002",
+   "group": "fraction_add/unit_den_plus",
+   "family": "fraction_add",
+   "shape": "unit_den_plus",
+   "split": "train",
+   "domain": "algebra",
+   "source": "1/(x - 6) + 1/(x + 2)",
+   "target": "(((2 * x) + -4) / ((-6 + x) * (2 + x)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-6 + x)",
+     "(2 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-fraction_add-unit_den_plus-003",
+   "group": "fraction_add/unit_den_plus",
+   "family": "fraction_add",
+   "shape": "unit_den_plus",
+   "split": "train",
+   "domain": "algebra",
+   "source": "1/(x + 6) + 1/(x - 2)",
+   "target": "(((2 * x) + 4) / ((-2 + x) * (6 + x)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-2 + x)",
+     "(6 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-fraction_add-unit_mixed_num-000",
+   "group": "fraction_add/unit_mixed_num",
+   "family": "fraction_add",
+   "shape": "unit_mixed_num",
+   "split": "test",
+   "domain": "algebra",
+   "source": "3/(x + 4) + 1/(x + 2)",
+   "target": "(((4 * x) + 10) / ((6 * x) + (x * x) + 8))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(2 + x)",
+     "(4 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-fraction_add-unit_mixed_num-001",
+   "group": "fraction_add/unit_mixed_num",
+   "family": "fraction_add",
+   "shape": "unit_mixed_num",
+   "split": "test",
+   "domain": "algebra",
+   "source": "5/(x + 2) + 1/(x - 4)",
+   "target": "(((6 * x) + -18) / ((x * x) + (-(2 * x)) + -8))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-4 + x)",
+     "(2 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-fraction_add-unit_mixed_num-002",
+   "group": "fraction_add/unit_mixed_num",
+   "family": "fraction_add",
+   "shape": "unit_mixed_num",
+   "split": "test",
+   "domain": "algebra",
+   "source": "4/(x - 5) + 1/(x + 3)",
+   "target": "(((5 * x) + 7) / ((x * x) + (-(2 * x)) + -15))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(-5 + x)",
+     "(3 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-fraction_add-unit_mixed_num-003",
+   "group": "fraction_add/unit_mixed_num",
+   "family": "fraction_add",
+   "shape": "unit_mixed_num",
+   "split": "test",
+   "domain": "algebra",
+   "source": "4/(x + 5) + 1/(x + 5)",
+   "target": "(((5 * x) + 25) / ((10 * x) + (x * x) + 25))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(5 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "add_fractions",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-central_gravity-000",
+   "group": "physics/central_gravity",
+   "family": "physics",
+   "shape": "central_gravity",
+   "split": "physics",
+   "domain": "physics",
+   "source": "-(1*G*M*m/r)",
+   "target": "(-(((-m) / (r ** 2)) * G * M))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "r"
+    ]
+   },
+   "variable": "r",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-central_gravity-001",
+   "group": "physics/central_gravity",
+   "family": "physics",
+   "shape": "central_gravity",
+   "split": "physics",
+   "domain": "physics",
+   "source": "-(5*G*M*m/r)",
+   "target": "(-(((-m) / (r ** 2)) * 5 * G * M))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "r"
+    ]
+   },
+   "variable": "r",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-central_gravity-002",
+   "group": "physics/central_gravity",
+   "family": "physics",
+   "shape": "central_gravity",
+   "split": "physics",
+   "domain": "physics",
+   "source": "-(6*G*M*m/r)",
+   "target": "(-(((-m) / (r ** 2)) * 6 * G * M))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "r"
+    ]
+   },
+   "variable": "r",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-coupled-000",
+   "group": "physics/coupled",
+   "family": "physics",
+   "shape": "coupled",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(1/2)*k1*x1**2 + (1/2)*k2*(x2 - x1)**2",
+   "target": "((((-x1) + x2) * -1 * k2) + (k1 * x1))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2"
+    ]
+   },
+   "variable": "x1",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-coupled-001",
+   "group": "physics/coupled",
+   "family": "physics",
+   "shape": "coupled",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(1/2)*k1*x1**2 + (4/2)*k2*(x2 - x1)**2",
+   "target": "((((-x1) + x2) * -4 * k2) + (k1 * x1))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2"
+    ]
+   },
+   "variable": "x1",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-coupled-002",
+   "group": "physics/coupled",
+   "family": "physics",
+   "shape": "coupled",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(4/2)*k1*x1**2 + (3/2)*k2*(x2 - x1)**2",
+   "target": "((((-x1) + x2) * -3 * k2) + (4 * k1 * x1))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2"
+    ]
+   },
+   "variable": "x1",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-double_well-000",
+   "group": "physics/double_well",
+   "family": "physics",
+   "shape": "double_well",
+   "split": "physics",
+   "domain": "physics",
+   "source": "-(4*A*x**2) + 2*B*x**4",
+   "target": "((8 * (x ** 3) * B) + (-(8 * A * x)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-double_well-001",
+   "group": "physics/double_well",
+   "family": "physics",
+   "shape": "double_well",
+   "split": "physics",
+   "domain": "physics",
+   "source": "-(3*A*x**2) + 3*B*x**4",
+   "target": "((12 * (x ** 3) * B) + (-(6 * A * x)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-double_well-002",
+   "group": "physics/double_well",
+   "family": "physics",
+   "shape": "double_well",
+   "split": "physics",
+   "domain": "physics",
+   "source": "-(1*A*x**2) + 1*B*x**4",
+   "target": "((4 * (x ** 3) * B) + (-(2 * A * x)))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-double_well_conserve-000",
+   "group": "physics/double_well_conserve",
+   "family": "physics",
+   "shape": "double_well_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*v*a + (-2*1*A*x + 4*4*B*x**3)*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "m"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "(2*1*A*x - 4*4*B*x**3)/m"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-double_well_conserve-001",
+   "group": "physics/double_well_conserve",
+   "family": "physics",
+   "shape": "double_well_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*v*a + (-2*2*A*x + 4*3*B*x**3)*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "m"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "(2*2*A*x - 4*3*B*x**3)/m"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-double_well_conserve-002",
+   "group": "physics/double_well_conserve",
+   "family": "physics",
+   "shape": "double_well_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*v*a + (-2*1*A*x + 4*1*B*x**3)*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "m"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "(2*1*A*x - 4*1*B*x**3)/m"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-driven-000",
+   "group": "physics/driven",
+   "family": "physics",
+   "shape": "driven",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(4/2)*k*(x - 1*sin(w*t))**2",
+   "target": "(((-sin((t * w))) + x) * 4 * k)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-driven-001",
+   "group": "physics/driven",
+   "family": "physics",
+   "shape": "driven",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(1/2)*k*(x - 3*sin(w*t))**2",
+   "target": "(((-(3 * sin((t * w)))) + x) * k)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-driven-002",
+   "group": "physics/driven",
+   "family": "physics",
+   "shape": "driven",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(3/2)*k*(x - 4*sin(w*t))**2",
+   "target": "(((-(4 * sin((t * w)))) + x) * 3 * k)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-harmonic-000",
+   "group": "physics/harmonic",
+   "family": "physics",
+   "shape": "harmonic",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(5/2)*k*x**2",
+   "target": "(5 * k * x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-harmonic-001",
+   "group": "physics/harmonic",
+   "family": "physics",
+   "shape": "harmonic",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(3/2)*k*x**2",
+   "target": "(3 * k * x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-harmonic-002",
+   "group": "physics/harmonic",
+   "family": "physics",
+   "shape": "harmonic",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(1/2)*k*x**2",
+   "target": "(k * x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-ho_conserve-000",
+   "group": "physics/ho_conserve",
+   "family": "physics",
+   "shape": "ho_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*v*a + 1*k*x*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "m"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "-(1*k*x)/m"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-ho_conserve-001",
+   "group": "physics/ho_conserve",
+   "family": "physics",
+   "shape": "ho_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*v*a + 6*k*x*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "m"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "-(6*k*x)/m"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-ho_conserve-002",
+   "group": "physics/ho_conserve",
+   "family": "physics",
+   "shape": "ho_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*v*a + 5*k*x*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "m"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "-(5*k*x)/m"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-pendulum-000",
+   "group": "physics/pendulum",
+   "family": "physics",
+   "shape": "pendulum",
+   "split": "physics",
+   "domain": "physics",
+   "source": "5*m*g*L*(1 - cos(theta))",
+   "target": "(5 * sin(theta) * L * g * m)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "theta",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-pendulum-001",
+   "group": "physics/pendulum",
+   "family": "physics",
+   "shape": "pendulum",
+   "split": "physics",
+   "domain": "physics",
+   "source": "4*m*g*L*(1 - cos(theta))",
+   "target": "(4 * sin(theta) * L * g * m)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "theta",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-pendulum-002",
+   "group": "physics/pendulum",
+   "family": "physics",
+   "shape": "pendulum",
+   "split": "physics",
+   "domain": "physics",
+   "source": "1*m*g*L*(1 - cos(theta))",
+   "target": "(sin(theta) * L * g * m)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": []
+   },
+   "variable": "theta",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-pendulum_conserve-000",
+   "group": "physics/pendulum_conserve",
+   "family": "physics",
+   "shape": "pendulum_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*L*L*v*a + 6*m*g*L*sin(theta)*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "L"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "-(6*g*sin(theta))/L"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-pendulum_conserve-001",
+   "group": "physics/pendulum_conserve",
+   "family": "physics",
+   "shape": "pendulum_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*L*L*v*a + 5*m*g*L*sin(theta)*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "L"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "-(5*g*sin(theta))/L"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-pendulum_conserve-002",
+   "group": "physics/pendulum_conserve",
+   "family": "physics",
+   "shape": "pendulum_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*L*L*v*a + 3*m*g*L*sin(theta)*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "L"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "-(3*g*sin(theta))/L"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-quartic-000",
+   "group": "physics/quartic",
+   "family": "physics",
+   "shape": "quartic",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(3/2)*k*x**2 + (3/4)*lam*x**4",
+   "target": "((3 * (x ** 3) * lam) + (3 * k * x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2",
+     "4"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-quartic-001",
+   "group": "physics/quartic",
+   "family": "physics",
+   "shape": "quartic",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(3/2)*k*x**2 + (2/4)*lam*x**4",
+   "target": "((2 * (x ** 3) * lam) + (3 * k * x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2",
+     "4"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-quartic-002",
+   "group": "physics/quartic",
+   "family": "physics",
+   "shape": "quartic",
+   "split": "physics",
+   "domain": "physics",
+   "source": "(1/2)*k*x**2 + (2/4)*lam*x**4",
+   "target": "((2 * (x ** 3) * lam) + (k * x))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "2",
+     "4"
+    ]
+   },
+   "variable": "x",
+   "substitutions": [],
+   "intended": [
+    "differentiate",
+    "arith"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-quartic_conserve-000",
+   "group": "physics/quartic_conserve",
+   "family": "physics",
+   "shape": "quartic_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*v*a + 3*k*x*v + 2*lam*x**3*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "m"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "(-(3*k*x) - 2*lam*x**3)/m"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-quartic_conserve-001",
+   "group": "physics/quartic_conserve",
+   "family": "physics",
+   "shape": "quartic_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*v*a + 1*k*x*v + 2*lam*x**3*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "m"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "(-(1*k*x) - 2*lam*x**3)/m"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "physics-physics-quartic_conserve-002",
+   "group": "physics/quartic_conserve",
+   "family": "physics",
+   "shape": "quartic_conserve",
+   "split": "physics",
+   "domain": "physics",
+   "source": "m*v*a + 3*k*x*v + 4*lam*x**3*v",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "m"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "a",
+     "(-(3*k*x) - 4*lam*x**3)/m"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "expand",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_basic-000",
+   "group": "ratio_sqdiff/lin_basic",
+   "family": "ratio_sqdiff",
+   "shape": "lin_basic",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((x + 6)**2 - (x + 5)**2)/((x + 6) - (x + 5))",
+   "target": "(5 + 6 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(5 + x)) + 6 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_basic-001",
+   "group": "ratio_sqdiff/lin_basic",
+   "family": "ratio_sqdiff",
+   "shape": "lin_basic",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((x + 5)**2 - (x - 5)**2)/((x + 5) - (x - 5))",
+   "target": "(-5 + 5 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(-5 + x)) + 5 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_basic-002",
+   "group": "ratio_sqdiff/lin_basic",
+   "family": "ratio_sqdiff",
+   "shape": "lin_basic",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((x - 6)**2 - (x - 3)**2)/((x - 6) - (x - 3))",
+   "target": "(-3 + -6 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(-3 + x)) + -6 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_basic-003",
+   "group": "ratio_sqdiff/lin_basic",
+   "family": "ratio_sqdiff",
+   "shape": "lin_basic",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((x - 5)**2 - (x + 3)**2)/((x - 5) - (x + 3))",
+   "target": "(-5 + 3 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(3 + x)) + -5 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_coeff-000",
+   "group": "ratio_sqdiff/lin_coeff",
+   "family": "ratio_sqdiff",
+   "shape": "lin_coeff",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((3*x - 1)**2 - (2*x + 2)**2)/((3*x - 1) - (2*x + 2))",
+   "target": "((2 * x) + (3 * x) + -1 + 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((3 * x) + (-((2 * x) + 2)) + -1)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_coeff-001",
+   "group": "ratio_sqdiff/lin_coeff",
+   "family": "ratio_sqdiff",
+   "shape": "lin_coeff",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((4*x - 1)**2 - (x + 2)**2)/((4*x - 1) - (x + 2))",
+   "target": "((4 * x) + -1 + 2 + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((4 * x) + (-(2 + x)) + -1)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_coeff-002",
+   "group": "ratio_sqdiff/lin_coeff",
+   "family": "ratio_sqdiff",
+   "shape": "lin_coeff",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((2*x + 5)**2 - (4*x - 2)**2)/((2*x + 5) - (4*x - 2))",
+   "target": "((2 * x) + (4 * x) + -2 + 5)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((2 * x) + (-((4 * x) + -2)) + 5)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_coeff-003",
+   "group": "ratio_sqdiff/lin_coeff",
+   "family": "ratio_sqdiff",
+   "shape": "lin_coeff",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((2*x + 2)**2 - (3*x - 1)**2)/((2*x + 2) - (3*x - 1))",
+   "target": "((2 * x) + (3 * x) + -1 + 2)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((2 * x) + (-((3 * x) + -1)) + 2)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_shift-000",
+   "group": "ratio_sqdiff/lin_shift",
+   "family": "ratio_sqdiff",
+   "shape": "lin_shift",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((x + 2)**2 - (x - 4)**2)/((x + 2) - (x - 4))",
+   "target": "(-4 + 2 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(-4 + x)) + 2 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_shift-001",
+   "group": "ratio_sqdiff/lin_shift",
+   "family": "ratio_sqdiff",
+   "shape": "lin_shift",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((x + 4)**2 - (x - 2)**2)/((x + 4) - (x - 2))",
+   "target": "(-2 + 4 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(-2 + x)) + 4 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_shift-002",
+   "group": "ratio_sqdiff/lin_shift",
+   "family": "ratio_sqdiff",
+   "shape": "lin_shift",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((x + 4)**2 - (x - 5)**2)/((x + 4) - (x - 5))",
+   "target": "(-5 + 4 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(-5 + x)) + 4 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-ratio_sqdiff-lin_shift-003",
+   "group": "ratio_sqdiff/lin_shift",
+   "family": "ratio_sqdiff",
+   "shape": "lin_shift",
+   "split": "train",
+   "domain": "algebra",
+   "source": "((x + 3)**2 - (x - 6)**2)/((x + 3) - (x - 6))",
+   "target": "(-6 + 3 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(-6 + x)) + 3 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-ratio_sqdiff-mixed_poly-000",
+   "group": "ratio_sqdiff/mixed_poly",
+   "family": "ratio_sqdiff",
+   "shape": "mixed_poly",
+   "split": "test",
+   "domain": "algebra",
+   "source": "((2*x**2 + x + 1)**2 - (x - 1)**2)/((2*x**2 + x + 1) - (x - 1))",
+   "target": "((2 * (x ** 2)) + -1 + 1 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((2 * (x ** 2)) + (-(-1 + x)) + 1 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-ratio_sqdiff-mixed_poly-001",
+   "group": "ratio_sqdiff/mixed_poly",
+   "family": "ratio_sqdiff",
+   "shape": "mixed_poly",
+   "split": "test",
+   "domain": "algebra",
+   "source": "((3*x**2 + x - 3)**2 - (2*x + 3)**2)/((3*x**2 + x - 3) - (2*x + 3))",
+   "target": "((2 * x) + (3 * (x ** 2)) + -3 + 3 + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((3 * (x ** 2)) + (-((2 * x) + 3)) + -3 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-ratio_sqdiff-mixed_poly-002",
+   "group": "ratio_sqdiff/mixed_poly",
+   "family": "ratio_sqdiff",
+   "shape": "mixed_poly",
+   "split": "test",
+   "domain": "algebra",
+   "source": "((3*x**2 + x - 2)**2 - (x + 3)**2)/((3*x**2 + x - 2) - (x + 3))",
+   "target": "((3 * (x ** 2)) + -2 + 3 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((3 * (x ** 2)) + (-(3 + x)) + -2 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-ratio_sqdiff-mixed_poly-003",
+   "group": "ratio_sqdiff/mixed_poly",
+   "family": "ratio_sqdiff",
+   "shape": "mixed_poly",
+   "split": "test",
+   "domain": "algebra",
+   "source": "((2*x**2 + x + 4)**2 - (x + 3)**2)/((2*x**2 + x + 4) - (x + 3))",
+   "target": "((2 * (x ** 2)) + 3 + 4 + x + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((2 * (x ** 2)) + (-(3 + x)) + 4 + x)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-ratio_sqdiff-quad_lin-000",
+   "group": "ratio_sqdiff/quad_lin",
+   "family": "ratio_sqdiff",
+   "shape": "quad_lin",
+   "split": "test",
+   "domain": "algebra",
+   "source": "((x**2 - 3)**2 - (4*x + 3)**2)/((x**2 - 3) - (4*x + 3))",
+   "target": "((4 * x) + -3 + 3 + (x ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-((4 * x) + 3)) + -3 + (x ** 2))"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-ratio_sqdiff-quad_lin-001",
+   "group": "ratio_sqdiff/quad_lin",
+   "family": "ratio_sqdiff",
+   "shape": "quad_lin",
+   "split": "test",
+   "domain": "algebra",
+   "source": "((x**2 + 1)**2 - (x + 2)**2)/((x**2 + 1) - (x + 2))",
+   "target": "(1 + 2 + (x ** 2) + x)",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(2 + x)) + 1 + (x ** 2))"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-ratio_sqdiff-quad_lin-002",
+   "group": "ratio_sqdiff/quad_lin",
+   "family": "ratio_sqdiff",
+   "shape": "quad_lin",
+   "split": "test",
+   "domain": "algebra",
+   "source": "((x**2 - 1)**2 - (3*x - 4)**2)/((x**2 - 1) - (3*x - 4))",
+   "target": "((3 * x) + -1 + -4 + (x ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-((3 * x) + -4)) + -1 + (x ** 2))"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-ratio_sqdiff-quad_lin-003",
+   "group": "ratio_sqdiff/quad_lin",
+   "family": "ratio_sqdiff",
+   "shape": "quad_lin",
+   "split": "test",
+   "domain": "algebra",
+   "source": "((x**2 + 1)**2 - (2*x - 4)**2)/((x**2 + 1) - (2*x - 4))",
+   "target": "((2 * x) + -4 + 1 + (x ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-((2 * x) + -4)) + 1 + (x ** 2))"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-ratio_sqdiff-quad_monomial-000",
+   "group": "ratio_sqdiff/quad_monomial",
+   "family": "ratio_sqdiff",
+   "shape": "quad_monomial",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "((x**2 - 1)**2 - (x**2 - 3)**2)/((x**2 - 1) - (x**2 - 3))",
+   "target": "(-1 + -3 + (x ** 2) + (x ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(-3 + (x ** 2))) + -1 + (x ** 2))"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-ratio_sqdiff-quad_monomial-001",
+   "group": "ratio_sqdiff/quad_monomial",
+   "family": "ratio_sqdiff",
+   "shape": "quad_monomial",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "((x**2 + 4)**2 - (x**2 - 2)**2)/((x**2 + 4) - (x**2 - 2))",
+   "target": "(-2 + 4 + (x ** 2) + (x ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(-2 + (x ** 2))) + 4 + (x ** 2))"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-ratio_sqdiff-quad_monomial-002",
+   "group": "ratio_sqdiff/quad_monomial",
+   "family": "ratio_sqdiff",
+   "shape": "quad_monomial",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "((x**2 - 1)**2 - (x**2 - 5)**2)/((x**2 - 1) - (x**2 - 5))",
+   "target": "(-1 + -5 + (x ** 2) + (x ** 2))",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "((-(-5 + (x ** 2))) + -1 + (x ** 2))"
+    ]
+   },
+   "variable": null,
+   "substitutions": [],
+   "intended": [
+    "diff_squares",
+    "cancel_common"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-substitute_conserve-coefficient_two_term-000",
+   "group": "substitute_conserve/coefficient_two_term",
+   "family": "substitute_conserve",
+   "shape": "coefficient_two_term",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "2*w*z*u + 2*p*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-p/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-substitute_conserve-coefficient_two_term-001",
+   "group": "substitute_conserve/coefficient_two_term",
+   "family": "substitute_conserve",
+   "shape": "coefficient_two_term",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "5*w*z*u + 5*p*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-p/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "dev-substitute_conserve-coefficient_two_term-002",
+   "group": "substitute_conserve/coefficient_two_term",
+   "family": "substitute_conserve",
+   "shape": "coefficient_two_term",
+   "split": "dev",
+   "domain": "algebra",
+   "source": "4*w*z*u + 4*p*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-p/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-substitute_conserve-different_sub-000",
+   "group": "substitute_conserve/different_sub",
+   "family": "substitute_conserve",
+   "shape": "different_sub",
+   "split": "test",
+   "domain": "algebra",
+   "source": "4*w*z*u - 4*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "(p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-substitute_conserve-different_sub-001",
+   "group": "substitute_conserve/different_sub",
+   "family": "substitute_conserve",
+   "shape": "different_sub",
+   "split": "test",
+   "domain": "algebra",
+   "source": "7*w*z*u - 7*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "(p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-substitute_conserve-different_sub-002",
+   "group": "substitute_conserve/different_sub",
+   "family": "substitute_conserve",
+   "shape": "different_sub",
+   "split": "test",
+   "domain": "algebra",
+   "source": "5*w*z*u - 5*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "(p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-substitute_conserve-different_sub-003",
+   "group": "substitute_conserve/different_sub",
+   "family": "substitute_conserve",
+   "shape": "different_sub",
+   "split": "test",
+   "domain": "algebra",
+   "source": "3*w*z*u - 3*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "(p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-scaled-000",
+   "group": "substitute_conserve/scaled",
+   "family": "substitute_conserve",
+   "shape": "scaled",
+   "split": "train",
+   "domain": "algebra",
+   "source": "w*z*u + 2*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(2*p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-scaled-001",
+   "group": "substitute_conserve/scaled",
+   "family": "substitute_conserve",
+   "shape": "scaled",
+   "split": "train",
+   "domain": "algebra",
+   "source": "w*z*u + 3*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(3*p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-scaled-002",
+   "group": "substitute_conserve/scaled",
+   "family": "substitute_conserve",
+   "shape": "scaled",
+   "split": "train",
+   "domain": "algebra",
+   "source": "w*z*u + 5*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(5*p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-scaled-003",
+   "group": "substitute_conserve/scaled",
+   "family": "substitute_conserve",
+   "shape": "scaled",
+   "split": "train",
+   "domain": "algebra",
+   "source": "w*z*u + 4*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(4*p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-substitute_conserve-scaled_three-000",
+   "group": "substitute_conserve/scaled_three",
+   "family": "substitute_conserve",
+   "shape": "scaled_three",
+   "split": "test",
+   "domain": "algebra",
+   "source": "w*z*u + 3*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(3*p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-substitute_conserve-scaled_three-001",
+   "group": "substitute_conserve/scaled_three",
+   "family": "substitute_conserve",
+   "shape": "scaled_three",
+   "split": "test",
+   "domain": "algebra",
+   "source": "w*z*u + 6*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(6*p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-substitute_conserve-scaled_three-002",
+   "group": "substitute_conserve/scaled_three",
+   "family": "substitute_conserve",
+   "shape": "scaled_three",
+   "split": "test",
+   "domain": "algebra",
+   "source": "w*z*u + 5*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(5*p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "test-substitute_conserve-scaled_three-003",
+   "group": "substitute_conserve/scaled_three",
+   "family": "substitute_conserve",
+   "shape": "scaled_three",
+   "split": "test",
+   "domain": "algebra",
+   "source": "w*z*u + 2*p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "w"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(2*p*q)/w"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-three_term-000",
+   "group": "substitute_conserve/three_term",
+   "family": "substitute_conserve",
+   "shape": "three_term",
+   "split": "train",
+   "domain": "algebra",
+   "source": "7*w*z*u + p*q*z + r",
+   "target": "r",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(7 * w)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(p*q)/(7*w)"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-three_term-001",
+   "group": "substitute_conserve/three_term",
+   "family": "substitute_conserve",
+   "shape": "three_term",
+   "split": "train",
+   "domain": "algebra",
+   "source": "5*w*z*u + p*q*z + r",
+   "target": "r",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(5 * w)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(p*q)/(5*w)"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-three_term-002",
+   "group": "substitute_conserve/three_term",
+   "family": "substitute_conserve",
+   "shape": "three_term",
+   "split": "train",
+   "domain": "algebra",
+   "source": "6*w*z*u + p*q*z + r",
+   "target": "r",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(6 * w)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(p*q)/(6*w)"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-three_term-003",
+   "group": "substitute_conserve/three_term",
+   "family": "substitute_conserve",
+   "shape": "three_term",
+   "split": "train",
+   "domain": "algebra",
+   "source": "4*w*z*u + p*q*z + r",
+   "target": "r",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(4 * w)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(p*q)/(4*w)"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-two_term-000",
+   "group": "substitute_conserve/two_term",
+   "family": "substitute_conserve",
+   "shape": "two_term",
+   "split": "train",
+   "domain": "algebra",
+   "source": "4*w*z*u + p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(4 * w)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(p*q)/(4*w)"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-two_term-001",
+   "group": "substitute_conserve/two_term",
+   "family": "substitute_conserve",
+   "shape": "two_term",
+   "split": "train",
+   "domain": "algebra",
+   "source": "6*w*z*u + p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(6 * w)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(p*q)/(6*w)"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-two_term-002",
+   "group": "substitute_conserve/two_term",
+   "family": "substitute_conserve",
+   "shape": "two_term",
+   "split": "train",
+   "domain": "algebra",
+   "source": "2*w*z*u + p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(2 * w)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(p*q)/(2*w)"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "train-substitute_conserve-two_term-003",
+   "group": "substitute_conserve/two_term",
+   "family": "substitute_conserve",
+   "shape": "two_term",
+   "split": "train",
+   "domain": "algebra",
+   "source": "3*w*z*u + p*q*z",
+   "target": "0",
+   "assumptions": {
+    "positive": [],
+    "negative": [],
+    "nonnegative": [],
+    "nonpositive": [],
+    "nonzero": [],
+    "integer": [],
+    "excluded": [
+     "(3 * w)"
+    ]
+   },
+   "variable": null,
+   "substitutions": [
+    [
+     "u",
+     "-(p*q)/(3*w)"
+    ]
+   ],
+   "intended": [
+    "substitute",
+    "cancel_product",
+    "collect_terms"
+   ],
+   "note": ""
+  }
+ ]
+}

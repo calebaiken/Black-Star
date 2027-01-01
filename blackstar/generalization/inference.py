@@ -9,7 +9,16 @@ import torch
 from ..language import predict
 from ..nano import T, prompt_ids
 from .arithmetic import METHODS, compute
-from .interfaces import Fields, exact_arithmetic, exact_parse, hybrid, read_fields, symbolic
+from .interfaces import (
+    Fields,
+    differentiate_exact,
+    differentiate_terms_exact,
+    exact_arithmetic,
+    exact_parse,
+    hybrid,
+    read_fields,
+    symbolic,
+)
 from .schedule import NANO, SMALL
 
 LIMIT = 40
@@ -104,7 +113,7 @@ def decode(model, method, queries):
     return results
 
 
-def modular(queries, d_predictions, models, control):
+def modular(queries, d_predictions, models, control, *, diagnostics=False):
     if len(queries) != len(d_predictions) or any(p.fields is None for p in d_predictions):
         raise ValueError("expected learned source tags per query")
     exact = [exact_parse(q) for q in queries]
@@ -114,14 +123,18 @@ def modular(queries, d_predictions, models, control):
         for method in METHODS:
             outputs = compute(models[method], fields)
             result[f"{name}_{method}"] = [
-                Prediction(s, f, raw) for (raw, s), f in zip(outputs, fields)
+                Prediction(s, f, raw) for (raw, s), f in zip(outputs, fields, strict=True)
             ]
     result["H_product"] = [
-        Prediction(s, f, raw) for (raw, s), f in zip(compute(control, exact), exact)
+        Prediction(s, f, raw)
+        for (raw, s), f in zip(compute(control, exact), exact, strict=True)
     ]
+    if diagnostics:
+        result["H_exact"] = [Prediction(differentiate_exact(q), None) for q in queries]
+        result["H_terms"] = [Prediction(differentiate_terms_exact(q), None) for q in queries]
     chosen = []
     for q, d, g, e in zip(
-        queries, d_predictions, result["G_nmu"], result["E_exact_arithmetic"]
+        queries, d_predictions, result["G_nmu"], result["E_exact_arithmetic"], strict=True
     ):
         route, text = hybrid(q, [("D", d.text), ("G_nmu", g.text), ("E", e.text)])
         chosen.append(Prediction(text, route=route))

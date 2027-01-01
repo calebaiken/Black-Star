@@ -101,6 +101,52 @@ with `python -m examples.explore_composition runs/comparisons.html`.
 These are experimental modules on a research branch. The package
 version, tokenizer, local NEXUS contracts and Polyloquy remain unchanged.
 
+## OpenCode compositional-intelligence research
+
+[Read the PR 11 audit](opencode-research/PR11_AUDIT.md) and the
+[corrected power-transfer grades](results/v05/BENCHMARK_PROGRESS.md).
+The engine searches for a derivation of a supplied target. It verifies
+intermediate expressions and replays the final proof.
+
+In the 158-task frozen study, best-first search solved 29/33 physics tasks
+with primitives and 33/33 with macros. The learned selector tied best-first
+on algebra and solved 28/33 physics tasks. All 19 STOP training labels were
+positive. Three algebra test inputs repeat training inputs exactly, and the
+broader template check flags seven of 40. Treat this as regression evidence.
+The independent math regrade supports the two symbolic controls at 684/684
+each on the released test set. These scores measure symbolic differentiation.
+
+The original records below are historical. The audit documents the Linux
+reruns and the unresolved Windows shutdown issue. Install the research extra
+to run the experiment and use fresh output directories.
+
+OpenCode sources and records
+
+| What | Where |
+| --- | --- |
+| Preregistration & spec | `opencode-research/MATHEMATICAL_REASONING_SPEC.md` |
+| Benchmark & frozen dataset | `opencode-research/COMPOSITIONAL_BENCHMARK_SPEC.md` |
+| Baseline audit & gaps | `opencode-research/OPENCODE_REASONING_AUDIT.md` |
+| Research state & H1–H5 | `opencode-research/OPENCODE_RESEARCH_STATE.md` |
+| Knowledge acquisition | `opencode-research/KNOWLEDGE_ACQUISITION_RESULTS.md` |
+| Experimental results & CIs | `opencode-research/OPENCODE_EXPERIMENTAL_RESULTS.md` |
+| Neon integration handoff | `opencode-research/NEON_INTEGRATION_HANDOFF.md` |
+| Resource qualification | `opencode-research/RESOURCE_QUALIFICATION.md` |
+| Config + frozen tasks | `opencode-research/configs/opencode_confirm.json`, `opencode-research/results/frozen_tasks_confirm.json` |
+| Compact results | `opencode-research/results/confirm/`, `opencode-research/results/pilot/` |
+| Supervised worker (2 threads) | `.\opencode-research\scripts\run_opencode_research.ps1` |
+| Targeted tests | `tests/test_opencode_mir.py`, `tests/test_opencode_skills.py` |
+
+The work lives on branch `research/opencode-compositional-intelligence` (baseline
+`main` commit `f0c64ca`, never merged). `main` and `research/metis` are untouched;
+checkpoints and logs stay under the ignored `runs/` directory.
+
+```powershell
+.\opencode-research\scripts\run_opencode_research.ps1 -Stage confirm
+.\opencode-research\scripts\run_opencode_research.ps1 -Stage pilot
+python -m pytest -q -k "opencode or math_coverage or multiterm_audit"
+```
+
 ## Earlier experiments
 
 **Geometric reasoning.** Across five paired confirmation seeds, normalized

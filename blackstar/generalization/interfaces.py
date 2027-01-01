@@ -138,6 +138,63 @@ def exact_arithmetic(fields):
     return emit(fields.coefficient * fields.degree, fields.degree - 1, fields.variable)
 
 
+def differentiate_exact(query):
+    """SymPy differentiation after expansion with rational output formatting.
+
+    Expands the source expression, differentiates each term c*x**n -> c*n*x**(n-1),
+    and re-emits the combined answer. Unlike exact_parse (single-term only), this
+    handles multi-term polynomials, products, compositions and nested powers.
+    """
+    name, x, expr = expression(query)
+    expr = sp.expand(expr)
+    diff = sp.diff(expr, x)
+    terms = []
+    for term in sp.Add.make_args(diff):
+        c, n = term.as_coeff_exponent(x)
+        if not c.is_Rational or not n.is_Rational:
+            return None
+        terms.append((Q(int(n.p), int(n.q)), Q(int(c.p), int(c.q))))
+    terms = [(n, c) for n, c in terms if c != 0]
+    if not terms:
+        return "0"
+    return "+".join(emit(c, n, name) for n, c in sorted(terms, reverse=True)).replace("+-", "-")
+
+
+def differentiate_terms_exact(query):
+    """Hybrid per-term exact differentiation for multi-term expressions.
+
+    Splits the source at additive boundaries, applies exact_arithmetic to each
+    single term (reusing the same field extraction as H_product / E_exact_arithmetic),
+    and recombines the per-term derivatives.  This is the bridge between the
+    single-term arithmetic methods (which parse one term perfectly) and full
+    symbolic differentiation (which expands and differentiates everything).
+    """
+    _name, x, expr = expression(query)
+    expr = sp.expand(expr)
+    if expr == 0:
+        return "0"
+    terms_out = []
+    for term in sp.Add.make_args(expr):
+        c, n = term.as_coeff_exponent(x)
+        if not c.is_Rational or not n.is_Rational:
+            return None
+        if n == 0:
+            continue  # derivative of a constant term is zero
+        # Reconstruct a single-term query for this term and run exact arithmetic.
+        term_expr = c * x**n
+        q = Query(f"diff {term_expr}", query.domain)
+        fields = exact_parse(q)
+        deriv = exact_arithmetic(fields)
+        if deriv is None:
+            return None
+        terms_out.append((n, deriv))
+    if not terms_out:
+        return "0"
+    # terms_out holds (degree, answer_string); sort by degree descending.
+    parts = [ans for _, ans in sorted(terms_out, key=lambda t: t[0], reverse=True)]
+    return "+".join(parts).replace("+-", "-")
+
+
 def symbolic(query):
     """External reference. Differentiate the parsed function with SymPy."""
     name, x, expr = expression(query)

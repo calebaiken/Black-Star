@@ -1,0 +1,145 @@
+{
+  "released": {
+    "H_exact": {
+      "by_cat": {
+        "composition": 36,
+        "monomial": 504,
+        "nested": 36,
+        "polynomial": 36,
+        "product": 36,
+        "tree": 36
+      },
+      "cat_exact": {
+        "composition": 36,
+        "monomial": 504,
+        "nested": 36,
+        "polynomial": 36,
+        "product": 36,
+        "tree": 36
+      },
+      "decrement": 684,
+      "exact": 684,
+      "leading_n": 684,
+      "literal_exact": 684,
+      "missing": 0,
+      "n": 684,
+      "parse": 684,
+      "product": 684,
+      "ungradeable": 0,
+      "wrong": 0
+    },
+    "H_product": {
+      "by_cat": {
+        "composition": 36,
+        "monomial": 504,
+        "nested": 36,
+        "polynomial": 36,
+        "product": 36,
+        "tree": 36
+      },
+      "cat_exact": {
+        "composition": 0,
+        "monomial": 504,
+        "nested": 0,
+        "polynomial": 0,
+        "product": 0,
+        "tree": 0
+      },
+      "decrement": 504,
+      "exact": 504,
+      "leading_n": 684,
+      "literal_exact": 504,
+      "missing": 180,
+      "n": 684,
+      "parse": 504,
+      "product": 504,
+      "ungradeable": 0,
+      "wrong": 0
+    },
+    "H_terms": {
+      "by_cat": {
+        "composition": 36,
+        "monomial": 504,
+        "nested": 36,
+        "polynomial": 36,
+        "product": 36,
+        "tree": 36
+      },
+      "cat_exact": {
+        "composition": 36,
+        "monomial": 504,
+        "nested": 36,
+        "polynomial": 36,
+        "product": 36,
+        "tree": 36
+      },
+      "decrement": 684,
+      "exact": 684,
+      "leading_n": 684,
+      "literal_exact": 684,
+      "missing": 0,
+      "n": 684,
+      "parse": 684,
+      "product": 684,
+      "ungradeable": 0,
+      "wrong": 0
+    },
+    "I_symbolic": {
+      "by_cat": {
+        "composition": 36,
+        "monomial": 504,
+        "nested": 36,
+        "polynomial": 36,
+        "product": 36,
+        "tree": 36
+      },
+      "cat_exact": {
+        "composition": 36,
+        "monomial": 504,
+        "nested": 36,
+        "polynomial": 36,
+        "product": 36,
+        "tree": 36
+      },
+      "decrement": 684,
+      "exact": 684,
+      "leading_n": 684,
+      "literal_exact": 684,
+      "missing": 0,
+      "n": 684,
+      "parse": 684,
+      "product": 684,
+      "ungradeable": 0,
+      "wrong": 0
+    },
+    "dataset_sha256": "c8204635f0e6d27f58c76467874041858f1e00352f674c0aab77d9d4151c833e",
+    "exact_fields_arithmetic": {
+      "by_cat": {
+        "composition": 36,
+        "monomial": 504,
+        "nested": 36,
+        "polynomial": 36,
+        "product": 36,
+        "tree": 36
+      },
+      "cat_exact": {
+        "composition": 0,
+        "monomial": 504,
+        "nested": 0,
+        "polynomial": 0,
+        "product": 0,
+        "tree": 0
+      },
+      "decrement": 504,
+      "exact": 504,
+      "leading_n": 684,
+      "literal_exact": 504,
+      "missing": 180,
+      "n": 684,
+      "parse": 504,
+      "product": 504,
+      "ungradeable": 0,
+      "wrong": 0
+    }
+  }
+}

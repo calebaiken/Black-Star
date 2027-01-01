@@ -1,0 +1,49 @@
+{
+  "protocol": "opencode-compositional-intelligence-v1",
+  "seed_tasks": 20261230,
+  "pilot_seed": 123,
+  "per_shape": {
+    "train": 4,
+    "dev": 3,
+    "test": 4,
+    "physics": 3
+  },
+  "budget": {
+    "max_states": 60,
+    "max_verifications": 300,
+    "max_depth": 8,
+    "max_prim_steps": 24
+  },
+  "teacher_method": "best_first_h",
+  "beam_width": 3,
+  "macro_mining": {
+    "min_length": 2,
+    "max_length": 4,
+    "min_groups": 1,
+    "min_tasks": 3,
+    "max_macros": 24,
+    "max_occurrences": 24
+  },
+  "policy": {
+    "hidden": 24,
+    "epochs": 180,
+    "patience": 30,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "seed": 7
+  },
+  "memory": {
+    "k": 4,
+    "panel_seed": 20261231,
+    "panel_per_train_shape": 2,
+    "shuffle_seed": 0
+  },
+  "ladder": [
+    [2, 12],
+    [15, 75],
+    [60, 300]
+  ],
+  "threads": 2,
+  "memory_limit_mib": 2560,
+  "memory_abort_mib": 2400
+}
