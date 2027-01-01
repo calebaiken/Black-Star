@@ -16,6 +16,7 @@ single-term monomials (views + OOD) and multi-term structural expressions
 |--------|------|------------|-------------|-------|
 | I_symbolic | SymPy reference | 100% | 100% | exact symbolic diff |
 | **H_exact** | multi-term exact arithmetic | **100%** | — | NEW: expand + term-by-term diff |
+| **H_terms** | hybrid per-term exact arithmetic | **100%** | — | NEW: per-term exact_arithmetic + recombine |
 | H_product | linear regression (single-term) | 73.7% | 100% | 0% on 180 multi-term items |
 | F_nmu | neural NMU (exact fields) | 48–65% | 98–100% | best learned method |
 | E_exact_arithmetic | exact arithmetic (parsed fields) | 31.6% | 100% | parse-limited |
@@ -37,6 +38,15 @@ Note: `H_exact` is deliberately NOT added to the frozen `MODULAR` tuple in
 `inference.py`, so the locked benchmark contract in
 `tests/test_transfer_partition.py` (which compares against a pre-existing locked
 `scores.json`) is unchanged. `H_exact` is scored standalone via `differentiate_exact()`.
+
+### 1b. Hybrid per-term differentiator — `H_terms` (NEW)
+Added `blackstar/generalization/interfaces.py::differentiate_terms_exact` — a hybrid
+that splits multi-term expressions at additive boundaries, applies `exact_arithmetic`
+to each single term (reusing the same field extraction as `H_product` /
+`E_exact_arithmetic`), and recombines per-term derivatives. Constant terms
+(derivative = 0) are skipped. Verified at **3420/3420 = 100.0%** on every seed
+and every category, matching `H_exact`. Exposed as `H_terms` in `modular()`
+output (not in frozen `MODULAR` tuple).
 
 ### 2. Learned multi-term sequence model — `blackstar/generalization/multiterm.py`
 A new `TokenTransformer` decoder trained from scratch on generated multi-term
