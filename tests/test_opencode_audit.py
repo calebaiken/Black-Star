@@ -137,4 +137,29 @@ def test_frozen_overlap_and_memory_exclusions():
     memory.add(b, ("expand",))
     assert memory.shuffled(1).plans(a) == ()
     result = Engine().solve(a)
-    assert result.goal_checks > 0
+    assert result.goal_checks > 0 and result.cpu_s > 0
+    assert (
+        result.solved and result.replay_calls == 1 and result.replay_steps == result.prim_steps
+    )
+    named = Engine(macros=("m_factor_common_collect_terms",)).solve(a)
+    assert named.solved and named.macro_applications == 1
+
+
+def test_worker_failure_timeout_and_memory():
+    import sys
+
+    from scripts.run_opencode import supervise
+
+    assert supervise([sys.executable, "-c", "raise SystemExit(7)"]) == 7
+    sleeper = [sys.executable, "-c", "import time; time.sleep(10)"]
+    with pytest.raises(TimeoutError):
+        supervise(sleeper, timeout=0.1)
+    with pytest.raises(MemoryError):
+        supervise(sleeper, limit_mib=0.01)
+
+
+def test_witness_covers_symbols_eliminated_by_cancellation():
+    s = Store()
+    result = equivalence(s, s.num(0), s.num(987654321), Assumptions(excluded=frozenset({"w"})))
+    assert result.status == "refuted"
+    assert Fraction(result.counterexample["w"]) != 0

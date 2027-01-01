@@ -45,6 +45,9 @@ def summarize(rows: list[dict]) -> dict:
         ),
         "mean_depth": _f(statistics.mean([r["depth"] for r in solved]) if solved else 0, 3),
         "mean_elapsed_s": _f(statistics.mean([r["elapsed_s"] for r in rows]) if n else 0, 5),
+        "total_cpu_s": _f(sum(r["cpu_s"] for r in rows), 4)
+        if rows and all("cpu_s" in r for r in rows)
+        else None,
         "total_elapsed_s": _f(sum(r["elapsed_s"] for r in rows), 3),
         "mean_macro_applications": _f(
             statistics.mean([r["macro_applications"] for r in solved]) if solved else 0, 3

@@ -196,8 +196,14 @@ def _candidate_points(
             excluded_ids.append(_parse(store, text))
         except MIRError:
             raise MIRError(f"invalid excluded expression: {text!r}")
+    # Cancellation can remove every occurrence of a restricted symbol.
+    # The witness still has to satisfy the original exclusions, including poles.
+    obligations = {Guard("!=0", e) for e in excluded_ids}
+    for nid in excluded_ids:
+        obligations.update(required_guards(store, nid))
+    symbols = tuple(sorted(set(symbols).union(*(store.variables(e) for e in excluded_ids))))
     if not symbols:
-        if all(guard_status_at(store, Guard("!=0", e), {}, {}) for e in excluded_ids):
+        if all(guard_status_at(store, g, {}, {}) for g in obligations):
             return [{}]
         return []
     if len(symbols) <= 2:
@@ -221,9 +227,7 @@ def _candidate_points(
         if not assumptions.point_ok(p):
             continue
         cache: dict[int, sp.Expr] = {}
-        if any(
-            guard_status_at(store, Guard("!=0", e), p, cache) is not True for e in excluded_ids
-        ):
+        if any(guard_status_at(store, g, p, cache) is not True for g in obligations):
             continue
         out.append(p)
         if len(out) >= limit:

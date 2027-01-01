@@ -127,6 +127,7 @@ class ResourceGuard:
             "limit_mib": self.limit_mib,
             "abort_mib": self.abort_mib,
             "exceeded": self.peak_mib > self.limit_mib,
+            "abort_exceeded": self.peak_mib > self.abort_mib,
         }
 
 
@@ -435,7 +436,7 @@ def retain_macros(
             trial_names = frozenset(kept - {name})
             rows, s = measure(trial_names)
             trials.append((objective(s), name, trial_names, rows, s))
-        # Best removal; deterministic tie-break: alphabetical macro name.
+        # Preserve the original locked implementation (last name on ties).
         best = max(trials, key=lambda item: (item[0], item[1]))
         best_obj, best_name, best_names, best_rows, best_s = best
         removable = best_obj >= objective(current)
@@ -642,6 +643,12 @@ def memory_block(
             return out
 
         payload, _loaded = compute_or_load(path, meta, compute, force=force)
+        if split_name == "test":
+            excluded = set(training_overlap(splits)["template"]["test"])
+            result["exploratory_test_without_training_templates"] = {
+                mode: summarize([r for r in rows if r["task_id"] not in excluded])
+                for mode, rows in payload.items()
+            }
         result[split_name] = {
             "conditions": {mode: summarize(rows) for mode, rows in payload.items()},
             "paired_structural_vs_empty": {
@@ -1244,6 +1251,7 @@ def run_pipeline(
     budget = budget_from(cfg)
 
     t_start = time.perf_counter()
+    cpu_start = time.process_time()
 
     print("[1/10] teacher rollouts on train split", flush=True)
     train_rows, train_records = rollout(
@@ -1421,6 +1429,10 @@ def run_pipeline(
             "n_tasks": len(tasks),
             "budget": budget.to_dict(),
             "teacher_method": cfg["teacher_method"],
+            "verifications": "uncached search primitive calls including plans, final replay counted separately",
+            "random_valid_seed": "first 8 SHA-256 bytes of UTF-8 task id, big endian, reset at each expansion",
+            "bootstrap": {"seed": 0, "unit": "task", "resamples": 2000},
+            "retention": "historical best objective then lexicographically last name",
         },
         "environment": environment_info(),
         "teacher": teacher_summary,
@@ -1447,6 +1459,8 @@ def run_pipeline(
         "resource": {
             **guard.to_dict(),
             "elapsed_s": round(time.perf_counter() - t_start, 2),
+            "worker_cpu_s": round(time.process_time() - cpu_start, 2),
+            "forced_recomputation": force,
         },
     }
     outdir.mkdir(parents=True, exist_ok=True)
@@ -1464,6 +1478,8 @@ def run_pipeline(
         "verifications",
         "goal_checks",
         "replay_calls",
+        "replay_steps",
+        "cpu_s",
         "prim_steps",
         "depth",
         "macro_applications",
@@ -1473,7 +1489,7 @@ def run_pipeline(
         "elapsed_s",
     ]
     with csv_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for split_name, conds in eval_conditions.items():
             for condition, rows in conds.items():

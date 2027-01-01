@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from ..mir import Assumptions, Store, parse
 from .macro import Macro, TraceExample, macro_action
 from .policy import LearnedPolicy, heuristic_distance
-from .rules import Action, apply_rule, raw_actions
+from .rules import RULE_ORDER, Action, apply_rule, raw_actions
 from .tasks import TaskSpec
 from .verify import ProofStep, Verification, verify_primitive, verify_trace
 
@@ -67,6 +67,8 @@ class SearchResult:
     depth: int
     macro_applications: int
     elapsed_s: float
+    cpu_s: float = 0.0
+    replay_steps: int = 0
     proof_steps: tuple[ProofStep, ...] = ()
     final: str = ""
     residual_guards: tuple[str, ...] = ()
@@ -99,6 +101,8 @@ class SearchResult:
             "depth": self.depth,
             "macro_applications": self.macro_applications,
             "elapsed_s": round(self.elapsed_s, 6),
+            "cpu_s": round(self.cpu_s, 6),
+            "replay_steps": self.replay_steps,
             "final": self.final,
             "residual_guards": list(self.residual_guards),
             "replay_status": self.replay_status,
@@ -145,7 +149,18 @@ def _macro_specs(macros) -> list[tuple[str, tuple[str, ...]]]:
         if isinstance(macro, Macro):
             name, rules = macro.name, tuple(macro.rules)
         elif isinstance(macro, str):
-            rules = tuple(macro.split("_")[1:])
+            # Primitive identifiers themselves contain underscores.
+            rest = macro.removeprefix("m_").removeprefix("s_")
+            parts = []
+            while rest:
+                rule = next(
+                    (r for r in RULE_ORDER if rest == r or rest.startswith(r + "_")), None
+                )
+                if rule is None:
+                    raise ValueError(f"unknown macro sequence {macro!r}")
+                parts.append(rule)
+                rest = rest[len(rule) + 1 :]
+            rules = tuple(parts)
             name = macro
         else:
             rules = tuple(macro)
@@ -392,6 +407,7 @@ class Engine:
         self.macro_specs = active_macros
         self.macro_library = tuple(name for name, _ in active_macros)
         self.use_macros = bool(active_macros)
+        cpu_start = time.process_time()
         t0 = time.perf_counter()
         store, source, target, target_sexp, substitutions, start = self._setup(task)
         var = task.variable
@@ -464,6 +480,10 @@ class Engine:
                 verifier_cache_hits=self.cache_hits,
                 goal_checks=self.goal_checks,
                 replay_calls=self.replay_calls,
+                replay_steps=sum(r["rule"] != "conclusion" for r in check.step_reports)
+                if chosen is not None
+                else 0,
+                cpu_s=time.process_time() - cpu_start,
                 prim_steps=chosen.prim_steps if chosen is not None else 0,
                 depth=chosen.depth if chosen is not None else 0,
                 macro_applications=chosen.macro_steps if chosen is not None else 0,
@@ -482,7 +502,7 @@ class Engine:
                 budget=self.budget.to_dict(),
                 plans_tried=plans_tried,
                 plan_steps=plan_steps,
-                solved_by_plan=solved_by_plan,
+                solved_by_plan=solved_by_plan and solved,
             )
 
         # -- explicit memory plans (verified step by step, same budget) ------

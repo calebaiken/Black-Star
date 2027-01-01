@@ -16,7 +16,7 @@ $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Set-Location $repo
 $python = Join-Path $repo ".venv\Scripts\python.exe"
 
-$argsList = @("-u", "-m", "blackstar.skills.experiments", "--stage", $Stage, "--config", $Config, "--frozen", $Frozen)
+$argsList = @("scripts/run_opencode.py", "--stage", $Stage, "--config", $Config, "--frozen", $Frozen)
 if ($OutDir -ne "") {
     $argsList += @("--outdir", $OutDir)
 }
