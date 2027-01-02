@@ -1,5 +1,10 @@
 # Black Star architecture
 
+The experimental [METIS selector](METIS_ARCHITECTURE.md) scores eligible
+strategies in one CPU pass before search or physical identification. Its
+[qualification](METIS_REPORT.md) leaves verification, NEXUS and all defaults
+unchanged. A small decision tree was competitive on both tasks.
+
 The [structure and identification extension](AUTONOMOUS_INTELLIGENCE_ARCHITECTURE.md)
 adds research paths under [blackstar/autonomy](blackstar/autonomy).
 AXIOM parses bounded expressions. LOGOS predicts a plan at all operator

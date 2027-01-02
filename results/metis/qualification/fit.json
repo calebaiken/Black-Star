@@ -1,0 +1,13 @@
+{
+  "auxiliary": true,
+  "profile": "qualification",
+  "seeds": [
+    613,
+    887,
+    991,
+    1031,
+    1093
+  ],
+  "updates": 100,
+  "width": 32
+}

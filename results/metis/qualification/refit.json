@@ -1,0 +1,10 @@
+{
+  "clock": {
+    "decisions": 9600,
+    "fits": 120
+  },
+  "proof": {
+    "decisions": 8000,
+    "fits": 100
+  }
+}

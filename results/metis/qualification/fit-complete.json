@@ -1,0 +1,15 @@
+{
+  "args": [
+    "fit",
+    "runs/qualification",
+    "--profile",
+    "qualification",
+    "--jepa"
+  ],
+  "cpu": 66.544421961,
+  "elapsed": 67.85330477699995,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "rss": 417.46484375,
+  "torch": "2.16.0+cpu"
+}

@@ -1,0 +1,9 @@
+{
+  "auxiliary": true,
+  "profile": "smoke",
+  "seeds": [
+    613
+  ],
+  "updates": 6,
+  "width": 32
+}

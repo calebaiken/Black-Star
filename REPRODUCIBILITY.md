@@ -6,6 +6,9 @@ wheel includes the Python library and CLI. It omits study scripts under
 `examples/`, settings, trained weights and recorded data. Do not write to
 `results/` when repeating an experiment.
 
+For METIS use the [CPU and PowerShell guide](METIS_REPRODUCTION.md).
+It separates a new label census, fixed-label refitting and independent replay.
+
 For the discovery CLI, both domain pilots and the transfer qualification replay, use the [PowerShell reproduction guide](DISCOVERY_REPRODUCTION.md).
 
 For **structure and identification**, the [CPU guide](AUTONOMOUS_INTELLIGENCE_REPRODUCTION.md)

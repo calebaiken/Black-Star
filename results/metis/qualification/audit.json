@@ -1,0 +1,14 @@
+{
+  "both_stable": 275,
+  "easy": {
+    "archived_steps": 106,
+    "verified": 32
+  },
+  "flips": [],
+  "reference_max_abs": 2.0502614883621817e-10,
+  "refined": 288,
+  "state_error_change_median_max": [
+    9.786105997777739e-08,
+    0.00023267278228678023
+  ]
+}

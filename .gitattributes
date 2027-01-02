@@ -15,3 +15,9 @@ results/autonomy/**/*.csv linguist-generated=true
 results/autonomy/**/review/*.json linguist-generated=true
 results/autonomy/**/lock/*.json linguist-generated=true
 results/autonomy/figures/*.svg linguist-generated=true
+# Keep the archived decision viewer and generated evidence stable on Windows.
+results/metis/**/*.svg text eol=lf linguist-generated=true
+results/metis/**/*.html text eol=lf linguist-generated=true
+results/metis/**/*.json linguist-generated=true
+results/metis/**/*.gz linguist-generated=true
+results/metis/bases.txt text eol=lf
